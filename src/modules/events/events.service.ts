@@ -262,6 +262,21 @@ export class EventsService {
     }
     await this.assertReferences(merged.categoryId, merged.venueId, merged.format);
 
+    if (input.capacity !== undefined) {
+      const ticketSum = await prisma.ticketType.aggregate({
+        where: { eventId: id },
+        _sum: { capacity: true },
+      });
+      const totalTicketCap = ticketSum._sum.capacity ?? 0;
+      if (input.capacity < totalTicketCap) {
+        throw new AppError(
+          409,
+          "TICKET_CAPACITY_EXCEEDS_EVENT",
+          `Event capacity (${input.capacity}) cannot be less than total ticket capacity (${totalTicketCap})`
+        );
+      }
+    }
+
     const result = await prisma.event.updateMany({
       where: { id, organizerId: userId, status: current.status },
       data: {

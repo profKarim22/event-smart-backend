@@ -408,7 +408,7 @@ async function run() {
   assert(excessTicket.status === 409 && excessTicket.body.error?.code === "TICKET_CAPACITY_EXCEEDS_EVENT",
     `Ticket type exceeding event capacity rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status ${excessTicket.status})`);
 
-  // Update ticket capacity from 500 to 450
+  // Update ticket capacity from 500 to 450 (sum is now 200 + 450 = 650)
   const updateTicketRes = await request(`/events/${eventId}/ticket-types/${ticketTypeId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
@@ -416,6 +416,17 @@ async function run() {
   });
   assert(updateTicketRes.status === 200 && updateTicketRes.body.data.capacity === 450,
     "Ticket type capacity updated successfully");
+
+  // Attempt lowering event capacity below sum of ticket capacities (200 + 450 = 650)
+  const lowerCapRes = await request(`/events/${eventId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ capacity: 600 }),
+  });
+  assert(
+    lowerCapRes.status === 409 && lowerCapRes.body.error?.code === "TICKET_CAPACITY_EXCEEDS_EVENT",
+    `Lowering event capacity below ticket sum rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status ${lowerCapRes.status})`
+  );
 
   // Second organizer cannot edit Organizer 1's sub-resources (404)
   const org2ScheduleEdit = await request(`/events/${eventId}/schedules/${scheduleId}`, {
