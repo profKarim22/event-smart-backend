@@ -13,6 +13,10 @@ const adapter = new PrismaMariaDb({
   password: decodeURIComponent(url.password),
   database: url.pathname.replace(/^\//, ""),
   connectionLimit: 5,
+  // MySQL 8 users default to caching_sha2_password. Over a non-SSL connection, the first login
+  // after a server restart needs the server's RSA public key. Allow fetching it locally only;
+  // in production use SSL instead (public key retrieval is open to MITM key substitution).
+  allowPublicKeyRetrieval: env.NODE_ENV !== "production",
 });
 
 export const prisma = new PrismaClient({ adapter });
