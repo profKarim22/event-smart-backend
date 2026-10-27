@@ -12,7 +12,8 @@
     "prisma:generate": "prisma generate",
     "db:check": "tsx src/scripts/db-check.ts",
     "postinstall": "prisma generate",
-    "db:seed": "prisma db seed"
+    "db:seed": "prisma db seed",
+    "verify:events": "tsx scripts/verify-events.ts"
   },
   "keywords": [],
   "author": "",

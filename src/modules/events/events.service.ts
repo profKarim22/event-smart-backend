@@ -4,7 +4,12 @@ import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { roleHasPermission } from "../../common/middleware/rbac.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import { Prisma, type EventFormat, type EventStatus } from "../../generated/prisma/client.js";
-import { assertTransition, isEditable, PUBLIC_STATUSES } from "./events.stateMachine.js";
+import {
+  assertEventEditable,
+  assertTransition,
+  PUBLIC_LIST_STATUSES,
+  PUBLIC_DETAIL_STATUSES,
+} from "./events.stateMachine.js";
 import type {
   CreateEventInput,
   UpdateEventInput,
@@ -52,16 +57,17 @@ export class EventsService {
   // ---------------------------------------------------------------------------
 
   async listPublic(query: PublicEventsQuery) {
+    const searchText = query.search || query.q;
     const where: Prisma.EventWhereInput = {
-      status: { in: [...PUBLIC_STATUSES] },
+      status: { in: [...PUBLIC_LIST_STATUSES] },
       ...(query.category && { category: { slug: query.category } }),
       ...(query.city && { venue: { city: query.city } }),
       ...(query.format && { format: query.format }),
       // Date range = overlap: the event is (partly) within [dateFrom, dateTo].
       ...(query.dateFrom && { endAt: { gte: query.dateFrom } }),
       ...(query.dateTo && { startAt: { lte: query.dateTo } }),
-      ...(query.q && {
-        OR: [{ title: { contains: query.q } }, { description: { contains: query.q } }],
+      ...(searchText && {
+        OR: [{ title: { contains: searchText } }, { description: { contains: searchText } }],
       }),
       // TODO(step: tickets): price filter via ticket types.
     };
@@ -81,14 +87,14 @@ export class EventsService {
   }
 
   /**
-   * Public for PUBLISHED/ACTIVE. Other statuses are visible only to the owning organizer
+   * Public for PUBLISHED/ACTIVE/COMPLETED. Other statuses are visible only to the owning organizer
    * or a user with `events.approve` (admin); everyone else gets 404.
    */
   async getById(id: number, viewer?: AuthenticatedUser) {
     const event = await prisma.event.findUnique({ where: { id }, select: eventSelect });
     if (!event) throw notFound();
 
-    if (!PUBLIC_STATUSES.includes(event.status)) {
+    if (!PUBLIC_DETAIL_STATUSES.includes(event.status)) {
       const isOwner = viewer?.id === event.organizerId;
       const isReviewer = viewer ? await roleHasPermission(viewer.role, "events.approve") : false;
       if (!isOwner && !isReviewer) throw notFound();
@@ -130,13 +136,7 @@ export class EventsService {
   async update(userId: number, id: number, input: UpdateEventInput) {
     const current = await this.findOwned(userId, id);
 
-    if (!isEditable(current.status)) {
-      throw new AppError(
-        409,
-        "EVENT_NOT_EDITABLE",
-        `Events can only be edited in DRAFT or REJECTED status (current: ${current.status})`
-      );
-    }
+    assertEventEditable(current.status);
 
     const merged = {
       categoryId: input.categoryId ?? current.categoryId,
