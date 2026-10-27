@@ -69,7 +69,8 @@ export const publicEventsQuerySchema = paginationSchema.extend({
   dateTo: z.coerce.date().optional(),
   q: z.string().trim().min(1).max(100).optional(),
   search: z.string().trim().min(1).max(100).optional(),
-  // TODO(step: tickets): price filter (minPrice/maxPrice) once ticket types exist.
+  minPrice: z.coerce.number().min(0).optional(),
+  maxPrice: z.coerce.number().min(0).optional(),
 });
 
 export type PublicEventsQuery = z.infer<typeof publicEventsQuerySchema>;

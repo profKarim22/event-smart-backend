@@ -17,9 +17,17 @@ import type {
   StatusListQuery,
   ReviewEventInput,
 } from "./events.schemas.js";
+import type {
+  CreateScheduleInput,
+  UpdateScheduleInput,
+  CreateSponsorInput,
+  UpdateSponsorInput,
+  CreateTicketTypeInput,
+  UpdateTicketTypeInput,
+} from "./events.content.schemas.js";
 
-/** Fields returned for every event (no internal-only data). */
-const eventSelect = {
+/** Base fields returned for every event (no internal-only data). */
+const eventBaseSelect = {
   id: true,
   title: true,
   description: true,
@@ -42,11 +50,86 @@ const eventSelect = {
   organizer: { select: { userId: true, organizationName: true } },
 } satisfies Prisma.EventSelect;
 
-type EventRow = Prisma.EventGetPayload<{ select: typeof eventSelect }>;
+/** Detailed event select including schedules, speakers, sponsors, and ticket types. */
+const eventDetailSelect = {
+  ...eventBaseSelect,
+  schedules: {
+    select: { id: true, title: true, startAt: true, endAt: true, locationRoom: true },
+    orderBy: { startAt: "asc" },
+  },
+  speakers: {
+    select: {
+      speaker: {
+        select: {
+          id: true,
+          name: true,
+          bio: true,
+          photoPath: true,
+          cvPath: true,
+          linkedinUrl: true,
+        },
+      },
+    },
+    orderBy: { speakerId: "asc" },
+  },
+  sponsors: {
+    select: { id: true, name: true, logoPath: true, tier: true },
+    orderBy: { id: "asc" },
+  },
+  ticketTypes: {
+    select: {
+      id: true,
+      name: true,
+      price: true,
+      capacity: true,
+      availableQuantity: true,
+      cancellable: true,
+    },
+    orderBy: { price: "asc" },
+  },
+} satisfies Prisma.EventSelect;
 
-function present(e: EventRow) {
+const listEventSelect = {
+  ...eventBaseSelect,
+  ticketTypes: { select: { price: true } },
+} satisfies Prisma.EventSelect;
+
+type EventBaseRow = Prisma.EventGetPayload<{ select: typeof eventBaseSelect }>;
+type EventDetailRow = Prisma.EventGetPayload<{ select: typeof eventDetailSelect }>;
+type EventListRow = Prisma.EventGetPayload<{ select: typeof listEventSelect }>;
+
+function presentBase(e: EventBaseRow) {
   const { organizer, organizerId: _organizerId, ...rest } = e;
   return { ...rest, organizer: { id: organizer.userId, name: organizer.organizationName } };
+}
+
+function presentDetail(e: EventDetailRow) {
+  const base = presentBase(e);
+  return {
+    ...base,
+    schedules: e.schedules,
+    speakers: e.speakers.map((s) => s.speaker),
+    sponsors: e.sponsors,
+    ticketTypes: e.ticketTypes.map((t) => ({
+      id: t.id,
+      name: t.name,
+      price: Number(t.price),
+      capacity: t.capacity,
+      availableQuantity: t.availableQuantity,
+      cancellable: t.cancellable,
+    })),
+  };
+}
+
+function presentList(e: EventListRow) {
+  const { ticketTypes, ...rest } = e;
+  const base = presentBase(rest as EventBaseRow);
+  const prices = ticketTypes.map((t) => Number(t.price));
+  const minTicketPrice = prices.length > 0 ? Math.min(...prices) : null;
+  return {
+    ...base,
+    minTicketPrice,
+  };
 }
 
 const notFound = () => new AppError(404, "EVENT_NOT_FOUND", "Event not found");
@@ -69,13 +152,24 @@ export class EventsService {
       ...(searchText && {
         OR: [{ title: { contains: searchText } }, { description: { contains: searchText } }],
       }),
-      // TODO(step: tickets): price filter via ticket types.
+      ...(query.minPrice !== undefined || query.maxPrice !== undefined
+        ? {
+            ticketTypes: {
+              some: {
+                price: {
+                  ...(query.minPrice !== undefined && { gte: query.minPrice }),
+                  ...(query.maxPrice !== undefined && { lte: query.maxPrice }),
+                },
+              },
+            },
+          }
+        : {}),
     };
 
     const [rows, total] = await Promise.all([
       prisma.event.findMany({
         where,
-        select: eventSelect,
+        select: listEventSelect,
         orderBy: [{ startAt: "asc" }, { id: "asc" }],
         ...toSkipTake(query),
       }),
@@ -83,7 +177,7 @@ export class EventsService {
     ]);
 
     const meta: PageMeta = { page: query.page, limit: query.limit, total };
-    return { items: rows.map(present), meta };
+    return { items: rows.map(presentList), meta };
   }
 
   /**
@@ -91,7 +185,7 @@ export class EventsService {
    * or a user with `events.approve` (admin); everyone else gets 404.
    */
   async getById(id: number, viewer?: AuthenticatedUser) {
-    const event = await prisma.event.findUnique({ where: { id }, select: eventSelect });
+    const event = await prisma.event.findUnique({ where: { id }, select: eventDetailSelect });
     if (!event) throw notFound();
 
     if (!PUBLIC_DETAIL_STATUSES.includes(event.status)) {
@@ -99,7 +193,7 @@ export class EventsService {
       const isReviewer = viewer ? await roleHasPermission(viewer.role, "events.approve") : false;
       if (!isOwner && !isReviewer) throw notFound();
     }
-    return present(event);
+    return presentDetail(event);
   }
 
   // ---------------------------------------------------------------------------
@@ -128,15 +222,33 @@ export class EventsService {
         endAt: input.endAt,
         status: "DRAFT",
       },
-      select: eventSelect,
+      select: eventDetailSelect,
     });
-    return present(event);
+    return presentDetail(event);
+  }
+
+  /**
+   * Enforces event ownership and editability.
+   * If the event was REJECTED, automatically resets it to DRAFT and clears rejectionReason.
+   */
+  async prepareEventForWrite(userId: number, eventId: number) {
+    const event = await this.findOwned(userId, eventId);
+    assertEventEditable(event.status);
+
+    if (event.status === "REJECTED") {
+      await prisma.event.update({
+        where: { id: eventId },
+        data: { status: "DRAFT", rejectionReason: null },
+      });
+      event.status = "DRAFT";
+      event.rejectionReason = null;
+    }
+
+    return event;
   }
 
   async update(userId: number, id: number, input: UpdateEventInput) {
-    const current = await this.findOwned(userId, id);
-
-    assertEventEditable(current.status);
+    const current = await this.prepareEventForWrite(userId, id);
 
     const merged = {
       categoryId: input.categoryId ?? current.categoryId,
@@ -150,15 +262,10 @@ export class EventsService {
     }
     await this.assertReferences(merged.categoryId, merged.venueId, merged.format);
 
-    // Editing a REJECTED event moves it back to DRAFT and clears the rejection reason.
-    const reopening = current.status === "REJECTED";
-    if (reopening) assertTransition("REJECTED", "DRAFT");
-
     const result = await prisma.event.updateMany({
       where: { id, organizerId: userId, status: current.status },
       data: {
         ...input,
-        ...(reopening && { status: "DRAFT", rejectionReason: null }),
       },
     });
     if (result.count === 0) throw this.concurrentChange();
@@ -177,6 +284,12 @@ export class EventsService {
     if (event.startAt <= new Date()) problems.push("startAt must be in the future");
     if (event.endAt <= event.startAt) problems.push("endAt must be after startAt");
     if (event.capacity <= 0) problems.push("capacity must be greater than 0");
+
+    const ticketCount = await prisma.ticketType.count({ where: { eventId: id } });
+    if (ticketCount === 0) {
+      problems.push("Event must have at least one ticket type before submission");
+    }
+
     if (problems.length) {
       throw new AppError(400, "EVENT_INCOMPLETE", problems.join("; "));
     }
@@ -208,13 +321,331 @@ export class EventsService {
     const [rows, total] = await Promise.all([
       prisma.event.findMany({
         where,
-        select: eventSelect,
+        select: listEventSelect,
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         ...toSkipTake(query),
       }),
       prisma.event.count({ where }),
     ]);
-    return { items: rows.map(present), meta: { page: query.page, limit: query.limit, total } };
+    return { items: rows.map(presentList), meta: { page: query.page, limit: query.limit, total } };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Schedules
+  // ---------------------------------------------------------------------------
+
+  async createSchedule(userId: number, eventId: number, input: CreateScheduleInput) {
+    const event = await this.prepareEventForWrite(userId, eventId);
+
+    if (input.startAt < event.startAt || input.endAt > event.endAt) {
+      throw new AppError(
+        400,
+        "SCHEDULE_OUTSIDE_EVENT_DATES",
+        "Schedule session must fall within event startAt and endAt"
+      );
+    }
+
+    return prisma.eventSchedule.create({
+      data: {
+        eventId,
+        title: input.title,
+        startAt: input.startAt,
+        endAt: input.endAt,
+        locationRoom: input.locationRoom ?? null,
+      },
+    });
+  }
+
+  async updateSchedule(
+    userId: number,
+    eventId: number,
+    scheduleId: number,
+    input: UpdateScheduleInput
+  ) {
+    const event = await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.eventSchedule.findFirst({
+      where: { id: scheduleId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "SCHEDULE_NOT_FOUND", "Schedule not found");
+    }
+
+    const merged = {
+      startAt: input.startAt ?? existing.startAt,
+      endAt: input.endAt ?? existing.endAt,
+    };
+
+    if (merged.endAt <= merged.startAt) {
+      throw new AppError(400, "VALIDATION_ERROR", "endAt must be after startAt");
+    }
+
+    if (merged.startAt < event.startAt || merged.endAt > event.endAt) {
+      throw new AppError(
+        400,
+        "SCHEDULE_OUTSIDE_EVENT_DATES",
+        "Schedule session must fall within event startAt and endAt"
+      );
+    }
+
+    return prisma.eventSchedule.update({
+      where: { id: scheduleId },
+      data: {
+        title: input.title !== undefined ? input.title : existing.title,
+        startAt: merged.startAt,
+        endAt: merged.endAt,
+        locationRoom: input.locationRoom !== undefined ? input.locationRoom : existing.locationRoom,
+      },
+    });
+  }
+
+  async deleteSchedule(userId: number, eventId: number, scheduleId: number) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.eventSchedule.findFirst({
+      where: { id: scheduleId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "SCHEDULE_NOT_FOUND", "Schedule not found");
+    }
+
+    await prisma.eventSchedule.delete({ where: { id: scheduleId } });
+    return { deleted: true };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Speakers linking
+  // ---------------------------------------------------------------------------
+
+  async linkSpeaker(userId: number, eventId: number, speakerId: number) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const speaker = await prisma.speaker.findFirst({
+      where: { id: speakerId, organizerId: userId },
+    });
+    if (!speaker) {
+      throw new AppError(404, "SPEAKER_NOT_FOUND", "Speaker not found or not owned by you");
+    }
+
+    const existing = await prisma.eventSpeaker.findUnique({
+      where: { eventId_speakerId: { eventId, speakerId } },
+    });
+    if (existing) {
+      throw new AppError(409, "ALREADY_LINKED", "Speaker is already linked to this event");
+    }
+
+    await prisma.eventSpeaker.create({
+      data: { eventId, speakerId },
+    });
+
+    return { linked: true, speakerId };
+  }
+
+  async unlinkSpeaker(userId: number, eventId: number, speakerId: number) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.eventSpeaker.findUnique({
+      where: { eventId_speakerId: { eventId, speakerId } },
+    });
+    if (!existing) {
+      throw new AppError(404, "SPEAKER_NOT_LINKED", "Speaker is not linked to this event");
+    }
+
+    await prisma.eventSpeaker.delete({
+      where: { eventId_speakerId: { eventId, speakerId } },
+    });
+
+    return { unlinked: true, speakerId };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sponsors
+  // ---------------------------------------------------------------------------
+
+  async createSponsor(userId: number, eventId: number, input: CreateSponsorInput) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    return prisma.sponsor.create({
+      data: {
+        eventId,
+        name: input.name,
+        logoPath: input.logoPath ?? null,
+        tier: input.tier ?? null,
+      },
+    });
+  }
+
+  async updateSponsor(
+    userId: number,
+    eventId: number,
+    sponsorId: number,
+    input: UpdateSponsorInput
+  ) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.sponsor.findFirst({
+      where: { id: sponsorId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "SPONSOR_NOT_FOUND", "Sponsor not found");
+    }
+
+    return prisma.sponsor.update({
+      where: { id: sponsorId },
+      data: {
+        name: input.name !== undefined ? input.name : existing.name,
+        logoPath: input.logoPath !== undefined ? input.logoPath : existing.logoPath,
+        tier: input.tier !== undefined ? input.tier : existing.tier,
+      },
+    });
+  }
+
+  async deleteSponsor(userId: number, eventId: number, sponsorId: number) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.sponsor.findFirst({
+      where: { id: sponsorId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "SPONSOR_NOT_FOUND", "Sponsor not found");
+    }
+
+    await prisma.sponsor.delete({ where: { id: sponsorId } });
+    return { deleted: true };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Ticket Types
+  // ---------------------------------------------------------------------------
+
+  async createTicketType(userId: number, eventId: number, input: CreateTicketTypeInput) {
+    const event = await this.prepareEventForWrite(userId, eventId);
+
+    const existingName = await prisma.ticketType.findUnique({
+      where: { eventId_name: { eventId, name: input.name } },
+    });
+    if (existingName) {
+      throw new AppError(409, "TICKET_NAME_EXISTS", `Ticket type "${input.name}" already exists for this event`);
+    }
+
+    const currentSum = await prisma.ticketType.aggregate({
+      where: { eventId },
+      _sum: { capacity: true },
+    });
+    const totalCap = (currentSum._sum.capacity ?? 0) + input.capacity;
+    if (totalCap > event.capacity) {
+      throw new AppError(
+        409,
+        "TICKET_CAPACITY_EXCEEDS_EVENT",
+        `Total ticket capacity (${totalCap}) exceeds event capacity (${event.capacity})`
+      );
+    }
+
+    const ticketType = await prisma.ticketType.create({
+      data: {
+        eventId,
+        name: input.name,
+        price: input.price,
+        capacity: input.capacity,
+        availableQuantity: input.capacity,
+        cancellable: input.cancellable ?? true,
+      },
+    });
+
+    return {
+      ...ticketType,
+      price: Number(ticketType.price),
+    };
+  }
+
+  async updateTicketType(
+    userId: number,
+    eventId: number,
+    ticketTypeId: number,
+    input: UpdateTicketTypeInput
+  ) {
+    const event = await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.ticketType.findFirst({
+      where: { id: ticketTypeId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "TICKET_TYPE_NOT_FOUND", "Ticket type not found");
+    }
+
+    if (input.name !== undefined && input.name !== existing.name) {
+      const existingName = await prisma.ticketType.findUnique({
+        where: { eventId_name: { eventId, name: input.name } },
+      });
+      if (existingName) {
+        throw new AppError(409, "TICKET_NAME_EXISTS", `Ticket type "${input.name}" already exists for this event`);
+      }
+    }
+
+    let newCapacity = existing.capacity;
+    let newAvailable = existing.availableQuantity;
+
+    if (input.capacity !== undefined) {
+      const sold = existing.capacity - existing.availableQuantity;
+      if (input.capacity < sold) {
+        throw new AppError(
+          400,
+          "TICKET_CAPACITY_BELOW_SOLD",
+          `New capacity (${input.capacity}) cannot be less than sold quantity (${sold})`
+        );
+      }
+
+      const sumOthers = await prisma.ticketType.aggregate({
+        where: { eventId, id: { not: ticketTypeId } },
+        _sum: { capacity: true },
+      });
+      const totalCap = (sumOthers._sum.capacity ?? 0) + input.capacity;
+      if (totalCap > event.capacity) {
+        throw new AppError(
+          409,
+          "TICKET_CAPACITY_EXCEEDS_EVENT",
+          `Total ticket capacity (${totalCap}) exceeds event capacity (${event.capacity})`
+        );
+      }
+
+      newCapacity = input.capacity;
+      newAvailable = input.capacity - sold;
+    }
+
+    const updated = await prisma.ticketType.update({
+      where: { id: ticketTypeId },
+      data: {
+        name: input.name !== undefined ? input.name : existing.name,
+        price: input.price !== undefined ? input.price : existing.price,
+        capacity: newCapacity,
+        availableQuantity: newAvailable,
+        cancellable: input.cancellable !== undefined ? input.cancellable : existing.cancellable,
+      },
+    });
+
+    return {
+      ...updated,
+      price: Number(updated.price),
+    };
+  }
+
+  async deleteTicketType(userId: number, eventId: number, ticketTypeId: number) {
+    await this.prepareEventForWrite(userId, eventId);
+
+    const existing = await prisma.ticketType.findFirst({
+      where: { id: ticketTypeId, eventId },
+    });
+    if (!existing) {
+      throw new AppError(404, "TICKET_TYPE_NOT_FOUND", "Ticket type not found");
+    }
+
+    if (existing.capacity !== existing.availableQuantity) {
+      throw new AppError(409, "TICKET_ALREADY_SOLD", "Cannot delete ticket type with sold tickets");
+    }
+    // TODO(step: bookings): Also verify against bookings table once bookings module is implemented.
+
+    await prisma.ticketType.delete({ where: { id: ticketTypeId } });
+    return { deleted: true };
   }
 
   // ---------------------------------------------------------------------------
@@ -226,85 +657,96 @@ export class EventsService {
     const [rows, total] = await Promise.all([
       prisma.event.findMany({
         where,
-        select: eventSelect,
+        select: listEventSelect,
         orderBy: [{ updatedAt: "asc" }, { id: "asc" }],
         ...toSkipTake(query),
       }),
       prisma.event.count({ where }),
     ]);
-    return { items: rows.map(present), meta: { page: query.page, limit: query.limit, total } };
+    return { items: rows.map(presentList), meta: { page: query.page, limit: query.limit, total } };
   }
 
   async review(id: number, input: ReviewEventInput) {
     const event = await prisma.event.findUnique({ where: { id }, select: { id: true, status: true } });
     if (!event) throw notFound();
 
-    const to: EventStatus = input.decision === "APPROVE" ? "APPROVED" : "REJECTED";
-    assertTransition(event.status, to);
-    await this.transition(id, event.status, to, {
-      rejectionReason: to === "REJECTED" ? input.reason! : null,
-    });
+    if (input.decision === "APPROVE") {
+      assertTransition(event.status, "APPROVED");
+      await this.transition(id, event.status, "APPROVED", { rejectionReason: null });
+    } else {
+      assertTransition(event.status, "REJECTED");
+      await this.transition(id, event.status, "REJECTED", { rejectionReason: input.reason! });
+    }
 
-    const updated = await prisma.event.findUniqueOrThrow({ where: { id }, select: eventSelect });
-    return present(updated);
+    const updated = await prisma.event.findUnique({ where: { id }, select: eventDetailSelect });
+    return presentDetail(updated!);
   }
 
   // ---------------------------------------------------------------------------
   // Helpers
   // ---------------------------------------------------------------------------
 
-  /** Loads an event owned by `userId`; anything else (missing or not owned) is 404. */
   private async findOwned(userId: number, id: number) {
-    const event = await prisma.event.findFirst({ where: { id, organizerId: userId } });
+    const event = await prisma.event.findFirst({
+      where: { id, organizerId: userId },
+    });
     if (!event) throw notFound();
     return event;
   }
 
-  private async getOwned(userId: number, id: number) {
-    const event = await prisma.event.findFirst({ where: { id, organizerId: userId }, select: eventSelect });
+  async getOwned(userId: number, id: number) {
+    const event = await prisma.event.findFirst({
+      where: { id, organizerId: userId },
+      select: eventDetailSelect,
+    });
     if (!event) throw notFound();
-    return present(event);
+    return presentDetail(event);
   }
 
-  /**
-   * Applies a status change only if the row is still in `from` (optimistic concurrency).
-   * Prevents two concurrent requests from both applying a transition.
-   */
+  private async assertReferences(categoryId: number, venueId: number | null, format: EventFormat) {
+    const category = await prisma.eventCategory.findUnique({ where: { id: categoryId } });
+    if (!category) throw new AppError(400, "INVALID_CATEGORY", "Category does not exist");
+
+    if (format === "ONLINE") {
+      if (venueId != null) {
+        throw new AppError(400, "INVALID_VENUE", "Online events must not have a venueId");
+      }
+    } else {
+      if (venueId == null) {
+        throw new AppError(400, "INVALID_VENUE", "In-person and hybrid events require a venueId");
+      }
+      const venue = await prisma.venue.findUnique({ where: { id: venueId } });
+      if (!venue) throw new AppError(400, "INVALID_VENUE", "Venue does not exist");
+    }
+  }
+
   private async transition(
     id: number,
-    from: EventStatus,
-    to: EventStatus,
-    data: Prisma.EventUpdateManyMutationInput,
+    expectedCurrentStatus: EventStatus,
+    newStatus: EventStatus,
+    patch: Prisma.EventUpdateInput = {},
     organizerId?: number
   ) {
     const result = await prisma.event.updateMany({
-      where: { id, status: from, ...(organizerId !== undefined && { organizerId }) },
-      data: { ...data, status: to },
+      where: {
+        id,
+        status: expectedCurrentStatus,
+        ...(organizerId !== undefined && { organizerId }),
+      },
+      data: {
+        status: newStatus,
+        ...patch,
+      },
     });
     if (result.count === 0) throw this.concurrentChange();
   }
 
   private concurrentChange() {
-    return new AppError(409, "INVALID_STATE_TRANSITION", "Event status changed concurrently; reload and retry");
-  }
-
-  /** Category must exist; venue rules depend on the format. */
-  private async assertReferences(categoryId: number, venueId: number | null, format: EventFormat) {
-    const category = await prisma.eventCategory.findUnique({ where: { id: categoryId }, select: { id: true } });
-    if (!category) throw new AppError(400, "CATEGORY_NOT_FOUND", `Category ${categoryId} does not exist`);
-
-    if (format === "ONLINE") {
-      if (venueId != null) {
-        throw new AppError(400, "VALIDATION_ERROR", "venueId: ONLINE events must not have a venue");
-      }
-      return;
-    }
-
-    if (venueId == null) {
-      throw new AppError(400, "VALIDATION_ERROR", "venueId: venueId is required for IN_PERSON and HYBRID events");
-    }
-    const venue = await prisma.venue.findUnique({ where: { id: venueId }, select: { id: true } });
-    if (!venue) throw new AppError(400, "VENUE_NOT_FOUND", `Venue ${venueId} does not exist`);
+    return new AppError(
+      409,
+      "CONCURRENT_MODIFICATION",
+      "The event was modified concurrently. Please reload and try again."
+    );
   }
 }
 

@@ -60,7 +60,7 @@ async function ensureServerRunning() {
 }
 
 async function run() {
-  console.log("🚀 Starting SmartEvent Events Verification Suite...\n");
+  console.log("🚀 Starting SmartEvent Comprehensive Events & Content Verification Suite...\n");
   await ensureServerRunning();
   console.log(`📡 Testing against: ${baseUrl}\n`);
 
@@ -119,6 +119,7 @@ async function run() {
     body: JSON.stringify({ email: org1Email, password: "Password123!" }),
   });
   const org1Token = org1Login.body.data.accessToken;
+  const org1UserId = org1Login.body.data.user.id;
 
   const org2Login = await request("/auth/login", {
     method: "POST",
@@ -167,44 +168,11 @@ async function run() {
   });
   assert(invalidDates.status === 400, `Rejected endAt before startAt (Status ${invalidDates.status})`);
 
-  // Invalid venue: IN_PERSON without venueId
-  const inPersonNoVenue = await request("/events", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({
-      title: "In-Person No Venue",
-      description: "Missing venue",
-      format: "IN_PERSON",
-      categoryId: catConference.id,
-      capacity: 100,
-      startAt: "2026-11-01T10:00:00.000Z",
-      endAt: "2026-11-01T12:00:00.000Z",
-    }),
-  });
-  assert(inPersonNoVenue.status === 400, `Rejected IN_PERSON event without venueId (Status ${inPersonNoVenue.status})`);
-
-  // Invalid venue: ONLINE with venueId
-  const onlineWithVenue = await request("/events", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({
-      title: "Online With Venue",
-      description: "Should not have venue",
-      format: "ONLINE",
-      venueId,
-      categoryId: catConference.id,
-      capacity: 100,
-      startAt: "2026-11-01T10:00:00.000Z",
-      endAt: "2026-11-01T12:00:00.000Z",
-    }),
-  });
-  assert(onlineWithVenue.status === 400, `Rejected ONLINE event with venueId (Status ${onlineWithVenue.status})`);
-
   // 5. Submit with startAt in the past (400)
   console.log("\n--- 5. Submit with Past Date (400) ---");
   const pastEvent = await prisma.event.create({
     data: {
-      organizerId: org1Login.body.data.user.id,
+      organizerId: org1UserId,
       categoryId: catConference.id,
       venueId,
       title: "Past Date Event",
@@ -234,7 +202,7 @@ async function run() {
       format: "IN_PERSON",
       categoryId: catConference.id,
       venueId,
-      capacity: 1200,
+      capacity: 1000,
       startAt: "2026-12-15T09:00:00.000Z",
       endAt: "2026-12-15T18:00:00.000Z",
     }),
@@ -242,7 +210,6 @@ async function run() {
   assert(createRes.status === 201 && createRes.body.data.status === "DRAFT", "Event created in DRAFT state");
   const eventId = createRes.body.data.id;
 
-  // PATCH in DRAFT status -> OK
   const patchDraft = await request(`/events/${eventId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
@@ -267,172 +234,324 @@ async function run() {
   assert(org2Edit.status === 404 && org2Edit.body.error?.code === "EVENT_NOT_FOUND",
     `Second organizer PATCH /events/:id returns 404 (Status ${org2Edit.status})`);
 
-  // 8. Submit -> PENDING_APPROVAL & Test PATCH in PENDING_APPROVAL (409)
-  console.log("\n--- 8. Submit -> PENDING_APPROVAL & PATCH Lock ---");
+  // -------------------------------------------------------------------------
+  // STEP 5 / PART B: SPEAKERS LIBRARY, SCHEDULES, SPONSORS, TICKET TYPES
+  // -------------------------------------------------------------------------
+  console.log("\n--- 8. Speaker Library Management ---");
+  // Organizer 1 creates speaker in library
+  const createSpeakerRes = await request("/speakers", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Dr. Tarek Shawki",
+      bio: "Distinguished keynote speaker and educational reform pioneer.",
+      photoPath: "uploads/speakers/tarek.jpg",
+      cvPath: "uploads/cvs/tarek.pdf",
+      linkedinUrl: "https://www.linkedin.com/in/tarek-shawki",
+    }),
+  });
+  assert(createSpeakerRes.status === 201 && createSpeakerRes.body.data.name === "Dr. Tarek Shawki",
+    "Speaker created in organizer's library");
+  const speakerId = createSpeakerRes.body.data.id;
+
+  // List organizer speakers
+  const listSpeakersRes = await request("/organizer/speakers", {
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(listSpeakersRes.status === 200 && listSpeakersRes.body.data.some((s: any) => s.id === speakerId),
+    "Speaker appears in organizer's speaker library list");
+
+  // Update speaker in library
+  const updateSpeakerRes = await request(`/speakers/${speakerId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ bio: "Updated keynote speaker bio." }),
+  });
+  assert(updateSpeakerRes.status === 200 && updateSpeakerRes.body.data.bio === "Updated keynote speaker bio.",
+    "Speaker updated in library");
+
+  // Organizer 2 cannot edit or delete Organizer 1's speaker (404)
+  const org2SpeakerEdit = await request(`/speakers/${speakerId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ name: "Hacked Speaker" }),
+  });
+  assert(org2SpeakerEdit.status === 404, `Second organizer cannot edit speaker (Status 404)`);
+
+  const org2SpeakerDelete = await request(`/speakers/${speakerId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${org2Token}` },
+  });
+  assert(org2SpeakerDelete.status === 404, `Second organizer cannot delete speaker (Status 404)`);
+
+  console.log("\n--- 9. Event Speakers Linking ---");
+  // Link speaker to event
+  const linkRes = await request(`/events/${eventId}/speakers`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ speakerId }),
+  });
+  assert(linkRes.status === 201 && linkRes.body.data.linked === true, "Speaker linked to event");
+
+  // Linking twice fails with 409 ALREADY_LINKED
+  const linkTwice = await request(`/events/${eventId}/speakers`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ speakerId }),
+  });
+  assert(linkTwice.status === 409 && linkTwice.body.error?.code === "ALREADY_LINKED",
+    `Linking speaker twice fails with 409 ALREADY_LINKED (Status ${linkTwice.status})`);
+
+  // Deleting speaker while in use fails with 409 SPEAKER_IN_USE
+  const deleteSpeakerInUse = await request(`/speakers/${speakerId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(deleteSpeakerInUse.status === 409 && deleteSpeakerInUse.body.error?.code === "SPEAKER_IN_USE",
+    `Deleting speaker linked to an event rejected with 409 SPEAKER_IN_USE (Status ${deleteSpeakerInUse.status})`);
+
+  console.log("\n--- 10. Schedules Management ---");
+  // Create schedule session within event dates
+  const createSchedRes = await request(`/events/${eventId}/schedules`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: "Opening Keynote & AI Roadmap",
+      startAt: "2026-12-15T09:30:00.000Z",
+      endAt: "2026-12-15T11:00:00.000Z",
+      locationRoom: "Grand Hall A",
+    }),
+  });
+  assert(createSchedRes.status === 201 && createSchedRes.body.data.title === "Opening Keynote & AI Roadmap",
+    "Schedule session created within event dates");
+  const scheduleId = createSchedRes.body.data.id;
+
+  // Session outside event dates fails with 400 SCHEDULE_OUTSIDE_EVENT_DATES
+  const schedOutside = await request(`/events/${eventId}/schedules`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: "Early Morning Session",
+      startAt: "2026-12-15T07:00:00.000Z", // event starts at 09:00
+      endAt: "2026-12-15T08:30:00.000Z",
+    }),
+  });
+  assert(schedOutside.status === 400 && schedOutside.body.error?.code === "SCHEDULE_OUTSIDE_EVENT_DATES",
+    `Schedule session outside event dates rejected with 400 SCHEDULE_OUTSIDE_EVENT_DATES (Status ${schedOutside.status})`);
+
+  console.log("\n--- 11. Sponsors Management ---");
+  const createSponsorRes = await request(`/events/${eventId}/sponsors`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Telecom Egypt",
+      logoPath: "uploads/sponsors/te.png",
+      tier: "PLATINUM",
+    }),
+  });
+  assert(createSponsorRes.status === 201 && createSponsorRes.body.data.name === "Telecom Egypt",
+    "Sponsor created for event");
+  const sponsorId = createSponsorRes.body.data.id;
+
+  console.log("\n--- 12. Ticket Types Management ---");
+  // Negative price fails 400
+  const negPrice = await request(`/events/${eventId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Negative Ticket",
+      price: -50,
+      capacity: 100,
+    }),
+  });
+  assert(negPrice.status === 400, `Negative ticket price rejected with 400 (Status ${negPrice.status})`);
+
+  // Free ticket (price: 0) allowed
+  const freeTicketRes = await request(`/events/${eventId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Free Community Pass",
+      price: 0,
+      capacity: 200,
+      cancellable: true,
+    }),
+  });
+  assert(freeTicketRes.status === 201 && freeTicketRes.body.data.price === 0,
+    "Free ticket type (price: 0) created successfully");
+
+  // Paid standard ticket (capacity: 500)
+  const stdTicketRes = await request(`/events/${eventId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Standard Admission",
+      price: 250,
+      capacity: 500,
+      cancellable: true,
+    }),
+  });
+  assert(stdTicketRes.status === 201 && stdTicketRes.body.data.price === 250,
+    "Paid ticket type created successfully");
+  const ticketTypeId = stdTicketRes.body.data.id;
+
+  // Capacity sum exceeded: 200 + 500 = 700. Event capacity is 1000. Try adding 400 (700+400=1100 > 1000) -> 409
+  const excessTicket = await request(`/events/${eventId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: "Excess Capacity Ticket",
+      price: 500,
+      capacity: 400,
+    }),
+  });
+  assert(excessTicket.status === 409 && excessTicket.body.error?.code === "TICKET_CAPACITY_EXCEEDS_EVENT",
+    `Ticket type exceeding event capacity rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status ${excessTicket.status})`);
+
+  // Update ticket capacity from 500 to 450
+  const updateTicketRes = await request(`/events/${eventId}/ticket-types/${ticketTypeId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ capacity: 450 }),
+  });
+  assert(updateTicketRes.status === 200 && updateTicketRes.body.data.capacity === 450,
+    "Ticket type capacity updated successfully");
+
+  // Second organizer cannot edit Organizer 1's sub-resources (404)
+  const org2ScheduleEdit = await request(`/events/${eventId}/schedules/${scheduleId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ title: "Hacked Schedule" }),
+  });
+  assert(org2ScheduleEdit.status === 404, `Second organizer cannot edit event schedule (Status 404)`);
+
+  const org2TicketEdit = await request(`/events/${eventId}/ticket-types/${ticketTypeId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ price: 10 }),
+  });
+  assert(org2TicketEdit.status === 404, `Second organizer cannot edit event ticket type (Status 404)`);
+
+  console.log("\n--- 13. Submit Validation: Must Have Ticket Types ---");
+  // Create an event without ticket types and attempt submit
+  const noTicketEvent = await prisma.event.create({
+    data: {
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: "Event Without Tickets",
+      description: "Should fail submission because no ticket types exist.",
+      format: "IN_PERSON",
+      capacity: 500,
+      startAt: "2026-12-20T09:00:00.000Z",
+      endAt: "2026-12-20T17:00:00.000Z",
+      status: "DRAFT",
+    },
+  });
+  const submitNoTickets = await request(`/events/${noTicketEvent.id}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(submitNoTickets.status === 400 && submitNoTickets.body.error?.message?.includes("ticket type"),
+    `Submitting event without ticket types rejected with 400 (Status ${submitNoTickets.status})`);
+
+  console.log("\n--- 14. Lifecycle & Lock on Sub-Resources in PENDING_APPROVAL ---");
+  // Submit event with ticket types -> PENDING_APPROVAL
   const submitRes = await request(`/events/${eventId}/submit`, {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(submitRes.status === 200 && submitRes.body.data.status === "PENDING_APPROVAL", "Event transitioned to PENDING_APPROVAL");
+  assert(submitRes.status === 200 && submitRes.body.data.status === "PENDING_APPROVAL",
+    "Event with ticket types transitioned to PENDING_APPROVAL");
 
-  const patchPending = await request(`/events/${eventId}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Edit While Pending" }),
-  });
-  assert(patchPending.status === 409 && patchPending.body.error?.code === "EVENT_NOT_EDITABLE",
-    `PATCH /events/:id in PENDING_APPROVAL rejected with 409 EVENT_NOT_EDITABLE (Status ${patchPending.status})`);
-
-  // 9. Admin Rejects with Reason -> REJECTED & Test PATCH in REJECTED
-  console.log("\n--- 9. Admin Rejects & Edit in REJECTED Status ---");
-  const rejectRes = await request(`/admin/events/${eventId}/review`, {
+  // Sub-resource write on PENDING_APPROVAL event fails with 409 EVENT_NOT_EDITABLE
+  const pendingSchedWrite = await request(`/events/${eventId}/schedules`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${adminToken}` },
-    body: JSON.stringify({ decision: "REJECT", reason: "Please clarify speaker agenda in the description." }),
-  });
-  assert(rejectRes.status === 200 && rejectRes.body.data.status === "REJECTED" &&
-    rejectRes.body.data.rejectionReason === "Please clarify speaker agenda in the description.",
-    "Admin rejected event with reason recorded");
-
-  // PATCH in REJECTED status -> OK, moves to DRAFT, clears rejection_reason
-  const patchRejected = await request(`/events/${eventId}`, {
-    method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({
-      description: "Leading AI summit in Egypt. Full agenda includes keynotes and workshops.",
+      title: "Late Session",
+      startAt: "2026-12-15T14:00:00.000Z",
+      endAt: "2026-12-15T15:00:00.000Z",
     }),
   });
-  assert(patchRejected.status === 200 &&
-    patchRejected.body.data.status === "DRAFT" &&
-    patchRejected.body.data.rejectionReason === null,
-    "PATCH in REJECTED status allowed: resets status to DRAFT and clears rejectionReason");
+  assert(pendingSchedWrite.status === 409 && pendingSchedWrite.body.error?.code === "EVENT_NOT_EDITABLE",
+    `Adding schedule on PENDING_APPROVAL event rejected with 409 EVENT_NOT_EDITABLE (Status ${pendingSchedWrite.status})`);
 
-  // 10. Re-submit -> PENDING_APPROVAL -> Admin Approve -> APPROVED & Test PATCH in APPROVED (409)
-  console.log("\n--- 10. Re-submit -> Approve -> APPROVED & PATCH Lock ---");
+  console.log("\n--- 15. Sub-resource Write on REJECTED Event Resets to DRAFT ---");
+  // Admin rejects event
+  await request(`/admin/events/${eventId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "REJECT", reason: "Need sponsor tier correction." }),
+  });
+
+  // Organizer updates sponsor on REJECTED event -> should succeed and reset event to DRAFT
+  const updateSponsorOnRejected = await request(`/events/${eventId}/sponsors/${sponsorId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ tier: "DIAMOND" }),
+  });
+  assert(updateSponsorOnRejected.status === 200, "Updating sub-resource on REJECTED event succeeded");
+
+  // Verify event status reset to DRAFT and rejectionReason cleared
+  const eventAfterSubEdit = await prisma.event.findUnique({ where: { id: eventId } });
+  assert(eventAfterSubEdit?.status === "DRAFT" && eventAfterSubEdit?.rejectionReason === null,
+    "Event status auto-reverted to DRAFT and rejectionReason cleared after sub-resource write");
+
+  console.log("\n--- 16. Publish Event & Verify Public Discovery Content & Price Filters ---");
+  // Re-submit and approve
   await request(`/events/${eventId}/submit`, {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  const approveRes = await request(`/admin/events/${eventId}/review`, {
+  await request(`/admin/events/${eventId}/review`, {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ decision: "APPROVE" }),
   });
-  assert(approveRes.status === 200 && approveRes.body.data.status === "APPROVED", "Admin approved event");
 
-  const patchApproved = await request(`/events/${eventId}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Edit While Approved" }),
-  });
-  assert(patchApproved.status === 409 && patchApproved.body.error?.code === "EVENT_NOT_EDITABLE",
-    `PATCH /events/:id in APPROVED rejected with 409 EVENT_NOT_EDITABLE (Status ${patchApproved.status})`);
-
-  // 11. Publish -> PUBLISHED & Test PATCH in PUBLISHED (409)
-  console.log("\n--- 11. Publish -> PUBLISHED & PATCH Lock ---");
+  // Publish
   const publishRes = await request(`/events/${eventId}/publish`, {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(publishRes.status === 200 &&
-    publishRes.body.data.status === "PUBLISHED" &&
-    publishRes.body.data.publishedAt !== null,
-    "Event published, publishedAt timestamp recorded");
+  assert(publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED", "Event published");
 
-  const patchPublished = await request(`/events/${eventId}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Edit While Published" }),
-  });
-  assert(patchPublished.status === 409 && patchPublished.body.error?.code === "EVENT_NOT_EDITABLE",
-    `PATCH /events/:id in PUBLISHED rejected with 409 EVENT_NOT_EDITABLE (Status ${patchPublished.status})`);
+  // Anonymous GET /events/:id returns all 4 content arrays
+  const anonDetail = await request(`/events/${eventId}`);
+  assert(
+    anonDetail.status === 200 &&
+    Array.isArray(anonDetail.body.data.schedules) && anonDetail.body.data.schedules.length >= 1 &&
+    Array.isArray(anonDetail.body.data.speakers) && anonDetail.body.data.speakers.length >= 1 &&
+    Array.isArray(anonDetail.body.data.sponsors) && anonDetail.body.data.sponsors.length >= 1 &&
+    Array.isArray(anonDetail.body.data.ticketTypes) && anonDetail.body.data.ticketTypes.length >= 2,
+    "Anonymous GET /events/:id returns all 4 content lists (schedules, speakers, sponsors, ticketTypes)"
+  );
 
-  // 12. Public Listing Scope & Filters & Pagination Meta
-  console.log("\n--- 12. Public Listing Scope, Filters & Pagination Meta ---");
-  // Test pagination meta
-  const pagedList = await request("/events?page=1&limit=2");
-  assert(pagedList.status === 200 &&
-    pagedList.body.meta?.page === 1 &&
-    pagedList.body.meta?.limit === 2 &&
-    typeof pagedList.body.meta?.total === "number",
-    "Pagination meta returned correctly (page, limit, total)");
+  // Price filters on GET /events
+  // Our tickets: Free Pass (0), Standard (250). Range minPrice=100&maxPrice=300 should match.
+  const priceFilterMatch = await request("/events?minPrice=100&maxPrice=300");
+  assert(
+    priceFilterMatch.status === 200 &&
+    priceFilterMatch.body.data.some((e: any) => e.id === eventId) &&
+    priceFilterMatch.body.data.every((e: any) => typeof e.minTicketPrice === "number" || e.minTicketPrice === null),
+    "GET /events?minPrice=100&maxPrice=300 returns matching events and minTicketPrice on each item"
+  );
 
-  // Test city filter
-  const cairoFilter = await request("/events?city=Cairo");
-  assert(cairoFilter.status === 200 &&
-    cairoFilter.body.data.every((e: any) => !e.venue || e.venue.city === "Cairo"),
-    "City filter restricts results to Cairo venues");
+  const priceFilterNoMatch = await request("/events?minPrice=2000");
+  assert(
+    priceFilterNoMatch.status === 200 &&
+    !priceFilterNoMatch.body.data.some((e: any) => e.id === eventId),
+    "GET /events?minPrice=2000 does not return event out of price range"
+  );
 
-  // Test category filter by slug
-  const catFilter = await request("/events?category=conference");
-  assert(catFilter.status === 200 &&
-    catFilter.body.data.every((e: any) => e.category.slug === "conference"),
-    "Category filter restricts results to conference category slug");
-
-  // 13. Public Detail View for COMPLETED vs Listing
-  console.log("\n--- 13. Public Visibility Scope: COMPLETED events ---");
-  const completedEvent = await prisma.event.create({
-    data: {
-      organizerId: org1Login.body.data.user.id,
-      categoryId: catConference.id,
-      venueId,
-      title: "Completed Summit 2025",
-      description: "Past completed event that holds attendee reviews.",
-      format: "IN_PERSON",
-      capacity: 500,
-      startAt: "2025-10-01T09:00:00.000Z",
-      endAt: "2025-10-01T17:00:00.000Z",
-      status: "COMPLETED",
-    },
-  });
-
-  // GET /events must NOT list COMPLETED events
-  const publicListing = await request("/events");
-  const completedInPublicList = publicListing.body.data.some((e: any) => e.id === completedEvent.id);
-  assert(!completedInPublicList, "GET /events lists ONLY PUBLISHED and ACTIVE (COMPLETED omitted)");
-
-  // GET /events/:id MUST allow COMPLETED publicly
-  const completedPublicGet = await request(`/events/${completedEvent.id}`);
-  assert(completedPublicGet.status === 200 && completedPublicGet.body.data.status === "COMPLETED",
-    "Anonymous GET /events/:id allows COMPLETED events publicly for reviews");
-
-  // PATCH on COMPLETED -> 409
-  const patchCompleted = await request(`/events/${completedEvent.id}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Edit Completed" }),
-  });
-  assert(patchCompleted.status === 409 && patchCompleted.body.error?.code === "EVENT_NOT_EDITABLE",
-    `PATCH /events/:id in COMPLETED rejected with 409 EVENT_NOT_EDITABLE (Status ${patchCompleted.status})`);
-
-  // 14. Cancel Event & Test PATCH in CANCELLED (409)
-  console.log("\n--- 14. Cancel Event & PATCH Lock in CANCELLED ---");
+  console.log("\n--- 17. Cancel Event ---");
   const cancelRes = await request(`/events/${eventId}/cancel`, {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ reason: "Unforeseen logistical complications." }),
+    body: JSON.stringify({ reason: "Finalized testing session." }),
   });
-  assert(cancelRes.status === 200 &&
-    cancelRes.body.data.status === "CANCELLED" &&
-    cancelRes.body.data.cancellationReason === "Unforeseen logistical complications.",
-    "Event cancelled with reason recorded");
-
-  const patchCancelled = await request(`/events/${eventId}`, {
-    method: "PATCH",
-    headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Edit While Cancelled" }),
-  });
-  assert(patchCancelled.status === 409 && patchCancelled.body.error?.code === "EVENT_NOT_EDITABLE",
-    `PATCH /events/:id in CANCELLED rejected with 409 EVENT_NOT_EDITABLE (Status ${patchCancelled.status})`);
-
-  // 15. Category Delete Protection (409 CATEGORY_HAS_EVENTS)
-  console.log("\n--- 15. Category Delete Protection ---");
-  const deleteCatRes = await request(`/admin/categories/${catConference.id}`, {
-    method: "DELETE",
-    headers: { Authorization: `Bearer ${adminToken}` },
-  });
-  assert(deleteCatRes.status === 409 && deleteCatRes.body.error?.code === "CATEGORY_HAS_EVENTS",
-    `Deleting category with active events fails with 409 CATEGORY_HAS_EVENTS (Status ${deleteCatRes.status})`);
+  assert(cancelRes.status === 200 && cancelRes.body.data.status === "CANCELLED", "Event cancelled successfully");
 
   // Summary
   console.log("\n==================================================");

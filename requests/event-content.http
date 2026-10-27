@@ -1,0 +1,221 @@
+### ============================================================================
+### SmartEvent Backend - Event Content & Ticket Types API Test Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### ----------------------------------------------------------------------------
+### 1. AUTHENTICATION
+### ----------------------------------------------------------------------------
+
+### Login as Organizer
+# @name loginOrganizer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "events@apexcorp.com",
+  "password": "Password123!"
+}
+
+@organizerToken = {{loginOrganizer.response.body.data.accessToken}}
+
+### ----------------------------------------------------------------------------
+### 2. SPEAKER LIBRARY
+### ----------------------------------------------------------------------------
+
+### Create Speaker in Organizer's Library
+# @name createSpeaker
+POST {{baseUrl}}/speakers
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Dr. Tarek Shawki",
+  "bio": "Distinguished expert in educational reform and AI technology adoption in the Middle East.",
+  "photoPath": "uploads/speakers/tarek_shawki.jpg",
+  "cvPath": "uploads/cvs/tarek_shawki.pdf",
+  "linkedinUrl": "https://www.linkedin.com/in/tarek-shawki"
+}
+
+@speakerId = {{createSpeaker.response.body.data.id}}
+
+### List Organizer Speakers
+GET {{baseUrl}}/organizer/speakers
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### Update Speaker in Library
+PATCH {{baseUrl}}/speakers/{{speakerId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "bio": "Updated bio with recent keynote experiences across Africa and the Arab region."
+}
+
+### ----------------------------------------------------------------------------
+### 3. CREATE EVENT (FOR CONTENT & TICKETS)
+### ----------------------------------------------------------------------------
+
+### Create DRAFT Event
+# @name createEvent
+POST {{baseUrl}}/events
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Cairo AI & Cloud Tech Summit 2026",
+  "description": "Comprehensive full-day conference featuring tracks on AI, Cloud Infrastructure, and Security.",
+  "format": "IN_PERSON",
+  "categoryId": 1,
+  "venueId": 1,
+  "capacity": 1000,
+  "startAt": "2026-12-10T09:00:00.000Z",
+  "endAt": "2026-12-10T18:00:00.000Z"
+}
+
+@eventId = {{createEvent.response.body.data.id}}
+
+### ----------------------------------------------------------------------------
+### 4. EVENT SCHEDULES
+### ----------------------------------------------------------------------------
+
+### Add Schedule Session to Event
+# @name createSchedule
+POST {{baseUrl}}/events/{{eventId}}/schedules
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Opening Keynote: Future of Generative AI in MENA",
+  "startAt": "2026-12-10T09:30:00.000Z",
+  "endAt": "2026-12-10T10:45:00.000Z",
+  "locationRoom": "Grand Ballroom A"
+}
+
+@scheduleId = {{createSchedule.response.body.data.id}}
+
+### Update Schedule Session
+PATCH {{baseUrl}}/events/{{eventId}}/schedules/{{scheduleId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "locationRoom": "Plenary Hall Main"
+}
+
+### ----------------------------------------------------------------------------
+### 5. EVENT SPEAKERS (LINKING)
+### ----------------------------------------------------------------------------
+
+### Link Speaker to Event
+# @name linkSpeaker
+POST {{baseUrl}}/events/{{eventId}}/speakers
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "speakerId": {{speakerId}}
+}
+
+### ----------------------------------------------------------------------------
+### 6. EVENT SPONSORS
+### ----------------------------------------------------------------------------
+
+### Add Sponsor to Event
+# @name createSponsor
+POST {{baseUrl}}/events/{{eventId}}/sponsors
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Telecom Egypt",
+  "logoPath": "uploads/sponsors/te_logo.png",
+  "tier": "PLATINUM"
+}
+
+@sponsorId = {{createSponsor.response.body.data.id}}
+
+### Update Sponsor
+PATCH {{baseUrl}}/events/{{eventId}}/sponsors/{{sponsorId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "tier": "TITLE_SPONSOR"
+}
+
+### ----------------------------------------------------------------------------
+### 7. TICKET TYPES
+### ----------------------------------------------------------------------------
+
+### Add Free Early Bird Ticket
+# @name createFreeTicket
+POST {{baseUrl}}/events/{{eventId}}/ticket-types
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Community Free Pass",
+  "price": 0,
+  "capacity": 200,
+  "cancellable": true
+}
+
+### Add Standard Ticket
+# @name createStandardTicket
+POST {{baseUrl}}/events/{{eventId}}/ticket-types
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Standard Admission",
+  "price": 250.00,
+  "capacity": 500,
+  "cancellable": true
+}
+
+@ticketTypeId = {{createStandardTicket.response.body.data.id}}
+
+### Add VIP Ticket
+POST {{baseUrl}}/events/{{eventId}}/ticket-types
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "VIP All-Access Pass",
+  "price": 750.00,
+  "capacity": 300,
+  "cancellable": false
+}
+
+### Attempt Exceeding Event Capacity (Must fail 409 TICKET_CAPACITY_EXCEEDS_EVENT)
+POST {{baseUrl}}/events/{{eventId}}/ticket-types
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Overbooking Tickets",
+  "price": 100.00,
+  "capacity": 200
+}
+
+### Update Ticket Type Capacity
+PATCH {{baseUrl}}/events/{{eventId}}/ticket-types/{{ticketTypeId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "capacity": 450
+}
+
+### ----------------------------------------------------------------------------
+### 8. FULL EVENT DETAILS WITH CONTENT
+### ----------------------------------------------------------------------------
+
+### Get Event By ID (Includes schedules, speakers, sponsors, ticketTypes)
+GET {{baseUrl}}/events/{{eventId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json

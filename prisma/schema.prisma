@@ -131,7 +131,8 @@ model Organizer {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   // Prisma-only back-relation (no column in `organizers`).
-  events Event[]
+  events   Event[]
+  speakers Speaker[]
 
   @@map("organizers")
 }
@@ -273,6 +274,11 @@ model Event {
   category  EventCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   venue     Venue?        @relation(fields: [venueId], references: [id], onDelete: Restrict)
 
+  schedules   EventSchedule[]
+  speakers    EventSpeaker[]
+  sponsors    Sponsor[]
+  ticketTypes TicketType[]
+
   @@index([status])
   @@index([startAt])
   @@index([categoryId])
@@ -280,3 +286,78 @@ model Event {
   @@index([venueId])
   @@map("events")
 }
+
+model EventSchedule {
+  id           Int      @id @default(autoincrement())
+  eventId      Int      @map("event_id")
+  title        String   @db.VarChar(255)
+  startAt      DateTime @map("start_at")
+  endAt        DateTime @map("end_at")
+  locationRoom String?  @map("location_room") @db.VarChar(100)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@map("event_schedules")
+}
+
+model Speaker {
+  id          Int      @id @default(autoincrement())
+  organizerId Int      @map("organizer_id")
+  name        String   @db.VarChar(150)
+  bio         String?  @db.Text
+  photoPath   String?  @map("photo_path") @db.VarChar(500)
+  cvPath      String?  @map("cv_path") @db.VarChar(500)
+  linkedinUrl String?  @map("linkedin_url") @db.VarChar(255)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  organizer Organizer      @relation(fields: [organizerId], references: [userId], onDelete: Cascade)
+  events    EventSpeaker[]
+
+  @@index([organizerId])
+  @@map("speakers")
+}
+
+model EventSpeaker {
+  eventId   Int @map("event_id")
+  speakerId Int @map("speaker_id")
+
+  event   Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  speaker Speaker @relation(fields: [speakerId], references: [id], onDelete: Cascade)
+
+  @@id([eventId, speakerId])
+  @@index([speakerId])
+  @@map("event_speakers")
+}
+
+model Sponsor {
+  id       Int     @id @default(autoincrement())
+  eventId  Int     @map("event_id")
+  name     String  @db.VarChar(150)
+  logoPath String? @map("logo_path") @db.VarChar(500)
+  tier     String? @db.VarChar(50)
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@map("sponsors")
+}
+
+model TicketType {
+  id                Int      @id @default(autoincrement())
+  eventId           Int      @map("event_id")
+  name              String   @db.VarChar(100)
+  price             Decimal  @db.Decimal(10, 2)
+  capacity          Int
+  availableQuantity Int      @map("available_quantity")
+  cancellable       Boolean  @default(true)
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, name])
+  @@index([eventId])
+  @@map("ticket_types")
+}
+

@@ -13,6 +13,19 @@ import {
   listAdminEvents,
   reviewEvent,
 } from "./events.controller.js";
+import {
+  createSchedule,
+  updateSchedule,
+  deleteSchedule,
+  linkSpeaker,
+  unlinkSpeaker,
+  createSponsor,
+  updateSponsor,
+  deleteSponsor,
+  createTicketType,
+  updateTicketType,
+  deleteTicketType,
+} from "./events.content.controller.js";
 
 /**
  * Public discovery & organizer management router.
@@ -24,12 +37,31 @@ export const eventsRouter = Router();
 eventsRouter.get("/", listPublicEvents);
 eventsRouter.get("/:id", optionalAuthenticate, getEventById);
 
-// Organizer management
+// Organizer event lifecycle management
 eventsRouter.post("/", authenticate, requirePermission("events.create"), createEvent);
 eventsRouter.patch("/:id", authenticate, requirePermission("events.update"), updateEvent);
 eventsRouter.post("/:id/submit", authenticate, requirePermission("events.submit"), submitEvent);
 eventsRouter.post("/:id/publish", authenticate, requirePermission("events.update"), publishEvent);
 eventsRouter.post("/:id/cancel", authenticate, requirePermission("events.delete"), cancelEvent);
+
+// Schedules
+eventsRouter.post("/:id/schedules", authenticate, requirePermission("events.update"), createSchedule);
+eventsRouter.patch("/:id/schedules/:scheduleId", authenticate, requirePermission("events.update"), updateSchedule);
+eventsRouter.delete("/:id/schedules/:scheduleId", authenticate, requirePermission("events.update"), deleteSchedule);
+
+// Speakers (linking / unlinking to event)
+eventsRouter.post("/:id/speakers", authenticate, requirePermission("events.update"), linkSpeaker);
+eventsRouter.delete("/:id/speakers/:speakerId", authenticate, requirePermission("events.update"), unlinkSpeaker);
+
+// Sponsors
+eventsRouter.post("/:id/sponsors", authenticate, requirePermission("events.update"), createSponsor);
+eventsRouter.patch("/:id/sponsors/:sponsorId", authenticate, requirePermission("events.update"), updateSponsor);
+eventsRouter.delete("/:id/sponsors/:sponsorId", authenticate, requirePermission("events.update"), deleteSponsor);
+
+// Ticket Types
+eventsRouter.post("/:id/ticket-types", authenticate, requirePermission("events.update"), createTicketType);
+eventsRouter.patch("/:id/ticket-types/:ticketTypeId", authenticate, requirePermission("events.update"), updateTicketType);
+eventsRouter.delete("/:id/ticket-types/:ticketTypeId", authenticate, requirePermission("events.update"), deleteTicketType);
 
 /**
  * Organizer events list router.

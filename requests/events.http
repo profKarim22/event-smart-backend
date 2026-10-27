@@ -77,6 +77,22 @@ POST {{baseUrl}}/events/{{eventId}}/publish
 Authorization: Bearer {{organizerToken}}
 Content-Type: application/json
 
+### Attempt Submit without Ticket Types (Must fail 400 EVENT_INCOMPLETE)
+POST {{baseUrl}}/events/{{eventId}}/submit
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### Add Ticket Type Required for Submission
+POST {{baseUrl}}/events/{{eventId}}/ticket-types
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "General Admission",
+  "price": 150.00,
+  "capacity": 1000
+}
+
 ### Submit Event for Review (DRAFT -> PENDING_APPROVAL)
 # @name submitEvent
 POST {{baseUrl}}/events/{{eventId}}/submit
