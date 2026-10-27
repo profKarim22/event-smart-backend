@@ -1,0 +1,204 @@
+/**
+ * SmartEvent seed: roles, permissions and role→permission mappings.
+ *
+ * Idempotent: every write is an upsert keyed on a unique column (role name, permission slug,
+ * role_permission composite PK), so running it repeatedly never creates duplicates.
+ * It is additive: it never deletes permissions or mappings that exist in the DB but not here.
+ *
+ * Run with: npm run db:seed   (alias for `prisma db seed`, configured in prisma7.config.ts)
+ */
+import { prisma } from "../src/lib/prisma.js";
+import { RoleName } from "../src/generated/prisma/client.js";
+
+type PermissionDef = { slug: string; module: string; description: string };
+
+// ---------------------------------------------------------------------------
+// Permission catalogue, grouped by module
+// ---------------------------------------------------------------------------
+const PERMISSIONS: PermissionDef[] = [
+  // auth
+  { module: "auth", slug: "auth.sessions.manage", description: "View and revoke own login sessions" },
+  { module: "auth", slug: "auth.password.change", description: "Change own password" },
+
+  // users
+  { module: "users", slug: "users.profile.read", description: "View own profile" },
+  { module: "users", slug: "users.profile.update", description: "Update own profile" },
+
+  // events
+  { module: "events", slug: "events.view", description: "Browse and view published events" },
+  { module: "events", slug: "events.create", description: "Create events" },
+  { module: "events", slug: "events.update", description: "Update own events" },
+  { module: "events", slug: "events.delete", description: "Delete or cancel own events" },
+  { module: "events", slug: "events.submit", description: "Submit own event for admin approval" },
+  { module: "events", slug: "events.analytics.view", description: "View sales and attendance analytics for own events" },
+  { module: "events", slug: "events.approve", description: "Approve or reject submitted events" },
+
+  // bookings (incl. tickets)
+  { module: "bookings", slug: "bookings.create", description: "Book tickets for an event" },
+  { module: "bookings", slug: "bookings.view_own", description: "View own bookings" },
+  { module: "bookings", slug: "bookings.cancel_own", description: "Cancel own bookings" },
+  { module: "bookings", slug: "bookings.tickets.view", description: "View and download own tickets" },
+  { module: "bookings", slug: "bookings.view_event", description: "View bookings and attendee list for own events" },
+
+  // checkins
+  { module: "checkins", slug: "checkins.verify", description: "Scan and verify tickets at the venue" },
+  { module: "checkins", slug: "checkins.view", description: "View check-in statistics for own events" },
+
+  // marketplace (RFQs, quotations, catalog, orders, vendor KYC)
+  { module: "marketplace", slug: "rfq.create", description: "Create requests for quotation (RFQs)" },
+  { module: "marketplace", slug: "rfq.view_own", description: "View and manage own RFQs" },
+  { module: "marketplace", slug: "rfq.view_open", description: "Browse open RFQs from organizers" },
+  { module: "marketplace", slug: "quotations.submit", description: "Submit quotations on RFQs" },
+  { module: "marketplace", slug: "quotations.view_own", description: "View own submitted quotations" },
+  { module: "marketplace", slug: "quotations.view_received", description: "View quotations received on own RFQs" },
+  { module: "marketplace", slug: "quotations.accept", description: "Accept or reject quotations on own RFQs" },
+  { module: "marketplace", slug: "catalog.view", description: "Browse vendor service catalogs" },
+  { module: "marketplace", slug: "catalog.manage", description: "Manage own service catalog" },
+  { module: "marketplace", slug: "orders.create", description: "Place orders with vendors" },
+  { module: "marketplace", slug: "orders.view_own", description: "View own marketplace orders" },
+  { module: "marketplace", slug: "orders.manage", description: "Update status of orders received" },
+  { module: "marketplace", slug: "kyc.submit", description: "Submit company verification (KYC) documents" },
+
+  // reviews
+  { module: "reviews", slug: "reviews.create", description: "Write reviews for attended events or used vendors" },
+  { module: "reviews", slug: "reviews.update_own", description: "Edit or delete own reviews" },
+  { module: "reviews", slug: "reviews.reply", description: "Reply to reviews about own events or services" },
+  { module: "reviews", slug: "reviews.moderate", description: "Hide or remove reviews" },
+
+  // admin
+  { module: "admin", slug: "admin.dashboard.view", description: "View the admin dashboard and platform stats" },
+  { module: "admin", slug: "admin.users.manage", description: "View, suspend and reactivate user accounts" },
+  { module: "admin", slug: "admin.kyc.review", description: "Approve, reject or request revision of vendor KYC" },
+  { module: "admin", slug: "admin.roles.manage", description: "Manage roles and permission assignments" },
+  { module: "admin", slug: "admin.reports.view", description: "View and export platform reports" },
+];
+
+// ---------------------------------------------------------------------------
+// Role → permission mapping
+// ---------------------------------------------------------------------------
+const COMMON = ["auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update"];
+
+const ROLE_PERMISSIONS: Record<RoleName, string[]> = {
+  ATTENDEE: [
+    ...COMMON,
+    "events.view",
+    "bookings.create",
+    "bookings.view_own",
+    "bookings.cancel_own",
+    "bookings.tickets.view",
+    "reviews.create",
+    "reviews.update_own",
+  ],
+  ORGANIZER: [
+    ...COMMON,
+    "events.view",
+    "events.create",
+    "events.update",
+    "events.delete",
+    "events.submit",
+    "events.analytics.view",
+    "bookings.view_event",
+    "checkins.verify",
+    "checkins.view",
+    "rfq.create",
+    "rfq.view_own",
+    "quotations.view_received",
+    "quotations.accept",
+    "catalog.view",
+    "orders.create",
+    "orders.view_own",
+    "reviews.create",
+    "reviews.update_own",
+    "reviews.reply",
+  ],
+  VENDOR: [
+    ...COMMON,
+    "rfq.view_open",
+    "quotations.submit",
+    "quotations.view_own",
+    "catalog.view",
+    "catalog.manage",
+    "orders.view_own",
+    "orders.manage",
+    "kyc.submit",
+    "reviews.reply",
+  ],
+  // Admin gets every permission in the catalogue.
+  ADMIN: PERMISSIONS.map((p) => p.slug),
+};
+
+// ---------------------------------------------------------------------------
+
+function assertMappingIsValid() {
+  const known = new Set(PERMISSIONS.map((p) => p.slug));
+  if (known.size !== PERMISSIONS.length) throw new Error("Duplicate permission slug in PERMISSIONS");
+  for (const [role, slugs] of Object.entries(ROLE_PERMISSIONS)) {
+    for (const slug of slugs) {
+      if (!known.has(slug)) throw new Error(`Role ${role} references unknown permission "${slug}"`);
+    }
+  }
+}
+
+async function main() {
+  assertMappingIsValid();
+
+  const [rolesBefore, permsBefore, linksBefore] = await Promise.all([
+    prisma.role.count(),
+    prisma.permission.count(),
+    prisma.rolePermission.count(),
+  ]);
+
+  // 1. Roles
+  const roles = new Map<RoleName, number>();
+  for (const name of Object.values(RoleName)) {
+    const role = await prisma.role.upsert({ where: { name }, update: {}, create: { name } });
+    roles.set(name, role.id);
+  }
+
+  // 2. Permissions (module/description are kept in sync with this file)
+  const permissions = new Map<string, number>();
+  for (const p of PERMISSIONS) {
+    const perm = await prisma.permission.upsert({
+      where: { slug: p.slug },
+      update: { module: p.module, description: p.description },
+      create: p,
+    });
+    permissions.set(p.slug, perm.id);
+  }
+
+  // 3. Role ↔ permission links
+  for (const [roleName, slugs] of Object.entries(ROLE_PERMISSIONS) as [RoleName, string[]][]) {
+    const roleId = roles.get(roleName)!;
+    for (const slug of slugs) {
+      const permissionId = permissions.get(slug)!;
+      await prisma.rolePermission.upsert({
+        where: { roleId_permissionId: { roleId, permissionId } },
+        update: {},
+        create: { roleId, permissionId },
+      });
+    }
+  }
+
+  const [rolesAfter, permsAfter, linksAfter] = await Promise.all([
+    prisma.role.count(),
+    prisma.permission.count(),
+    prisma.rolePermission.count(),
+  ]);
+
+  console.log("🌱 Seed complete");
+  console.log(`   roles:            ${rolesAfter} (+${rolesAfter - rolesBefore} new)`);
+  console.log(`   permissions:      ${permsAfter} (+${permsAfter - permsBefore} new)`);
+  console.log(`   role_permissions: ${linksAfter} (+${linksAfter - linksBefore} new)`);
+  for (const [roleName, slugs] of Object.entries(ROLE_PERMISSIONS)) {
+    console.log(`   - ${roleName.padEnd(9)} ${slugs.length} permissions`);
+  }
+}
+
+try {
+  await main();
+} catch (err) {
+  console.error("❌ Seed failed:", err);
+  process.exitCode = 1;
+} finally {
+  await prisma.$disconnect();
+}

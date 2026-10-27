@@ -11,7 +11,8 @@
     "prisma:studio": "prisma studio",
     "prisma:generate": "prisma generate",
     "db:check": "tsx src/scripts/db-check.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:seed": "prisma db seed"
   },
   "keywords": [],
   "author": "",
