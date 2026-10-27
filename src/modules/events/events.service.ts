@@ -324,8 +324,116 @@ export class EventsService {
   async cancel(userId: number, id: number, reason: string) {
     const event = await this.findOwned(userId, id);
     assertTransition(event.status, "CANCELLED");
-    await this.transition(id, event.status, "CANCELLED", { cancellationReason: reason }, userId);
-    return this.getOwned(userId, id);
+
+    const result = await prisma.$transaction(async (tx) => {
+      // 1. Conditional event status change
+      const updateRes = await tx.event.updateMany({
+        where: { id, status: event.status, organizerId: userId },
+        data: { status: "CANCELLED", cancellationReason: reason },
+      });
+      if (updateRes.count === 0) {
+        throw this.concurrentChange();
+      }
+
+      // 2. Identify bookings with USED tickets if event was ACTIVE
+      let untouchedBookingIds: number[] = [];
+      if (event.status === "ACTIVE") {
+        const usedBookings = await tx.booking.findMany({
+          where: {
+            eventId: id,
+            tickets: {
+              some: {
+                status: "USED",
+              },
+            },
+          },
+          select: { id: true },
+        });
+        untouchedBookingIds = usedBookings.map((b) => b.id);
+      }
+      const bookingsLeftUntouched = untouchedBookingIds.length;
+
+      // 3. Cancel PENDING bookings of that event
+      const pendingRes = await tx.booking.updateMany({
+        where: {
+          eventId: id,
+          status: "PENDING",
+        },
+        data: { status: "CANCELLED" },
+      });
+
+      // 4. Cancel CONFIRMED bookings (excluding untouched ones)
+      const confirmedToCancel = await tx.booking.findMany({
+        where: {
+          eventId: id,
+          status: "CONFIRMED",
+          ...(untouchedBookingIds.length > 0 && { id: { notIn: untouchedBookingIds } }),
+        },
+        select: { id: true },
+      });
+      const confirmedIds = confirmedToCancel.map((b) => b.id);
+
+      let ticketsCancelled = 0;
+      let paymentsRefunded = 0;
+
+      if (confirmedIds.length > 0) {
+        // Cancel tickets of those bookings
+        const tickRes = await tx.ticket.updateMany({
+          where: {
+            bookingId: { in: confirmedIds },
+            status: { in: ["RESERVED", "CONFIRMED"] },
+          },
+          data: { status: "CANCELLED" },
+        });
+        ticketsCancelled = tickRes.count;
+
+        // Refund SUCCESS payments of those bookings
+        const payRes = await tx.payment.updateMany({
+          where: {
+            bookingId: { in: confirmedIds },
+            status: "SUCCESS",
+          },
+          data: { status: "REFUNDED" },
+        });
+        paymentsRefunded = payRes.count;
+
+        // Set bookings to CANCELLED
+        await tx.booking.updateMany({
+          where: { id: { in: confirmedIds } },
+          data: { status: "CANCELLED" },
+        });
+      }
+
+      // 5. Cancel WAITING and NOTIFIED waiting list entries
+      await tx.waitingListEntry.updateMany({
+        where: {
+          eventId: id,
+          status: { in: ["WAITING", "NOTIFIED"] },
+        },
+        data: { status: "CANCELLED" },
+      });
+
+      // TODO: In the notifications step, send event cancellation notifications to attendees with cancelled bookings and waiting list entries.
+
+      const bookingsCancelled = pendingRes.count + confirmedIds.length;
+
+      const updatedEvent = await tx.event.findUniqueOrThrow({
+        where: { id },
+        select: eventDetailSelect,
+      });
+
+      return {
+        event: presentDetail(updatedEvent),
+        summary: {
+          bookingsCancelled,
+          ticketsCancelled,
+          paymentsRefunded,
+          bookingsLeftUntouched,
+        },
+      };
+    });
+
+    return result;
   }
 
   async listOwn(userId: number, query: StatusListQuery) {

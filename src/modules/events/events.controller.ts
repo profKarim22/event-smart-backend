@@ -82,8 +82,17 @@ export const cancelEvent: RequestHandler = async (req, res, next) => {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
     const { reason } = cancelEventSchema.parse(req.body);
-    const event = await eventsService.cancel(req.user.id, id, reason);
-    res.json(ok(event));
+    const { event, summary } = await eventsService.cancel(req.user.id, id, reason);
+    res.json(
+      ok({
+        ...event,
+        cascadeSummary: summary,
+        bookingsCancelled: summary.bookingsCancelled,
+        ticketsCancelled: summary.ticketsCancelled,
+        paymentsRefunded: summary.paymentsRefunded,
+        bookingsLeftUntouched: summary.bookingsLeftUntouched,
+      })
+    );
   } catch (err) {
     next(err);
   }

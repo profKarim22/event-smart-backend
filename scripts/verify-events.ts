@@ -1,6 +1,7 @@
 import type { Server } from "node:http";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
+import { runEventLifecycleSweep } from "../src/modules/events/events.sweeper.js";
 
 let server: Server | null = null;
 let baseUrl = "http://localhost:4000/api/v1";
@@ -563,6 +564,233 @@ async function run() {
     body: JSON.stringify({ reason: "Finalized testing session." }),
   });
   assert(cancelRes.status === 200 && cancelRes.body.data.status === "CANCELLED", "Event cancelled successfully");
+
+  console.log("\n--- 18. Event Lifecycle Automation Sweeper ---");
+  // Create an event with startAt in the future
+  const sweepEvent = await prisma.event.create({
+    data: {
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: "Lifecycle Sweep Summit",
+      description: "Testing automated state transitions based on time.",
+      format: "IN_PERSON",
+      capacity: 200,
+      startAt: new Date(Date.now() + 3600000), // 1 hour in future
+      endAt: new Date(Date.now() + 7200000),   // 2 hours in future
+      status: "PUBLISHED",
+    },
+  });
+
+  const sweepTicket = await prisma.ticketType.create({
+    data: {
+      eventId: sweepEvent.id,
+      name: "Sweep Ticket",
+      price: 100,
+      capacity: 50,
+      availableQuantity: 50,
+      cancellable: true,
+    },
+  });
+
+  // Step 1: Simulate startAt has arrived (1 hour ago)
+  await prisma.event.update({
+    where: { id: sweepEvent.id },
+    data: { startAt: new Date(Date.now() - 3600000) },
+  });
+
+  const sweepRes1 = await runEventLifecycleSweep();
+  const dbEv1 = await prisma.event.findUnique({ where: { id: sweepEvent.id } });
+  assert(dbEv1?.status === "ACTIVE", `PUBLISHED event became ACTIVE after startAt arrived (sweep activated: ${sweepRes1.activatedEvents})`);
+
+  // Attendee books and confirms ticket while event is ACTIVE
+  const bookRes = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({
+      eventId: sweepEvent.id,
+      items: [{ ticketTypeId: sweepTicket.id, quantity: 1 }],
+    }),
+  });
+  assert(bookRes.status === 201, "Attendee booked ticket on ACTIVE event");
+  const sweepBookingId = bookRes.body.data.id;
+
+  const payRes = await request(`/bookings/${sweepBookingId}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ method: "MOCK" }),
+  });
+  assert(payRes.status === 200 && payRes.body.data.booking.status === "CONFIRMED", "Booking paid and CONFIRMED");
+
+  // Step 2: Simulate endAt has arrived (10 minutes ago)
+  await prisma.event.update({
+    where: { id: sweepEvent.id },
+    data: { endAt: new Date(Date.now() - 600000) },
+  });
+
+  const sweepRes2 = await runEventLifecycleSweep();
+  const dbEv2 = await prisma.event.findUnique({ where: { id: sweepEvent.id } });
+  const dbBooking = await prisma.booking.findUnique({ where: { id: sweepBookingId } });
+  assert(dbEv2?.status === "COMPLETED", `ACTIVE event became COMPLETED after endAt arrived (sweep completed: ${sweepRes2.completedEvents})`);
+  assert(dbBooking?.status === "COMPLETED", `CONFIRMED booking transitioned to COMPLETED when event completed`);
+
+  console.log("\n--- 19. Cancellation Cascade on Events ---");
+  // Create an event with ticket type, publish it
+  const cascadeEvent = await prisma.event.create({
+    data: {
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: "Cascade Cancellation Expo",
+      description: "Testing cascade cancellation of bookings, tickets, payments, and waiting list.",
+      format: "IN_PERSON",
+      capacity: 100,
+      startAt: new Date(Date.now() + 86400000),
+      endAt: new Date(Date.now() + 172800000),
+      status: "PUBLISHED",
+    },
+  });
+
+  const cascadeTicket = await prisma.ticketType.create({
+    data: {
+      eventId: cascadeEvent.id,
+      name: "Cascade Pass",
+      price: 200,
+      capacity: 50,
+      availableQuantity: 50,
+      cancellable: true,
+    },
+  });
+
+  // 1. PENDING booking
+  const b1Res = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({
+      eventId: cascadeEvent.id,
+      items: [{ ticketTypeId: cascadeTicket.id, quantity: 1 }],
+    }),
+  });
+  assert(b1Res.status === 201 && b1Res.body.data.status === "PENDING", "Created PENDING booking for cascade test");
+  const pBookingId = b1Res.body.data.id;
+
+  // 2. CONFIRMED booking (with tickets and SUCCESS payment)
+  const b2Res = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({
+      eventId: cascadeEvent.id,
+      items: [{ ticketTypeId: cascadeTicket.id, quantity: 2 }],
+    }),
+  });
+  const cBookingId = b2Res.body.data.id;
+  await request(`/bookings/${cBookingId}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ method: "MOCK" }),
+  });
+  const cBookingBefore = await prisma.booking.findUnique({
+    where: { id: cBookingId },
+    include: { tickets: true, payments: true },
+  });
+  assert(cBookingBefore?.status === "CONFIRMED" && cBookingBefore.tickets.length === 2, "Created CONFIRMED booking with 2 tickets");
+
+  // 3. Waiting list entry
+  const customer = await prisma.customer.findFirst({ where: { userId: attLogin.body.data.user.id } });
+  await prisma.waitingListEntry.create({
+    data: {
+      eventId: cascadeEvent.id,
+      customerId: customer!.userId,
+      status: "WAITING",
+    },
+  });
+
+  // Cancel the event
+  const cancelCascadeRes = await request(`/events/${cascadeEvent.id}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ reason: "Unforeseen circumstances, cancelling event." }),
+  });
+  assert(cancelCascadeRes.status === 200 && cancelCascadeRes.body.data.status === "CANCELLED", "Event cancelled successfully with cascade");
+  const summary = cancelCascadeRes.body.data.cascadeSummary;
+  assert(
+    summary &&
+    summary.bookingsCancelled === 2 &&
+    summary.ticketsCancelled === 2 &&
+    summary.paymentsRefunded === 1 &&
+    summary.bookingsLeftUntouched === 0,
+    `Cascade summary accurate (cancelled: ${summary?.bookingsCancelled} bookings, ${summary?.ticketsCancelled} tickets, ${summary?.paymentsRefunded} payments, untouched: ${summary?.bookingsLeftUntouched})`
+  );
+
+  const dbPending = await prisma.booking.findUnique({ where: { id: pBookingId } });
+  const dbConfirmed = await prisma.booking.findUnique({ where: { id: cBookingId }, include: { tickets: true, payments: true } });
+  const dbWait = await prisma.waitingListEntry.findFirst({ where: { eventId: cascadeEvent.id, customerId: customer!.userId } });
+
+  assert(dbPending?.status === "CANCELLED", "PENDING booking set to CANCELLED");
+  assert(dbConfirmed?.status === "CANCELLED", "CONFIRMED booking set to CANCELLED");
+  assert(dbConfirmed?.tickets.every((t: any) => t.status === "CANCELLED"), "Tickets of cancelled booking set to CANCELLED");
+  assert(dbConfirmed?.payments.every((p: any) => p.status === "REFUNDED"), "Payments of cancelled booking marked REFUNDED");
+  assert(dbWait?.status === "CANCELLED", "Waiting list entry set to CANCELLED");
+
+  console.log("\n--- 20. Cancellation Cascade on ACTIVE Event with USED Ticket ---");
+  const activeEvent = await prisma.event.create({
+    data: {
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: "Active Event With Checked-In Attendee",
+      description: "Testing cancellation when some tickets are already USED.",
+      format: "IN_PERSON",
+      capacity: 100,
+      startAt: new Date(Date.now() - 3600000),
+      endAt: new Date(Date.now() + 3600000),
+      status: "ACTIVE",
+    },
+  });
+
+  const activeTicketType = await prisma.ticketType.create({
+    data: {
+      eventId: activeEvent.id,
+      name: "Active Pass",
+      price: 150,
+      capacity: 30,
+      availableQuantity: 30,
+      cancellable: true,
+    },
+  });
+
+  // Booking with 1 ticket, mark ticket USED directly
+  const usedBookRes = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({
+      eventId: activeEvent.id,
+      items: [{ ticketTypeId: activeTicketType.id, quantity: 1 }],
+    }),
+  });
+  const usedBookingId = usedBookRes.body.data.id;
+  await request(`/bookings/${usedBookingId}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ method: "MOCK" }),
+  });
+  const dbTicket = await prisma.ticket.findFirst({ where: { bookingId: usedBookingId } });
+  await prisma.ticket.update({ where: { id: dbTicket!.id }, data: { status: "USED" } });
+
+  // Cancel ACTIVE event
+  const cancelActiveRes = await request(`/events/${activeEvent.id}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ reason: "Emergency cancellation during active event." }),
+  });
+  assert(cancelActiveRes.status === 200 && cancelActiveRes.body.data.status === "CANCELLED", "Active event cancelled");
+  const activeSummary = cancelActiveRes.body.data.cascadeSummary;
+  assert(
+    activeSummary?.bookingsLeftUntouched === 1 && activeSummary?.bookingsCancelled === 0,
+    `Booking with USED ticket left untouched (untouched: ${activeSummary?.bookingsLeftUntouched})`
+  );
+  const dbUntouchedBooking = await prisma.booking.findUnique({ where: { id: usedBookingId } });
+  assert(dbUntouchedBooking?.status === "CONFIRMED", "Booking with USED ticket remains CONFIRMED");
 
   // Summary
   console.log("\n==================================================");
