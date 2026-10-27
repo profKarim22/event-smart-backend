@@ -206,16 +206,100 @@ async function main() {
     console.log("   admin user:       SKIPPED (ADMIN_EMAIL or ADMIN_PASSWORD not set in env)");
   }
 
-  const [rolesAfter, permsAfter, linksAfter] = await Promise.all([
+  // 5. Event Categories (Domain 2)
+  const CATEGORIES = [
+    { name: "Conference", slug: "conference", icon: "mic" },
+    { name: "Workshop", slug: "workshop", icon: "wrench" },
+    { name: "Concert", slug: "concert", icon: "music" },
+    { name: "Sports", slug: "sports", icon: "trophy" },
+    { name: "Exhibition", slug: "exhibition", icon: "building" },
+    { name: "Networking", slug: "networking", icon: "users" },
+    { name: "Festival", slug: "festival", icon: "sparkles" },
+    { name: "Webinar", slug: "webinar", icon: "video" },
+  ];
+
+  for (const cat of CATEGORIES) {
+    await prisma.eventCategory.upsert({
+      where: { slug: cat.slug },
+      update: { name: cat.name, icon: cat.icon },
+      create: cat,
+    });
+  }
+
+  // 6. Sample Venues across Egypt (Domain 2)
+  const VENUES = [
+    {
+      name: "Cairo International Convention Centre",
+      address: "El-Nasr Rd, Al Estad, Nasr City",
+      city: "Cairo",
+      latitude: 30.0531,
+      longitude: 31.3175,
+      capacity: 5000,
+    },
+    {
+      name: "The GrEEK Campus Downtown",
+      address: "28 Falaki St, Bab El Louk",
+      city: "Cairo",
+      latitude: 30.0435,
+      longitude: 31.2401,
+      capacity: 1200,
+    },
+    {
+      name: "Giza Pyramids Plateau Arena",
+      address: "Al Haram, Nazlet El-Semman",
+      city: "Giza",
+      latitude: 29.9792,
+      longitude: 31.1342,
+      capacity: 3000,
+    },
+    {
+      name: "Bibliotheca Alexandrina Conference Center",
+      address: "Chatby",
+      city: "Alexandria",
+      latitude: 31.2089,
+      longitude: 29.9092,
+      capacity: 1800,
+    },
+    {
+      name: "Tunis Village Cultural Centre",
+      address: "Tunis Village, Lake Qarun",
+      city: "Fayoum",
+      latitude: 29.4167,
+      longitude: 30.4833,
+      capacity: 400,
+    },
+  ];
+
+  for (const v of VENUES) {
+    const existing = await prisma.venue.findFirst({
+      where: { name: v.name, city: v.city },
+    });
+    if (existing) {
+      await prisma.venue.update({
+        where: { id: existing.id },
+        data: v,
+      });
+    } else {
+      await prisma.venue.create({
+        data: v,
+      });
+    }
+  }
+
+  const [rolesAfter, permsAfter, linksAfter, catsAfter, venuesAfter] = await Promise.all([
     prisma.role.count(),
     prisma.permission.count(),
     prisma.rolePermission.count(),
+    prisma.eventCategory.count(),
+    prisma.venue.count(),
   ]);
 
   console.log("🌱 Seed complete");
   console.log(`   roles:            ${rolesAfter} (+${rolesAfter - rolesBefore} new)`);
   console.log(`   permissions:      ${permsAfter} (+${permsAfter - permsBefore} new)`);
   console.log(`   role_permissions: ${linksAfter} (+${linksAfter - linksBefore} new)`);
+  console.log(`   event_categories: ${catsAfter}`);
+  console.log(`   venues:           ${venuesAfter}`);
   for (const [roleName, slugs] of Object.entries(ROLE_PERMISSIONS)) {
     console.log(`   - ${roleName.padEnd(9)} ${slugs.length} permissions`);
   }

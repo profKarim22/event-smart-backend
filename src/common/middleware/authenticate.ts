@@ -78,3 +78,19 @@ export const authenticate: RequestHandler = async (req, _res, next) => {
     next(error);
   }
 };
+
+/**
+ * Middleware for public routes: if a valid Bearer token is present, attach req.user;
+ * if the header is missing, invalid, expired, or the user is suspended, continue anonymously.
+ * Never rejects the request.
+ */
+export const optionalAuthenticate: RequestHandler = (req, res, next) => {
+  if (!req.headers.authorization) {
+    next();
+    return;
+  }
+  void authenticate(req, res, (err?: unknown) => {
+    if (err) req.user = undefined;
+    next();
+  });
+};

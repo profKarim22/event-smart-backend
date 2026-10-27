@@ -130,6 +130,9 @@ model Organizer {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  // Prisma-only back-relation (no column in `organizers`).
+  events Event[]
+
   @@map("organizers")
 }
 
@@ -198,4 +201,82 @@ model PasswordResetToken {
   @@index([userId])
   @@index([expiresAt])
   @@map("password_reset_tokens")
+}
+
+// ============================================================================
+// Domain 2: Events (core). Schedules, speakers and sponsors come in Step 5.
+// ============================================================================
+
+enum EventFormat {
+  IN_PERSON
+  ONLINE
+  HYBRID
+}
+
+enum EventStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  PUBLISHED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+model EventCategory {
+  id   Int     @id @default(autoincrement())
+  name String  @db.VarChar(100)
+  slug String  @unique @db.VarChar(100)
+  icon String? @db.VarChar(100)
+
+  events Event[]
+
+  @@map("event_categories")
+}
+
+model Venue {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(200)
+  address   String   @db.VarChar(255)
+  city      String   @db.VarChar(100)
+  latitude  Decimal? @db.Decimal(10, 8)
+  longitude Decimal? @db.Decimal(11, 8)
+  capacity  Int?
+
+  events Event[]
+
+  @@index([city])
+  @@map("venues")
+}
+
+model Event {
+  id                 Int         @id @default(autoincrement())
+  organizerId        Int         @map("organizer_id")
+  categoryId         Int         @map("category_id")
+  venueId            Int?        @map("venue_id")
+  title              String      @db.VarChar(255)
+  description        String      @db.Text
+  format             EventFormat
+  coverImagePath     String?     @map("cover_image_path") @db.VarChar(500)
+  capacity           Int
+  startAt            DateTime    @map("start_at")
+  endAt              DateTime    @map("end_at")
+  status             EventStatus @default(DRAFT)
+  rejectionReason    String?     @map("rejection_reason") @db.Text
+  cancellationReason String?     @map("cancellation_reason") @db.Text
+  publishedAt        DateTime?   @map("published_at")
+  createdAt          DateTime    @default(now()) @map("created_at")
+  updatedAt          DateTime    @updatedAt @map("updated_at")
+
+  organizer Organizer     @relation(fields: [organizerId], references: [userId], onDelete: Restrict)
+  category  EventCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  venue     Venue?        @relation(fields: [venueId], references: [id], onDelete: Restrict)
+
+  @@index([status])
+  @@index([startAt])
+  @@index([categoryId])
+  @@index([organizerId])
+  @@index([venueId])
+  @@map("events")
 }

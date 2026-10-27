@@ -38,6 +38,34 @@ export function requireRole(...roles: RoleName[]): RequestHandler {
 }
 
 /**
+ * Returns true if the role has the permission slug. Uses the 60s in-memory cache.
+ */
+export async function roleHasPermission(role: RoleName, slug: string): Promise<boolean> {
+  const now = Date.now();
+  const cached = permissionsCache.get(role);
+  if (cached && cached.expiresAt > now) {
+    return cached.permissions.has(slug);
+  }
+
+  const roleRecord = await prisma.role.findUnique({
+    where: { name: role },
+    include: {
+      permissions: {
+        include: {
+          permission: {
+            select: { slug: true },
+          },
+        },
+      },
+    },
+  });
+
+  const perms = new Set<string>(roleRecord?.permissions.map((rp) => rp.permission.slug) ?? []);
+  permissionsCache.set(role, { permissions: perms, expiresAt: now + ROLE_PERMISSIONS_TTL_MS });
+  return perms.has(slug);
+}
+
+/**
  * Middleware: require that the authenticated user's role has the specified permission slug.
  * Permissions are cached in-memory per role for 60 seconds to minimize database queries.
  */
@@ -48,43 +76,8 @@ export function requirePermission(slug: string): RequestHandler {
         throw new AppError(401, "UNAUTHORIZED", "Authentication required");
       }
 
-      const role = req.user.role;
-      const now = Date.now();
-      const cached = permissionsCache.get(role);
-
-      let perms: Set<string>;
-      if (cached && cached.expiresAt > now) {
-        perms = cached.permissions;
-      } else {
-        const roleRecord = await prisma.role.findUnique({
-          where: { name: role },
-          include: {
-            permissions: {
-              include: {
-                permission: {
-                  select: { slug: true },
-                },
-              },
-            },
-          },
-        });
-
-        perms = new Set<string>(
-          roleRecord?.permissions.map((rp) => rp.permission.slug) ?? []
-        );
-
-        permissionsCache.set(role, {
-          permissions: perms,
-          expiresAt: now + ROLE_PERMISSIONS_TTL_MS,
-        });
-      }
-
-      if (!perms.has(slug)) {
-        throw new AppError(
-          403,
-          "FORBIDDEN",
-          `Missing required permission: ${slug}`
-        );
+      if (!(await roleHasPermission(req.user.role, slug))) {
+        throw new AppError(403, "FORBIDDEN", `Missing required permission: ${slug}`);
       }
 
       next();

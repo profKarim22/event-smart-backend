@@ -9,6 +9,15 @@ import { authenticate } from "./common/middleware/authenticate.js";
 import { requirePermission } from "./common/middleware/rbac.js";
 import { authRouter } from "./modules/auth/auth.router.js";
 import { usersRouter } from "./modules/users/users.router.js";
+import {
+  publicCategoriesRouter,
+  adminCategoriesRouter,
+} from "./modules/categories/categories.router.js";
+import {
+  eventsRouter,
+  organizerEventsRouter,
+  adminEventsRouter,
+} from "./modules/events/events.router.js";
 
 export const app = express();
 
@@ -26,6 +35,15 @@ api.get("/health", (_req, res) => {
 // Auth & Users routes
 api.use("/auth", authRouter);
 api.use("/users", usersRouter);
+
+// Categories & Venues routes
+api.use(publicCategoriesRouter);
+api.use("/admin/categories", adminCategoriesRouter);
+
+// Events routes
+api.use("/events", eventsRouter);
+api.use("/organizer/events", organizerEventsRouter);
+api.use("/admin/events", adminEventsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {

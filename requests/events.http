@@ -1,0 +1,195 @@
+### ============================================================================
+### SmartEvent Backend - Events Core API Test Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### ----------------------------------------------------------------------------
+### 1. PUBLIC DISCOVERY: CATEGORIES & VENUES
+### ----------------------------------------------------------------------------
+
+### List all categories
+# @name listCategories
+GET {{baseUrl}}/categories
+Content-Type: application/json
+
+### List venues (optional city filter)
+# @name listVenues
+GET {{baseUrl}}/venues?city=Cairo
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 2. AUTHENTICATION (ORGANIZER & ADMIN)
+### ----------------------------------------------------------------------------
+
+### Login as Organizer
+# @name loginOrganizer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "events@apexcorp.com",
+  "password": "Password123!"
+}
+
+### Store Organizer Token
+@organizerToken = {{loginOrganizer.response.body.data.accessToken}}
+
+### Login as Admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@smartevent.com",
+  "password": "AdminPassword123!"
+}
+
+### Store Admin Token
+@adminToken = {{loginAdmin.response.body.data.accessToken}}
+
+### ----------------------------------------------------------------------------
+### 3. EVENT CREATION & LIFECYCLE (ORGANIZER)
+### ----------------------------------------------------------------------------
+
+### Create Event (DRAFT)
+# @name createEvent
+POST {{baseUrl}}/events
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Cairo Tech Summit 2026",
+  "description": "Annual flagship technology and startup conference in Egypt featuring leading AI innovators.",
+  "format": "IN_PERSON",
+  "categoryId": 1,
+  "venueId": 1,
+  "capacity": 1500,
+  "startAt": "2026-12-01T09:00:00.000Z",
+  "endAt": "2026-12-01T18:00:00.000Z"
+}
+
+@eventId = {{createEvent.response.body.data.id}}
+
+### Illegal Transition: Try to publish DRAFT directly (Must fail 409 INVALID_STATE_TRANSITION)
+POST {{baseUrl}}/events/{{eventId}}/publish
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### Submit Event for Review (DRAFT -> PENDING_APPROVAL)
+# @name submitEvent
+POST {{baseUrl}}/events/{{eventId}}/submit
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 4. ADMIN REVIEW (REJECT -> FIX -> APPROVE)
+### ----------------------------------------------------------------------------
+
+### Admin Lists Pending Events
+# @name adminListPending
+GET {{baseUrl}}/admin/events?status=PENDING_APPROVAL
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+### Admin Rejects Event with Reason (PENDING_APPROVAL -> REJECTED)
+# @name adminRejectEvent
+POST {{baseUrl}}/admin/events/{{eventId}}/review
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "decision": "REJECT",
+  "reason": "Please provide more details in the description regarding keynotes and target audience."
+}
+
+### Organizer Views Own Events (status is REJECTED, rejectionReason is visible)
+# @name organizerListEvents
+GET {{baseUrl}}/organizer/events
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### Organizer Updates Rejected Event (Auto-reverts to DRAFT, clears rejection_reason)
+# @name updateRejectedEvent
+PATCH {{baseUrl}}/events/{{eventId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Cairo AI & Cloud Tech Summit 2026",
+  "description": "Comprehensive full-day conference featuring 4 tracks: AI/ML, Cloud Infrastructure, Security, and Founder Keynotes with 1500+ attendees."
+}
+
+### Organizer Re-submits Event (DRAFT -> PENDING_APPROVAL)
+POST {{baseUrl}}/events/{{eventId}}/submit
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### Admin Approves Event (PENDING_APPROVAL -> APPROVED)
+# @name adminApproveEvent
+POST {{baseUrl}}/admin/events/{{eventId}}/review
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "decision": "APPROVE"
+}
+
+### Organizer Publishes Approved Event (APPROVED -> PUBLISHED)
+# @name publishEvent
+POST {{baseUrl}}/events/{{eventId}}/publish
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 5. PUBLIC DISCOVERY VERIFICATION
+### ----------------------------------------------------------------------------
+
+### Public Browsing (Event should appear in public list)
+# @name publicListEvents
+GET {{baseUrl}}/events?search=Cairo&format=IN_PERSON
+Content-Type: application/json
+
+### Public Single Event Details (Available without login)
+# @name publicGetEvent
+GET {{baseUrl}}/events/{{eventId}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 6. EVENT CANCELLATION
+### ----------------------------------------------------------------------------
+
+### Organizer Cancels Published Event (PUBLISHED -> CANCELLED)
+# @name cancelEvent
+POST {{baseUrl}}/events/{{eventId}}/cancel
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "reason": "Postponed due to international speaker schedule conflict."
+}
+
+### ----------------------------------------------------------------------------
+### 7. EDGE CASES & RBAC RESTRICTIONS
+### ----------------------------------------------------------------------------
+
+### Attempt to create event without venue for IN_PERSON (Must fail 400)
+POST {{baseUrl}}/events
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Invalid In-Person Event",
+  "description": "Missing venue ID for in person format",
+  "format": "IN_PERSON",
+  "categoryId": 1,
+  "capacity": 100,
+  "startAt": "2026-12-10T10:00:00.000Z",
+  "endAt": "2026-12-10T12:00:00.000Z"
+}
+
+### Attempt to delete category with associated events (Must fail 409 CATEGORY_HAS_EVENTS)
+DELETE {{baseUrl}}/admin/categories/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json

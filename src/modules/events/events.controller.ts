@@ -1,0 +1,122 @@
+import type { RequestHandler } from "express";
+import { ok } from "../../common/response.js";
+import { AppError } from "../../common/errors.js";
+import { idParamSchema } from "../../common/pagination.js";
+import { eventsService } from "./events.service.js";
+import {
+  createEventSchema,
+  updateEventSchema,
+  cancelEventSchema,
+  reviewEventSchema,
+  publicEventsQuerySchema,
+  statusListQuerySchema,
+} from "./events.schemas.js";
+
+export const listPublicEvents: RequestHandler = async (req, res, next) => {
+  try {
+    const query = publicEventsQuerySchema.parse(req.query);
+    const { items, meta } = await eventsService.listPublic(query);
+    res.json(ok(items, meta));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const getEventById: RequestHandler = async (req, res, next) => {
+  try {
+    const { id } = idParamSchema.parse(req.params);
+    const event = await eventsService.getById(id, req.user);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const createEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const input = createEventSchema.parse(req.body);
+    const event = await eventsService.create(req.user.id, input);
+    res.status(201).json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const updateEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const { id } = idParamSchema.parse(req.params);
+    const input = updateEventSchema.parse(req.body);
+    const event = await eventsService.update(req.user.id, id, input);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const submitEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const { id } = idParamSchema.parse(req.params);
+    const event = await eventsService.submit(req.user.id, id);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const publishEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const { id } = idParamSchema.parse(req.params);
+    const event = await eventsService.publish(req.user.id, id);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const cancelEvent: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const { id } = idParamSchema.parse(req.params);
+    const { reason } = cancelEventSchema.parse(req.body);
+    const event = await eventsService.cancel(req.user.id, id, reason);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const listOrganizerEvents: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    const query = statusListQuerySchema.parse(req.query);
+    const { items, meta } = await eventsService.listOwn(req.user.id, query);
+    res.json(ok(items, meta));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const listAdminEvents: RequestHandler = async (req, res, next) => {
+  try {
+    const query = statusListQuerySchema.parse(req.query);
+    const { items, meta } = await eventsService.adminList(query);
+    res.json(ok(items, meta));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const reviewEvent: RequestHandler = async (req, res, next) => {
+  try {
+    const { id } = idParamSchema.parse(req.params);
+    const input = reviewEventSchema.parse(req.body);
+    const event = await eventsService.review(id, input);
+    res.json(ok(event));
+  } catch (err) {
+    next(err);
+  }
+};
