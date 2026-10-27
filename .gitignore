@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+
+# Prisma generated client (re-created by `npm run prisma:generate`)
+/src/generated/prisma

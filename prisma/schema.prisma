@@ -1,0 +1,19 @@
+// SmartEvent Prisma schema
+// Docs: https://www.prisma.io/docs/orm/v7/prisma-schema/overview
+//
+// The connection URL lives in prisma7.config.ts (Prisma 7 no longer allows `url` here).
+// Runtime connections go through the @prisma/adapter-mariadb driver adapter (see src/lib/prisma.ts).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// Models will be added in the next step.
