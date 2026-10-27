@@ -9,6 +9,8 @@
  */
 import { prisma } from "../src/lib/prisma.js";
 import { RoleName } from "../src/generated/prisma/client.js";
+import { hashPassword } from "../src/common/security.js";
+import { env } from "../src/config/env.js";
 
 type PermissionDef = { slug: string; module: string; description: string };
 
@@ -177,6 +179,31 @@ async function main() {
         create: { roleId, permissionId },
       });
     }
+  }
+
+  // 4. Admin user (idempotent upsert)
+  if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {
+    const adminRoleId = roles.get(RoleName.ADMIN)!;
+    const passwordHash = await hashPassword(env.ADMIN_PASSWORD);
+    const adminUser = await prisma.user.upsert({
+      where: { email: env.ADMIN_EMAIL.toLowerCase() },
+      update: {
+        roleId: adminRoleId,
+        status: "ACTIVE",
+        passwordHash,
+      },
+      create: {
+        email: env.ADMIN_EMAIL.toLowerCase(),
+        passwordHash,
+        name: "System Administrator",
+        roleId: adminRoleId,
+        status: "ACTIVE",
+        emailVerifiedAt: new Date(),
+      },
+    });
+    console.log(`   admin user:       upserted "${adminUser.email}" (ID: ${adminUser.id}, role: ADMIN)`);
+  } else {
+    console.log("   admin user:       SKIPPED (ADMIN_EMAIL or ADMIN_PASSWORD not set in env)");
   }
 
   const [rolesAfter, permsAfter, linksAfter] = await Promise.all([

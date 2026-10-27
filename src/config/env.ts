@@ -9,6 +9,11 @@ const envSchema = z.object({
     .min(1, "DATABASE_URL is required")
     .refine((v) => v.startsWith("mysql://"), "DATABASE_URL must start with mysql://"),
   JWT_SECRET: z.string().min(1, "JWT_SECRET is required"),
+  JWT_ACCESS_EXPIRES_IN: z.string().default("15m"),
+  REFRESH_TOKEN_DAYS: z.coerce.number().int().positive().default(30),
+  APP_BASE_URL: z.string().url().default("http://localhost:4000"),
+  ADMIN_EMAIL: z.string().email().optional(),
+  ADMIN_PASSWORD: z.string().min(8).optional(),
 });
 
 const parsed = envSchema.safeParse(process.env);

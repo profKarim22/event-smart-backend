@@ -1,0 +1,241 @@
+### ============================================================================
+### SmartEvent Backend - Auth & Users API Test Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### 1. Health Check
+GET {{baseUrl}}/health
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### REGISTRATION & EMAIL VERIFICATION FLOW
+### ----------------------------------------------------------------------------
+
+### 2. Register a new Attendee
+# @name registerAttendee
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!",
+  "name": "Sarah Connor",
+  "phone": "+1234567890",
+  "role": "ATTENDEE"
+}
+
+### 3. Register a new Organizer
+# @name registerOrganizer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "events@apexcorp.com",
+  "password": "Password123!",
+  "name": "Apex Events LLC",
+  "phone": "+1987654321",
+  "role": "ORGANIZER"
+}
+
+### 4. Register a new Vendor
+# @name registerVendor
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "catering@gourmet.com",
+  "password": "Password123!",
+  "name": "Gourmet Catering Co",
+  "phone": "+1122334455",
+  "role": "VENDOR"
+}
+
+### 5. Attempt Registration with ADMIN role (Must be rejected with 400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "fakeadmin@example.com",
+  "password": "Password123!",
+  "name": "Fake Admin",
+  "role": "ADMIN"
+}
+
+### 6. Attempt Registration with Weak Password (Must be rejected with 400)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "weakpass@example.com",
+  "password": "short",
+  "name": "Weak Pass User",
+  "role": "ATTENDEE"
+}
+
+### 7. Attempt Duplicate Email Registration (Must return 409 EMAIL_ALREADY_EXISTS)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!",
+  "name": "Sarah Connor Duplicate",
+  "role": "ATTENDEE"
+}
+
+### 8. Attempt Login BEFORE Verifying Email (Must return 403 EMAIL_NOT_VERIFIED)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!"
+}
+
+### 9. Verify Email
+# Replace the token below with the token printed to the server terminal log upon registration.
+POST {{baseUrl}}/auth/verify-email
+Content-Type: application/json
+
+{
+  "token": "REPLACE_WITH_VERIFICATION_TOKEN_FROM_SERVER_LOG"
+}
+
+### ----------------------------------------------------------------------------
+### AUTHENTICATION, TOKENS & SESSIONS
+### ----------------------------------------------------------------------------
+
+### 10. Login as Verified User
+# @name userLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!"
+}
+
+### Grab tokens from login response
+@accessToken = {{userLogin.response.body.data.accessToken}}
+@refreshToken = {{userLogin.response.body.data.refreshToken}}
+
+### 11. Login as Admin
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@smartevent.com",
+  "password": "Admin1234!"
+}
+
+@adminAccessToken = {{adminLogin.response.body.data.accessToken}}
+
+### 12. Refresh Access Token (Rotation)
+# Returns new accessToken and new refreshToken
+# @name tokenRefresh
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 13. Token Reuse Detection Test
+# Re-sending the PREVIOUS (now revoked) refresh token must trigger 401 TOKEN_REVOKED
+# and revoke all active sessions for that user.
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 14. Logout
+POST {{baseUrl}}/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{tokenRefresh.response.body.data.refreshToken}}"
+}
+
+### ----------------------------------------------------------------------------
+### PASSWORD RESET FLOW
+### ----------------------------------------------------------------------------
+
+### 15. Forgot Password
+# Always returns identical generic success message (no user enumeration)
+POST {{baseUrl}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com"
+}
+
+### 16. Reset Password
+# Replace the token below with the token printed to the server terminal log.
+POST {{baseUrl}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "REPLACE_WITH_RESET_TOKEN_FROM_SERVER_LOG",
+  "newPassword": "NewPassword456!"
+}
+
+### 17. Login with New Password
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "NewPassword456!"
+}
+
+### ----------------------------------------------------------------------------
+### USER PROFILE (GET & PATCH /users/me)
+### ----------------------------------------------------------------------------
+
+### 18. Get Profile Without Token (Must return 401 UNAUTHORIZED)
+GET {{baseUrl}}/users/me
+
+### 19. Get Current User Profile (with Bearer Token)
+GET {{baseUrl}}/users/me
+Authorization: Bearer {{accessToken}}
+
+### 20. Update Current User Profile (Attendee fields: name, phone, city, preferencesJson)
+PATCH {{baseUrl}}/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Sarah Connor Updated",
+  "phone": "+1555666777",
+  "city": "Los Angeles",
+  "preferencesJson": {
+    "preferredCategories": ["tech", "ai", "music"],
+    "newsletter": true
+  }
+}
+
+### 21. Attempt to update disallowed fields (email, role, status - Must return 400)
+PATCH {{baseUrl}}/users/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "email": "hacked@example.com"
+}
+
+### ----------------------------------------------------------------------------
+### RBAC & PERMISSION CHECKS (Test Endpoint: /admin/ping)
+### ----------------------------------------------------------------------------
+
+### 22. Attendee accesses Admin Ping (Must return 403 FORBIDDEN - lacks admin.users.manage)
+GET {{baseUrl}}/admin/ping
+Authorization: Bearer {{accessToken}}
+
+### 23. Admin accesses Admin Ping (Must return 200 OK)
+GET {{baseUrl}}/admin/ping
+Authorization: Bearer {{adminAccessToken}}
