@@ -71,12 +71,16 @@ eventsRouter.delete("/:id/ticket-types/:ticketTypeId", authenticate, requirePerm
 eventsRouter.post("/:id/waiting-list", authenticate, requirePermission("bookings.create"), joinWaitingList);
 eventsRouter.delete("/:id/waiting-list", authenticate, requirePermission("bookings.create"), leaveWaitingList);
 
+import { getEventAttendance, listEventCheckins } from "../checkins/checkins.controller.js";
+
 /**
  * Organizer events list router.
  * Mounted at: /api/v1/organizer/events
  */
 export const organizerEventsRouter = Router();
 organizerEventsRouter.get("/", authenticate, requirePermission("events.create"), listOrganizerEvents);
+organizerEventsRouter.get("/:id/attendance", authenticate, requirePermission("checkins.view"), getEventAttendance);
+organizerEventsRouter.get("/:id/checkins", authenticate, requirePermission("checkins.view"), listEventCheckins);
 
 /**
  * Admin review & moderation router.

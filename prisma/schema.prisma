@@ -100,6 +100,7 @@ model User {
   refreshTokens           RefreshToken[]
   emailVerificationTokens EmailVerificationToken[]
   passwordResetTokens     PasswordResetToken[]
+  checkins                Checkin[]
 
   @@index([roleId])
   @@index([status])
@@ -283,6 +284,7 @@ model Event {
   ticketTypes        TicketType[]
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
+  checkins           Checkin[]
 
   @@index([status])
   @@index([startAt])
@@ -456,6 +458,7 @@ model Ticket {
   booking    Booking    @relation(fields: [bookingId], references: [id], onDelete: Restrict)
   ticketType TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
   qrTicket   QrTicket?
+  checkin    Checkin?
 
   @@index([bookingId])
   @@index([ticketTypeId])
@@ -507,5 +510,22 @@ model WaitingListEntry {
   @@index([customerId])
   @@index([status])
   @@map("waiting_list_entries")
+}
+
+model Checkin {
+  id          Int      @id @default(autoincrement())
+  ticketId    Int      @unique @map("ticket_id")
+  eventId     Int      @map("event_id")
+  checkedInBy Int      @map("checked_in_by")
+  checkedInAt DateTime @default(now()) @map("checked_in_at")
+  gateNumber  String?  @map("gate_number") @db.VarChar(20)
+
+  ticket    Ticket @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  event     Event  @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  checkedBy User   @relation(fields: [checkedInBy], references: [id], onDelete: Restrict)
+
+  @@index([eventId])
+  @@index([checkedInBy])
+  @@map("checkins")
 }
 

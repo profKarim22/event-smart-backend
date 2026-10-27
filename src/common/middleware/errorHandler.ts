@@ -5,7 +5,7 @@ import { fail } from "../response.js";
 
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
   if (err instanceof AppError) {
-    res.status(err.statusCode).json(fail(err.code, err.message));
+    res.status(err.statusCode).json(fail(err.code, err.message, err.data ?? null));
     return;
   }
 

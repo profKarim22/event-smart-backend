@@ -17,6 +17,7 @@ const envSchema = z.object({
   QR_SIGNING_SECRET: z.string().min(1, "QR_SIGNING_SECRET is required"),
   BOOKING_HOLD_MINUTES: z.coerce.number().int().positive().default(15),
   MAX_TICKETS_PER_BOOKING: z.coerce.number().int().positive().default(10),
+  CHECKIN_OPENS_BEFORE_MINUTES: z.coerce.number().int().positive().default(120),
 });
 
 const parsed = envSchema.safeParse(process.env);

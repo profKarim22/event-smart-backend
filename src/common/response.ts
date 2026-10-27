@@ -10,13 +10,13 @@ export interface SuccessResponse<T, M = unknown> {
   error: null;
 }
 
-export interface FailResponse {
+export interface FailResponse<D = any> {
   success: false;
-  data: null;
+  data: D;
   error: ApiError;
 }
 
-export type ApiResponse<T = unknown, M = unknown> = SuccessResponse<T, M> | FailResponse;
+export type ApiResponse<T = unknown, M = unknown, D = any> = SuccessResponse<T, M> | FailResponse<D>;
 
 /** Build a successful response envelope. `meta` is omitted from JSON when undefined. */
 export function ok<T, M = unknown>(data: T, meta?: M): SuccessResponse<T, M> {
@@ -24,6 +24,6 @@ export function ok<T, M = unknown>(data: T, meta?: M): SuccessResponse<T, M> {
 }
 
 /** Build a failed response envelope. */
-export function fail(code: string, message: string): FailResponse {
-  return { success: false, data: null, error: { code, message } };
+export function fail<D = null>(code: string, message: string, data: D = null as D): FailResponse<D> {
+  return { success: false, data, error: { code, message } };
 }

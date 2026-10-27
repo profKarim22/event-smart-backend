@@ -1,0 +1,111 @@
+### ============================================================================
+### SmartEvent Backend - QR Check-in & Real-Time Attendance API Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### ----------------------------------------------------------------------------
+### 1. AUTHENTICATION
+### ----------------------------------------------------------------------------
+
+### Login as Organizer
+# @name loginOrganizer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "events@apexcorp.com",
+  "password": "Password123!"
+}
+
+@organizerToken = {{loginOrganizer.response.body.data.accessToken}}
+
+### Login as Attendee
+# @name loginAttendee
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!"
+}
+
+@attendeeToken = {{loginAttendee.response.body.data.accessToken}}
+
+### ----------------------------------------------------------------------------
+### 2. TICKET QR RETRIEVAL
+### ----------------------------------------------------------------------------
+
+### Get Attendee's Own Tickets
+# @name getMyTickets
+GET {{baseUrl}}/tickets/me
+Authorization: Bearer {{attendeeToken}}
+
+@firstTicketId = {{getMyTickets.response.body.data[0].id}}
+
+### Get QR Code Token and PNG Data URL
+# @name getTicketQr
+GET {{baseUrl}}/tickets/{{firstTicketId}}/qr
+Authorization: Bearer {{attendeeToken}}
+
+@qrToken = {{getTicketQr.response.body.data.token}}
+
+### ----------------------------------------------------------------------------
+### 3. QR CHECK-IN SCANNING
+### ----------------------------------------------------------------------------
+
+### 3.1 Verify and Check In Valid Ticket (Organizer / Admin)
+# @name verifyCheckin
+POST {{baseUrl}}/checkins/verify
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "token": "{{qrToken}}",
+  "gateNumber": "Gate-A"
+}
+
+### 3.2 Replay Protection: Scanning the same QR Token Again (Expect 400 ALREADY_USED)
+POST {{baseUrl}}/checkins/verify
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "token": "{{qrToken}}",
+  "gateNumber": "Gate-A"
+}
+
+### 3.3 Forged QR Token (Expect 400 FORGED)
+POST {{baseUrl}}/checkins/verify
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.forgedSignature12345",
+  "gateNumber": "Gate-A"
+}
+
+### 3.4 Attendee Scanning Check-in (Expect 403 FORBIDDEN)
+POST {{baseUrl}}/checkins/verify
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "token": "{{qrToken}}",
+  "gateNumber": "Gate-A"
+}
+
+### ----------------------------------------------------------------------------
+### 4. ATTENDANCE & CHECK-IN LOGS
+### ----------------------------------------------------------------------------
+
+@eventId = 1
+
+### 4.1 Get Real-time Event Attendance Stats (Initial Dashboard Load)
+GET {{baseUrl}}/organizer/events/{{eventId}}/attendance
+Authorization: Bearer {{organizerToken}}
+
+### 4.2 List Check-in History for Event (Paginated, Newest First)
+GET {{baseUrl}}/organizer/events/{{eventId}}/checkins?page=1&limit=20
+Authorization: Bearer {{organizerToken}}
