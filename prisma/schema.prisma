@@ -117,6 +117,9 @@ model Customer {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  bookings           Booking[]
+  waitingListEntries WaitingListEntry[]
+
   @@index([city])
   @@map("customers")
 }
@@ -274,10 +277,12 @@ model Event {
   category  EventCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   venue     Venue?        @relation(fields: [venueId], references: [id], onDelete: Restrict)
 
-  schedules   EventSchedule[]
-  speakers    EventSpeaker[]
-  sponsors    Sponsor[]
-  ticketTypes TicketType[]
+  schedules          EventSchedule[]
+  speakers           EventSpeaker[]
+  sponsors           Sponsor[]
+  ticketTypes        TicketType[]
+  bookings           Booking[]
+  waitingListEntries WaitingListEntry[]
 
   @@index([status])
   @@index([startAt])
@@ -356,8 +361,151 @@ model TicketType {
 
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
+  bookingItems BookingItem[]
+  tickets      Ticket[]
+
   @@unique([eventId, name])
   @@index([eventId])
   @@map("ticket_types")
+}
+
+// ---------------------------------------------------------------------------
+// Domain 3: Bookings, Tickets, Payments & Waiting List
+// ---------------------------------------------------------------------------
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+  COMPLETED
+}
+
+enum TicketStatus {
+  RESERVED
+  CONFIRMED
+  USED
+  CANCELLED
+}
+
+enum PaymentProvider {
+  MOCK
+  STRIPE
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum WaitingListStatus {
+  WAITING
+  NOTIFIED
+  CANCELLED
+}
+
+model Booking {
+  id          Int           @id @default(autoincrement())
+  customerId  Int           @map("customer_id")
+  eventId     Int           @map("event_id")
+  totalAmount Decimal       @map("total_amount") @db.Decimal(10, 2)
+  status      BookingStatus @default(PENDING)
+  expiresAt   DateTime?     @map("expires_at")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  customer Customer      @relation(fields: [customerId], references: [userId], onDelete: Restrict)
+  event    Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  items    BookingItem[]
+  tickets  Ticket[]
+  payments Payment[]
+
+  @@index([customerId])
+  @@index([eventId])
+  @@index([status])
+  @@index([expiresAt])
+  @@map("bookings")
+}
+
+model BookingItem {
+  id           Int      @id @default(autoincrement())
+  bookingId    Int      @map("booking_id")
+  ticketTypeId Int      @map("ticket_type_id")
+  quantity     Int
+  unitPrice    Decimal  @map("unit_price") @db.Decimal(10, 2)
+
+  booking    Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  ticketType TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId])
+  @@index([ticketTypeId])
+  @@map("booking_items")
+}
+
+model Ticket {
+  id           Int          @id @default(autoincrement())
+  bookingId    Int          @map("booking_id")
+  ticketTypeId Int          @map("ticket_type_id")
+  ticketCode   String       @unique @map("ticket_code") @db.VarChar(50)
+  status       TicketStatus @default(CONFIRMED)
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  booking    Booking    @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  ticketType TicketType @relation(fields: [ticketTypeId], references: [id], onDelete: Restrict)
+  qrTicket   QrTicket?
+
+  @@index([bookingId])
+  @@index([ticketTypeId])
+  @@index([status])
+  @@map("tickets")
+}
+
+model QrTicket {
+  id          Int      @id @default(autoincrement())
+  ticketId    Int      @unique @map("ticket_id")
+  token       String   @unique @db.VarChar(500)
+  issuedAt    DateTime @default(now()) @map("issued_at")
+  qrImagePath String?  @map("qr_image_path") @db.VarChar(500)
+
+  ticket Ticket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@map("qr_tickets")
+}
+
+model Payment {
+  id                Int             @id @default(autoincrement())
+  bookingId         Int             @map("booking_id")
+  amount            Decimal         @db.Decimal(10, 2)
+  provider          PaymentProvider
+  providerReference String?         @unique @map("provider_reference") @db.VarChar(100)
+  status            PaymentStatus   @default(PENDING)
+  paidAt            DateTime?       @map("paid_at")
+  createdAt         DateTime        @default(now()) @map("created_at")
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+
+  @@index([bookingId])
+  @@index([status])
+  @@map("payments")
+}
+
+model WaitingListEntry {
+  id         Int               @id @default(autoincrement())
+  eventId    Int               @map("event_id")
+  customerId Int               @map("customer_id")
+  status     WaitingListStatus @default(WAITING)
+  createdAt  DateTime          @default(now()) @map("created_at")
+
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+
+  @@unique([eventId, customerId])
+  @@index([eventId])
+  @@index([customerId])
+  @@index([status])
+  @@map("waiting_list_entries")
 }
 

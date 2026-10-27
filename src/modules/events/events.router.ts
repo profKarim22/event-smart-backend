@@ -26,6 +26,10 @@ import {
   updateTicketType,
   deleteTicketType,
 } from "./events.content.controller.js";
+import {
+  joinWaitingList,
+  leaveWaitingList,
+} from "../bookings/bookings.controller.js";
 
 /**
  * Public discovery & organizer management router.
@@ -62,6 +66,10 @@ eventsRouter.delete("/:id/sponsors/:sponsorId", authenticate, requirePermission(
 eventsRouter.post("/:id/ticket-types", authenticate, requirePermission("events.update"), createTicketType);
 eventsRouter.patch("/:id/ticket-types/:ticketTypeId", authenticate, requirePermission("events.update"), updateTicketType);
 eventsRouter.delete("/:id/ticket-types/:ticketTypeId", authenticate, requirePermission("events.update"), deleteTicketType);
+
+// Waiting List
+eventsRouter.post("/:id/waiting-list", authenticate, requirePermission("bookings.create"), joinWaitingList);
+eventsRouter.delete("/:id/waiting-list", authenticate, requirePermission("bookings.create"), leaveWaitingList);
 
 /**
  * Organizer events list router.

@@ -1,8 +1,10 @@
 import { env } from "./config/env.js";
 import { app } from "./app.js";
+import { startBookingExpirySweeper } from "./modules/bookings/bookings.sweeper.js";
 
 const server = app.listen(env.PORT, () => {
   console.log(`🚀 SmartEvent API listening on http://localhost:${env.PORT}/api/v1`);
+  startBookingExpirySweeper();
 });
 
 server.on("error", (err: NodeJS.ErrnoException) => {

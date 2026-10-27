@@ -14,6 +14,9 @@ const envSchema = z.object({
   APP_BASE_URL: z.string().url().default("http://localhost:4000"),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(8).optional(),
+  QR_SIGNING_SECRET: z.string().min(1, "QR_SIGNING_SECRET is required"),
+  BOOKING_HOLD_MINUTES: z.coerce.number().int().positive().default(15),
+  MAX_TICKETS_PER_BOOKING: z.coerce.number().int().positive().default(10),
 });
 
 const parsed = envSchema.safeParse(process.env);

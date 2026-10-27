@@ -22,6 +22,10 @@ import {
   speakersRouter,
   organizerSpeakersRouter,
 } from "./modules/speakers/speakers.router.js";
+import {
+  bookingsRouter,
+  ticketsRouter,
+} from "./modules/bookings/bookings.router.js";
 
 export const app = express();
 
@@ -52,6 +56,10 @@ api.use("/admin/events", adminEventsRouter);
 // Speakers routes
 api.use("/speakers", speakersRouter);
 api.use("/organizer/speakers", organizerSpeakersRouter);
+
+// Bookings & Tickets routes
+api.use("/bookings", bookingsRouter);
+api.use("/tickets", ticketsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {

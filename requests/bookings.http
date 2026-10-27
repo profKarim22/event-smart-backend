@@ -1,0 +1,145 @@
+### ============================================================================
+### SmartEvent Backend - Bookings, Payments & Tickets API Test Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### ----------------------------------------------------------------------------
+### 1. AUTHENTICATION
+### ----------------------------------------------------------------------------
+
+### Login as Attendee
+# @name loginAttendee
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "Password123!"
+}
+
+@attendeeToken = {{loginAttendee.response.body.data.accessToken}}
+
+### Login as Organizer
+# @name loginOrganizer
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "events@apexcorp.com",
+  "password": "Password123!"
+}
+
+@organizerToken = {{loginOrganizer.response.body.data.accessToken}}
+
+### ----------------------------------------------------------------------------
+### 2. BOOKINGS & INVENTORY
+### ----------------------------------------------------------------------------
+
+### Create a new Booking (Reserves inventory, status PENDING with hold TTL)
+# @name createBooking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "items": [
+    {
+      "ticketTypeId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+@bookingId = {{createBooking.response.body.data.id}}
+
+### List My Bookings
+# @name listMyBookings
+GET {{baseUrl}}/bookings?page=1&limit=10
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+### Get Booking By ID
+# @name getBookingById
+GET {{baseUrl}}/bookings/{{bookingId}}
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 3. PAYMENT GATEWAY (MOCK)
+### ----------------------------------------------------------------------------
+
+### Simulate Payment Failure (allowed only outside production)
+POST {{baseUrl}}/bookings/{{bookingId}}/pay
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "method": "MOCK",
+  "simulate": "fail"
+}
+
+### Pay Booking Successfully (Transitions PENDING -> CONFIRMED, generates Tickets & QRs)
+# @name payBookingSuccess
+POST {{baseUrl}}/bookings/{{bookingId}}/pay
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "method": "MOCK",
+  "simulate": "success"
+}
+
+### Pay Booking Again (Idempotent: returns existing confirmed booking without duplicates)
+POST {{baseUrl}}/bookings/{{bookingId}}/pay
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "method": "MOCK"
+}
+
+### ----------------------------------------------------------------------------
+### 4. TICKETS & QR CODES
+### ----------------------------------------------------------------------------
+
+### List My Tickets
+# @name listMyTickets
+GET {{baseUrl}}/tickets/me?page=1&limit=10
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+@ticketId = {{listMyTickets.response.body.data.0.id}}
+
+### Get Ticket QR Code (Signed token & PNG data URL)
+# @name getTicketQr
+GET {{baseUrl}}/tickets/{{ticketId}}/qr
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 5. CANCELLATION & REFUNDS
+### ----------------------------------------------------------------------------
+
+### Cancel Confirmed Booking (Restores stock, cancels tickets, refunds payment)
+POST {{baseUrl}}/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+### ----------------------------------------------------------------------------
+### 6. WAITING LIST
+### ----------------------------------------------------------------------------
+
+### Join Event Waiting List (Allowed only when all ticket types are sold out)
+# @name joinWaitingList
+POST {{baseUrl}}/events/1/waiting-list
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+### Leave Event Waiting List
+# @name leaveWaitingList
+DELETE {{baseUrl}}/events/1/waiting-list
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
