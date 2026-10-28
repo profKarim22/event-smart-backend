@@ -16,6 +16,9 @@ import type {
   AddCompanyServiceInput,
   UpdateCompanyServiceInput,
 } from "./marketplace.schemas.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 
 export class MarketplaceService {
   /**
@@ -135,6 +138,21 @@ export class MarketplaceService {
         kycSubmittedAt: true,
       },
     });
+
+    // Notify admins of new KYC submission
+    const admins = await prisma.user.findMany({
+      where: { role: { name: "ADMIN" }, status: { not: "SUSPENDED" } },
+      select: { id: true },
+    });
+    const adminIds = admins.map((a) => a.id).filter((aid) => aid !== vendorUserId);
+    if (adminIds.length > 0) {
+      await notificationsService
+        .notifyMany(adminIds, {
+          type: NotificationType.KYC_SUBMITTED,
+          ...notificationTemplates.kycSubmittedAdmin(updated.companyName, vendorUserId),
+        })
+        .catch(() => {});
+    }
 
     return {
       message: "KYC documents submitted successfully",
@@ -313,6 +331,15 @@ export class MarketplaceService {
         rejectionReason: true,
       },
     });
+
+    if (updated) {
+      await notificationsService
+        .notify(companyId, {
+          type: NotificationType.KYC_REVIEWED,
+          ...notificationTemplates.kycReviewedVendor(input.decision, input.reason),
+        })
+        .catch(() => {});
+    }
 
     return updated;
   }

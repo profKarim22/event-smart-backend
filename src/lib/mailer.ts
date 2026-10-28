@@ -72,4 +72,20 @@ export class ConsoleMailer implements Mailer {
   }
 }
 
-export const mailer: Mailer = new ConsoleMailer();
+let activeMailer: Mailer = new ConsoleMailer();
+
+export function getMailer(): Mailer {
+  return activeMailer;
+}
+
+export function setMailer(customMailer: Mailer): void {
+  activeMailer = customMailer;
+}
+
+export const mailer: Mailer = {
+  sendEmail: (payload: EmailPayload) => activeMailer.sendEmail(payload),
+  sendVerificationEmail: (to: string, name: string, token: string) =>
+    activeMailer.sendVerificationEmail(to, name, token),
+  sendPasswordResetEmail: (to: string, name: string, token: string) =>
+    activeMailer.sendPasswordResetEmail(to, name, token),
+};

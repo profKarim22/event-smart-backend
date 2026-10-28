@@ -15,6 +15,9 @@ import {
   validateServiceOrderTransition,
   type ServiceOrderStatusType,
 } from "./serviceOrders.stateMachine.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 import type { z } from "zod";
 
 export interface AuthenticatedUser {
@@ -77,7 +80,7 @@ export async function createRfq(
     );
   }
 
-  return prisma.serviceRequest.create({
+  const rfq = await prisma.serviceRequest.create({
     data: {
       organizerId,
       eventId: data.eventId,
@@ -94,6 +97,32 @@ export async function createRfq(
       service: { select: { id: true, name: true } },
     },
   });
+
+  // Notify verified vendors whose catalog offers this service
+  const matchingVendors = await prisma.companyService.findMany({
+    where: {
+      serviceId: data.serviceId,
+      isAvailable: true,
+      company: {
+        verificationStatus: "VERIFIED",
+        user: { status: { not: "SUSPENDED" } },
+      },
+    },
+    select: { companyId: true },
+  });
+  const vendorUserIds = matchingVendors
+    .map((m) => m.companyId)
+    .filter((id) => id !== organizerId);
+  if (vendorUserIds.length > 0) {
+    await notificationsService
+      .notifyMany(vendorUserIds, {
+        type: NotificationType.RFQ_CREATED,
+        ...notificationTemplates.rfqCreatedVendor(rfq.title, rfq.id),
+      })
+      .catch(() => {});
+  }
+
+  return rfq;
 }
 
 export async function listRfqs(
@@ -405,7 +434,7 @@ export async function submitQuotation(
   }
 
   try {
-    return await prisma.quotation.create({
+    const createdQuotation = await prisma.quotation.create({
       data: {
         requestId: data.requestId,
         companyId: vendorUserId,
@@ -422,6 +451,21 @@ export async function submitQuotation(
         },
       },
     });
+
+    if (rfq.organizerId !== vendorUserId) {
+      await notificationsService
+        .notify(rfq.organizerId, {
+          type: NotificationType.QUOTATION_SUBMITTED,
+          ...notificationTemplates.quotationSubmittedOrganizer(
+            rfq.title,
+            rfq.id,
+            createdQuotation.company.companyName
+          ),
+        })
+        .catch(() => {});
+    }
+
+    return createdQuotation;
   } catch (err: any) {
     if (err.code === "P2002") {
       throw new AppError(
@@ -629,7 +673,7 @@ export async function selectVendor(
   organizerId: number,
   data: z.infer<typeof selectVendorSchema>
 ) {
-  return await prisma.$transaction(async (tx) => {
+  const awardResult = await prisma.$transaction(async (tx) => {
     // 1. Conditional update on RFQ (OPEN or CLOSED -> AWARDED)
     const rfqUpdate = await tx.serviceRequest.updateMany({
       where: {
@@ -721,8 +765,48 @@ export async function selectVendor(
       rfq: updatedRfq,
       contract,
       order,
+      winningVendorId: chosenQuote.companyId,
     };
   });
+
+  // Notify winning vendor
+  if (awardResult.winningVendorId !== organizerId) {
+    await notificationsService
+      .notify(awardResult.winningVendorId, {
+        type: NotificationType.CONTRACT_AWARDED,
+        ...notificationTemplates.contractAwardedVendor(
+          awardResult.rfq.title,
+          awardResult.order.orderNumber
+        ),
+      })
+      .catch(() => {});
+  }
+
+  // Notify other rejected quoting vendors
+  const otherQuotes = await prisma.quotation.findMany({
+    where: {
+      requestId: rfqId,
+      companyId: { not: awardResult.winningVendorId },
+    },
+    select: { companyId: true },
+  });
+  const otherVendorIds = Array.from(
+    new Set(otherQuotes.map((q) => q.companyId).filter((id) => id !== organizerId))
+  );
+  if (otherVendorIds.length > 0) {
+    await notificationsService
+      .notifyMany(otherVendorIds, {
+        type: NotificationType.QUOTATION_REJECTED,
+        ...notificationTemplates.quotationRejectedVendor(awardResult.rfq.title),
+      })
+      .catch(() => {});
+  }
+
+  return {
+    rfq: awardResult.rfq,
+    contract: awardResult.contract,
+    order: awardResult.order,
+  };
 }
 
 // ===========================================================================
@@ -923,7 +1007,7 @@ export async function updateServiceOrderStatus(
   // Validate state machine transition & role permission
   validateServiceOrderTransition(order.status, targetStatus, actorRole);
 
-  return await prisma.$transaction(async (tx) => {
+  const updatedOrder = await prisma.$transaction(async (tx) => {
     const updateData: any = { status: targetStatus };
     if (targetStatus === "COMPLETED") {
       updateData.completionDate = new Date();
@@ -944,8 +1028,6 @@ export async function updateServiceOrderStatus(
         where: { id: order.contractId },
         data: { status: "FULFILLED" },
       });
-      // TODO: Send notification to organizer about order completion
-      // TODO: Prompt organizer to submit a review/rating for the vendor
     }
 
     // On CANCELLED: Contract becomes CANCELLED
@@ -954,7 +1036,6 @@ export async function updateServiceOrderStatus(
         where: { id: order.contractId },
         data: { status: "CANCELLED" },
       });
-      // TODO: Send cancellation notification to the other party
     }
 
     return tx.serviceOrder.findUniqueOrThrow({
@@ -964,4 +1045,29 @@ export async function updateServiceOrderStatus(
       },
     });
   });
+
+  // Notify other party
+  const targetUserIds: number[] = [];
+  if (actorRole === "ORGANIZER") {
+    targetUserIds.push(q.companyId);
+  } else if (actorRole === "VENDOR") {
+    targetUserIds.push(q.request.organizerId);
+  } else {
+    targetUserIds.push(q.companyId, q.request.organizerId);
+  }
+  const filteredTargetIds = Array.from(new Set(targetUserIds)).filter((tid) => tid !== user.id);
+  if (filteredTargetIds.length > 0) {
+    await notificationsService
+      .notifyMany(filteredTargetIds, {
+        type: NotificationType.ORDER_STATUS_CHANGED,
+        ...notificationTemplates.orderStatusChanged(
+          order.orderNumber,
+          targetStatus,
+          actorRole
+        ),
+      })
+      .catch(() => {});
+  }
+
+  return updatedOrder;
 }

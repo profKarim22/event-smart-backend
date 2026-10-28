@@ -40,6 +40,7 @@ import {
   quotationsRouter,
   serviceOrdersRouter,
 } from "./modules/marketplace/rfq.router.js";
+import { notificationsRouter } from "./modules/notifications/notifications.router.js";
 
 export const app = express();
 
@@ -91,6 +92,9 @@ api.use("/admin/services", adminServicesRouter);
 api.use("/rfq", rfqRouter);
 api.use("/quotations", quotationsRouter);
 api.use("/service-orders", serviceOrdersRouter);
+
+// Notifications routes
+api.use("/notifications", notificationsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {

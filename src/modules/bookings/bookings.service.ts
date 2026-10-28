@@ -7,6 +7,9 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { signQrToken, generateQrDataUrl } from "../../lib/qr.js";
 import { paymentGateway } from "../../lib/payments/PaymentGateway.js";
 import { releaseExpiredBookings, onSeatsReleased } from "./bookings.sweeper.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 import type {
   CreateBookingInput,
   PayBookingInput,
@@ -278,7 +281,8 @@ export class BookingsService {
               data: { availableQuantity: { increment: item.quantity } },
             });
           }
-          onSeatsReleased(booking.eventId);
+          const releasedCount = booking.items.reduce((sum, item) => sum + item.quantity, 0);
+          onSeatsReleased(booking.eventId, releasedCount).catch(() => {});
         }
       }
 
@@ -317,7 +321,7 @@ export class BookingsService {
     }
 
     // Successful payment: update status and generate tickets in one atomic transaction
-    return prisma.$transaction(async (tx) => {
+    const txResult = await prisma.$transaction(async (tx) => {
       const updateResult = await tx.booking.updateMany({
         where: { id, status: "PENDING" },
         data: { status: "CONFIRMED" },
@@ -396,6 +400,17 @@ export class BookingsService {
         booking: presentBooking(confirmedBooking),
       };
     });
+
+    if (txResult.success && !txResult.idempotent) {
+      await notificationsService
+        .notify(customerId, {
+          type: NotificationType.BOOKING_CONFIRMED,
+          ...notificationTemplates.bookingConfirmed(booking.event.title, booking.id),
+        })
+        .catch(() => {});
+    }
+
+    return txResult;
   }
 
   /**
@@ -436,7 +451,8 @@ export class BookingsService {
           });
         }
 
-        onSeatsReleased(booking.eventId);
+        const releasedCount = booking.items.reduce((sum, item) => sum + item.quantity, 0);
+        onSeatsReleased(booking.eventId, releasedCount).catch(() => {});
         return { cancelled: true, status: "CANCELLED" };
       });
     }
@@ -489,7 +505,8 @@ export class BookingsService {
           });
         }
 
-        onSeatsReleased(booking.eventId);
+        const releasedCount = booking.items.reduce((sum, item) => sum + item.quantity, 0);
+        onSeatsReleased(booking.eventId, releasedCount).catch(() => {});
         return { cancelled: true, status: "CANCELLED", refund: "PROCESSED" };
       });
     }

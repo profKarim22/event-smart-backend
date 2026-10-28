@@ -63,6 +63,11 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   });
 
   io.on("connection", (socket: Socket) => {
+    const user: SocketUser = socket.data.user;
+    if (user?.id) {
+      socket.join(`user:${user.id}`);
+    }
+
     socket.on(
       "join_event",
       async (
@@ -121,4 +126,13 @@ export function emitAttendanceUpdate(
 ): void {
   if (!io) return;
   io.to(`event:${eventId}`).emit("attendance_update", payload);
+}
+
+/**
+ * Emits realtime event to room `user:{userId}`.
+ * Safe no-op if socket server is not initialized.
+ */
+export function emitToUser(userId: number, event: string, payload: any): void {
+  if (!io) return;
+  io.to(`user:${userId}`).emit(event, payload);
 }

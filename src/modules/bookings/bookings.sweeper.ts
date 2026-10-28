@@ -1,13 +1,76 @@
 import { prisma } from "../../lib/prisma.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 
 /**
  * Hook triggered whenever seats / tickets are released back to inventory.
- * In a future step, this will notify users on the waiting list.
+ * Notifies users on the waiting list in FIFO order.
+ * Uses conditional atomic updates to prevent double-notifying in concurrent releases.
  */
-export function onSeatsReleased(eventId: number): void {
-  console.log(`[SeatsReleased] Released seats for event ${eventId}`);
-  // TODO(step: notifications): Query waiting_list_entries where event_id = eventId and status = "WAITING"
-  // and dispatch notification emails to attendees in FIFO order.
+export async function onSeatsReleased(
+  eventId: number,
+  seatsReleasedCount: number = 1
+): Promise<number> {
+  try {
+    const event = await prisma.event.findUnique({
+      where: { id: eventId },
+      select: { id: true, title: true },
+    });
+    if (!event) return 0;
+
+    let remainingToNotify = seatsReleasedCount > 0 ? seatsReleasedCount : 1;
+    let actuallyNotifiedCount = 0;
+
+    while (remainingToNotify > 0) {
+      const candidates = await prisma.waitingListEntry.findMany({
+        where: { eventId, status: "WAITING" },
+        orderBy: { createdAt: "asc" },
+        take: remainingToNotify,
+        select: { id: true, customerId: true },
+      });
+
+      if (candidates.length === 0) break;
+
+      const successfulCandidateUserIds: number[] = [];
+
+      for (const candidate of candidates) {
+        const res = await prisma.waitingListEntry.updateMany({
+          where: { id: candidate.id, status: "WAITING" },
+          data: { status: "NOTIFIED" },
+        });
+
+        if (res.count === 1) {
+          successfulCandidateUserIds.push(candidate.customerId);
+          actuallyNotifiedCount++;
+          remainingToNotify--;
+        }
+      }
+
+      if (successfulCandidateUserIds.length > 0) {
+        await notificationsService.notifyMany(
+          successfulCandidateUserIds,
+          {
+            type: NotificationType.SEATS_RELEASED,
+            ...notificationTemplates.seatsReleasedWaitingList(event.title, event.id),
+          }
+        );
+      }
+
+      // If none succeeded in this batch (concurrent runner claimed them), check if any are left
+      if (successfulCandidateUserIds.length === 0) {
+        const stillWaiting = await prisma.waitingListEntry.count({
+          where: { eventId, status: "WAITING" },
+        });
+        if (stillWaiting === 0) break;
+      }
+    }
+
+    return actuallyNotifiedCount;
+  } catch (err) {
+    console.error(`[SeatsReleased] Error notifying waiting list for event ${eventId}:`, err);
+    return 0;
+  }
 }
 
 /**
@@ -54,7 +117,8 @@ export async function releaseExpiredBookings(eventId?: number): Promise<{ expire
         });
       }
 
-      onSeatsReleased(booking.eventId);
+      const totalSeatsReleased = booking.items.reduce((sum, item) => sum + item.quantity, 0);
+      onSeatsReleased(booking.eventId, totalSeatsReleased).catch(() => {});
     }
   }
 

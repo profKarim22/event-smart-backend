@@ -1,0 +1,42 @@
+### SmartEvent Backend - Notifications & Preferences API Collection
+@baseUrl = http://localhost:4000/api/v1
+@token = {{authToken}}
+
+### 1. Get Notification Preferences (Lazy Default)
+GET {{baseUrl}}/users/me/notification-preferences
+Authorization: Bearer {{token}}
+
+### 2. Update Notification Preferences
+PATCH {{baseUrl}}/users/me/notification-preferences
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "emailEnabled": true,
+  "bookingUpdates": true,
+  "marketingAlerts": true
+}
+
+### 3. List Notifications (Paginated)
+GET {{baseUrl}}/notifications?page=1&limit=10
+Authorization: Bearer {{token}}
+
+### 4. List Only Unread Notifications
+GET {{baseUrl}}/notifications?page=1&limit=10&unread=true
+Authorization: Bearer {{token}}
+
+### 5. Get Unread Notification Count
+GET {{baseUrl}}/notifications/unread-count
+Authorization: Bearer {{token}}
+
+### 6. Mark Single Notification as Read
+PATCH {{baseUrl}}/notifications/1/read
+Authorization: Bearer {{token}}
+
+### 7. Mark All Notifications as Read
+POST {{baseUrl}}/notifications/read-all
+Authorization: Bearer {{token}}
+
+### 8. Delete Single Notification
+DELETE {{baseUrl}}/notifications/1
+Authorization: Bearer {{token}}

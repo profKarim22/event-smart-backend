@@ -25,6 +25,9 @@ import type {
   CreateTicketTypeInput,
   UpdateTicketTypeInput,
 } from "./events.content.schemas.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 
 /** Base fields returned for every event (no internal-only data). */
 const eventBaseSelect = {
@@ -311,6 +314,22 @@ export class EventsService {
     await this.assertReferences(event.categoryId, event.venueId, event.format);
 
     await this.transition(id, event.status, "PENDING_APPROVAL", {}, userId);
+
+    // Notify admins of new event pending approval
+    const admins = await prisma.user.findMany({
+      where: { role: { name: "ADMIN" }, status: { not: "SUSPENDED" } },
+      select: { id: true },
+    });
+    const adminIds = admins.map((a) => a.id).filter((aid) => aid !== userId);
+    if (adminIds.length > 0) {
+      await notificationsService
+        .notifyMany(adminIds, {
+          type: NotificationType.EVENT_SUBMITTED,
+          ...notificationTemplates.eventSubmittedAdmin(event.title, event.id),
+        })
+        .catch(() => {});
+    }
+
     return this.getOwned(userId, id);
   }
 
@@ -565,6 +584,34 @@ export class EventsService {
         },
       };
     });
+
+    // Notify attendees (cancelled bookings & waiting list entries)
+    const attendeeUserIds = Array.from(
+      new Set([
+        ...result.summary.cancelledBookingCustomerIds,
+        ...result.summary.cancelledWaitingListUserIds,
+      ])
+    ).filter((uid) => uid !== userId);
+
+    if (attendeeUserIds.length > 0) {
+      await notificationsService
+        .notifyMany(attendeeUserIds, {
+          type: NotificationType.EVENT_CANCELLED,
+          ...notificationTemplates.eventCancelledAttendee(result.event.title, reason),
+        })
+        .catch(() => {});
+    }
+
+    // Notify affected vendors
+    const vendorUserIds = result.summary.affectedVendorUserIds.filter((vid) => vid !== userId);
+    if (vendorUserIds.length > 0) {
+      await notificationsService
+        .notifyMany(vendorUserIds, {
+          type: NotificationType.EVENT_CANCELLED,
+          ...notificationTemplates.eventCancelledVendor(result.event.title, reason),
+        })
+        .catch(() => {});
+    }
 
     return result;
   }
@@ -935,7 +982,25 @@ export class EventsService {
     }
 
     const updated = await prisma.event.findUnique({ where: { id }, select: eventDetailSelect });
-    return presentDetail(updated!);
+    const detail = presentDetail(updated!);
+
+    if (input.decision === "APPROVE") {
+      await notificationsService
+        .notify(updated!.organizerId, {
+          type: NotificationType.EVENT_APPROVED,
+          ...notificationTemplates.eventApprovedOrganizer(detail.title, detail.id),
+        })
+        .catch(() => {});
+    } else {
+      await notificationsService
+        .notify(updated!.organizerId, {
+          type: NotificationType.EVENT_REJECTED,
+          ...notificationTemplates.eventRejectedOrganizer(detail.title, input.reason),
+        })
+        .catch(() => {});
+    }
+
+    return detail;
   }
 
   // ---------------------------------------------------------------------------

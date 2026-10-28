@@ -101,6 +101,8 @@ model User {
   emailVerificationTokens EmailVerificationToken[]
   passwordResetTokens     PasswordResetToken[]
   checkins                Checkin[]
+  notifications           Notification[]
+  notificationPreference  NotificationPreference?
 
   @@index([roleId])
   @@index([status])
@@ -693,6 +695,40 @@ model ServiceOrder {
   @@index([contractId])
   @@index([status])
   @@map("service_orders")
+}
+
+// ---------------------------------------------------------------------------
+// Notifications & Preferences (Domain 4)
+// ---------------------------------------------------------------------------
+
+model Notification {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  type      String    @db.VarChar(50)
+  title     String    @db.VarChar(200)
+  message   String    @db.Text
+  actionUrl String?   @map("action_url") @db.VarChar(500)
+  isRead    Boolean   @default(false) @map("is_read")
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  id              Int     @id @default(autoincrement())
+  userId          Int     @unique @map("user_id")
+  emailEnabled    Boolean @default(true) @map("email_enabled")
+  smsEnabled      Boolean @default(false) @map("sms_enabled")
+  bookingUpdates  Boolean @default(true) @map("booking_updates")
+  marketingAlerts Boolean @default(false) @map("marketing_alerts")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_preferences")
 }
 
 

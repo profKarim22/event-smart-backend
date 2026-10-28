@@ -3,6 +3,9 @@ import { AppError } from "../../common/errors.js";
 import { env } from "../../config/env.js";
 import { verifyQrToken, type QrTokenPayload } from "../../lib/qr.js";
 import { emitAttendanceUpdate } from "../../realtime/socket.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import type { VerifyCheckinInput, ListCheckinsQuery } from "./checkins.schemas.ts";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
@@ -68,6 +71,7 @@ export class CheckinsService {
             event: {
               select: {
                 id: true,
+                title: true,
                 organizerId: true,
                 status: true,
                 startAt: true,
@@ -212,6 +216,16 @@ export class CheckinsService {
       checkedInCount: checkinResult.checkedInCount,
       totalCapacity: event.capacity,
     });
+
+    // Notify attendee about successful check-in
+    if (ticket.booking.customerId !== user.id) {
+      await notificationsService
+        .notify(ticket.booking.customerId, {
+          type: NotificationType.CHECKIN_SUCCESSFUL,
+          ...notificationTemplates.checkinSuccessful(event.title, ticket.ticketCode),
+        })
+        .catch(() => {});
+    }
 
     return {
       valid: true,
