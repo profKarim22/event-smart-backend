@@ -1,8 +1,9 @@
 import type { RequestHandler } from "express";
 import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
+import { idParamSchema } from "../../common/pagination.js";
 import { usersService } from "./users.service.js";
-import { updateMeSchema } from "./users.schemas.js";
+import { updateMeSchema, adminUsersQuerySchema, updateUserStatusSchema } from "./users.schemas.js";
 
 export const getMe: RequestHandler = async (req, res, next) => {
   try {
@@ -28,3 +29,28 @@ export const updateMe: RequestHandler = async (req, res, next) => {
     next(err);
   }
 };
+
+export const getAdminUsers: RequestHandler = async (req, res, next) => {
+  try {
+    const query = adminUsersQuerySchema.parse(req.query);
+    const result = await usersService.listAdminUsers(query);
+    res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const patchUserStatus: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    }
+    const { id } = idParamSchema.parse(req.params);
+    const input = updateUserStatusSchema.parse(req.body);
+    const result = await usersService.updateUserStatus(req.user.id, id, input);
+    res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+

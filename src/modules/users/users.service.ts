@@ -1,7 +1,8 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
+import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { RoleName } from "../../generated/prisma/client.js";
-import type { UpdateMeInput } from "./users.schemas.js";
+import type { UpdateMeInput, AdminUsersQuery, UpdateUserStatusInput } from "./users.schemas.js";
 
 export class UsersService {
   /**
@@ -83,8 +84,9 @@ export class UsersService {
       // 2. Update role-specific profile fields
       if (role === "ATTENDEE") {
         const customerData: { preferencesJson?: any; city?: string | null } = {};
-        if (input.preferencesJson !== undefined) {
-          customerData.preferencesJson = input.preferencesJson;
+        const pref = input.preferencesJson !== undefined ? input.preferencesJson : input.preferences_json;
+        if (pref !== undefined) {
+          customerData.preferencesJson = pref;
         }
         if (input.city !== undefined) {
           customerData.city = input.city;
@@ -104,8 +106,9 @@ export class UsersService {
           website?: string | null;
           logoPath?: string | null;
         } = {};
-        if (input.organizationName !== undefined) {
-          organizerData.organizationName = input.organizationName;
+        const orgName = input.organizationName ?? input.organization_name;
+        if (orgName !== undefined) {
+          organizerData.organizationName = orgName;
         }
         if (input.bio !== undefined) {
           organizerData.bio = input.bio;
@@ -113,8 +116,9 @@ export class UsersService {
         if (input.website !== undefined) {
           organizerData.website = input.website;
         }
-        if (input.logoPath !== undefined) {
-          organizerData.logoPath = input.logoPath;
+        const logo = input.logoPath !== undefined ? input.logoPath : input.logo_path;
+        if (logo !== undefined) {
+          organizerData.logoPath = logo;
         }
 
         if (Object.keys(organizerData).length > 0) {
@@ -122,7 +126,7 @@ export class UsersService {
             where: { userId },
             create: {
               userId,
-              organizationName: input.organizationName ?? input.name ?? "Organization",
+              organizationName: orgName ?? input.name ?? "Organization",
               ...organizerData,
             },
             update: organizerData,
@@ -137,22 +141,26 @@ export class UsersService {
           commercialRegisterPath?: string | null;
           taxCardPath?: string | null;
         } = {};
-        if (input.companyName !== undefined) companyData.companyName = input.companyName;
-        if (input.contactPerson !== undefined) companyData.contactPerson = input.contactPerson;
+        const compName = input.companyName ?? input.company_name;
+        const contPerson = input.contactPerson ?? input.contact_person;
+        const sAreas = input.serviceAreasJson !== undefined ? input.serviceAreasJson : input.service_areas_json;
+        const crPath = input.commercialRegisterPath !== undefined ? input.commercialRegisterPath : input.commercial_register_path;
+        const tcPath = input.taxCardPath !== undefined ? input.taxCardPath : input.tax_card_path;
+
+        if (compName !== undefined) companyData.companyName = compName;
+        if (contPerson !== undefined) companyData.contactPerson = contPerson;
         if (input.location !== undefined) companyData.location = input.location;
-        if (input.serviceAreasJson !== undefined) companyData.serviceAreasJson = input.serviceAreasJson;
-        if (input.commercialRegisterPath !== undefined) {
-          companyData.commercialRegisterPath = input.commercialRegisterPath;
-        }
-        if (input.taxCardPath !== undefined) companyData.taxCardPath = input.taxCardPath;
+        if (sAreas !== undefined) companyData.serviceAreasJson = sAreas;
+        if (crPath !== undefined) companyData.commercialRegisterPath = crPath;
+        if (tcPath !== undefined) companyData.taxCardPath = tcPath;
 
         if (Object.keys(companyData).length > 0) {
           await tx.executionCompany.upsert({
             where: { userId },
             create: {
               userId,
-              companyName: input.companyName ?? input.name ?? "Company",
-              contactPerson: input.contactPerson ?? input.name ?? "Contact Person",
+              companyName: compName ?? input.name ?? "Company",
+              contactPerson: contPerson ?? input.name ?? "Contact Person",
               location: input.location ?? "Not specified",
               ...companyData,
             },
@@ -164,6 +172,143 @@ export class UsersService {
 
     return this.getMe(userId);
   }
+
+  /**
+   * Admin list of users with filters, pagination, and role-specific profile details.
+   * Newest first. Never exposes password hashes.
+   */
+  async listAdminUsers(query: AdminUsersQuery) {
+    const { role, status, q } = query;
+    const { skip, take } = toSkipTake(query);
+
+    const where: any = {};
+    if (role) {
+      where.role = { name: role };
+    }
+    if (status) {
+      where.status = status;
+    }
+    if (q && q.trim().length > 0) {
+      const term = q.trim();
+      where.OR = [
+        { email: { contains: term } },
+        { name: { contains: term } },
+      ];
+    }
+
+    const [total, users] = await Promise.all([
+      prisma.user.count({ where }),
+      prisma.user.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip,
+        take,
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          phone: true,
+          status: true,
+          emailVerifiedAt: true,
+          createdAt: true,
+          updatedAt: true,
+          role: {
+            select: { id: true, name: true },
+          },
+          customer: {
+            select: { city: true },
+          },
+          organizer: {
+            select: { organizationName: true },
+          },
+          executionCompany: {
+            select: { companyName: true, verificationStatus: true },
+          },
+        },
+      }),
+    ]);
+
+    const meta: PageMeta = { page: query.page, limit: query.limit, total };
+    return { items: users, meta };
+  }
+
+  /**
+   * Admin status update (ACTIVE or SUSPENDED).
+   * - Cannot suspend self (409)
+   * - Cannot suspend an ADMIN (409)
+   * - Suspending revokes all refresh tokens in the same transaction
+   * - Activating sets ACTIVE if emailVerifiedAt is set, otherwise PENDING_VERIFICATION
+   */
+  async updateUserStatus(adminUserId: number, targetUserId: number, input: UpdateUserStatusInput) {
+    if (adminUserId === targetUserId) {
+      throw new AppError(409, "CANNOT_MODIFY_SELF", "An admin cannot change their own status");
+    }
+
+    const targetUser = await prisma.user.findUnique({
+      where: { id: targetUserId },
+      include: {
+        role: { select: { id: true, name: true } },
+      },
+    });
+
+    if (!targetUser) {
+      throw new AppError(404, "USER_NOT_FOUND", "User not found");
+    }
+
+    if (targetUser.role.name === "ADMIN") {
+      throw new AppError(409, "CANNOT_SUSPEND_ADMIN", "An ADMIN account cannot be suspended through this endpoint");
+    }
+
+    if (input.status === "SUSPENDED") {
+      return prisma.$transaction(async (tx) => {
+        // Revoke all refresh tokens in the same transaction
+        await tx.refreshToken.updateMany({
+          where: { userId: targetUserId, revokedAt: null },
+          data: { revokedAt: new Date() },
+        });
+
+        const updated = await tx.user.update({
+          where: { id: targetUserId },
+          data: { status: "SUSPENDED" },
+          select: {
+            id: true,
+            email: true,
+            name: true,
+            phone: true,
+            status: true,
+            emailVerifiedAt: true,
+            createdAt: true,
+            updatedAt: true,
+            role: { select: { id: true, name: true } },
+          },
+        });
+
+        return updated;
+      });
+    } else {
+      // Activating sets ACTIVE if email_verified_at is set, otherwise PENDING_VERIFICATION
+      const nextStatus = targetUser.emailVerifiedAt !== null ? "ACTIVE" : "PENDING_VERIFICATION";
+
+      const updated = await prisma.user.update({
+        where: { id: targetUserId },
+        data: { status: nextStatus },
+        select: {
+          id: true,
+          email: true,
+          name: true,
+          phone: true,
+          status: true,
+          emailVerifiedAt: true,
+          createdAt: true,
+          updatedAt: true,
+          role: { select: { id: true, name: true } },
+        },
+      });
+
+      return updated;
+    }
+  }
 }
 
 export const usersService = new UsersService();
+

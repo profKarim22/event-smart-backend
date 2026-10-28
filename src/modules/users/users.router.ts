@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../common/middleware/authenticate.js";
-import { getMe, updateMe } from "./users.controller.js";
+import { requirePermission } from "../../common/middleware/rbac.js";
+import { getMe, updateMe, getAdminUsers, patchUserStatus } from "./users.controller.js";
 
 export const usersRouter = Router();
 
@@ -8,3 +9,11 @@ usersRouter.use(authenticate);
 
 usersRouter.get("/me", getMe);
 usersRouter.patch("/me", updateMe);
+
+export const adminUsersRouter = Router();
+
+adminUsersRouter.use(authenticate, requirePermission("admin.users.manage"));
+
+adminUsersRouter.get("/", getAdminUsers);
+adminUsersRouter.patch("/:id/status", patchUserStatus);
+

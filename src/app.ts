@@ -8,7 +8,7 @@ import { errorHandler } from "./common/middleware/errorHandler.js";
 import { authenticate } from "./common/middleware/authenticate.js";
 import { requirePermission } from "./common/middleware/rbac.js";
 import { authRouter } from "./modules/auth/auth.router.js";
-import { usersRouter } from "./modules/users/users.router.js";
+import { usersRouter, adminUsersRouter } from "./modules/users/users.router.js";
 import {
   publicCategoriesRouter,
   adminCategoriesRouter,
@@ -44,6 +44,8 @@ api.get("/health", (_req, res) => {
 // Auth & Users routes
 api.use("/auth", authRouter);
 api.use("/users", usersRouter);
+api.use("/admin/users", adminUsersRouter);
+
 
 // Categories & Venues routes
 api.use(publicCategoriesRouter);
