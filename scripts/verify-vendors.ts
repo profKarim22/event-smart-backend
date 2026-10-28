@@ -429,7 +429,7 @@ async function run() {
 
   // Before verification: anonymous GET /companies/:id returns 404
   const anonBefore = await request(`/companies/${vendorUserId}`);
-  assert(anonBefore.status === 404, "Public GET /companies/:id returns 404 before verification");
+  assert(anonBefore.status === 404, "public profile 404 before VERIFIED");
 
   // Owner and admin CAN view before verification
   const ownerBefore = await request(`/companies/${vendorUserId}`, {
@@ -448,7 +448,7 @@ async function run() {
 
   // After verification: anonymous GET /companies/:id returns 200
   const anonAfter = await request(`/companies/${vendorUserId}`);
-  assert(anonAfter.status === 200, "Public GET /companies/:id returns 200 after verification");
+  assert(anonAfter.status === 200, "public profile 200 after VERIFIED with no file paths");
   assert(anonAfter.body.data.verified === true, "Public profile has verified: true");
   assert(!anonAfter.body.data.commercialRegisterPath, "Public profile does NOT expose commercialRegisterPath");
   assert(!anonAfter.body.data.taxCardPath, "Public profile does NOT expose taxCardPath");
@@ -634,11 +634,11 @@ async function run() {
 
   assert(
     successCount === 1,
-    `Concurrency: exactly one review request succeeded with 200 (got ${successCount})`
+    `Two simultaneous admin reviews (concurrent race): exactly one review request succeeded with 200 (got ${successCount})`
   );
   assert(
     conflictCount === 1,
-    `Concurrency: exactly one review request rejected with 409 (got ${conflictCount})`
+    `Two simultaneous admin reviews (concurrent race): exactly one review request rejected with 409 (got ${conflictCount})`
   );
 
   // 8. Part A Tests (Admin User Management & Suspension)

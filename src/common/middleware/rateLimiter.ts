@@ -2,7 +2,9 @@ import { rateLimit } from "express-rate-limit";
 import { fail } from "../response.js";
 
 export const AUTH_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-export const AUTH_RATE_LIMIT_MAX = 20; // 20 attempts per IP per 15 minutes window
+export const AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX
+  ? Number(process.env.AUTH_RATE_LIMIT_MAX)
+  : 20; // 20 attempts per IP per 15 minutes window default in production
 
 export const authRateLimiter = rateLimit({
   windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
