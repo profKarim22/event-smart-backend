@@ -1,5 +1,5 @@
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { authenticate } from "../../common/middleware/authenticate.js";
 import { requirePermission } from "../../common/middleware/rbac.js";
 import { verifyTicketCheckin } from "./checkins.controller.js";
@@ -12,8 +12,8 @@ export const checkinRateLimiter = rateLimit({
   max: CHECKIN_RATE_LIMIT_MAX,
   standardHeaders: true,
   legacyHeaders: false,
-  validate: { keyGeneratorIpFallback: false },
-  keyGenerator: (req) => (req.user?.id ? `user_${req.user.id}` : req.ip || "unknown"),
+  keyGenerator: (req) =>
+    req.user?.id ? `user_${req.user.id}` : ipKeyGenerator(req.ip || "127.0.0.1"),
   message: {
     success: false,
     data: null,

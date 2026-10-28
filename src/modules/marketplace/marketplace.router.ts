@@ -56,9 +56,6 @@ companiesRouter.get("/services", authenticate, requirePermission("catalog.manage
 companiesRouter.patch("/services/:id", authenticate, requirePermission("catalog.manage"), patchCompanyService);
 companiesRouter.delete("/services/:id", authenticate, requirePermission("catalog.manage"), deleteCompanyService);
 
-// Document streaming by company id (Owner or Admin only)
-companiesRouter.get("/:id/documents/:type", authenticate, getCompanyDocument);
-
 // Public / Owner / Admin Company Profile
 companiesRouter.get("/:id", optionalAuthenticate, getCompanyProfile);
 

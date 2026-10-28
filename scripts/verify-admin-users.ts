@@ -40,14 +40,9 @@ async function request(path: string, options: RequestInit = {}) {
 }
 
 async function ensureServerRunning() {
-  try {
-    const res = await fetch("http://localhost:4000/api/v1/health");
-    if (res.ok) {
-      baseUrl = "http://localhost:4000/api/v1";
-      return;
-    }
-  } catch {
-    // Port 4000 not reachable, start in-process on dynamic port
+  if (process.env.TEST_API_URL) {
+    baseUrl = process.env.TEST_API_URL;
+    return;
   }
 
   await new Promise<void>((resolve) => {

@@ -1,3 +1,5 @@
+process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
+
 import type { Server } from "node:http";
 import { io as ioClient } from "socket.io-client";
 import jwt from "jsonwebtoken";
@@ -44,15 +46,10 @@ async function request(path: string, options: RequestInit = {}) {
 }
 
 async function ensureServerRunning() {
-  try {
-    const res = await fetch("http://localhost:4000/api/v1/health");
-    if (res.ok) {
-      baseUrl = "http://localhost:4000/api/v1";
-      socketUrl = "http://localhost:4000";
-      return;
-    }
-  } catch {
-    // start dynamically
+  if (process.env.TEST_API_URL) {
+    baseUrl = process.env.TEST_API_URL;
+    socketUrl = process.env.TEST_SOCKET_URL || "http://localhost:4000";
+    return;
   }
 
   await new Promise<void>((resolve) => {

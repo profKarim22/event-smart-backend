@@ -1,3 +1,5 @@
+process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
+
 import type { Server } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -51,14 +53,9 @@ async function request(reqPath: string, options: RequestInit = {}) {
 }
 
 async function ensureServerRunning() {
-  try {
-    const res = await fetch("http://localhost:4000/api/v1/health");
-    if (res.ok) {
-      baseUrl = "http://localhost:4000/api/v1";
-      return;
-    }
-  } catch {
-    // Port 4000 not reachable, start in-process on dynamic port
+  if (process.env.TEST_API_URL) {
+    baseUrl = process.env.TEST_API_URL;
+    return;
   }
 
   await new Promise<void>((resolve) => {
@@ -335,35 +332,50 @@ async function run() {
     "Tax card stream has Content-Type: image/png"
   );
 
-  // Another vendor gets 404 or 403 on the same document
-  const otherVendorDoc = await request(
+  // Vendor downloads own commercial register via /companies/kyc/documents/:type
+  const ownDocRes = await request("/companies/kyc/documents/commercial-register", {
+    headers: { Authorization: `Bearer ${vendorToken}` },
+  });
+  assert(ownDocRes.status === 200, "Vendor downloads own KYC document via /companies/kyc/documents/:type (Status 200)");
+
+  // Removed route /companies/:id/documents/:type returns 404
+  const removedRouteDoc = await request(
     `/companies/${vendorUserId}/documents/commercial-register`,
+    {
+      headers: { Authorization: `Bearer ${vendorToken}` },
+    }
+  );
+  assert(removedRouteDoc.status === 404, "Removed route /companies/:id/documents/:type returns 404");
+
+  // Another vendor gets 403 on /admin/companies/:id/documents/:type
+  const otherVendorAdminDoc = await request(
+    `/admin/companies/${vendorUserId}/documents/commercial-register`,
     {
       headers: { Authorization: `Bearer ${vendor2Token}` },
     }
   );
   assert(
-    otherVendorDoc.status === 404 || otherVendorDoc.status === 403,
-    "Different vendor accessing KYC document returns 404/403"
+    otherVendorAdminDoc.status === 403,
+    "Different vendor accessing /admin/companies/:id/documents/:type returns 403"
   );
 
-  // Attendee gets 404 or 403 on the same document
-  const attendeeDoc = await request(
-    `/companies/${vendorUserId}/documents/commercial-register`,
+  // Attendee gets 403 on /admin/companies/:id/documents/:type
+  const attendeeAdminDoc = await request(
+    `/admin/companies/${vendorUserId}/documents/commercial-register`,
     {
       headers: { Authorization: `Bearer ${attendeeToken}` },
     }
   );
   assert(
-    attendeeDoc.status === 404 || attendeeDoc.status === 403,
-    "Attendee accessing KYC document returns 404/403"
+    attendeeAdminDoc.status === 403,
+    "Attendee accessing /admin/companies/:id/documents/:type returns 403"
   );
 
-  // Anonymous gets 401
-  const anonDoc = await request(
-    `/companies/${vendorUserId}/documents/commercial-register`
+  // Anonymous gets 401 on /admin/companies/:id/documents/:type
+  const anonAdminDoc = await request(
+    `/admin/companies/${vendorUserId}/documents/commercial-register`
   );
-  assert(anonDoc.status === 401, "Anonymous document access rejected with 401");
+  assert(anonAdminDoc.status === 401, "Anonymous access to /admin/companies/:id/documents/:type rejected with 401");
 
   // 4. Admin Revision Request & Partial Resubmission
   console.log("\n--- 4. Admin Revision Request & Partial Resubmission ---");
