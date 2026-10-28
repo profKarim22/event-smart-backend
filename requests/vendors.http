@@ -1,0 +1,193 @@
+### ============================================================================
+### SmartEvent Backend - Marketplace, Vendor KYC & Catalog Requests
+### VS Code REST Client Format (ext: humao.rest-client)
+### ============================================================================
+
+@baseUrl = http://localhost:4000/api/v1
+
+### ----------------------------------------------------------------------------
+### 1. AUTHENTICATION & LOGIN
+### ----------------------------------------------------------------------------
+
+### Login as Admin
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@smartevent.com",
+  "password": "AdminPassword123!"
+}
+
+### Store Admin Token
+@adminToken = {{loginAdmin.response.body.data.accessToken}}
+
+### Login as Vendor
+# @name loginVendor
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "vendor@logistics.com",
+  "password": "Password123!"
+}
+
+### Store Vendor Token
+@vendorToken = {{loginVendor.response.body.data.accessToken}}
+
+### ----------------------------------------------------------------------------
+### 2. VENDOR PROFILE UPDATE
+### ----------------------------------------------------------------------------
+
+### Complete Vendor Profile (PATCH /users/me with snake_case fields)
+PATCH {{baseUrl}}/users/me
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "company_name": "Apex Event Logistics",
+  "contact_person": "Sarah Jenkins",
+  "location": "Cairo, Egypt",
+  "service_areas_json": ["Cairo", "Giza", "Alexandria"]
+}
+
+### ----------------------------------------------------------------------------
+### 3. VENDOR KYC UPLOAD
+### ----------------------------------------------------------------------------
+
+### Upload KYC Documents (multipart/form-data)
+POST {{baseUrl}}/companies/kyc
+Authorization: Bearer {{vendorToken}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="commercialRegister"; filename="cr.pdf"
+Content-Type: application/pdf
+
+%PDF-1.4 minimal dummy pdf content %%EOF
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="taxCard"; filename="tax_card.png"
+Content-Type: image/png
+
+PNG
+
+dummy png content
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Stream Own Commercial Register Document
+GET {{baseUrl}}/companies/kyc/documents/commercial-register
+Authorization: Bearer {{vendorToken}}
+
+### Stream Own Tax Card Document
+GET {{baseUrl}}/companies/kyc/documents/tax-card
+Authorization: Bearer {{vendorToken}}
+
+### ----------------------------------------------------------------------------
+### 4. ADMIN KYC REVIEW & COMPANIES MANAGEMENT
+### ----------------------------------------------------------------------------
+
+### List Pending Companies (only companies with submitted documents)
+GET {{baseUrl}}/admin/companies?status=PENDING&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+### Stream Company Document as Admin
+GET {{baseUrl}}/admin/companies/2/documents/commercial-register
+Authorization: Bearer {{adminToken}}
+
+### Request Revision on KYC (Requires reason)
+PATCH {{baseUrl}}/admin/companies/2/kyc
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "decision": "REVISION_REQUESTED",
+  "reason": "The tax card image is blurry. Please upload a higher resolution copy."
+}
+
+### Approve / Verify KYC
+PATCH {{baseUrl}}/admin/companies/2/kyc
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "decision": "VERIFIED"
+}
+
+### ----------------------------------------------------------------------------
+### 5. SERVICE TAXONOMY (PUBLIC & ADMIN)
+### ----------------------------------------------------------------------------
+
+### Public List Service Categories
+GET {{baseUrl}}/service-categories
+
+### Public List Services
+GET {{baseUrl}}/services
+
+### Public List Services by Category
+GET {{baseUrl}}/services?categoryId=1
+
+### Admin Create Service Category
+POST {{baseUrl}}/admin/service-categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Live Streaming & Broadcast",
+  "icon": "video"
+}
+
+### Admin Create Service
+POST {{baseUrl}}/admin/services
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "categoryId": 1,
+  "name": "Live Multicast Studio",
+  "description": "Satellite and fiber live uplink for hybrid events"
+}
+
+### ----------------------------------------------------------------------------
+### 6. VENDOR SERVICE CATALOG
+### ----------------------------------------------------------------------------
+
+### Add Service to My Catalog
+POST {{baseUrl}}/companies/services
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "serviceId": 1,
+  "pricingReference": "Starting from $500/day",
+  "description": "Full espresso bar and artisanal pastries for corporate events",
+  "isAvailable": true
+}
+
+### List My Catalog
+GET {{baseUrl}}/companies/services
+Authorization: Bearer {{vendorToken}}
+
+### Update My Catalog Item
+PATCH {{baseUrl}}/companies/services/1
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "pricingReference": "Special corporate rate: $450/day",
+  "isAvailable": true
+}
+
+### Delete My Catalog Item
+DELETE {{baseUrl}}/companies/services/1
+Authorization: Bearer {{vendorToken}}
+
+### ----------------------------------------------------------------------------
+### 7. COMPANY PUBLIC PROFILE
+### ----------------------------------------------------------------------------
+
+### View Company Profile (Public only when VERIFIED; 404 otherwise)
+GET {{baseUrl}}/companies/2
+
+### View Company Profile with Auth (Owner or Admin sees unverified profile)
+GET {{baseUrl}}/companies/2
+Authorization: Bearer {{vendorToken}}

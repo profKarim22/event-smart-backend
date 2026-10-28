@@ -151,12 +151,16 @@ model ExecutionCompany {
   taxCardPath            String?            @map("tax_card_path") @db.VarChar(500)
   verificationStatus     VerificationStatus @default(PENDING) @map("verification_status")
   rejectionReason        String?            @map("rejection_reason") @db.Text
+  kycSubmittedAt         DateTime?          @map("kyc_submitted_at")
+  reviewedAt             DateTime?          @map("reviewed_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  services CompanyService[]
 
   @@index([verificationStatus])
   @@map("execution_companies")
 }
+
 
 // ---------------------------------------------------------------------------
 // Auth token tables. Only a SHA-256 hex hash of each token is stored (64 chars),
@@ -528,4 +532,49 @@ model Checkin {
   @@index([checkedInBy])
   @@map("checkins")
 }
+
+// ---------------------------------------------------------------------------
+// Marketplace Service Taxonomy & Vendor Catalog
+// ---------------------------------------------------------------------------
+
+model ServiceCategory {
+  id       Int       @id @default(autoincrement())
+  name     String    @db.VarChar(100)
+  icon     String?   @db.VarChar(255)
+  services Service[]
+
+  @@map("service_categories")
+}
+
+model Service {
+  id          Int      @id @default(autoincrement())
+  categoryId  Int      @map("category_id")
+  name        String   @db.VarChar(150)
+  description String?  @db.Text
+
+  category        ServiceCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  companyServices CompanyService[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId])
+  @@map("services")
+}
+
+model CompanyService {
+  id               Int      @id @default(autoincrement())
+  companyId        Int      @map("company_id")
+  serviceId        Int      @map("service_id")
+  pricingReference String?  @map("pricing_reference") @db.VarChar(255)
+  description      String?  @db.Text
+  isAvailable      Boolean  @default(true) @map("is_available")
+
+  company ExecutionCompany @relation(fields: [companyId], references: [userId], onDelete: Cascade)
+  service Service          @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@unique([companyId, serviceId])
+  @@index([companyId])
+  @@index([serviceId])
+  @@map("company_services")
+}
+
 

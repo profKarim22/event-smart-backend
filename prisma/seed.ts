@@ -286,24 +286,115 @@ async function main() {
     }
   }
 
-  const [rolesAfter, permsAfter, linksAfter, catsAfter, venuesAfter] = await Promise.all([
+  // 6. Service Categories & Services (Marketplace Logistics Taxonomy)
+  const SERVICE_TAXONOMY = [
+    {
+      name: "Catering",
+      icon: "utensils",
+      services: [
+        { name: "Coffee Break & Beverages", description: "Hot & cold drinks, pastries, snacks" },
+        { name: "Buffet Catering", description: "Full open buffet for lunch or dinner" },
+        { name: "Boxed Meals", description: "Individual boxed gourmet lunches for attendees" },
+        { name: "VIP Dining & Hospitality", description: "Fine dining service for VIPs and speakers" },
+      ],
+    },
+    {
+      name: "Audio & Lighting",
+      icon: "speaker",
+      services: [
+        { name: "PA & Sound Systems", description: "High quality speakers, wireless microphones, mixers" },
+        { name: "Stage & Ambient Lighting", description: "Spotlights, LED bars, ambient mood lighting" },
+        { name: "Simultaneous Interpretation Systems", description: "Headsets and interpretation booths" },
+        { name: "Audio Engineering & Mixing", description: "On-site sound technician and live mixing" },
+      ],
+    },
+    {
+      name: "Staging & Decor",
+      icon: "sparkles",
+      services: [
+        { name: "Main Stage Construction", description: "Modular stages, podiums, backdrops" },
+        { name: "Floral & Booth Decoration", description: "Flower arrangements, thematic booth styling" },
+        { name: "Branded Signage & Wayfinding", description: "Roll-ups, banners, floor graphics, entrance arches" },
+        { name: "Lounge & VIP Furniture Rental", description: "Sofas, bar stools, cocktail tables" },
+      ],
+    },
+    {
+      name: "Security & Crowd Control",
+      icon: "shield",
+      services: [
+        { name: "Event Security Personnel", description: "Licensed security guards for access control and perimeter" },
+        { name: "Crowd Control Barriers", description: "Mojo barriers, stanchions, velvet ropes" },
+        { name: "Emergency & First Aid Team", description: "Paramedics and on-site first aid station" },
+      ],
+    },
+    {
+      name: "Photography & Video",
+      icon: "camera",
+      services: [
+        { name: "Event Photography", description: "High-resolution photo coverage with same-day highlights" },
+        { name: "Live Multi-Camera Video Production", description: "4K live streaming, multi-cam recording" },
+        { name: "Aftermovie & Highlight Reel", description: "Post-event cinematic recap video editing" },
+        { name: "Drone Aerial Filming", description: "Licensed drone footage for outdoor event coverage" },
+      ],
+    },
+    {
+      name: "Transportation & Logistics",
+      icon: "truck",
+      services: [
+        { name: "Attendee Shuttle Buses", description: "Scheduled passenger transport between stations and venue" },
+        { name: "VIP Executive Car Chauffeur", description: "Luxury sedans for speakers and VIP transfers" },
+        { name: "Equipment Freight & Drayage", description: "Trucking, loading/unloading, logistics support" },
+      ],
+    },
+  ];
+
+  for (const catData of SERVICE_TAXONOMY) {
+    let category = await prisma.serviceCategory.findFirst({
+      where: { name: catData.name },
+    });
+    if (category) {
+      category = await prisma.serviceCategory.update({
+        where: { id: category.id },
+        data: { icon: catData.icon },
+      });
+    } else {
+      category = await prisma.serviceCategory.create({
+        data: { name: catData.name, icon: catData.icon },
+      });
+    }
+
+    for (const svc of catData.services) {
+      await prisma.service.upsert({
+        where: { categoryId_name: { categoryId: category.id, name: svc.name } },
+        update: { description: svc.description },
+        create: { categoryId: category.id, name: svc.name, description: svc.description },
+      });
+    }
+  }
+
+  const [rolesAfter, permsAfter, linksAfter, catsAfter, venuesAfter, serviceCatsAfter, servicesAfter] = await Promise.all([
     prisma.role.count(),
     prisma.permission.count(),
     prisma.rolePermission.count(),
     prisma.eventCategory.count(),
     prisma.venue.count(),
+    prisma.serviceCategory.count(),
+    prisma.service.count(),
   ]);
 
   console.log("🌱 Seed complete");
-  console.log(`   roles:            ${rolesAfter} (+${rolesAfter - rolesBefore} new)`);
-  console.log(`   permissions:      ${permsAfter} (+${permsAfter - permsBefore} new)`);
-  console.log(`   role_permissions: ${linksAfter} (+${linksAfter - linksBefore} new)`);
-  console.log(`   event_categories: ${catsAfter}`);
-  console.log(`   venues:           ${venuesAfter}`);
+  console.log(`   roles:              ${rolesAfter} (+${rolesAfter - rolesBefore} new)`);
+  console.log(`   permissions:        ${permsAfter} (+${permsAfter - permsBefore} new)`);
+  console.log(`   role_permissions:   ${linksAfter} (+${linksAfter - linksBefore} new)`);
+  console.log(`   event_categories:   ${catsAfter}`);
+  console.log(`   venues:             ${venuesAfter}`);
+  console.log(`   service_categories: ${serviceCatsAfter}`);
+  console.log(`   services:           ${servicesAfter}`);
   for (const [roleName, slugs] of Object.entries(ROLE_PERMISSIONS)) {
     console.log(`   - ${roleName.padEnd(9)} ${slugs.length} permissions`);
   }
 }
+
 
 try {
   await main();

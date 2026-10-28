@@ -23,6 +23,18 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return;
   }
 
+  // Multer upload errors (e.g. LIMIT_FILE_SIZE)
+  if (err && typeof err === "object" && (err as any).name === "MulterError") {
+    const multerErr = err as any;
+    if (multerErr.code === "LIMIT_FILE_SIZE") {
+      res.status(400).json(fail("FILE_TOO_LARGE", "File size exceeds 5 MB limit"));
+      return;
+    }
+    res.status(400).json(fail("UPLOAD_ERROR", multerErr.message || "File upload error"));
+    return;
+  }
+
+
   console.error(err);
   res.status(500).json(fail("INTERNAL_SERVER_ERROR", "Something went wrong"));
 };

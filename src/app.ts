@@ -27,6 +27,14 @@ import {
   ticketsRouter,
 } from "./modules/bookings/bookings.router.js";
 import { checkinsRouter } from "./modules/checkins/checkins.router.js";
+import {
+  companiesRouter,
+  adminCompaniesRouter,
+  publicServiceCategoriesRouter,
+  publicServicesRouter,
+  adminServiceCategoriesRouter,
+  adminServicesRouter,
+} from "./modules/marketplace/marketplace.router.js";
 
 export const app = express();
 
@@ -45,7 +53,6 @@ api.get("/health", (_req, res) => {
 api.use("/auth", authRouter);
 api.use("/users", usersRouter);
 api.use("/admin/users", adminUsersRouter);
-
 
 // Categories & Venues routes
 api.use(publicCategoriesRouter);
@@ -67,10 +74,19 @@ api.use("/tickets", ticketsRouter);
 // Checkins routes
 api.use("/checkins", checkinsRouter);
 
+// Marketplace, KYC & Catalog routes
+api.use("/companies", companiesRouter);
+api.use("/admin/companies", adminCompaniesRouter);
+api.use("/service-categories", publicServiceCategoriesRouter);
+api.use("/services", publicServicesRouter);
+api.use("/admin/service-categories", adminServiceCategoriesRouter);
+api.use("/admin/services", adminServicesRouter);
+
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {
   res.json(ok({ ping: "pong", user: req.user }));
 });
+
 
 app.use("/api/v1", api);
 
