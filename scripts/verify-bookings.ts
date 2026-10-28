@@ -104,6 +104,7 @@ async function run() {
     body: JSON.stringify({ email: orgEmail, password: "Password123!" }),
   });
   const orgToken = orgLogin.body.data.accessToken;
+  const orgUserId = orgLogin.body.data.user.id;
 
   const att1Login = await request("/auth/login", {
     method: "POST",
@@ -237,6 +238,43 @@ async function run() {
     body: JSON.stringify({ eventId, items: [{ ticketTypeId: regTicketId, quantity: 11 }] }),
   });
   assert(excessQty.status === 400, `Quantity > 10 rejected with 400 (Status ${excessQty.status})`);
+
+  // Booking an unpublished event is rejected
+  const draftBookingEvent = await prisma.event.create({
+    data: {
+      organizerId: orgUserId,
+      categoryId: category!.id,
+      venueId: venue!.id,
+      title: "Unpublished Draft Event",
+      description: "Testing booking rejection on unpublished event.",
+      format: "IN_PERSON",
+      capacity: 100,
+      startAt: new Date(Date.now() + 86400000),
+      endAt: new Date(Date.now() + 172800000),
+      status: "DRAFT",
+    },
+  });
+  const draftTicketType = await prisma.ticketType.create({
+    data: {
+      eventId: draftBookingEvent.id,
+      name: "Draft Ticket",
+      price: 50,
+      capacity: 10,
+      availableQuantity: 10,
+    },
+  });
+  const unpubBooking = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${att1Token}` },
+    body: JSON.stringify({
+      eventId: draftBookingEvent.id,
+      items: [{ ticketTypeId: draftTicketType.id, quantity: 1 }],
+    }),
+  });
+  assert(
+    unpubBooking.status === 400 && unpubBooking.body.error?.code === "EVENT_NOT_BOOKABLE",
+    `Booking an unpublished event is rejected with 400 EVENT_NOT_BOOKABLE (Status ${unpubBooking.status})`
+  );
 
   // Fake total_amount is ignored (server computes total = 150 * 2 = 300)
   const fakeAmountRes = await request("/bookings", {
@@ -481,6 +519,18 @@ async function run() {
     headers: { Authorization: `Bearer ${att2Token}` },
   });
   assert(otherQr.status === 404, `Attendee 2 cannot view Attendee 1's ticket QR (Status 404)`);
+
+  // GET /bookings lists only my bookings with status filter and pagination
+  const myBookingsFiltered = await request("/bookings?status=CONFIRMED&page=1&limit=10", {
+    headers: { Authorization: `Bearer ${att1Token}` },
+  });
+  assert(
+    myBookingsFiltered.status === 200 &&
+    myBookingsFiltered.body.meta?.page === 1 &&
+    typeof myBookingsFiltered.body.meta?.total === "number" &&
+    myBookingsFiltered.body.data.every((b: any) => b.status === "CONFIRMED"),
+    "GET /bookings lists only my bookings with status filter and pagination"
+  );
 
   // 11. CONCURRENCY: 20 Simultaneous Bookings for Capacity 5
   console.log("\n--- 11. Concurrency Benchmark: 20 Simultaneous Bookings for 5 Seats ---");

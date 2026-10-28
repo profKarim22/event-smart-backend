@@ -483,37 +483,130 @@ async function run() {
   });
   assert(ownerCheckin.status === 200 && ownerCheckin.body.data.valid === true, "Owner organizer check-in succeeded");
 
-  // 9. Performance Benchmark (NFR-04): 50 Sequential Verify Calls
-  console.log("\n--- 9. Performance Benchmark: 50 Sequential Verify Calls (NFR-04) ---");
-  const benchmarkTimes: number[] = [];
-  const sampleToken = authTickets[1].qrTicket!.token;
+  // 9. Performance Benchmark (NFR-04): 50 Distinct Successful Check-ins & 50 Replays
+  console.log("\n--- 9. Performance Benchmark: 50 Distinct Successful Check-ins & 50 Replays (NFR-04) ---");
 
+  // Create an event with capacity 100 and a ticket type with 60 capacity
+  const benchEvent = await prisma.event.create({
+    data: {
+      organizerId: org1UserId,
+      categoryId: category!.id,
+      venueId: venue!.id,
+      title: "Benchmark Timing Event 2026",
+      description: "Measuring latency of 50 distinct check-ins and 50 replays.",
+      format: "IN_PERSON",
+      capacity: 100,
+      startAt: new Date(Date.now() - 60000),
+      endAt: new Date(Date.now() + 7200000),
+      status: "ACTIVE",
+    },
+  });
+  const benchTicketType = await prisma.ticketType.create({
+    data: {
+      eventId: benchEvent.id,
+      name: "Bench Pass",
+      price: 10,
+      capacity: 60,
+      availableQuantity: 60,
+    },
+  });
+
+  // Book 50 tickets (5 bookings of 10)
+  const distinctTokens: string[] = [];
+  for (let b = 0; b < 5; b++) {
+    const bRes = await request("/bookings", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${attToken}` },
+      body: JSON.stringify({
+        eventId: benchEvent.id,
+        items: [{ ticketTypeId: benchTicketType.id, quantity: 10 }],
+      }),
+    });
+    const bId = bRes.body.data.id;
+    await request(`/bookings/${bId}/pay`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${attToken}` },
+      body: JSON.stringify({ method: "MOCK" }),
+    });
+    const bTickets = await prisma.ticket.findMany({
+      where: { bookingId: bId },
+      include: { qrTicket: true },
+      orderBy: { id: "asc" },
+    });
+    for (const t of bTickets) {
+      if (t.qrTicket?.token) {
+        distinctTokens.push(t.qrTicket.token);
+      }
+    }
+  }
+  assert(distinctTokens.length === 50, `Prepared 50 distinct confirmed tickets for benchmarking`);
+
+  // Part 9A: 50 Distinct SUCCESSFUL Check-ins
+  const successTimes: number[] = [];
+  let successfulScansCount = 0;
   for (let i = 0; i < 50; i++) {
     const tStart = performance.now();
-    await request("/checkins/verify", {
+    const res = await request("/checkins/verify", {
       method: "POST",
       headers: { Authorization: `Bearer ${org1Token}` },
-      body: JSON.stringify({ token: sampleToken }),
+      body: JSON.stringify({ token: distinctTokens[i], gateNumber: `Gate-${i % 4}` }),
     });
     const tEnd = performance.now();
-    benchmarkTimes.push(tEnd - tStart);
+    successTimes.push(tEnd - tStart);
+    if (res.status === 200 && res.body.data?.valid === true) {
+      successfulScansCount++;
+    }
   }
 
-  benchmarkTimes.sort((a, b) => a - b);
-  const minTime = benchmarkTimes[0].toFixed(2);
-  const maxTime = benchmarkTimes[benchmarkTimes.length - 1].toFixed(2);
-  const avgTime = (benchmarkTimes.reduce((s, t) => s + t, 0) / benchmarkTimes.length).toFixed(2);
-  const p95Time = benchmarkTimes[Math.floor(benchmarkTimes.length * 0.95)].toFixed(2);
+  successTimes.sort((a, b) => a - b);
+  const minSuccess = successTimes[0].toFixed(2);
+  const maxSuccess = successTimes[successTimes.length - 1].toFixed(2);
+  const avgSuccess = (successTimes.reduce((s, t) => s + t, 0) / successTimes.length).toFixed(2);
+  const p95Success = successTimes[Math.floor(successTimes.length * 0.95)].toFixed(2);
 
-  console.log(`   50 Sequential Calls Timing:`);
-  console.log(`   - Min:  ${minTime} ms`);
-  console.log(`   - Avg:  ${avgTime} ms`);
-  console.log(`   - P95:  ${p95Time} ms`);
-  console.log(`   - Max:  ${maxTime} ms`);
+  console.log(`   50 Distinct Successful Check-ins Timing:`);
+  console.log(`   - Min:  ${minSuccess} ms`);
+  console.log(`   - Avg:  ${avgSuccess} ms`);
+  console.log(`   - P95:  ${p95Success} ms`);
+  console.log(`   - Max:  ${maxSuccess} ms`);
 
   assert(
-    Number(p95Time) < 1000,
-    `NFR-04 Latency Target (< 1000 ms) met: P95 is ${p95Time} ms (PASS)`
+    successfulScansCount === 50 && Number(p95Success) < 1000,
+    `50 distinct successful check-ins executed: P95 is ${p95Success} ms (target < 1000 ms, PASS)`
+  );
+
+  // Part 9B: 50 REPLAY Check-ins on the same 50 used tickets
+  const replayTimes: number[] = [];
+  let replayRejectionsCount = 0;
+  for (let i = 0; i < 50; i++) {
+    const tStart = performance.now();
+    const res = await request("/checkins/verify", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${org1Token}` },
+      body: JSON.stringify({ token: distinctTokens[i], gateNumber: `Gate-Replay` }),
+    });
+    const tEnd = performance.now();
+    replayTimes.push(tEnd - tStart);
+    if (res.status === 400 && res.body.error?.code === "ALREADY_USED") {
+      replayRejectionsCount++;
+    }
+  }
+
+  replayTimes.sort((a, b) => a - b);
+  const minReplay = replayTimes[0].toFixed(2);
+  const maxReplay = replayTimes[replayTimes.length - 1].toFixed(2);
+  const avgReplay = (replayTimes.reduce((s, t) => s + t, 0) / replayTimes.length).toFixed(2);
+  const p95Replay = replayTimes[Math.floor(replayTimes.length * 0.95)].toFixed(2);
+
+  console.log(`   50 Replay Check-ins Timing:`);
+  console.log(`   - Min:  ${minReplay} ms`);
+  console.log(`   - Avg:  ${avgReplay} ms`);
+  console.log(`   - P95:  ${p95Replay} ms`);
+  console.log(`   - Max:  ${maxReplay} ms`);
+
+  assert(
+    replayRejectionsCount === 50 && Number(p95Replay) < 1000,
+    `50 replay check-ins rejected with ALREADY_USED: P95 is ${p95Replay} ms (target < 1000 ms, PASS)`
   );
 
   // 10. Real-time Attendance Updates with Socket.IO

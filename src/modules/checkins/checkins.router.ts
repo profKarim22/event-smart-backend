@@ -12,6 +12,7 @@ export const checkinRateLimiter = rateLimit({
   max: CHECKIN_RATE_LIMIT_MAX,
   standardHeaders: true,
   legacyHeaders: false,
+  validate: { keyGeneratorIpFallback: false },
   keyGenerator: (req) => (req.user?.id ? `user_${req.user.id}` : req.ip || "unknown"),
   message: {
     success: false,
