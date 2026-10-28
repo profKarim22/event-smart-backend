@@ -137,6 +137,7 @@ model Organizer {
   // Prisma-only back-relation (no column in `organizers`).
   events   Event[]
   speakers Speaker[]
+  serviceRequests ServiceRequest[]
 
   @@map("organizers")
 }
@@ -156,6 +157,7 @@ model ExecutionCompany {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   services CompanyService[]
+  quotations Quotation[]
 
   @@index([verificationStatus])
   @@map("execution_companies")
@@ -289,6 +291,7 @@ model Event {
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
   checkins           Checkin[]
+  serviceRequests    ServiceRequest[]
 
   @@index([status])
   @@index([startAt])
@@ -554,6 +557,7 @@ model Service {
 
   category        ServiceCategory  @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   companyServices CompanyService[]
+  serviceRequests ServiceRequest[]
 
   @@unique([categoryId, name])
   @@index([categoryId])
@@ -575,6 +579,120 @@ model CompanyService {
   @@index([companyId])
   @@index([serviceId])
   @@map("company_services")
+}
+
+// ---------------------------------------------------------------------------
+// Marketplace RFQs, Quotations, Contracts & Service Orders
+// ---------------------------------------------------------------------------
+
+enum RfqStatus {
+  OPEN
+  CLOSED
+  AWARDED
+  EXPIRED
+}
+
+enum QuotationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+  WITHDRAWN
+}
+
+enum ContractStatus {
+  ACTIVE
+  FULFILLED
+  DISPUTED
+  CANCELLED
+}
+
+enum ServiceOrderStatus {
+  PENDING
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model ServiceRequest {
+  id                Int       @id @default(autoincrement())
+  organizerId       Int       @map("organizer_id")
+  eventId           Int       @map("event_id")
+  serviceId         Int       @map("service_id")
+  title             String    @db.VarChar(200)
+  requirementsText  String    @map("requirements_text") @db.Text
+  estimatedBudget   Decimal?  @map("estimated_budget") @db.Decimal(12, 2)
+  executionDate     DateTime  @map("execution_date")
+  quotationDeadline DateTime  @map("quotation_deadline")
+  status            RfqStatus @default(OPEN)
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  organizer  Organizer   @relation(fields: [organizerId], references: [userId], onDelete: Restrict)
+  event      Event       @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  service    Service     @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+  quotations Quotation[]
+
+  @@index([status])
+  @@index([eventId])
+  @@index([serviceId])
+  @@index([organizerId])
+  @@index([quotationDeadline])
+  @@map("service_requests")
+}
+
+model Quotation {
+  id               Int             @id @default(autoincrement())
+  requestId        Int             @map("request_id")
+  companyId        Int             @map("company_id")
+  proposedPrice    Decimal         @map("proposed_price") @db.Decimal(12, 2)
+  scopeOfWork      String          @map("scope_of_work") @db.Text
+  deliveryDays     Int             @map("delivery_days")
+  terms            String?         @db.Text
+  deliverablesJson Json?           @map("deliverables_json")
+  status           QuotationStatus @default(PENDING)
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+
+  request  ServiceRequest   @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  company  ExecutionCompany @relation(fields: [companyId], references: [userId], onDelete: Restrict)
+  contract Contract?
+
+  @@unique([requestId, companyId])
+  @@index([companyId])
+  @@index([status])
+  @@map("quotations")
+}
+
+model Contract {
+  id          Int            @id @default(autoincrement())
+  quotationId Int            @unique @map("quotation_id")
+  termsText   String         @map("terms_text") @db.Text
+  status      ContractStatus @default(ACTIVE)
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  quotation     Quotation      @relation(fields: [quotationId], references: [id], onDelete: Restrict)
+  serviceOrders ServiceOrder[]
+
+  @@map("contracts")
+}
+
+model ServiceOrder {
+  id             Int                @id @default(autoincrement())
+  contractId     Int                @map("contract_id")
+  orderNumber    String             @unique @map("order_number") @db.VarChar(20)
+  status         ServiceOrderStatus @default(PENDING)
+  completionDate DateTime?          @map("completion_date")
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  contract Contract @relation(fields: [contractId], references: [id], onDelete: Restrict)
+
+  @@index([contractId])
+  @@index([status])
+  @@map("service_orders")
 }
 
 

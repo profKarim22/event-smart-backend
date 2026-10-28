@@ -19,7 +19,8 @@
     "verify:vendors": "tsx scripts/verify-vendors.ts",
     "verify:admin": "tsx scripts/verify-admin-users.ts",
     "verify:compat": "tsx scripts/verify-compat.ts",
-    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat"
+    "verify:marketplace": "tsx scripts/verify-marketplace.ts",
+    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace"
   },
 
   "keywords": [],

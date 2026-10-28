@@ -1,0 +1,129 @@
+@baseUrl = http://localhost:4000/api/v1
+@organizerToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+@vendorToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### 1. Create RFQ (Organizer)
+POST {{baseUrl}}/rfq
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "serviceId": 1,
+  "title": "Need High-End Sound System & Stage Lighting",
+  "requirementsText": "Looking for complete line array sound setup, wireless mics and moving-head stage lights for 500 attendees.",
+  "estimatedBudget": 15000.00,
+  "executionDate": "2027-10-15T10:00:00.000Z",
+  "quotationDeadline": "2027-10-01T23:59:59.000Z"
+}
+
+### 2. List RFQs (Role-aware: Organizer sees own with quotationsCount; Vendor sees matching catalog RFQs)
+GET {{baseUrl}}/rfq?page=1&limit=20
+Authorization: Bearer {{organizerToken}}
+
+### 3. Get RFQ Details by ID
+GET {{baseUrl}}/rfq/1
+Authorization: Bearer {{vendorToken}}
+
+### 4. Update RFQ (Owner, only while OPEN and 0 quotations)
+PATCH {{baseUrl}}/rfq/1
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "title": "Updated: Need Complete AV & Stage Lighting Setup",
+  "estimatedBudget": 18000.00
+}
+
+### 5. Close RFQ (Owner, OPEN -> CLOSED)
+POST {{baseUrl}}/rfq/1/close
+Authorization: Bearer {{organizerToken}}
+
+### 6. Submit Quotation (Verified Vendor)
+POST {{baseUrl}}/quotations
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "requestId": 1,
+  "proposedPrice": 14500.00,
+  "scopeOfWork": "Provision of 8 line array speakers, 4 subwoofers, 4 UHF wireless mics, digital mixer, and 12 LED moving heads with sound engineer on site.",
+  "deliveryDays": 3,
+  "terms": "50% advance upon contract signing, remaining 50% upon sound check completion.",
+  "deliverables": {
+    "soundEngineer": true,
+    "cablesIncluded": true,
+    "backupGenerator": false
+  }
+}
+
+### 7. List Vendor's Own Quotations
+GET {{baseUrl}}/quotations/mine?page=1&limit=20
+Authorization: Bearer {{vendorToken}}
+
+### 8. Update Quotation (Owner, while PENDING and RFQ OPEN)
+PATCH {{baseUrl}}/quotations/1
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "proposedPrice": 13900.00,
+  "deliveryDays": 2
+}
+
+### 9. Withdraw Quotation (Owner, PENDING -> WITHDRAWN)
+POST {{baseUrl}}/quotations/1/withdraw
+Authorization: Bearer {{vendorToken}}
+
+### 10. Compare Quotations on RFQ (Owner Organizer or Admin)
+GET {{baseUrl}}/rfq/1/quotations?sort=price
+Authorization: Bearer {{organizerToken}}
+
+### 11. Compare Quotations sorted by Delivery Days
+GET {{baseUrl}}/rfq/1/quotations?sort=deliveryDays
+Authorization: Bearer {{organizerToken}}
+
+### 12. Award RFQ to Vendor (Atomic: RFQ -> AWARDED, Quote -> ACCEPTED, Others -> REJECTED, Contract ACTIVE, ServiceOrder PENDING)
+PATCH {{baseUrl}}/rfq/1/select-vendor
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "quotationId": 1,
+  "termsText": "Standard event production agreement with agreed 13,900 EGP pricing and 2-day delivery."
+}
+
+### 13. List Service Orders (Role-aware)
+GET {{baseUrl}}/service-orders?page=1&limit=20
+Authorization: Bearer {{vendorToken}}
+
+### 14. Get Service Order by ID
+GET {{baseUrl}}/service-orders/1
+Authorization: Bearer {{vendorToken}}
+
+### 15. Transition Service Order Status (Vendor: PENDING -> ACCEPTED)
+PATCH {{baseUrl}}/service-orders/1/status
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "status": "ACCEPTED"
+}
+
+### 16. Transition Service Order Status (Vendor: ACCEPTED -> IN_PROGRESS)
+PATCH {{baseUrl}}/service-orders/1/status
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### 17. Transition Service Order Status (Vendor: IN_PROGRESS -> COMPLETED)
+PATCH {{baseUrl}}/service-orders/1/status
+Authorization: Bearer {{vendorToken}}
+Content-Type: application/json
+
+{
+  "status": "COMPLETED"
+}
