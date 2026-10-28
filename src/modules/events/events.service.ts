@@ -413,7 +413,132 @@ export class EventsService {
         data: { status: "CANCELLED" },
       });
 
-      // TODO: In the notifications step, send event cancellation notifications to attendees with cancelled bookings and waiting list entries.
+      // 6. Marketplace cascade: RFQs, quotations, contracts, service orders
+      // (a) Find OPEN RFQs of this event
+      const openRfqs = await tx.serviceRequest.findMany({
+        where: { eventId: id, status: "OPEN" },
+        select: { id: true },
+      });
+      const openRfqIds = openRfqs.map((r) => r.id);
+
+      let rfqsClosed = 0;
+      let quotationsRejected = 0;
+      let affectedQuotingVendorIds: number[] = [];
+
+      if (openRfqIds.length > 0) {
+        const pendingQuotes = await tx.quotation.findMany({
+          where: { requestId: { in: openRfqIds }, status: "PENDING" },
+          select: { companyId: true },
+        });
+        affectedQuotingVendorIds = pendingQuotes.map((q) => q.companyId);
+
+        const rfqUpdateRes = await tx.serviceRequest.updateMany({
+          where: { id: { in: openRfqIds }, status: "OPEN" },
+          data: { status: "CLOSED" },
+        });
+        rfqsClosed = rfqUpdateRes.count;
+
+        const quoteUpdateRes = await tx.quotation.updateMany({
+          where: { requestId: { in: openRfqIds }, status: "PENDING" },
+          data: { status: "REJECTED" },
+        });
+        quotationsRejected = quoteUpdateRes.count;
+      }
+
+      // (b) For AWARDED RFQs:
+      const awardedRfqs = await tx.serviceRequest.findMany({
+        where: { eventId: id, status: "AWARDED" },
+        select: { id: true },
+      });
+      const awardedRfqIds = awardedRfqs.map((r) => r.id);
+
+      let contractsCancelled = 0;
+      let ordersCancelled = 0;
+      let ordersLeftInProgress = 0;
+      let affectedContractVendorIds: number[] = [];
+
+      if (awardedRfqIds.length > 0) {
+        const cancellableOrders = await tx.serviceOrder.findMany({
+          where: {
+            contract: {
+              quotation: {
+                requestId: { in: awardedRfqIds },
+              },
+              status: "ACTIVE",
+            },
+            status: { in: ["PENDING", "ACCEPTED"] },
+          },
+          select: {
+            id: true,
+            contractId: true,
+            contract: {
+              select: {
+                quotation: {
+                  select: { companyId: true },
+                },
+              },
+            },
+          },
+        });
+
+        const cancellableOrderIds = cancellableOrders.map((o) => o.id);
+        const cancellableContractIds = Array.from(
+          new Set(cancellableOrders.map((o) => o.contractId))
+        );
+        affectedContractVendorIds = cancellableOrders.map(
+          (o) => o.contract.quotation.companyId
+        );
+
+        ordersLeftInProgress = await tx.serviceOrder.count({
+          where: {
+            contract: {
+              quotation: {
+                requestId: { in: awardedRfqIds },
+              },
+            },
+            status: "IN_PROGRESS",
+          },
+        });
+
+        if (cancellableOrderIds.length > 0) {
+          const orderUpdateRes = await tx.serviceOrder.updateMany({
+            where: {
+              id: { in: cancellableOrderIds },
+              status: { in: ["PENDING", "ACCEPTED"] },
+            },
+            data: { status: "CANCELLED" },
+          });
+          ordersCancelled = orderUpdateRes.count;
+
+          const contractUpdateRes = await tx.contract.updateMany({
+            where: {
+              id: { in: cancellableContractIds },
+              status: "ACTIVE",
+            },
+            data: { status: "CANCELLED" },
+          });
+          contractsCancelled = contractUpdateRes.count;
+        }
+      }
+
+      const affectedVendorUserIds = Array.from(
+        new Set([...affectedQuotingVendorIds, ...affectedContractVendorIds])
+      );
+
+      // Collect cancelled booking customer IDs and waiting list user IDs for notifications
+      const cancelledBookingCustomerIds = confirmedToCancel.length > 0
+        ? (await tx.booking.findMany({
+            where: { id: { in: confirmedIds } },
+            select: { customerId: true },
+          })).map((b) => b.customerId)
+        : [];
+
+      const cancelledWaitingListUserIds = (
+        await tx.waitingListEntry.findMany({
+          where: { eventId: id },
+          select: { customerId: true },
+        })
+      ).map((w) => w.customerId);
 
       const bookingsCancelled = pendingRes.count + confirmedIds.length;
 
@@ -429,6 +554,14 @@ export class EventsService {
           ticketsCancelled,
           paymentsRefunded,
           bookingsLeftUntouched,
+          rfqsClosed,
+          quotationsRejected,
+          contractsCancelled,
+          ordersCancelled,
+          ordersLeftInProgress,
+          affectedVendorUserIds,
+          cancelledBookingCustomerIds,
+          cancelledWaitingListUserIds,
         },
       };
     });

@@ -91,6 +91,11 @@ export const cancelEvent: RequestHandler = async (req, res, next) => {
         ticketsCancelled: summary.ticketsCancelled,
         paymentsRefunded: summary.paymentsRefunded,
         bookingsLeftUntouched: summary.bookingsLeftUntouched,
+        rfqsClosed: summary.rfqsClosed,
+        quotationsRejected: summary.quotationsRejected,
+        contractsCancelled: summary.contractsCancelled,
+        ordersCancelled: summary.ordersCancelled,
+        ordersLeftInProgress: summary.ordersLeftInProgress,
       })
     );
   } catch (err) {

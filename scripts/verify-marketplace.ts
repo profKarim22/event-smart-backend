@@ -1103,6 +1103,241 @@ async function run() {
   });
   assert(quoteAfterExpiry.status === 409, "Quoting on EXPIRED RFQ returns 409");
 
+  // ---------------------------------------------------------------------------
+  // 8. Marketplace Cascade on Event Cancellation
+  // ---------------------------------------------------------------------------
+  console.log("\n--- 8. Marketplace Cascade on Event Cancellation ---");
+
+  // Create primary event to be cancelled
+  const cascEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({
+      categoryId: 1,
+      title: `Event with Marketplace Work ${Date.now()}`,
+      description: "Testing cancellation cascade on RFQs, contracts and service orders",
+      format: "ONLINE",
+      startAt: "2027-11-01T10:00:00.000Z",
+      endAt: "2027-11-02T18:00:00.000Z",
+      capacity: 100,
+    }),
+  });
+  const cascEventId = cascEvRes.body.data.id;
+
+  // Add ticket type and submit/approve/publish event so it can have bookings & active status
+  await request(`/events/${cascEventId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ name: "General Admission", price: 50, capacity: 50 }),
+  });
+  await request(`/events/${cascEventId}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  await request(`/admin/events/${cascEventId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "APPROVE" }),
+  });
+  await request(`/events/${cascEventId}/publish`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+
+  // Create control event (unaffected event)
+  const ctrlEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({
+      categoryId: 1,
+      title: `Control Unaffected Event ${Date.now()}`,
+      description: "Testing unaffected RFQs during cancellation of another event",
+      format: "ONLINE",
+      startAt: "2027-11-01T10:00:00.000Z",
+      endAt: "2027-11-02T18:00:00.000Z",
+      capacity: 100,
+    }),
+  });
+  const ctrlEventId = ctrlEvRes.body.data.id;
+
+  // Helper to create an RFQ
+  async function makeRfq(evId: number, title: string) {
+    const res = await request("/rfq", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${org1.token}` },
+      body: JSON.stringify({
+        eventId: evId,
+        serviceId: matchingServiceId,
+        title,
+        requirementsText: "Detailed requirements text for marketplace cascade verification.",
+        executionDate: "2027-11-01T14:00:00.000Z",
+        quotationDeadline: "2027-10-25T18:00:00.000Z",
+      }),
+    });
+    return res.body.data.id;
+  }
+
+  // RFQ 1: OPEN RFQ with two PENDING quotations
+  const rfq1Id = await makeRfq(cascEventId, "RFQ 1 - OPEN with 2 quotes");
+  const q1aRes = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ requestId: rfq1Id, proposedPrice: 3000, scopeOfWork: "Detailed scope of work 1A", deliveryDays: 3 }),
+  });
+  const q1aId = q1aRes.body.data.id;
+  const q1bRes = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ requestId: rfq1Id, proposedPrice: 3200, scopeOfWork: "Detailed scope of work 1B", deliveryDays: 4 }),
+  });
+  const q1bId = q1bRes.body.data.id;
+
+  // RFQ 2: AWARDED with PENDING service order & ACTIVE contract
+  const rfq2Id = await makeRfq(cascEventId, "RFQ 2 - Awarded PENDING order");
+  const q2Res = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ requestId: rfq2Id, proposedPrice: 4000, scopeOfWork: "Detailed scope of work 2", deliveryDays: 2 }),
+  });
+  const award2Res = await request(`/rfq/${rfq2Id}/select-vendor`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ quotationId: q2Res.body.data.id }),
+  });
+  const contract2Id = award2Res.body.data.contract.id;
+  const order2Id = award2Res.body.data.order.id;
+
+  // RFQ 3: AWARDED with ACCEPTED service order & ACTIVE contract
+  const rfq3Id = await makeRfq(cascEventId, "RFQ 3 - Awarded ACCEPTED order");
+  const q3Res = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ requestId: rfq3Id, proposedPrice: 4500, scopeOfWork: "Detailed scope of work 3", deliveryDays: 5 }),
+  });
+  const award3Res = await request(`/rfq/${rfq3Id}/select-vendor`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ quotationId: q3Res.body.data.id }),
+  });
+  const contract3Id = award3Res.body.data.contract.id;
+  const order3Id = award3Res.body.data.order.id;
+  // Vendor 2 accepts the order (PENDING -> ACCEPTED)
+  await request(`/service-orders/${order3Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ status: "ACCEPTED" }),
+  });
+
+  // RFQ 4: AWARDED with IN_PROGRESS service order (left untouched!)
+  const rfq4Id = await makeRfq(cascEventId, "RFQ 4 - Awarded IN_PROGRESS order");
+  const q4Res = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ requestId: rfq4Id, proposedPrice: 5000, scopeOfWork: "Detailed scope of work 4", deliveryDays: 2 }),
+  });
+  const award4Res = await request(`/rfq/${rfq4Id}/select-vendor`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ quotationId: q4Res.body.data.id }),
+  });
+  const contract4Id = award4Res.body.data.contract.id;
+  const order4Id = award4Res.body.data.order.id;
+  await request(`/service-orders/${order4Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ status: "ACCEPTED" }),
+  });
+  await request(`/service-orders/${order4Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ status: "IN_PROGRESS" }),
+  });
+
+  // RFQ 5: AWARDED with COMPLETED service order (left untouched!)
+  const rfq5Id = await makeRfq(cascEventId, "RFQ 5 - Awarded COMPLETED order");
+  const q5Res = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ requestId: rfq5Id, proposedPrice: 5500, scopeOfWork: "Detailed scope of work 5", deliveryDays: 1 }),
+  });
+  const award5Res = await request(`/rfq/${rfq5Id}/select-vendor`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ quotationId: q5Res.body.data.id }),
+  });
+  const contract5Id = award5Res.body.data.contract.id;
+  const order5Id = award5Res.body.data.order.id;
+  await request(`/service-orders/${order5Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ status: "ACCEPTED" }),
+  });
+  await request(`/service-orders/${order5Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ status: "IN_PROGRESS" }),
+  });
+  await request(`/service-orders/${order5Id}/status`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${vendor2.token}` },
+    body: JSON.stringify({ status: "COMPLETED" }),
+  });
+
+  // Control RFQ on unaffected event: OPEN with PENDING quotation
+  const ctrlRfqId = await makeRfq(ctrlEventId, "Control RFQ on Unaffected Event");
+  const ctrlQuoteRes = await request("/quotations", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${vendor1.token}` },
+    body: JSON.stringify({ requestId: ctrlRfqId, proposedPrice: 9000, scopeOfWork: "Detailed control scope of work", deliveryDays: 5 }),
+  });
+  const ctrlQuoteId = ctrlQuoteRes.body.data.id;
+
+  // Now, Organizer cancels cascEvent
+  const cancelCascadeRes = await request(`/events/${cascEventId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1.token}` },
+    body: JSON.stringify({ reason: "Cancelling event to verify marketplace cascade." }),
+  });
+  assert(cancelCascadeRes.status === 200, "POST /events/:id/cancel returns 200");
+  const cSum = cancelCascadeRes.body.data.cascadeSummary;
+  assert(cSum && cSum.rfqsClosed === 1, `cascadeSummary.rfqsClosed === 1 (got ${cSum?.rfqsClosed})`);
+  assert(cSum && cSum.quotationsRejected === 2, `cascadeSummary.quotationsRejected === 2 (got ${cSum?.quotationsRejected})`);
+  assert(cSum && cSum.contractsCancelled === 2, `cascadeSummary.contractsCancelled === 2 (got ${cSum?.contractsCancelled})`);
+  assert(cSum && cSum.ordersCancelled === 2, `cascadeSummary.ordersCancelled === 2 (got ${cSum?.ordersCancelled})`);
+  assert(cSum && cSum.ordersLeftInProgress === 1, `cascadeSummary.ordersLeftInProgress === 1 (got ${cSum?.ordersLeftInProgress})`);
+
+  // Verify real Database states
+  const dbRfq1 = await prisma.serviceRequest.findUnique({ where: { id: rfq1Id } });
+  const dbQ1a = await prisma.quotation.findUnique({ where: { id: q1aId } });
+  const dbQ1b = await prisma.quotation.findUnique({ where: { id: q1bId } });
+  assert(dbRfq1?.status === "CLOSED", "Cancelled event's OPEN RFQ moved to CLOSED in DB");
+  assert(dbQ1a?.status === "REJECTED" && dbQ1b?.status === "REJECTED", "PENDING quotations of closed RFQ moved to REJECTED in DB");
+
+  const dbContract2 = await prisma.contract.findUnique({ where: { id: contract2Id } });
+  const dbOrder2 = await prisma.serviceOrder.findUnique({ where: { id: order2Id } });
+  assert(dbContract2?.status === "CANCELLED", "PENDING order contract moved to CANCELLED in DB");
+  assert(dbOrder2?.status === "CANCELLED", "PENDING service order moved to CANCELLED in DB");
+
+  const dbContract3 = await prisma.contract.findUnique({ where: { id: contract3Id } });
+  const dbOrder3 = await prisma.serviceOrder.findUnique({ where: { id: order3Id } });
+  assert(dbContract3?.status === "CANCELLED", "ACCEPTED order contract moved to CANCELLED in DB");
+  assert(dbOrder3?.status === "CANCELLED", "ACCEPTED service order moved to CANCELLED in DB");
+
+  const dbContract4 = await prisma.contract.findUnique({ where: { id: contract4Id } });
+  const dbOrder4 = await prisma.serviceOrder.findUnique({ where: { id: order4Id } });
+  assert(dbContract4?.status === "ACTIVE", "IN_PROGRESS contract remains ACTIVE in DB");
+  assert(dbOrder4?.status === "IN_PROGRESS", "IN_PROGRESS service order left untouched in DB");
+
+  const dbContract5 = await prisma.contract.findUnique({ where: { id: contract5Id } });
+  const dbOrder5 = await prisma.serviceOrder.findUnique({ where: { id: order5Id } });
+  assert(dbContract5?.status === "FULFILLED", "COMPLETED contract remains FULFILLED in DB");
+  assert(dbOrder5?.status === "COMPLETED", "COMPLETED service order left untouched in DB");
+
+  const dbCtrlRfq = await prisma.serviceRequest.findUnique({ where: { id: ctrlRfqId } });
+  const dbCtrlQuote = await prisma.quotation.findUnique({ where: { id: ctrlQuoteId } });
+  assert(dbCtrlRfq?.status === "OPEN", "Unaffected event RFQ remains OPEN in DB");
+  assert(dbCtrlQuote?.status === "PENDING", "Unaffected event quotation remains PENDING in DB");
+
   console.log(`\n==================================================`);
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log(`==================================================\n`);
