@@ -41,6 +41,11 @@ import {
   serviceOrdersRouter,
 } from "./modules/marketplace/rfq.router.js";
 import { notificationsRouter } from "./modules/notifications/notifications.router.js";
+import {
+  reviewsRouter,
+  adminReviewsRouter,
+  vendorReviewsRouter,
+} from "./modules/reviews/reviews.router.js";
 
 export const app = express();
 
@@ -95,6 +100,11 @@ api.use("/service-orders", serviceOrdersRouter);
 
 // Notifications routes
 api.use("/notifications", notificationsRouter);
+
+// Reviews routes
+api.use("/reviews", reviewsRouter);
+api.use("/admin/reviews", adminReviewsRouter);
+api.use("/vendor/reviews", vendorReviewsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {

@@ -22,6 +22,10 @@ import {
   deleteCompanyService,
   getCompanyProfile,
 } from "./marketplace.controller.js";
+import {
+  postCompanyReview,
+  getCompanyReviews,
+} from "../reviews/reviews.controller.js";
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -58,6 +62,10 @@ companiesRouter.delete("/services/:id", authenticate, requirePermission("catalog
 
 // Public / Owner / Admin Company Profile
 companiesRouter.get("/:id", optionalAuthenticate, getCompanyProfile);
+
+// Company Reviews
+companiesRouter.post("/:id/reviews", authenticate, requirePermission("reviews.create"), postCompanyReview);
+companiesRouter.get("/:id/reviews", optionalAuthenticate, getCompanyReviews);
 
 // ---------------------------------------------------------------------------
 // 2. Admin Companies & KYC Review: mounted at /admin/companies

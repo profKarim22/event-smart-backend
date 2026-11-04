@@ -196,7 +196,51 @@ export class EventsService {
       const isReviewer = viewer ? await roleHasPermission(viewer.role, "events.approve") : false;
       if (!isOwner && !isReviewer) throw notFound();
     }
-    return presentDetail(event);
+
+    const detail = presentDetail(event);
+
+    // Rating summary (Part A)
+    const reviewStats = await prisma.review.aggregate({
+      where: { eventId: id },
+      _avg: { ratingOverall: true },
+      _count: { id: true },
+    });
+    const ratingAverage = reviewStats._avg.ratingOverall != null
+      ? Number(reviewStats._avg.ratingOverall.toFixed(1))
+      : null;
+    const reviewsCount = reviewStats._count.id;
+
+    // Optional isFavorite (Part B): for authenticated attendee only
+    let isFavorite: boolean | undefined = undefined;
+    if (viewer && viewer.role === "ATTENDEE") {
+      const fav = await prisma.favorite.findUnique({
+        where: {
+          customerId_eventId: { customerId: viewer.id, eventId: id },
+        },
+      });
+      isFavorite = fav !== null;
+    }
+
+    // Atomic views_count increment (Part C):
+    // public view of GET /events/:id (only events in PUBLISHED or ACTIVE, and not when the viewer is owner or admin)
+    const isPublicStatus = ["PUBLISHED", "ACTIVE"].includes(event.status);
+    const isOwnerOrAdmin = viewer && (viewer.id === event.organizerId || viewer.role === "ADMIN");
+    if (isPublicStatus && !isOwnerOrAdmin) {
+      prisma.eventAnalytics.upsert({
+        where: { eventId: id },
+        create: { eventId: id, viewsCount: 1 },
+        update: { viewsCount: { increment: 1 } },
+      }).catch((err) => {
+        console.error(`[Analytics] Failed to increment views_count for event ${id}:`, err);
+      });
+    }
+
+    return {
+      ...detail,
+      ratingAverage,
+      reviewsCount,
+      ...(isFavorite !== undefined && { isFavorite }),
+    };
   }
 
   // ---------------------------------------------------------------------------

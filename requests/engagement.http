@@ -1,0 +1,73 @@
+### SmartEvent Backend - Reviews & Favorites API Collection
+@baseUrl = http://localhost:4000/api/v1
+@attendeeToken = {{attendeeAuthToken}}
+@organizerToken = {{organizerAuthToken}}
+@adminToken = {{adminAuthToken}}
+@vendorToken = {{vendorAuthToken}}
+
+### 1. Post Event Review (Attendee with USED ticket on COMPLETED event)
+POST {{baseUrl}}/events/1/reviews
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "ratingOverall": 5,
+  "qualityScore": 5,
+  "communicationScore": 4,
+  "valueScore": 5,
+  "comment": "Outstanding event organization and venue!"
+}
+
+### 2. Post Company Review (Organizer with COMPLETED service order)
+POST {{baseUrl}}/companies/1/reviews
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "serviceOrderId": 1,
+  "ratingOverall": 5,
+  "qualityScore": 5,
+  "communicationScore": 5,
+  "valueScore": 4,
+  "comment": "Exceptional catering services provided on time."
+}
+
+### 3. Get Event Reviews (Public)
+GET {{baseUrl}}/events/1/reviews?page=1&limit=10
+
+### 4. Get Company Reviews (Public for Verified)
+GET {{baseUrl}}/companies/1/reviews?page=1&limit=10
+
+### 5. Get Vendor Own Reviews
+GET {{baseUrl}}/vendor/reviews
+Authorization: Bearer {{vendorToken}}
+
+### 6. Update Own Review
+PATCH {{baseUrl}}/reviews/1
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "ratingOverall": 4,
+  "comment": "Updated review comment."
+}
+
+### 7. Delete Own Review
+DELETE {{baseUrl}}/reviews/1
+Authorization: Bearer {{attendeeToken}}
+
+### 8. Admin Delete Review (Moderation)
+DELETE {{baseUrl}}/admin/reviews/1
+Authorization: Bearer {{adminToken}}
+
+### 9. Add Event to Favorites (Attendee)
+POST {{baseUrl}}/events/1/favorite
+Authorization: Bearer {{attendeeToken}}
+
+### 10. Remove Event from Favorites (Attendee)
+DELETE {{baseUrl}}/events/1/favorite
+Authorization: Bearer {{attendeeToken}}
+
+### 11. List My Favorite Events (Attendee)
+GET {{baseUrl}}/favorites?page=1&limit=10
+Authorization: Bearer {{attendeeToken}}

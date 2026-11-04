@@ -103,6 +103,7 @@ model User {
   checkins                Checkin[]
   notifications           Notification[]
   notificationPreference  NotificationPreference?
+  reviews                 Review[]
 
   @@index([roleId])
   @@index([status])
@@ -122,6 +123,7 @@ model Customer {
 
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
+  favorites          Favorite[]
 
   @@index([city])
   @@map("customers")
@@ -160,6 +162,7 @@ model ExecutionCompany {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   services CompanyService[]
   quotations Quotation[]
+  reviews    Review[]
 
   @@index([verificationStatus])
   @@map("execution_companies")
@@ -292,8 +295,11 @@ model Event {
   ticketTypes        TicketType[]
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
+  favorites          Favorite[]
   checkins           Checkin[]
   serviceRequests    ServiceRequest[]
+  reviews            Review[]
+  analytics          EventAnalytics?
 
   @@index([status])
   @@index([startAt])
@@ -691,6 +697,7 @@ model ServiceOrder {
   updatedAt      DateTime           @updatedAt @map("updated_at")
 
   contract Contract @relation(fields: [contractId], references: [id], onDelete: Restrict)
+  review   Review?
 
   @@index([contractId])
   @@index([status])
@@ -730,5 +737,63 @@ model NotificationPreference {
 
   @@map("notification_preferences")
 }
+
+// ---------------------------------------------------------------------------
+// Reviews, Favorites & Analytics (Domain 5)
+// ---------------------------------------------------------------------------
+
+model Review {
+  id                 Int       @id @default(autoincrement())
+  authorId           Int       @map("author_id")
+  eventId            Int?      @map("event_id")
+  companyId          Int?      @map("company_id")
+  serviceOrderId     Int?      @unique @map("service_order_id")
+  ratingOverall      Int       @map("rating_overall")
+  qualityScore       Int?      @map("quality_score")
+  communicationScore Int?      @map("communication_score")
+  valueScore         Int?      @map("value_score")
+  comment            String?   @db.Text
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  author       User              @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  event        Event?            @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  company      ExecutionCompany? @relation(fields: [companyId], references: [userId], onDelete: Cascade)
+  serviceOrder ServiceOrder?     @relation(fields: [serviceOrderId], references: [id], onDelete: SetNull)
+
+  @@unique([authorId, eventId])
+  @@index([eventId])
+  @@index([companyId])
+  @@index([createdAt])
+  @@map("reviews")
+}
+
+model Favorite {
+  customerId Int      @map("customer_id")
+  eventId    Int      @map("event_id")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  customer Customer @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@id([customerId, eventId])
+  @@index([eventId])
+  @@map("favorites")
+}
+
+model EventAnalytics {
+  id             Int      @id @default(autoincrement())
+  eventId        Int      @unique @map("event_id")
+  viewsCount     Int      @default(0) @map("views_count")
+  bookingsCount  Int      @default(0) @map("bookings_count")
+  checkedInCount Int      @default(0) @map("checked_in_count")
+  revenue        Decimal  @default(0) @map("revenue") @db.Decimal(12, 2)
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@map("event_analytics")
+}
+
 
 

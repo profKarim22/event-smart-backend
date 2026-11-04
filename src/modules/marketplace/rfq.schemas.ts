@@ -56,7 +56,7 @@ export const queryQuotationsSchema = z.object({
 });
 
 export const queryRfqQuotationsSchema = z.object({
-  sort: z.enum(["price", "deliveryDays"]).default("price"),
+  sort: z.enum(["price", "deliveryDays", "rating"]).default("price"),
 });
 
 // ---------------------------------------------------------------------------

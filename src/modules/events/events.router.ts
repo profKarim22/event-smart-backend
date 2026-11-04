@@ -30,6 +30,10 @@ import {
   joinWaitingList,
   leaveWaitingList,
 } from "../bookings/bookings.controller.js";
+import {
+  postEventReview,
+  getEventReviews,
+} from "../reviews/reviews.controller.js";
 
 /**
  * Public discovery & organizer management router.
@@ -40,6 +44,10 @@ export const eventsRouter = Router();
 // Public discovery
 eventsRouter.get("/", listPublicEvents);
 eventsRouter.get("/:id", optionalAuthenticate, getEventById);
+
+// Reviews
+eventsRouter.post("/:id/reviews", authenticate, requirePermission("reviews.create"), postEventReview);
+eventsRouter.get("/:id/reviews", optionalAuthenticate, getEventReviews);
 
 // Organizer event lifecycle management
 eventsRouter.post("/", authenticate, requirePermission("events.create"), createEvent);

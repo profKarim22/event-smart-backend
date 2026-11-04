@@ -94,4 +94,16 @@ export const notificationTemplates = {
     message: `Ticket ${ticketNumber} for "${eventTitle}" was checked in successfully. Enjoy the event!`,
     actionUrl: `/tickets/me`,
   }),
+
+  eventReviewSubmitted: (eventTitle: string, rating: number) => ({
+    title: "New Event Review",
+    message: `Your event "${eventTitle}" received a new ${rating}-star review.`,
+    actionUrl: `/events`,
+  }),
+
+  vendorReviewSubmitted: (orderNumber: string, rating: number) => ({
+    title: "New Vendor Review",
+    message: `You received a new ${rating}-star review for order #${orderNumber}.`,
+    actionUrl: `/vendor/reviews`,
+  }),
 };

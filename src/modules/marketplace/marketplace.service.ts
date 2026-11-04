@@ -611,6 +611,17 @@ export class MarketplaceService {
       throw new AppError(404, "COMPANY_NOT_FOUND", "Company not found");
     }
 
+    // Rating summary for company
+    const reviewStats = await prisma.review.aggregate({
+      where: { companyId },
+      _avg: { ratingOverall: true },
+      _count: { id: true },
+    });
+    const ratingAverage = reviewStats._avg.ratingOverall != null
+      ? Number(reviewStats._avg.ratingOverall.toFixed(1))
+      : null;
+    const reviewsCount = reviewStats._count.id;
+
     return {
       id: company.userId,
       companyName: company.companyName,
@@ -618,6 +629,8 @@ export class MarketplaceService {
       location: company.location,
       serviceAreas: company.serviceAreasJson,
       verified: company.verificationStatus === "VERIFIED",
+      ratingAverage,
+      reviewsCount,
       ...((isOwner || isAdmin) && {
         verificationStatus: company.verificationStatus,
         rejectionReason: company.rejectionReason,
