@@ -34,6 +34,10 @@ import {
   postEventReview,
   getEventReviews,
 } from "../reviews/reviews.controller.js";
+import {
+  postFavorite,
+  deleteFavorite,
+} from "../favorites/favorites.controller.js";
 
 /**
  * Public discovery & organizer management router.
@@ -48,6 +52,10 @@ eventsRouter.get("/:id", optionalAuthenticate, getEventById);
 // Reviews
 eventsRouter.post("/:id/reviews", authenticate, requirePermission("reviews.create"), postEventReview);
 eventsRouter.get("/:id/reviews", optionalAuthenticate, getEventReviews);
+
+// Favorites
+eventsRouter.post("/:id/favorite", authenticate, requirePermission("bookings.create"), postFavorite);
+eventsRouter.delete("/:id/favorite", authenticate, requirePermission("bookings.create"), deleteFavorite);
 
 // Organizer event lifecycle management
 eventsRouter.post("/", authenticate, requirePermission("events.create"), createEvent);

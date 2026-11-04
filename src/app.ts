@@ -46,6 +46,7 @@ import {
   adminReviewsRouter,
   vendorReviewsRouter,
 } from "./modules/reviews/reviews.router.js";
+import { favoritesRouter } from "./modules/favorites/favorites.router.js";
 
 export const app = express();
 
@@ -105,6 +106,9 @@ api.use("/notifications", notificationsRouter);
 api.use("/reviews", reviewsRouter);
 api.use("/admin/reviews", adminReviewsRouter);
 api.use("/vendor/reviews", vendorReviewsRouter);
+
+// Favorites routes
+api.use("/favorites", favoritesRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {
