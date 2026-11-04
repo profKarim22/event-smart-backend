@@ -136,7 +136,7 @@ export class AnalyticsService {
       }),
       prisma.serviceOrder.count({
         where: {
-          contract: { request: { organizerId } },
+          contract: { quotation: { request: { organizerId } } },
           status: { in: ["PENDING", "ACCEPTED", "IN_PROGRESS"] },
         },
       }),
@@ -270,16 +270,24 @@ export class AnalyticsService {
 
     const revenue = Number((revAgg._sum.amount ?? 0).toFixed(2));
 
-    // Tickets sold by type
-    const ticketsSoldByType = event.ticketTypes.map((t) => {
-      const sold = t.capacity - t.availableQuantity;
-      return {
-        id: t.id,
-        name: t.name,
-        sold,
-        capacity: t.capacity,
-      };
+    // Tickets sold by type (active tickets across confirmed/completed bookings)
+    const ticketsSoldGroups = await prisma.ticket.groupBy({
+      by: ["ticketTypeId"],
+      where: {
+        ticketTypeId: { in: event.ticketTypes.map((t) => t.id) },
+        status: { not: "CANCELLED" },
+        booking: { status: { in: ["CONFIRMED", "COMPLETED"] } },
+      },
+      _count: { id: true },
     });
+    const soldMap = new Map(ticketsSoldGroups.map((g) => [g.ticketTypeId, g._count.id]));
+
+    const ticketsSoldByType = event.ticketTypes.map((t) => ({
+      id: t.id,
+      name: t.name,
+      sold: soldMap.get(t.id) ?? 0,
+      capacity: t.capacity,
+    }));
 
     const totalSold = ticketsSoldByType.reduce((sum, t) => sum + t.sold, 0);
     const attendanceRate = totalSold > 0 ? Number((checkedIn / totalSold).toFixed(2)) : 0;

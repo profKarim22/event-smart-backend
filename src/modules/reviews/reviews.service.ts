@@ -130,8 +130,8 @@ export class ReviewsService {
         },
       });
 
-      // Notify organizer (non-blocking)
-      notificationsService
+      // Notify organizer
+      await notificationsService
         .notify(event.organizerId, {
           type: NotificationType.EVENT_REVIEW_SUBMITTED,
           ...notificationTemplates.eventReviewSubmitted(event.title, input.ratingOverall),
@@ -218,8 +218,8 @@ export class ReviewsService {
         },
       });
 
-      // Notify vendor (non-blocking)
-      notificationsService
+      // Notify vendor
+      await notificationsService
         .notify(companyId, {
           type: NotificationType.VENDOR_REVIEW_SUBMITTED,
           ...notificationTemplates.vendorReviewSubmitted(order.orderNumber, input.ratingOverall),

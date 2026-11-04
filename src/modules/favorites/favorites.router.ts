@@ -15,3 +15,4 @@ favoritesRouter.get(
   requirePermission("bookings.view_own"),
   listFavorites
 );
+

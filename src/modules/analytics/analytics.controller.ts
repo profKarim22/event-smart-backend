@@ -43,3 +43,4 @@ export const getAdminAnalytics: RequestHandler = async (_req, res, next) => {
     next(err);
   }
 };
+

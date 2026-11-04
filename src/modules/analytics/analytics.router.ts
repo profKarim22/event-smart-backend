@@ -53,3 +53,4 @@ adminAnalyticsRouter.get(
   requirePermission("admin.dashboard.view"),
   getAdminAnalytics
 );
+

@@ -19,3 +19,4 @@ Authorization: Bearer {{vendorToken}}
 ### 4. Admin Analytics Dashboard (Platform KPIs & System Health)
 GET {{baseUrl}}/admin/analytics
 Authorization: Bearer {{adminToken}}
+

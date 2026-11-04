@@ -21,16 +21,24 @@ export class FavoritesService {
     }
 
     // Upsert to handle concurrency and idempotency cleanly
-    await prisma.favorite.upsert({
-      where: {
-        customerId_eventId: { customerId, eventId },
-      },
-      create: {
-        customerId,
-        eventId,
-      },
-      update: {},
-    });
+    try {
+      await prisma.favorite.upsert({
+        where: {
+          customerId_eventId: { customerId, eventId },
+        },
+        create: {
+          customerId,
+          eventId,
+        },
+        update: {},
+      });
+    } catch (err: any) {
+      if (err.code === "P2002") {
+        // Concurrently inserted by another in-flight request: treat as success
+        return { success: true, isFavorite: true };
+      }
+      throw err;
+    }
 
     return { success: true, isFavorite: true };
   }

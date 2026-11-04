@@ -227,13 +227,24 @@ export class EventsService {
     const isPublicStatus = ["PUBLISHED", "ACTIVE"].includes(event.status);
     const isOwnerOrAdmin = viewer && (viewer.id === event.organizerId || viewer.role === "ADMIN");
     if (isPublicStatus && !isOwnerOrAdmin) {
-      prisma.eventAnalytics.upsert({
-        where: { eventId: id },
-        create: { eventId: id, viewsCount: 1 },
-        update: { viewsCount: { increment: 1 } },
-      }).catch((err) => {
-        console.error(`[Analytics] Failed to increment views_count for event ${id}:`, err);
-      });
+      prisma.eventAnalytics
+        .upsert({
+          where: { eventId: id },
+          create: { eventId: id, viewsCount: 1 },
+          update: { viewsCount: { increment: 1 } },
+        })
+        .catch(async (err) => {
+          if (err.code === "P2002") {
+            await prisma.eventAnalytics
+              .update({
+                where: { eventId: id },
+                data: { viewsCount: { increment: 1 } },
+              })
+              .catch(() => {});
+          } else {
+            console.error(`[Analytics] Failed to increment views_count for event ${id}:`, err);
+          }
+        });
     }
 
     return {

@@ -44,3 +44,4 @@ export const listFavorites: RequestHandler = async (req, res, next) => {
     next(err);
   }
 };
+

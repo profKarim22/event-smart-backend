@@ -71,3 +71,4 @@ Authorization: Bearer {{attendeeToken}}
 ### 11. List My Favorite Events (Attendee)
 GET {{baseUrl}}/favorites?page=1&limit=10
 Authorization: Bearer {{attendeeToken}}
+

@@ -6,3 +6,4 @@ export const listFavoritesQuerySchema = z.object({
 });
 
 export type ListFavoritesQuery = z.infer<typeof listFavoritesQuerySchema>;
+
