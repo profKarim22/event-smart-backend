@@ -21,7 +21,8 @@
     "verify:compat": "tsx scripts/verify-compat.ts",
     "verify:marketplace": "tsx scripts/verify-marketplace.ts",
     "verify:notifications": "tsx scripts/verify-notifications.ts",
-    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications"
+    "verify:smoke": "tsx scripts/smoke-built.ts",
+    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke"
   },
 
   "keywords": [],

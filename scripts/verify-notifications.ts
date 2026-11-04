@@ -217,6 +217,12 @@ async function run() {
     transports: ["websocket"],
   });
 
+  const socket2 = ioClient(socketUrl, {
+    path: "/realtime",
+    auth: { token: organizer.token },
+    transports: ["websocket"],
+  });
+
   await new Promise<void>((resolve, reject) => {
     socket.on("connect", () => {
       resolve();
@@ -226,9 +232,23 @@ async function run() {
   });
   assert(socket.connected, "Socket connected and authenticated for attendee");
 
+  await new Promise<void>((resolve, reject) => {
+    socket2.on("connect", () => {
+      resolve();
+    });
+    socket2.on("connect_error", (err) => reject(err));
+    setTimeout(() => reject(new Error("Socket2 connection timeout")), 4000);
+  });
+  assert(socket2.connected, "Socket2 connected and authenticated for organizer");
+
   const receivedRealtimeEvents: any[] = [];
   socket.on("notification", (payload) => {
     receivedRealtimeEvents.push(payload);
+  });
+
+  const receivedRealtimeEvents2: any[] = [];
+  socket2.on("notification", (payload) => {
+    receivedRealtimeEvents2.push(payload);
   });
 
   // Dispatch direct notification to attendee
@@ -246,8 +266,13 @@ async function run() {
     receivedRealtimeEvents[0]?.title === "Realtime Notification Test",
     "Realtime event payload has correct title"
   );
+  assert(
+    receivedRealtimeEvents2.length === 0,
+    "Another user does not receive the notification on their socket connection"
+  );
 
   socket.disconnect();
+  socket2.disconnect();
 
   // ---------------------------------------------------------------------------
   // 3. Read Flow & Notification Management
@@ -713,6 +738,21 @@ async function run() {
     "bookingUpdates=false suppresses BOOKING in-app notification creation"
   );
 
+  // But bookingUpdates=false does NOT suppress non-booking notifications (category: "GENERAL")
+  await notificationsService.notify(attendee.userId, {
+    type: "GENERAL_UPDATE",
+    category: "GENERAL",
+    title: "Non-Booking Notification",
+    message: "Should be created even when bookingUpdates is false",
+  });
+  const notifCountAfterOther = await prisma.notification.count({
+    where: { userId: attendee.userId },
+  });
+  assert(
+    notifCountAfterOther === notifCountAfterSuppressed + 1,
+    "bookingUpdates=false suppresses booking notifications but not others"
+  );
+
   // Disable emailEnabled: in-app row created, but email NOT sent
   await request("/users/me/notification-preferences", {
     method: "PATCH",
@@ -854,6 +894,30 @@ async function run() {
     "Event cancellation succeeds with 200 even when mailer throws an error (failure isolation)"
   );
 
+  // Vendor KYC review with throwing mailer: MUST succeed with 200
+  const kycVendor = await registerAndLogin("VENDOR", `iso_ven_${timestamp}`);
+  await prisma.executionCompany.update({
+    where: { userId: kycVendor.userId },
+    data: {
+      companyName: "Isolation KYC Co",
+      contactPerson: "Vendor Isolation",
+      location: "Cairo, Egypt",
+      verificationStatus: "PENDING",
+      commercialRegisterPath: "uploads/documents/fake-cr.pdf",
+      taxCardPath: "uploads/documents/fake-tc.pdf",
+    },
+  });
+
+  const isoKycRes = await request(`/admin/companies/${kycVendor.userId}/kyc`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "VERIFIED" }),
+  });
+  assert(
+    isoKycRes.status === 200,
+    "KYC review succeeds with 200 even when mailer throws an error (failure isolation)"
+  );
+
   testMailer.shouldThrow = false;
 
   // ---------------------------------------------------------------------------
@@ -950,6 +1014,23 @@ async function run() {
     where: { eventId_customerId: { eventId: wlEventId, customerId: w3.userId } },
   });
   assert(statusW3After?.status === "NOTIFIED", "Third entry (w3) status is now NOTIFIED in DB");
+
+  // Re-running release when all entries are already NOTIFIED: returns 0 and does not re-notify
+  const notifiedThirdBatch = await onSeatsReleased(wlEventId, 2);
+  assert(notifiedThirdBatch === 0, "A second release when no WAITING entries remain returns 0");
+  const countW1 = await prisma.notification.count({
+    where: { userId: w1.userId, type: NotificationType.SEATS_RELEASED },
+  });
+  const countW2 = await prisma.notification.count({
+    where: { userId: w2.userId, type: NotificationType.SEATS_RELEASED },
+  });
+  const countW3 = await prisma.notification.count({
+    where: { userId: w3.userId, type: NotificationType.SEATS_RELEASED },
+  });
+  assert(
+    countW1 === 1 && countW2 === 1 && countW3 === 1,
+    "A second release does not re-notify already notified entries"
+  );
 
   // Concurrency test: Two simultaneous seat releases for 1 seat each on 2 waiting entries
   const c1 = await registerAndLogin("ATTENDEE", `cw1_${timestamp}`);
