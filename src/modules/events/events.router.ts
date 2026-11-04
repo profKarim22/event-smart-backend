@@ -38,6 +38,7 @@ import {
   postFavorite,
   deleteFavorite,
 } from "../favorites/favorites.controller.js";
+import { getOrganizerEventAnalytics } from "../analytics/analytics.controller.js";
 
 /**
  * Public discovery & organizer management router.
@@ -97,6 +98,7 @@ export const organizerEventsRouter = Router();
 organizerEventsRouter.get("/", authenticate, requirePermission("events.create"), listOrganizerEvents);
 organizerEventsRouter.get("/:id/attendance", authenticate, requirePermission("checkins.view"), getEventAttendance);
 organizerEventsRouter.get("/:id/checkins", authenticate, requirePermission("checkins.view"), listEventCheckins);
+organizerEventsRouter.get("/:id/analytics", authenticate, requirePermission("events.analytics.view"), getOrganizerEventAnalytics);
 
 /**
  * Admin review & moderation router.

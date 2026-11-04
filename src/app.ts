@@ -47,6 +47,12 @@ import {
   vendorReviewsRouter,
 } from "./modules/reviews/reviews.router.js";
 import { favoritesRouter } from "./modules/favorites/favorites.router.js";
+import { requestMetricsMiddleware } from "./modules/analytics/analytics.middleware.js";
+import {
+  organizerAnalyticsRouter,
+  vendorAnalyticsRouter,
+  adminAnalyticsRouter,
+} from "./modules/analytics/analytics.router.js";
 
 export const app = express();
 
@@ -54,6 +60,7 @@ app.use(helmet());
 app.use(cors());
 app.use(morgan("dev"));
 app.use(express.json());
+app.use(requestMetricsMiddleware);
 
 const api = express.Router();
 
@@ -109,6 +116,11 @@ api.use("/vendor/reviews", vendorReviewsRouter);
 
 // Favorites routes
 api.use("/favorites", favoritesRouter);
+
+// Dashboards & Analytics routes
+api.use("/organizer", organizerAnalyticsRouter);
+api.use("/vendor", vendorAnalyticsRouter);
+api.use("/admin", adminAnalyticsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {

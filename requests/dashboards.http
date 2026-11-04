@@ -1,0 +1,21 @@
+### SmartEvent Backend - Dashboards & Analytics API Collection
+@baseUrl = http://localhost:4000/api/v1
+@organizerToken = {{organizerAuthToken}}
+@vendorToken = {{vendorAuthToken}}
+@adminToken = {{adminAuthToken}}
+
+### 1. Organizer Dashboard (Own Data Only)
+GET {{baseUrl}}/organizer/dashboard
+Authorization: Bearer {{organizerToken}}
+
+### 2. Organizer Event Analytics (Owner Only)
+GET {{baseUrl}}/organizer/events/1/analytics
+Authorization: Bearer {{organizerToken}}
+
+### 3. Vendor Dashboard (Verified or Unverified)
+GET {{baseUrl}}/vendor/dashboard
+Authorization: Bearer {{vendorToken}}
+
+### 4. Admin Analytics Dashboard (Platform KPIs & System Health)
+GET {{baseUrl}}/admin/analytics
+Authorization: Bearer {{adminToken}}

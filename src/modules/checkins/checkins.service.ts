@@ -6,6 +6,7 @@ import { emitAttendanceUpdate } from "../../realtime/socket.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
+import { refreshEventAnalytics } from "../analytics/analytics.service.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import type { VerifyCheckinInput, ListCheckinsQuery } from "./checkins.schemas.ts";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
@@ -216,6 +217,9 @@ export class CheckinsService {
       checkedInCount: checkinResult.checkedInCount,
       totalCapacity: event.capacity,
     });
+
+    // Refresh analytics cache after successful check-in
+    await refreshEventAnalytics(event.id).catch(() => {});
 
     // Notify attendee about successful check-in
     if (ticket.booking.customerId !== user.id) {

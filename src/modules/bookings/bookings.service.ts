@@ -10,6 +10,7 @@ import { releaseExpiredBookings, onSeatsReleased } from "./bookings.sweeper.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
+import { refreshEventAnalytics } from "../analytics/analytics.service.js";
 import type {
   CreateBookingInput,
   PayBookingInput,
@@ -402,6 +403,7 @@ export class BookingsService {
     });
 
     if (txResult.success && !txResult.idempotent) {
+      await refreshEventAnalytics(booking.eventId).catch(() => {});
       await notificationsService
         .notify(customerId, {
           type: NotificationType.BOOKING_CONFIRMED,
@@ -478,7 +480,7 @@ export class BookingsService {
         throw new AppError(409, "CANCELLATION_NOT_ALLOWED", "Cannot cancel booking with used tickets");
       }
 
-      return prisma.$transaction(async (tx) => {
+      const cancelResult = await prisma.$transaction(async (tx) => {
         const res = await tx.booking.updateMany({
           where: { id, status: "CONFIRMED" },
           data: { status: "CANCELLED" },
@@ -509,6 +511,9 @@ export class BookingsService {
         onSeatsReleased(booking.eventId, releasedCount).catch(() => {});
         return { cancelled: true, status: "CANCELLED", refund: "PROCESSED" };
       });
+
+      await refreshEventAnalytics(booking.eventId).catch(() => {});
+      return cancelResult;
     }
 
     throw new AppError(

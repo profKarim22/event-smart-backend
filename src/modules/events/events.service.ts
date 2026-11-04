@@ -28,6 +28,7 @@ import type {
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
+import { refreshEventAnalytics } from "../analytics/analytics.service.js";
 
 /** Base fields returned for every event (no internal-only data). */
 const eventBaseSelect = {
@@ -656,6 +657,8 @@ export class EventsService {
         })
         .catch(() => {});
     }
+
+    await refreshEventAnalytics(id).catch(() => {});
 
     return result;
   }
