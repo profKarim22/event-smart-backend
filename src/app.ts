@@ -53,6 +53,7 @@ import {
   vendorAnalyticsRouter,
   adminAnalyticsRouter,
 } from "./modules/analytics/analytics.router.js";
+import { aiRouter } from "./modules/ai/ai.router.js";
 
 export const app = express();
 
@@ -116,6 +117,9 @@ api.use("/vendor/reviews", vendorReviewsRouter);
 
 // Favorites routes
 api.use("/favorites", favoritesRouter);
+
+// AI routes
+api.use("/ai", aiRouter);
 
 // Dashboards & Analytics routes
 api.use("/organizer", organizerAnalyticsRouter);

@@ -3,6 +3,7 @@ import { AppError } from "../../common/errors.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import { reviewsService, presentReview } from "../reviews/reviews.service.js";
 import { getRequestMetrics } from "./analytics.middleware.js";
+import { aiClient } from "../ai/aiClient.js";
 
 /**
  * Generates an array of YYYY-MM-DD strings for the last 30 calendar days in UTC.
@@ -612,6 +613,7 @@ export class AnalyticsService {
       memoryMb: Number((process.memoryUsage().heapUsed / (1024 * 1024)).toFixed(2)),
       dbPingMs,
       requests: getRequestMetrics(),
+      ai: aiClient.getMetrics(),
     };
 
     return {

@@ -9,7 +9,10 @@ export const CHECKIN_RATE_LIMIT_MAX = 120; // 120 requests per minute per user
 
 export const checkinRateLimiter = rateLimit({
   windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS,
-  max: CHECKIN_RATE_LIMIT_MAX,
+  limit: () =>
+    process.env.CHECKIN_RATE_LIMIT_MAX
+      ? Number(process.env.CHECKIN_RATE_LIMIT_MAX)
+      : CHECKIN_RATE_LIMIT_MAX,
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) =>

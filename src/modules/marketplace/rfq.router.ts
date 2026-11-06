@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../common/middleware/authenticate.js";
 import { requirePermission } from "../../common/middleware/rbac.js";
+import { matchVendorsForRfqHandler } from "../ai/ai.controller.js";
 import {
   handleCreateRfq,
   handleListRfqs,
@@ -29,6 +30,7 @@ rfqRouter.get("/:id", authenticate, handleGetRfqById);
 rfqRouter.patch("/:id", authenticate, requirePermission("rfq.view_own"), handleUpdateRfq);
 rfqRouter.post("/:id/close", authenticate, requirePermission("rfq.view_own"), handleCloseRfq);
 rfqRouter.get("/:id/quotations", authenticate, requirePermission("quotations.view_received"), handleGetRfqQuotations);
+rfqRouter.get("/:id/vendor-matches", authenticate, requirePermission("rfq.view_own"), matchVendorsForRfqHandler);
 rfqRouter.patch("/:id/select-vendor", authenticate, requirePermission("quotations.accept"), handleSelectVendor);
 
 // ---------------------------------------------------------------------------

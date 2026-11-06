@@ -1,0 +1,62 @@
+### SmartEvent Backend - AI Integration API Collection
+@baseUrl = http://localhost:4000/api/v1
+@attendeeToken = {{attendeeAuthToken}}
+@organizerToken = {{organizerAuthToken}}
+@adminToken = {{adminAuthToken}}
+
+### 1. Natural Language Event Discovery (Chat - Initial Message)
+POST {{baseUrl}}/ai/chat
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "message": "Looking for tech conferences in Cairo with budget under 1000 EGP"
+}
+
+### 2. Multi-turn Chat (Continuing with Session ID)
+POST {{baseUrl}}/ai/chat
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "sessionId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "message": "Are there any in Alexandria instead?"
+}
+
+### 3. List My AI Conversations
+GET {{baseUrl}}/ai/conversations?page=1&limit=10
+Authorization: Bearer {{attendeeToken}}
+
+### 4. Get AI Conversation by ID/Session
+GET {{baseUrl}}/ai/conversations/a1b2c3d4-e5f6-7890-abcd-ef1234567890
+Authorization: Bearer {{attendeeToken}}
+
+### 5. Close AI Conversation
+POST {{baseUrl}}/ai/conversations/a1b2c3d4-e5f6-7890-abcd-ef1234567890/close
+Authorization: Bearer {{attendeeToken}}
+
+### 6. Delete AI Conversation
+DELETE {{baseUrl}}/ai/conversations/a1b2c3d4-e5f6-7890-abcd-ef1234567890
+Authorization: Bearer {{attendeeToken}}
+
+### 7. Personalized Hybrid Recommendations
+GET {{baseUrl}}/ai/recommendations?limit=10
+Authorization: Bearer {{attendeeToken}}
+
+### 8. Logistics Planner (Event Suggestions)
+POST {{baseUrl}}/ai/logistics/suggest
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "eventId": 1,
+  "estimatedBudget": 50000
+}
+
+### 9. RFQ Vendor Matches
+GET {{baseUrl}}/rfq/1/vendor-matches
+Authorization: Bearer {{organizerToken}}
+
+### 10. Admin Analytics (Includes AI Circuit Breaker & Health Metrics)
+GET {{baseUrl}}/admin/analytics
+Authorization: Bearer {{adminToken}}

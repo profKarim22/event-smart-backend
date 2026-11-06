@@ -1,8 +1,13 @@
-import { rateLimit } from "express-rate-limit";
+import { rateLimit, ipKeyGenerator } from "express-rate-limit";
 import { fail } from "../response.js";
 
+// ============================================================================
+// NFR-02 Rate Limiting Policies
+// ============================================================================
+
+// 1. Auth Rate Limiting (10 requests per 15 minutes per IP)
 export const AUTH_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
-export const AUTH_RATE_LIMIT_MAX = 10; // 10 attempts per IP per 15 minutes window default in production
+export const AUTH_RATE_LIMIT_MAX = 10; // 10 attempts per IP default in production
 
 export const authRateLimiter = rateLimit({
   windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
@@ -19,6 +24,87 @@ export const authRateLimiter = rateLimit({
         fail(
           "RATE_LIMIT_EXCEEDED",
           "Too many requests from this IP, please try again after 15 minutes"
+        )
+      );
+  },
+});
+
+// 2. Payment Rate Limiting (10 requests per minute per user)
+export const PAYMENT_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+export const PAYMENT_RATE_LIMIT_MAX = 10; // 10 attempts per user per minute default
+
+export const paymentRateLimiter = rateLimit({
+  windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.PAYMENT_RATE_LIMIT_MAX
+      ? Number(process.env.PAYMENT_RATE_LIMIT_MAX)
+      : PAYMENT_RATE_LIMIT_MAX,
+  keyGenerator: (req) =>
+    (req as { user?: { id?: number } }).user?.id
+      ? `user_${(req as { user?: { id?: number } }).user!.id}`
+      : ipKeyGenerator(req.ip || "127.0.0.1"),
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Payment rate limit exceeded. Please try again later."
+        )
+      );
+  },
+});
+
+// 3. Search Rate Limiting (120 requests per minute per IP when `q` parameter is present)
+export const SEARCH_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+export const SEARCH_RATE_LIMIT_MAX = 120; // 120 requests per IP per minute default
+
+export const searchRateLimiter = rateLimit({
+  windowMs: SEARCH_RATE_LIMIT_WINDOW_MS,
+  skip: (req) => !req.query.q,
+  limit: () =>
+    process.env.SEARCH_RATE_LIMIT_MAX
+      ? Number(process.env.SEARCH_RATE_LIMIT_MAX)
+      : SEARCH_RATE_LIMIT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Search rate limit exceeded. Please try again later."
+        )
+      );
+  },
+});
+
+// 4. AI Chat Rate Limiting (20 requests per minute per user)
+export const CHAT_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+export const CHAT_RATE_LIMIT_MAX = 20; // 20 requests per user per minute default
+
+export const chatRateLimiter = rateLimit({
+  windowMs: CHAT_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.CHAT_RATE_LIMIT_MAX
+      ? Number(process.env.CHAT_RATE_LIMIT_MAX)
+      : CHAT_RATE_LIMIT_MAX,
+  keyGenerator: (req) =>
+    (req as { user?: { id?: number } }).user?.id
+      ? `user_${(req as { user?: { id?: number } }).user!.id}`
+      : ipKeyGenerator(req.ip || "127.0.0.1"),
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Chat rate limit exceeded. Please try again later."
         )
       );
   },

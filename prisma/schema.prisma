@@ -124,6 +124,8 @@ model Customer {
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
   favorites          Favorite[]
+  aiConversations    AiConversation[]
+  aiRecommendations  AiRecommendation[]
 
   @@index([city])
   @@map("customers")
@@ -296,6 +298,7 @@ model Event {
   bookings           Booking[]
   waitingListEntries WaitingListEntry[]
   favorites          Favorite[]
+  aiRecommendations  AiRecommendation[]
   checkins           Checkin[]
   serviceRequests    ServiceRequest[]
   reviews            Review[]
@@ -793,6 +796,71 @@ model EventAnalytics {
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@map("event_analytics")
+}
+
+// ============================================================================
+// Domain 6: AI logs (conversations, messages, recommendations)
+// ============================================================================
+
+enum AiConversationStatus {
+  ACTIVE
+  RESOLVED
+  CLOSED
+}
+
+enum AiMessageSender {
+  USER
+  ASSISTANT
+}
+
+enum AiRecommendationSource {
+  HYBRID_V1
+  NLP_SEARCH
+}
+
+model AiConversation {
+  id         Int                  @id @default(autoincrement())
+  customerId Int                  @map("customer_id")
+  sessionId  String               @unique @map("session_id") @db.VarChar(64)
+  status     AiConversationStatus @default(ACTIVE)
+  createdAt  DateTime             @default(now()) @map("created_at")
+  updatedAt  DateTime             @updatedAt @map("updated_at")
+
+  customer Customer    @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([customerId])
+  @@map("ai_conversations")
+}
+
+model AiMessage {
+  id                 Int             @id @default(autoincrement())
+  conversationId     Int             @map("conversation_id")
+  sender             AiMessageSender
+  messageText        String          @map("message_text") @db.Text
+  extractedSlotsJson Json?           @map("extracted_slots_json")
+  createdAt          DateTime        @default(now()) @map("created_at")
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("ai_messages")
+}
+
+model AiRecommendation {
+  id          Int                    @id @default(autoincrement())
+  customerId  Int                    @map("customer_id")
+  eventId     Int                    @map("event_id")
+  score       Decimal                @db.Decimal(5, 4)
+  reasonsJson Json                   @map("reasons_json")
+  source      AiRecommendationSource
+  createdAt   DateTime               @default(now()) @map("created_at")
+
+  customer Customer @relation(fields: [customerId], references: [userId], onDelete: Cascade)
+  event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([customerId, createdAt])
+  @@map("ai_recommendations")
 }
 
 

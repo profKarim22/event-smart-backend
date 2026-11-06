@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authenticate } from "../../common/middleware/authenticate.js";
 import { requirePermission } from "../../common/middleware/rbac.js";
+import { paymentRateLimiter } from "../../common/middleware/rateLimiter.js";
 import {
   createBooking,
   listBookings,
@@ -21,7 +22,7 @@ bookingsRouter.use(authenticate);
 bookingsRouter.post("/", requirePermission("bookings.create"), createBooking);
 bookingsRouter.get("/", requirePermission("bookings.view_own"), listBookings);
 bookingsRouter.get("/:id", requirePermission("bookings.view_own"), getBookingById);
-bookingsRouter.post("/:id/pay", requirePermission("bookings.create"), payBooking);
+bookingsRouter.post("/:id/pay", requirePermission("bookings.create"), paymentRateLimiter, payBooking);
 bookingsRouter.post("/:id/cancel", requirePermission("bookings.cancel_own"), cancelBooking);
 
 /**

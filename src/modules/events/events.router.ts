@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { authenticate, optionalAuthenticate } from "../../common/middleware/authenticate.js";
 import { requirePermission } from "../../common/middleware/rbac.js";
+import { searchRateLimiter } from "../../common/middleware/rateLimiter.js";
 import {
   listPublicEvents,
   getEventById,
@@ -47,7 +48,7 @@ import { getOrganizerEventAnalytics } from "../analytics/analytics.controller.js
 export const eventsRouter = Router();
 
 // Public discovery
-eventsRouter.get("/", listPublicEvents);
+eventsRouter.get("/", searchRateLimiter, listPublicEvents);
 eventsRouter.get("/:id", optionalAuthenticate, getEventById);
 
 // Reviews
