@@ -1,0 +1,763 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SmartEvent AI Service Internal Contract Schemas",
+  "version": "1.0.0",
+  "generatedAt": "2026-11-06T00:00:00.000Z",
+  "schemas": {
+    "nlpChatRequest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "language": {
+          "default": "auto",
+          "type": "string",
+          "enum": [
+            "ar",
+            "en",
+            "auto"
+          ]
+        },
+        "history": {
+          "default": [],
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sender": {
+                "type": "string",
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "sender",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "currentSlots": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "dateFrom": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "dateTo": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "maxBudget": {
+              "type": "number",
+              "minimum": 0
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "IN_PERSON",
+                "ONLINE",
+                "HYBRID"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "categories": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            },
+            "cities": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 100
+              }
+            }
+          },
+          "required": [
+            "categories",
+            "cities"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "message",
+        "language",
+        "history",
+        "currentSlots",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "nlpChatResponse": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "reply": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "dateFrom": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "dateTo": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "maxBudget": {
+              "type": "number",
+              "minimum": 0
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "IN_PERSON",
+                "ONLINE",
+                "HYBRID"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "intent": {
+          "type": "string",
+          "enum": [
+            "SEARCH",
+            "SMALLTALK",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "reply",
+        "slots",
+        "intent"
+      ],
+      "additionalProperties": false
+    },
+    "recommendHybridRequest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "customerId": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "history": {
+          "type": "object",
+          "properties": {
+            "categoryCounts": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "cityCounts": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "favoriteEventIds": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "ratedEvents": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "eventId": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "rating": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "eventId",
+                  "rating"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "bookedEventIds": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              }
+            }
+          },
+          "required": [
+            "categoryCounts",
+            "cityCounts",
+            "favoriteEventIds",
+            "ratedEvents",
+            "bookedEventIds"
+          ],
+          "additionalProperties": false
+        },
+        "candidates": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "categorySlug": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "city": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "startAt": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "minPrice": {
+                "type": "number",
+                "minimum": 0
+              },
+              "popularity": {
+                "type": "object",
+                "properties": {
+                  "bookings": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "views": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "ratingAverage": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 5
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "reviewsCount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "bookings",
+                  "views",
+                  "ratingAverage",
+                  "reviewsCount"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "eventId",
+              "categorySlug",
+              "city",
+              "startAt",
+              "minPrice",
+              "popularity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "limit": {
+          "default": 10,
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 50
+        }
+      },
+      "required": [
+        "customerId",
+        "history",
+        "candidates",
+        "limit"
+      ],
+      "additionalProperties": false
+    },
+    "recommendHybridResponse": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "items": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "eventId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "reasons": {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "maxLength": 100
+                    },
+                    "weight": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "weight"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "eventId",
+              "score",
+              "reasons"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "logisticsSuggestRequest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "format": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "durationHours": {
+              "type": "number",
+              "minimum": 0
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "venueCapacity": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "category",
+            "format",
+            "capacity",
+            "durationHours",
+            "city"
+          ],
+          "additionalProperties": false
+        },
+        "estimatedBudget": {
+          "type": "number",
+          "minimum": 0
+        },
+        "services": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "categoryName": {
+                "type": "string",
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "categoryName"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "event",
+        "services"
+      ],
+      "additionalProperties": false
+    },
+    "logisticsSuggestResponse": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "suggestions": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "serviceId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "priority": {
+                "type": "string",
+                "enum": [
+                  "HIGH",
+                  "MEDIUM",
+                  "LOW"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "estimatedCost": {
+                "type": "number",
+                "minimum": 0
+              },
+              "rationale": {
+                "type": "string",
+                "maxLength": 1000
+              }
+            },
+            "required": [
+              "serviceId",
+              "priority",
+              "quantity",
+              "rationale"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "estimatedTotal": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "suggestions"
+      ],
+      "additionalProperties": false
+    },
+    "rfqMatchRequest": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "rfq": {
+          "type": "object",
+          "properties": {
+            "serviceId": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "city": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "executionDate": {
+              "type": "string",
+              "maxLength": 50
+            },
+            "estimatedBudget": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "serviceId",
+            "city",
+            "executionDate"
+          ],
+          "additionalProperties": false
+        },
+        "vendors": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "companyId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "servicesMatch": {
+                "type": "boolean"
+              },
+              "city": {
+                "type": "string",
+                "maxLength": 100
+              },
+              "busyOnDate": {
+                "type": "boolean"
+              },
+              "ratingAverage": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reviewsCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "completedOrders": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "pricingReference": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "companyId",
+              "servicesMatch",
+              "city",
+              "busyOnDate",
+              "ratingAverage",
+              "reviewsCount",
+              "completedOrders"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "rfq",
+        "vendors"
+      ],
+      "additionalProperties": false
+    },
+    "rfqMatchResponse": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "matches": {
+          "maxItems": 50,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "companyId": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              "score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "breakdown": {
+                "type": "object",
+                "properties": {
+                  "servicesMatch": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 30
+                  },
+                  "locationProximity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 20
+                  },
+                  "availability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "rating": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 15
+                  },
+                  "experience": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
+                  },
+                  "estimatedCost": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "servicesMatch",
+                  "locationProximity",
+                  "availability",
+                  "rating",
+                  "experience",
+                  "estimatedCost"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "companyId",
+              "score",
+              "breakdown"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "matches"
+      ],
+      "additionalProperties": false
+    },
+    "aiErrorResponse": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 1000
+            },
+            "details": {}
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

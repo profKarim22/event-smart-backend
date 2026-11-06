@@ -18,6 +18,18 @@ const envSchema = z.object({
   BOOKING_HOLD_MINUTES: z.coerce.number().int().positive().default(15),
   MAX_TICKETS_PER_BOOKING: z.coerce.number().int().positive().default(10),
   CHECKIN_OPENS_BEFORE_MINUTES: z.coerce.number().int().positive().default(120),
+  AI_ENABLED: z
+    .preprocess((v) => {
+      if (typeof v === "boolean") return v;
+      if (typeof v === "string") return v.toLowerCase() !== "false" && v !== "0";
+      return true;
+    }, z.boolean())
+    .default(true),
+  AI_SERVICE_URL: z.string().url().default("http://localhost:8000/internal/v1"),
+  AI_SERVICE_API_KEY: z.string().min(1).default("dev-ai-internal-key-secret"),
+  AI_TIMEOUT_MS: z.coerce.number().int().positive().default(3000),
+  AI_BREAKER_FAILURES: z.coerce.number().int().positive().default(5),
+  AI_BREAKER_COOLDOWN_MS: z.coerce.number().int().positive().default(30000),
 });
 
 const parsed = envSchema.safeParse(process.env);

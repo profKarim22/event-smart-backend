@@ -11,6 +11,8 @@
     "prisma:studio": "prisma studio",
     "prisma:generate": "prisma generate",
     "db:check": "tsx src/scripts/db-check.ts",
+    "docs:ai": "tsx scripts/generate-ai-docs.ts",
+    "ai:stub": "tsx ai-stub/server.ts",
     "postinstall": "prisma generate",
     "db:seed": "prisma db seed",
     "verify:events": "tsx scripts/verify-events.ts",
