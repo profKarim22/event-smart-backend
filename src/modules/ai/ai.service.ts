@@ -66,7 +66,7 @@ export class AiService {
   // 1. Natural Language Event Discovery (Chat)
   // ===========================================================================
 
-  public async chat(customerId: number, input: ChatInput) {
+  public async chat(customerId: number, input: ChatInput, stubMode?: string) {
     const cleanMessage = stripHtml(input.message);
     if (!cleanMessage) {
       throw new AppError(400, "BAD_REQUEST", "Message cannot be empty");
@@ -154,13 +154,16 @@ export class AiService {
 
     // 5. Try calling AI service with graceful fallback
     try {
-      const nlpRes = await aiClient.postNlpChat({
-        message: cleanMessage,
-        language: "auto",
-        history,
-        currentSlots,
-        reference: { categories, cities },
-      });
+      const nlpRes = await aiClient.postNlpChat(
+        {
+          message: cleanMessage,
+          language: "auto",
+          history,
+          currentSlots,
+          reference: { categories, cities },
+        },
+        stubMode
+      );
 
       // Golden Rule: Validate, clamp and sanitize AI output
       const cleanReply = stripHtml(nlpRes.reply);
@@ -462,7 +465,7 @@ export class AiService {
   // 2. Hybrid Personalized Recommendations
   // ===========================================================================
 
-  public async getRecommendations(customerId: number, limit: number) {
+  public async getRecommendations(customerId: number, limit: number, stubMode?: string) {
     // 1. Cache check: If user got recommendations in the last 10 minutes, return them
     const tenMinutesAgo = new Date(Date.now() - 10 * 60 * 1000);
     const cachedRecommendations = await prisma.aiRecommendation.findMany({
@@ -587,18 +590,21 @@ export class AiService {
 
     // 4. Try calling AI service
     try {
-      const aiRes = await aiClient.postRecommendHybrid({
-        customerId,
-        history: {
-          categoryCounts,
-          cityCounts,
-          favoriteEventIds,
-          ratedEvents,
-          bookedEventIds,
+      const aiRes = await aiClient.postRecommendHybrid(
+        {
+          customerId,
+          history: {
+            categoryCounts,
+            cityCounts,
+            favoriteEventIds,
+            ratedEvents,
+            bookedEventIds,
+          },
+          candidates: candidatePayloads,
+          limit,
         },
-        candidates: candidatePayloads,
-        limit,
-      });
+        stubMode
+      );
 
       // Golden Rule: Drop items not in candidate set, clamp scores
       const validItems = aiRes.items
@@ -664,7 +670,7 @@ export class AiService {
   // 3. Logistics Planner
   // ===========================================================================
 
-  public async suggestLogistics(organizerId: number, input: LogisticsSuggestInput) {
+  public async suggestLogistics(organizerId: number, input: LogisticsSuggestInput, stubMode?: string) {
     // 1. Verify event ownership
     const event = await prisma.event.findUnique({
       where: { id: input.eventId },
@@ -712,11 +718,14 @@ export class AiService {
 
     // 3. Try calling AI service with fallback
     try {
-      const aiRes = await aiClient.postLogisticsSuggest({
-        event: eventPayload,
-        estimatedBudget: input.estimatedBudget,
-        services: serviceTaxonomy,
-      });
+      const aiRes = await aiClient.postLogisticsSuggest(
+        {
+          event: eventPayload,
+          estimatedBudget: input.estimatedBudget,
+          services: serviceTaxonomy,
+        },
+        stubMode
+      );
 
       // Golden Rule: Drop unknown serviceIds, clamp quantity 0..1000, cost >= 0
       const validSuggestions = aiRes.suggestions
@@ -778,7 +787,7 @@ export class AiService {
   // 4. RFQ Vendor Matching
   // ===========================================================================
 
-  public async matchVendorsForRfq(organizerId: number, rfqId: number) {
+  public async matchVendorsForRfq(organizerId: number, rfqId: number, stubMode?: string) {
     // 1. Verify RFQ ownership and OPEN status
     const rfq = await prisma.serviceRequest.findUnique({
       where: { id: rfqId },
@@ -826,10 +835,10 @@ export class AiService {
 
         const busyOrders = await prisma.serviceOrder.count({
           where: {
-            companyId: comp.userId,
             status: { in: ["ACCEPTED", "IN_PROGRESS"] },
             contract: {
               quotation: {
+                companyId: comp.userId,
                 request: {
                   executionDate: { gte: dateMin, lte: dateMax },
                 },
@@ -845,7 +854,14 @@ export class AiService {
         });
 
         const completedOrders = await prisma.serviceOrder.count({
-          where: { companyId: comp.userId, status: "COMPLETED" },
+          where: {
+            status: "COMPLETED",
+            contract: {
+              quotation: {
+                companyId: comp.userId,
+              },
+            },
+          },
         });
 
         const ratings = reviews.map((r) => r.ratingOverall);
@@ -879,10 +895,13 @@ export class AiService {
 
     // 3. Try calling AI service with fallback
     try {
-      const aiRes = await aiClient.postRfqMatch({
-        rfq: rfqPayload,
-        vendors: vendorCandidates,
-      });
+      const aiRes = await aiClient.postRfqMatch(
+        {
+          rfq: rfqPayload,
+          vendors: vendorCandidates,
+        },
+        stubMode
+      );
 
       // Golden Rule: Candidate set enforcement — drop any vendor not in candidate set!
       const validMatches = aiRes.matches

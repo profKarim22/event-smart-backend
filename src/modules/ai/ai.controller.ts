@@ -8,9 +8,14 @@ import {
   logisticsSuggestInputSchema,
 } from "./ai.schemas.js";
 
+function getStubMode(req: Request): string | undefined {
+  const mode = req.headers["x-stub-mode"];
+  return typeof mode === "string" ? mode : undefined;
+}
+
 export async function chatHandler(req: Request, res: Response) {
   const input = chatInputSchema.parse(req.body);
-  const result = await aiService.chat(req.user!.id, input);
+  const result = await aiService.chat(req.user!.id, input, getStubMode(req));
   res.status(200).json(ok(result));
 }
 
@@ -37,18 +42,18 @@ export async function deleteConversationHandler(req: Request, res: Response) {
 
 export async function getRecommendationsHandler(req: Request, res: Response) {
   const query = recommendationsQuerySchema.parse(req.query);
-  const result = await aiService.getRecommendations(req.user!.id, query.limit);
+  const result = await aiService.getRecommendations(req.user!.id, query.limit, getStubMode(req));
   res.status(200).json(ok(result));
 }
 
 export async function suggestLogisticsHandler(req: Request, res: Response) {
   const input = logisticsSuggestInputSchema.parse(req.body);
-  const result = await aiService.suggestLogistics(req.user!.id, input);
+  const result = await aiService.suggestLogistics(req.user!.id, input, getStubMode(req));
   res.status(200).json(ok(result));
 }
 
 export async function matchVendorsForRfqHandler(req: Request, res: Response) {
   const rfqId = Number(req.params.id);
-  const result = await aiService.matchVendorsForRfq(req.user!.id, rfqId);
+  const result = await aiService.matchVendorsForRfq(req.user!.id, rfqId, getStubMode(req));
   res.status(200).json(ok(result));
 }
