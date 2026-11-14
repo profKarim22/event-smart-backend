@@ -16,7 +16,7 @@ Content-Type: application/json
 
 {
   "email": "admin@smartevent.com",
-  "password": "AdminPassword123!"
+  "password": "<REPLACE_WITH_ADMIN_PASSWORD>"
 }
 
 ### Store Admin Token
@@ -29,7 +29,7 @@ Content-Type: application/json
 
 {
   "email": "vendor@logistics.com",
-  "password": "Password123!"
+  "password": "<REPLACE_WITH_USER_PASSWORD>"
 }
 
 ### Store Vendor Token

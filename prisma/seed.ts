@@ -10,7 +10,7 @@
 import { prisma } from "../src/lib/prisma.js";
 import { RoleName } from "../src/generated/prisma/client.js";
 import { hashPassword } from "../src/common/security.js";
-import { env } from "../src/config/env.js";
+import { env, validateProductionAdminPassword } from "../src/config/env.js";
 
 type PermissionDef = { slug: string; module: string; description: string };
 
@@ -143,6 +143,7 @@ function assertMappingIsValid() {
 
 async function main() {
   assertMappingIsValid();
+  validateProductionAdminPassword(env.NODE_ENV, env.ADMIN_PASSWORD);
 
   const [rolesBefore, permsBefore, linksBefore] = await Promise.all([
     prisma.role.count(),
@@ -182,6 +183,7 @@ async function main() {
   }
 
   // 4. Admin user (idempotent upsert)
+  validateProductionAdminPassword(env.NODE_ENV, env.ADMIN_PASSWORD);
   if (env.ADMIN_EMAIL && env.ADMIN_PASSWORD) {
     const adminRoleId = roles.get(RoleName.ADMIN)!;
     const passwordHash = await hashPassword(env.ADMIN_PASSWORD);

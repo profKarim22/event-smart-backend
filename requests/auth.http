@@ -4,6 +4,8 @@
 ### ============================================================================
 
 @baseUrl = http://localhost:4000/api/v1
+@userPassword = <REPLACE_WITH_USER_PASSWORD>
+@adminPassword = <REPLACE_WITH_ADMIN_PASSWORD>
 
 ### 1. Health Check
 GET {{baseUrl}}/health
@@ -20,7 +22,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "Password123!",
+  "password": "{{userPassword}}",
   "name": "Sarah Connor",
   "phone": "+1234567890",
   "role": "ATTENDEE"
@@ -33,7 +35,7 @@ Content-Type: application/json
 
 {
   "email": "events@apexcorp.com",
-  "password": "Password123!",
+  "password": "{{userPassword}}",
   "name": "Apex Events LLC",
   "phone": "+1987654321",
   "role": "ORGANIZER"
@@ -46,7 +48,7 @@ Content-Type: application/json
 
 {
   "email": "catering@gourmet.com",
-  "password": "Password123!",
+  "password": "{{userPassword}}",
   "name": "Gourmet Catering Co",
   "phone": "+1122334455",
   "role": "VENDOR"
@@ -58,7 +60,7 @@ Content-Type: application/json
 
 {
   "email": "fakeadmin@example.com",
-  "password": "Password123!",
+  "password": "{{userPassword}}",
   "name": "Fake Admin",
   "role": "ADMIN"
 }
@@ -80,7 +82,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "Password123!",
+  "password": "{{userPassword}}",
   "name": "Sarah Connor Duplicate",
   "role": "ATTENDEE"
 }
@@ -91,7 +93,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "Password123!"
+  "password": "{{userPassword}}"
 }
 
 ### 9. Verify Email
@@ -114,7 +116,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "Password123!"
+  "password": "{{userPassword}}"
 }
 
 ### Grab tokens from login response
@@ -128,7 +130,7 @@ Content-Type: application/json
 
 {
   "email": "admin@smartevent.com",
-  "password": "Admin1234!"
+  "password": "{{adminPassword}}"
 }
 
 @adminAccessToken = {{adminLogin.response.body.data.accessToken}}
@@ -181,7 +183,7 @@ Content-Type: application/json
 
 {
   "token": "REPLACE_WITH_RESET_TOKEN_FROM_SERVER_LOG",
-  "newPassword": "NewPassword456!"
+  "newPassword": "<REPLACE_WITH_NEW_PASSWORD>"
 }
 
 ### 17. Login with New Password
@@ -190,7 +192,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "NewPassword456!"
+  "password": "<REPLACE_WITH_NEW_PASSWORD>"
 }
 
 ### ----------------------------------------------------------------------------

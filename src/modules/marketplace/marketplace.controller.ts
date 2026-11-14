@@ -56,6 +56,7 @@ export const getMyKycDocument: RequestHandler = async (req, res, next) => {
       req.user
     );
 
+    res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", contentType);
     fs.createReadStream(absPath).pipe(res);
   } catch (err) {
@@ -81,6 +82,7 @@ export const getCompanyDocument: RequestHandler = async (req, res, next) => {
       req.user
     );
 
+    res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", contentType);
     fs.createReadStream(absPath).pipe(res);
   } catch (err) {

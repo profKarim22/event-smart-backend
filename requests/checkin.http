@@ -16,7 +16,7 @@ Content-Type: application/json
 
 {
   "email": "events@apexcorp.com",
-  "password": "Password123!"
+  "password": "<REPLACE_WITH_USER_PASSWORD>"
 }
 
 @organizerToken = {{loginOrganizer.response.body.data.accessToken}}
@@ -28,7 +28,7 @@ Content-Type: application/json
 
 {
   "email": "sarah@example.com",
-  "password": "Password123!"
+  "password": "<REPLACE_WITH_USER_PASSWORD>"
 }
 
 @attendeeToken = {{loginAttendee.response.body.data.accessToken}}

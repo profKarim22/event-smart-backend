@@ -1,6 +1,7 @@
 export interface ApiError {
   code: string;
   message: string;
+  requestId?: string;
 }
 
 export interface SuccessResponse<T, M = unknown> {
@@ -14,6 +15,7 @@ export interface FailResponse<D = any> {
   success: false;
   data: D;
   error: ApiError;
+  requestId?: string;
 }
 
 export type ApiResponse<T = unknown, M = unknown, D = any> = SuccessResponse<T, M> | FailResponse<D>;
@@ -24,6 +26,19 @@ export function ok<T, M = unknown>(data: T, meta?: M): SuccessResponse<T, M> {
 }
 
 /** Build a failed response envelope. */
-export function fail<D = null>(code: string, message: string, data: D = null as D): FailResponse<D> {
+export function fail<D = null>(
+  code: string,
+  message: string,
+  data: D = null as D,
+  requestId?: string
+): FailResponse<D> {
+  if (requestId) {
+    return {
+      success: false,
+      data,
+      error: { code, message, requestId },
+      requestId,
+    };
+  }
   return { success: false, data, error: { code, message } };
 }

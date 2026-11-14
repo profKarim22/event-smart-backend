@@ -13,8 +13,15 @@ export interface Mailer {
   sendPasswordResetEmail(to: string, name: string, token: string): Promise<void>;
 }
 
+function redactSensitiveText(text: string): string {
+  return text
+    .replace(/(Token:\s*)([^\s]+)/gi, "$1[REDACTED]")
+    .replace(/([?&]token=)([^&\s]+)/gi, "$1[REDACTED]");
+}
+
 export class ConsoleMailer implements Mailer {
   async sendEmail(payload: EmailPayload): Promise<void> {
+    const safeText = redactSensitiveText(payload.text);
     console.log(
       [
         "\n┌─────────────────────────────────────────────────────────────────────────────",
@@ -22,7 +29,7 @@ export class ConsoleMailer implements Mailer {
         `│ To:      ${payload.to}`,
         `│ Subject: ${payload.subject}`,
         "├─────────────────────────────────────────────────────────────────────────────",
-        ...payload.text.split("\n").map((line) => `│ ${line}`),
+        ...safeText.split("\n").map((line) => `│ ${line}`),
         "└─────────────────────────────────────────────────────────────────────────────\n",
       ].join("\n")
     );
@@ -72,7 +79,19 @@ export class ConsoleMailer implements Mailer {
   }
 }
 
-let activeMailer: Mailer = new ConsoleMailer();
+/**
+ * TODO: Implement production SMTP mailer transport (e.g., Nodemailer) when MAILER=smtp.
+ * Production startup rejects MAILER=console unless MAILER_ALLOW_CONSOLE=true is explicitly set.
+ */
+export class SmtpMailerStub extends ConsoleMailer {
+  override async sendEmail(payload: EmailPayload): Promise<void> {
+    // TODO: Wire real SMTP transport using SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS
+    await super.sendEmail(payload);
+  }
+}
+
+let activeMailer: Mailer =
+  env.MAILER === "smtp" ? new SmtpMailerStub() : new ConsoleMailer();
 
 export function getMailer(): Mailer {
   return activeMailer;
