@@ -9,6 +9,12 @@ import {
 } from "./ai.schemas.js";
 
 function getStubMode(req: Request): string | undefined {
+  if (
+    process.env.NODE_ENV === "production" ||
+    process.env.AI_STUB_MODE_PASSTHROUGH !== "true"
+  ) {
+    return undefined;
+  }
   const mode = req.headers["x-stub-mode"];
   return typeof mode === "string" ? mode : undefined;
 }

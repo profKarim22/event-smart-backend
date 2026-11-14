@@ -1,4 +1,5 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
+process.env.AI_STUB_MODE_PASSTHROUGH = "true";
 
 import type { Server } from "node:http";
 import fs from "node:fs";
@@ -643,6 +644,44 @@ async function run() {
   });
   assert(fbBadSchema.status === 200, "Bad schema injection returns 200 (fallback)");
   assert(fbBadSchema.body.data.source === "FALLBACK", "Source is FALLBACK on bad schema");
+
+  // Guard verification: X-Stub-Mode is NOT forwarded when AI_STUB_MODE_PASSTHROUGH is disabled or in production
+  process.env.AI_STUB_MODE_PASSTHROUGH = "false";
+  const noPassthroughRes = await request("/ai/chat", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${att1.token}`, "x-stub-mode": "error500" },
+    body: JSON.stringify({ message: "Testing guard when AI_STUB_MODE_PASSTHROUGH is false" }),
+  });
+  assert(
+    noPassthroughRes.status === 200 && noPassthroughRes.body.data.source === "AI",
+    "x-stub-mode header is ignored when AI_STUB_MODE_PASSTHROUGH is not 'true'"
+  );
+  assert(
+    getStubLogs().endpoints["/internal/v1/nlp/chat"].lastHeaders["x-stub-mode"] === undefined,
+    "x-stub-mode header was not forwarded to stub when AI_STUB_MODE_PASSTHROUGH is false"
+  );
+
+  process.env.AI_STUB_MODE_PASSTHROUGH = "true";
+  const prevNodeEnv = process.env.NODE_ENV;
+  process.env.NODE_ENV = "production";
+  try {
+    const prodGuardRes = await request("/ai/chat", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${att1.token}`, "x-stub-mode": "error500" },
+      body: JSON.stringify({ message: "Testing guard when NODE_ENV is production" }),
+    });
+    assert(
+      prodGuardRes.status === 200 && prodGuardRes.body.data.source === "AI",
+      "x-stub-mode header is ignored when NODE_ENV is 'production'"
+    );
+    assert(
+      getStubLogs().endpoints["/internal/v1/nlp/chat"].lastHeaders["x-stub-mode"] === undefined,
+      "x-stub-mode header was not forwarded to stub when NODE_ENV is production"
+    );
+  } finally {
+    process.env.NODE_ENV = prevNodeEnv;
+    process.env.AI_STUB_MODE_PASSTHROUGH = "true";
+  }
 
   // ===========================================================================
   // SECTION 9: Circuit Breaker State Machine & Health Metrics

@@ -3,6 +3,7 @@ process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 import type { Server } from "node:http";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
+import { getMailer, setMailer } from "../src/lib/mailer.js";
 import { NotificationType } from "../src/modules/notifications/notifications.types.js";
 
 let passed = 0;
@@ -258,6 +259,11 @@ async function run() {
   const { ticket: concTicket } = await bookAndPay(concAtt.token, completedEventId, compTtId);
   await prisma.ticket.update({ where: { id: concTicket.id }, data: { status: "USED" } });
 
+  // mailerFailAtt books completedEvent and checks in (for throwing mailer isolation test)
+  const mailerFailAtt = await registerUser("ATTENDEE", `att_mailer_fail_${ts}`);
+  const { ticket: mailerFailTicket } = await bookAndPay(mailerFailAtt.token, completedEventId, compTtId);
+  await prisma.ticket.update({ where: { id: mailerFailTicket.id }, data: { status: "USED" } });
+
   // att3 books publishedEvent and checks in (status = USED, but event remains PUBLISHED)
   const { ticket: att3Ticket } = await bookAndPay(att3.token, publishedEventId, pubTtId);
   await prisma.ticket.update({
@@ -387,6 +393,43 @@ async function run() {
     where: { authorId: concAtt.userId, eventId: completedEventId },
   });
   assert(dbReviewCount === 1, "Exactly one review row persisted in database");
+
+  // Check 9b: Throwing mailer does not fail or roll back review creation
+  const originalMailer = getMailer();
+  setMailer({
+    sendEmail: async () => {
+      throw new Error("Simulated SMTP transport crash during review notification");
+    },
+    sendVerificationEmail: async () => {
+      throw new Error("Simulated SMTP transport crash");
+    },
+    sendPasswordResetEmail: async () => {
+      throw new Error("Simulated SMTP transport crash");
+    },
+  });
+  try {
+    const mailerFailReviewRes = await request(`/events/${completedEventId}/reviews`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${mailerFailAtt.token}` },
+      body: JSON.stringify({
+        ratingOverall: 5,
+        comment: "Review should succeed even when mailer throws!",
+      }),
+    });
+    assert(
+      mailerFailReviewRes.status === 201,
+      "Review creation succeeds with 201 even when mailer throws an error (failure isolation)"
+    );
+    const persistedMailerFailReview = await prisma.review.findFirst({
+      where: { authorId: mailerFailAtt.userId, eventId: completedEventId },
+    });
+    assert(
+      persistedMailerFailReview !== null,
+      "Review row remains committed in database despite mailer throwing"
+    );
+  } finally {
+    setMailer(originalMailer);
+  }
 
   // ---------------------------------------------------------------------------
   // 2. Vendor Reviews & Rules

@@ -57,17 +57,20 @@ async function main() {
   execSync("npm run build", { stdio: "inherit" });
   assert(true, "Build (npm run build) succeeded");
 
-  // 2. Pick a free port and spawn node dist/server.js
+  // 2. Pick a free port and a closed AI port, then spawn node dist/server.js
   const freePort = await getFreePort();
+  const closedAiPort = await getFreePort();
   const baseUrl = `http://localhost:${freePort}/api/v1`;
   const socketUrl = `http://localhost:${freePort}`;
 
-  console.log(`\n--- 2. Spawning server process on port ${freePort} ---`);
+  console.log(`\n--- 2. Spawning server process on port ${freePort} (AI_SERVICE_URL pointing at closed port ${closedAiPort}) ---`);
   const serverProcess = spawn("node", ["dist/server.js"], {
     env: {
       ...process.env,
       PORT: String(freePort),
       AUTH_RATE_LIMIT_MAX: "1000",
+      AI_ENABLED: "true",
+      AI_SERVICE_URL: `http://127.0.0.1:${closedAiPort}/internal/v1`,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -96,7 +99,7 @@ async function main() {
     if (!isUp || serverProcessExited) {
       throw new Error(`Server failed to start or crashed with exit code ${exitCode}`);
     }
-    assert(isUp, "Server started and /api/v1/health responds 200 OK");
+    assert(isUp, "Server started and /api/v1/health responds 200 OK when AI_SERVICE_URL points at a closed port");
 
     // 4. One register -> verify -> login flow
     console.log("\n--- 3. Register -> Verify -> Login Flow ---");
@@ -180,6 +183,51 @@ async function main() {
       });
     }
     assert(true, "Server process stopped cleanly without crashing");
+  }
+
+  // 7. Verify node dist/server.js boots and /api/v1/health responds 200 when AI_ENABLED=false
+  console.log("\n--- 6. Spawning server with AI_ENABLED=false and closed AI_SERVICE_URL ---");
+  const freePortDisabled = await getFreePort();
+  const baseUrlDisabled = `http://localhost:${freePortDisabled}/api/v1`;
+  const serverDisabled = spawn("node", ["dist/server.js"], {
+    env: {
+      ...process.env,
+      PORT: String(freePortDisabled),
+      AUTH_RATE_LIMIT_MAX: "1000",
+      AI_ENABLED: "false",
+      AI_SERVICE_URL: `http://127.0.0.1:${closedAiPort}/internal/v1`,
+    },
+    stdio: ["ignore", "pipe", "pipe"],
+  });
+
+  let disabledExited = false;
+  let disabledExitCode: number | null = null;
+  serverDisabled.on("exit", (code) => {
+    disabledExited = true;
+    disabledExitCode = code;
+  });
+
+  try {
+    const isUpDisabled = await waitForHealth(baseUrlDisabled, 10000);
+    if (!isUpDisabled || disabledExited) {
+      throw new Error(`Server (AI_ENABLED=false) failed to start or crashed with exit code ${disabledExitCode}`);
+    }
+    assert(isUpDisabled, "Server started and /api/v1/health responds 200 OK when AI_ENABLED=false");
+  } finally {
+    if (!disabledExited) {
+      serverDisabled.kill("SIGTERM");
+      await new Promise<void>((resolve) => {
+        const timeout = setTimeout(() => {
+          if (!disabledExited) serverDisabled.kill("SIGKILL");
+          resolve();
+        }, 3000);
+        serverDisabled.on("exit", () => {
+          clearTimeout(timeout);
+          resolve();
+        });
+      });
+    }
+    assert(true, "Server process (AI_ENABLED=false) stopped cleanly");
   }
 
   console.log("\n==================================================");
