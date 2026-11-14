@@ -28,7 +28,9 @@
     "verify:dashboards": "tsx scripts/verify-dashboards.ts",
     "verify:ai": "tsx scripts/verify-ai.ts",
     "verify:security": "tsx scripts/verify-security.ts",
-    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security"
+    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security",
+    "perf:seed": "tsx scripts/perf/seed-perf.ts",
+    "perf:measure": "tsx scripts/perf/measure.ts"
   },
 
   "keywords": [],
