@@ -20,6 +20,7 @@ import {
   getCompanyServices,
   patchCompanyService,
   deleteCompanyService,
+  getPublicCompanies,
   getCompanyProfile,
 } from "./marketplace.controller.js";
 import {
@@ -59,6 +60,9 @@ companiesRouter.post("/services", authenticate, requirePermission("catalog.manag
 companiesRouter.get("/services", authenticate, requirePermission("catalog.manage"), getCompanyServices);
 companiesRouter.patch("/services/:id", authenticate, requirePermission("catalog.manage"), patchCompanyService);
 companiesRouter.delete("/services/:id", authenticate, requirePermission("catalog.manage"), deleteCompanyService);
+
+// Public list of verified companies
+companiesRouter.get("/", getPublicCompanies);
 
 // Public / Owner / Admin Company Profile
 companiesRouter.get("/:id", optionalAuthenticate, getCompanyProfile);

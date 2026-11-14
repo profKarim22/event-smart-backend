@@ -6,6 +6,7 @@ import { idParamSchema } from "../../common/pagination.js";
 import { marketplaceService } from "./marketplace.service.js";
 import {
   adminCompaniesQuerySchema,
+  publicCompaniesQuerySchema,
   kycReviewSchema,
   createServiceCategorySchema,
   updateServiceCategorySchema,
@@ -262,6 +263,20 @@ export const deleteCompanyService: RequestHandler = async (req, res, next) => {
     const { id } = idParamSchema.parse(req.params);
     const result = await marketplaceService.deleteCompanyService(req.user.id, id);
     res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+
+/**
+ * GET /companies
+ * Public listing of VERIFIED execution companies.
+ */
+export const getPublicCompanies: RequestHandler = async (req, res, next) => {
+  try {
+    const query = publicCompaniesQuerySchema.parse(req.query);
+    const result = await marketplaceService.listPublicCompanies(query);
+    res.json(ok(result.items, result.meta));
   } catch (err) {
     next(err);
   }

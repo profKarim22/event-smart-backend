@@ -7,6 +7,15 @@ export const adminCompaniesQuerySchema = paginationSchema.extend({
 
 export type AdminCompaniesQuery = z.infer<typeof adminCompaniesQuerySchema>;
 
+export const publicCompaniesQuerySchema = paginationSchema.extend({
+  serviceId: z.coerce.number().int().positive().optional(),
+  categoryId: z.coerce.number().int().positive().optional(),
+  location: z.string().trim().min(1).optional(),
+  search: z.string().trim().min(1).optional(),
+});
+
+export type PublicCompaniesQuery = z.infer<typeof publicCompaniesQuerySchema>;
+
 export const kycReviewSchema = z
   .object({
     decision: z.enum(["VERIFIED", "REJECTED", "REVISION_REQUESTED"]),

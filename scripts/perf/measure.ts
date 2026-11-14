@@ -618,3 +618,4 @@ main().catch((err) => {
   console.error("❌ Fatal error in perf:measure:", err);
   process.exit(1);
 });
+

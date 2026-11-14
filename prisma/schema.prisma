@@ -107,6 +107,7 @@ model User {
 
   @@index([roleId])
   @@index([status])
+  @@index([createdAt])
   @@map("users")
 }
 
@@ -305,6 +306,8 @@ model Event {
   analytics          EventAnalytics?
 
   @@index([status])
+  @@index([status, startAt])
+  @@index([organizerId, status])
   @@index([startAt])
   @@index([categoryId])
   @@index([organizerId])
@@ -443,9 +446,12 @@ model Booking {
   payments Payment[]
 
   @@index([customerId])
+  @@index([customerId, createdAt])
   @@index([eventId])
+  @@index([eventId, status])
   @@index([status])
   @@index([expiresAt])
+  @@index([createdAt])
   @@map("bookings")
 }
 
@@ -480,6 +486,7 @@ model Ticket {
 
   @@index([bookingId])
   @@index([ticketTypeId])
+  @@index([ticketTypeId, status])
   @@index([status])
   @@map("tickets")
 }
@@ -509,7 +516,9 @@ model Payment {
   booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
 
   @@index([bookingId])
+  @@index([bookingId, status, createdAt, amount])
   @@index([status])
+  @@index([status, amount])
   @@map("payments")
 }
 
@@ -780,6 +789,7 @@ model Favorite {
   event    Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@id([customerId, eventId])
+  @@index([customerId, createdAt])
   @@index([eventId])
   @@map("favorites")
 }

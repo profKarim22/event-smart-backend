@@ -145,8 +145,12 @@ export class EventsService {
 
   async listPublic(query: PublicEventsQuery) {
     const searchText = query.search || query.q;
+    const minPrice = query.minPrice ?? query.priceMin;
+    const maxPrice = query.maxPrice ?? query.priceMax;
+
     const where: Prisma.EventWhereInput = {
       status: { in: [...PUBLIC_LIST_STATUSES] },
+      ...(query.categoryId && { categoryId: query.categoryId }),
       ...(query.category && { category: { slug: query.category } }),
       ...(query.city && { venue: { city: query.city } }),
       ...(query.format && { format: query.format }),
@@ -156,13 +160,13 @@ export class EventsService {
       ...(searchText && {
         OR: [{ title: { contains: searchText } }, { description: { contains: searchText } }],
       }),
-      ...(query.minPrice !== undefined || query.maxPrice !== undefined
+      ...(minPrice !== undefined || maxPrice !== undefined
         ? {
             ticketTypes: {
               some: {
                 price: {
-                  ...(query.minPrice !== undefined && { gte: query.minPrice }),
-                  ...(query.maxPrice !== undefined && { lte: query.maxPrice }),
+                  ...(minPrice !== undefined && { gte: minPrice }),
+                  ...(maxPrice !== undefined && { lte: maxPrice }),
                 },
               },
             },
@@ -170,11 +174,17 @@ export class EventsService {
         : {}),
     };
 
+    const sortDir: Prisma.SortOrder = query.sortOrder ?? "asc";
+    const orderBy: Prisma.EventOrderByWithRelationInput[] =
+      query.sortBy === "created_at" || query.sortBy === "createdAt"
+        ? [{ createdAt: sortDir }, { id: "asc" }]
+        : [{ startAt: sortDir }, { id: "asc" }];
+
     const [rows, total] = await Promise.all([
       prisma.event.findMany({
         where,
         select: listEventSelect,
-        orderBy: [{ startAt: "asc" }, { id: "asc" }],
+        orderBy,
         ...toSkipTake(query),
       }),
       prisma.event.count({ where }),

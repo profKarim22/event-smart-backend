@@ -118,11 +118,16 @@ async function main() {
     "roles",
   ];
 
-  await prisma.$executeRawUnsafe("SET FOREIGN_KEY_CHECKS = 0;");
-  for (const t of tables) {
-    await prisma.$executeRawUnsafe(`TRUNCATE TABLE \`${t}\`;`);
-  }
-  await prisma.$executeRawUnsafe("SET FOREIGN_KEY_CHECKS = 1;");
+  await prisma.$transaction(
+    async (tx) => {
+      await tx.$executeRawUnsafe("SET FOREIGN_KEY_CHECKS = 0;");
+      for (const t of tables) {
+        await tx.$executeRawUnsafe(`TRUNCATE TABLE \`${t}\`;`);
+      }
+      await tx.$executeRawUnsafe("SET FOREIGN_KEY_CHECKS = 1;");
+    },
+    { timeout: 60000 }
+  );
 
   // 2. Seed Roles & Permissions
   console.log("[2/12] Seeding Roles, Permissions, Categories, Venues & Services...");
@@ -141,44 +146,41 @@ async function main() {
     { id: 3, module: "users", slug: "users.profile.read", description: "View own profile" },
     { id: 4, module: "users", slug: "users.profile.update", description: "Update own profile" },
     { id: 5, module: "events", slug: "events.view", description: "Browse and view published events" },
-    { id: 6, module: "events", slug: "events.create", description: "Create new events (as draft)" },
-    { id: 7, module: "events", slug: "events.update.own", description: "Edit own events" },
-    { id: 8, module: "events", slug: "events.delete.own", description: "Cancel or delete own events" },
+    { id: 6, module: "events", slug: "events.create", description: "Create events" },
+    { id: 7, module: "events", slug: "events.update", description: "Update own events" },
+    { id: 8, module: "events", slug: "events.delete", description: "Delete or cancel own events" },
     { id: 9, module: "events", slug: "events.submit", description: "Submit own event for admin approval" },
-    { id: 10, module: "events", slug: "events.publish", description: "Publish an approved event" },
-    { id: 11, module: "events", slug: "events.tickets.manage", description: "Manage ticket types on own events" },
-    { id: 12, module: "events", slug: "events.schedule.manage", description: "Manage schedule, speakers and sponsors on own events" },
-    { id: 13, module: "bookings", slug: "bookings.create", description: "Book tickets for an event" },
-    { id: 14, module: "bookings", slug: "bookings.read.own", description: "View own bookings and tickets" },
-    { id: 15, module: "bookings", slug: "bookings.cancel.own", description: "Cancel own booking within policy" },
-    { id: 16, module: "bookings", slug: "bookings.read.event", description: "View bookings for own events" },
-    { id: 17, module: "bookings", slug: "waitlist.join", description: "Join event waiting list when sold out" },
-    { id: 18, module: "checkins", slug: "checkins.scan", description: "Scan and verify attendee QR tickets" },
-    { id: 19, module: "checkins", slug: "checkins.read.event", description: "View attendance metrics for own events" },
-    { id: 20, module: "marketplace", slug: "marketplace.browse", description: "Browse verified execution companies and services" },
-    { id: 21, module: "marketplace", slug: "vendor.profile.manage", description: "Manage execution company profile and KYC documents" },
-    { id: 22, module: "marketplace", slug: "vendor.services.manage", description: "Manage company service catalog" },
-    { id: 23, module: "rfq", slug: "rfq.create", description: "Create service requests (RFQs) for own events" },
-    { id: 24, module: "rfq", slug: "rfq.read.own", description: "View own RFQs and received quotations" },
-    { id: 25, module: "rfq", slug: "rfq.award", description: "Select winning quotation and generate contract" },
-    { id: 26, module: "rfq", slug: "rfq.read.open", description: "View open RFQs matching vendor services" },
-    { id: 27, module: "quotations", slug: "quotations.submit", description: "Submit and update quotations on open RFQs" },
-    { id: 28, module: "quotations", slug: "quotations.read.own", description: "View own submitted quotations" },
-    { id: 29, module: "orders", slug: "orders.read.own", description: "View contracts and service orders for own party" },
-    { id: 30, module: "orders", slug: "orders.status.update", description: "Update delivery status on assigned service orders" },
-    { id: 31, module: "reviews", slug: "reviews.create", description: "Submit reviews on attended events or completed orders" },
-    { id: 32, module: "favorites", slug: "favorites.manage", description: "Save and remove favorite events" },
-    { id: 33, module: "notifications", slug: "notifications.read.own", description: "Read and mark own notifications, manage preferences" },
-    { id: 34, module: "ai", slug: "ai.chat.use", description: "Use the conversational event assistant" },
-    { id: 35, module: "ai", slug: "ai.recommendations.read", description: "Fetch personalized event recommendations" },
-    { id: 36, module: "ai", slug: "ai.logistics.suggest", description: "Generate AI logistics suggestions for own events" },
-    { id: 37, module: "ai", slug: "ai.vendor_match.read", description: "Fetch AI-ranked vendor matches for own RFQs" },
-    { id: 38, module: "admin", slug: "admin.users.manage", description: "List, inspect, suspend and activate users" },
-    { id: 39, module: "admin", slug: "admin.events.moderate", description: "Approve or reject submitted events" },
-    { id: 40, module: "admin", slug: "admin.companies.verify", description: "Approve or reject vendor KYC submissions" },
-    { id: 41, module: "admin", slug: "admin.catalog.manage", description: "Manage event categories, venues and service taxonomy" },
-    { id: 42, module: "admin", slug: "admin.reviews.moderate", description: "Remove abusive or policy-violating reviews" },
-    { id: 43, module: "admin", slug: "admin.analytics.read", description: "View platform-wide analytics and operational health" },
+    { id: 10, module: "events", slug: "events.analytics.view", description: "View sales and attendance analytics for own events" },
+    { id: 11, module: "events", slug: "events.approve", description: "Approve or reject submitted events" },
+    { id: 12, module: "bookings", slug: "bookings.create", description: "Book tickets for an event" },
+    { id: 13, module: "bookings", slug: "bookings.view_own", description: "View own bookings" },
+    { id: 14, module: "bookings", slug: "bookings.cancel_own", description: "Cancel own bookings" },
+    { id: 15, module: "bookings", slug: "bookings.tickets.view", description: "View and download own tickets" },
+    { id: 16, module: "bookings", slug: "bookings.view_event", description: "View bookings and attendee list for own events" },
+    { id: 17, module: "checkins", slug: "checkins.verify", description: "Scan and verify tickets at the venue" },
+    { id: 18, module: "checkins", slug: "checkins.view", description: "View check-in statistics for own events" },
+    { id: 19, module: "marketplace", slug: "rfq.create", description: "Create requests for quotation (RFQs)" },
+    { id: 20, module: "marketplace", slug: "rfq.view_own", description: "View and manage own RFQs" },
+    { id: 21, module: "marketplace", slug: "rfq.view_open", description: "Browse open RFQs from organizers" },
+    { id: 22, module: "marketplace", slug: "quotations.submit", description: "Submit quotations on RFQs" },
+    { id: 23, module: "marketplace", slug: "quotations.view_own", description: "View own submitted quotations" },
+    { id: 24, module: "marketplace", slug: "quotations.view_received", description: "View quotations received on own RFQs" },
+    { id: 25, module: "marketplace", slug: "quotations.accept", description: "Accept or reject quotations on own RFQs" },
+    { id: 26, module: "marketplace", slug: "catalog.view", description: "Browse vendor service catalogs" },
+    { id: 27, module: "marketplace", slug: "catalog.manage", description: "Manage own service catalog" },
+    { id: 28, module: "marketplace", slug: "orders.create", description: "Place orders with vendors" },
+    { id: 29, module: "marketplace", slug: "orders.view_own", description: "View own marketplace orders" },
+    { id: 30, module: "marketplace", slug: "orders.manage", description: "Update status of orders received" },
+    { id: 31, module: "marketplace", slug: "kyc.submit", description: "Submit company verification (KYC) documents" },
+    { id: 32, module: "reviews", slug: "reviews.create", description: "Write reviews for attended events or used vendors" },
+    { id: 33, module: "reviews", slug: "reviews.update_own", description: "Edit or delete own reviews" },
+    { id: 34, module: "reviews", slug: "reviews.reply", description: "Reply to reviews about own events or services" },
+    { id: 35, module: "reviews", slug: "reviews.moderate", description: "Hide or remove reviews" },
+    { id: 36, module: "admin", slug: "admin.dashboard.view", description: "View the admin dashboard and platform stats" },
+    { id: 37, module: "admin", slug: "admin.users.manage", description: "View, suspend and reactivate user accounts" },
+    { id: 38, module: "admin", slug: "admin.kyc.review", description: "Approve, reject or request revision of vendor KYC" },
+    { id: 39, module: "admin", slug: "admin.roles.manage", description: "Manage roles and permission assignments" },
+    { id: 40, module: "admin", slug: "admin.reports.view", description: "View and export platform reports" },
   ];
   await prisma.permission.createMany({ data: PERMISSIONS });
 
@@ -186,22 +188,20 @@ async function main() {
   const rolePermMap: Record<number, string[]> = {
     1: [
       "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "events.view", "bookings.create", "bookings.read.own", "bookings.cancel.own", "waitlist.join",
-      "reviews.create", "favorites.manage", "notifications.read.own", "ai.chat.use", "ai.recommendations.read",
+      "events.view", "bookings.create", "bookings.view_own", "bookings.cancel_own",
+      "bookings.tickets.view", "reviews.create", "reviews.update_own",
     ],
     2: [
       "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "events.view", "events.create", "events.update.own", "events.delete.own", "events.submit",
-      "events.publish", "events.tickets.manage", "events.schedule.manage", "bookings.read.event",
-      "checkins.scan", "checkins.read.event", "marketplace.browse", "rfq.create", "rfq.read.own",
-      "rfq.award", "orders.read.own", "reviews.create", "notifications.read.own", "ai.chat.use",
-      "ai.logistics.suggest", "ai.vendor_match.read",
+      "events.view", "events.create", "events.update", "events.delete", "events.submit",
+      "events.analytics.view", "bookings.view_event", "checkins.verify", "checkins.view",
+      "rfq.create", "rfq.view_own", "quotations.view_received", "quotations.accept",
+      "catalog.view", "orders.create", "orders.view_own", "reviews.create", "reviews.update_own", "reviews.reply",
     ],
     3: [
       "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "events.view", "marketplace.browse", "vendor.profile.manage", "vendor.services.manage",
-      "rfq.read.open", "quotations.submit", "quotations.read.own", "orders.read.own",
-      "orders.status.update", "notifications.read.own",
+      "rfq.view_open", "quotations.submit", "quotations.view_own", "catalog.view",
+      "catalog.manage", "orders.view_own", "orders.manage", "kyc.submit", "reviews.reply",
     ],
     4: PERMISSIONS.map((p) => p.slug),
   };
@@ -407,11 +407,11 @@ async function main() {
     });
   }
 
-  await chunkedInsert(userRows, 4000, (c) => prisma.user.createMany({ data: c }));
+  await chunkedInsert(userRows, 1000, (c) => prisma.user.createMany({ data: c }));
   await prisma.organizer.createMany({ data: organizerRows });
   await prisma.executionCompany.createMany({ data: companyRows });
-  await prisma.companyService.createMany({ data: companyServiceRows });
-  await chunkedInsert(customerRows, 4000, (c) => prisma.customer.createMany({ data: c }));
+  await chunkedInsert(companyServiceRows, 1000, (c) => prisma.companyService.createMany({ data: c }));
+  await chunkedInsert(customerRows, 1000, (c) => prisma.customer.createMany({ data: c }));
 
   // 4. Seed 5,000 Events + Schedules, Speakers, Sponsors & 15,000 Ticket Types
   console.log("[4/12] Seeding 5,000 Events & 15,000 Ticket Types...");
@@ -537,8 +537,8 @@ async function main() {
     );
   }
 
-  await chunkedInsert(eventRows, 2500, (c) => prisma.event.createMany({ data: c }));
-  await chunkedInsert(ticketTypeRows, 5000, (c) => prisma.ticketType.createMany({ data: c }));
+  await chunkedInsert(eventRows, 1000, (c) => prisma.event.createMany({ data: c }));
+  await chunkedInsert(ticketTypeRows, 1000, (c) => prisma.ticketType.createMany({ data: c }));
 
   // Add schedules, speakers, sponsors on Event 1..10
   const speakerRows = Array.from({ length: 10 }, (_, idx) => ({
@@ -679,9 +679,9 @@ async function main() {
     }
   }
 
-  await chunkedInsert(bookingRows, 5000, (c) => prisma.booking.createMany({ data: c }));
-  await chunkedInsert(bookingItemRows, 5000, (c) => prisma.bookingItem.createMany({ data: c }));
-  await chunkedInsert(paymentRows, 5000, (c) => prisma.payment.createMany({ data: c }));
+  await chunkedInsert(bookingRows, 1000, (c) => prisma.booking.createMany({ data: c }));
+  await chunkedInsert(bookingItemRows, 1000, (c) => prisma.bookingItem.createMany({ data: c }));
+  await chunkedInsert(paymentRows, 1000, (c) => prisma.payment.createMany({ data: c }));
 
   // 6. Seed 100,000 Tickets, 100,000 QrTickets & 30,000 Checkins
   console.log("[6/12] Seeding 100,000 Tickets, 100,000 QR Tickets & 30,000 Check-ins...");
@@ -771,7 +771,7 @@ async function main() {
         token,
       });
 
-      if (ticketBatch.length >= 10000) {
+      if (ticketBatch.length >= 1000) {
         await prisma.ticket.createMany({ data: ticketBatch });
         await prisma.qrTicket.createMany({ data: qrBatch });
         ticketBatch.length = 0;
@@ -784,7 +784,7 @@ async function main() {
     await prisma.ticket.createMany({ data: ticketBatch });
     await prisma.qrTicket.createMany({ data: qrBatch });
   }
-  await chunkedInsert(checkinBatch, 5000, (c) => prisma.checkin.createMany({ data: c }));
+  await chunkedInsert(checkinBatch, 1000, (c) => prisma.checkin.createMany({ data: c }));
 
   // 7. Seed 2,000 RFQs, 6,000 Quotations, 1,000 Contracts & 1,000 Service Orders
   console.log("[7/12] Seeding 2,000 RFQs, 6,000 Quotations, 1,000 Contracts & 1,000 Service Orders...");
@@ -858,10 +858,10 @@ async function main() {
     }
   }
 
-  await prisma.serviceRequest.createMany({ data: rfqRows });
-  await chunkedInsert(quoteRows, 3000, (c) => prisma.quotation.createMany({ data: c }));
-  await prisma.contract.createMany({ data: contractRows });
-  await prisma.serviceOrder.createMany({ data: orderRows });
+  await chunkedInsert(rfqRows, 1000, (c) => prisma.serviceRequest.createMany({ data: c }));
+  await chunkedInsert(quoteRows, 1000, (c) => prisma.quotation.createMany({ data: c }));
+  await chunkedInsert(contractRows, 1000, (c) => prisma.contract.createMany({ data: c }));
+  await chunkedInsert(orderRows, 1000, (c) => prisma.serviceOrder.createMany({ data: c }));
 
   // 8. Seed 10,000 Reviews
   console.log("[8/12] Seeding 10,000 Reviews...");
@@ -921,7 +921,7 @@ async function main() {
       revId++;
     }
   }
-  await chunkedInsert(reviewRows, 5000, (c) => prisma.review.createMany({ data: c }));
+  await chunkedInsert(reviewRows, 1000, (c) => prisma.review.createMany({ data: c }));
 
   // 9. Seed 40,000 Favorites
   console.log("[9/12] Seeding 40,000 Favorites...");
@@ -946,7 +946,7 @@ async function main() {
       });
     }
   }
-  await chunkedInsert(favoriteRows, 10000, (c) => prisma.favorite.createMany({ data: c }));
+  await chunkedInsert(favoriteRows, 2000, (c) => prisma.favorite.createMany({ data: c }));
 
   // 10. Seed 200,000 Notifications
   console.log("[10/12] Seeding 200,000 Notifications...");
@@ -990,7 +990,7 @@ async function main() {
       createdAt: cAt,
     });
 
-    if (notifBatch.length >= 10000) {
+    if (notifBatch.length >= 1000) {
       await prisma.notification.createMany({ data: notifBatch });
       notifBatch.length = 0;
     }
@@ -1011,7 +1011,7 @@ async function main() {
       revenue: eventRevenues[e]!,
     });
   }
-  await chunkedInsert(analyticsRows, 2500, (c) => prisma.eventAnalytics.createMany({ data: c }));
+  await chunkedInsert(analyticsRows, 1000, (c) => prisma.eventAnalytics.createMany({ data: c }));
 
   // 12. Print row counts per table
   console.log("\n[12/12] Verifying row counts in smartevent_perf:");

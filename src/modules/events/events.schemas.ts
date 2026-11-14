@@ -63,6 +63,7 @@ export type ReviewEventInput = z.infer<typeof reviewEventSchema>;
 
 export const publicEventsQuerySchema = paginationSchema.extend({
   category: z.string().trim().min(1).optional(),
+  categoryId: z.coerce.number().int().positive().optional(),
   city: z.string().trim().min(1).optional(),
   format: z.enum(FORMATS).optional(),
   dateFrom: z.coerce.date().optional(),
@@ -71,6 +72,10 @@ export const publicEventsQuerySchema = paginationSchema.extend({
   search: z.string().trim().min(1).max(100).optional(),
   minPrice: z.coerce.number().min(0).optional(),
   maxPrice: z.coerce.number().min(0).optional(),
+  priceMin: z.coerce.number().min(0).optional(),
+  priceMax: z.coerce.number().min(0).optional(),
+  sortBy: z.enum(["start_at", "startAt", "created_at", "createdAt"]).optional(),
+  sortOrder: z.enum(["asc", "desc"]).optional(),
 });
 
 export type PublicEventsQuery = z.infer<typeof publicEventsQuerySchema>;

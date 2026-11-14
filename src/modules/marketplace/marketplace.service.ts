@@ -8,6 +8,7 @@ import type { AuthenticatedUser } from "../../common/middleware/authenticate.js"
 import { detectFileType } from "./magic-bytes.js";
 import type {
   AdminCompaniesQuery,
+  PublicCompaniesQuery,
   KycReviewInput,
   CreateServiceCategoryInput,
   UpdateServiceCategoryInput,
@@ -577,6 +578,81 @@ export class MarketplaceService {
 
     await prisma.companyService.delete({ where: { id: itemId } });
     return { success: true };
+  }
+
+  /**
+   * Public: List verified execution companies with optional serviceId, categoryId, location, search filters.
+   */
+  async listPublicCompanies(query: PublicCompaniesQuery) {
+    const where: any = {
+      verificationStatus: "VERIFIED",
+      ...(query.location && { location: { contains: query.location } }),
+      ...(query.search && { companyName: { contains: query.search } }),
+      ...(query.serviceId || query.categoryId
+        ? {
+            services: {
+              some: {
+                isAvailable: true,
+                ...(query.serviceId && { serviceId: query.serviceId }),
+                ...(query.categoryId && { service: { categoryId: query.categoryId } }),
+              },
+            },
+          }
+        : {}),
+    };
+
+    const [rows, total] = await Promise.all([
+      prisma.executionCompany.findMany({
+        where,
+        select: {
+          userId: true,
+          companyName: true,
+          contactPerson: true,
+          location: true,
+          serviceAreasJson: true,
+          services: {
+            where: { isAvailable: true },
+            select: {
+              id: true,
+              serviceId: true,
+              pricingReference: true,
+              service: {
+                select: {
+                  name: true,
+                  category: { select: { name: true } },
+                },
+              },
+            },
+          },
+        },
+        orderBy: { userId: "asc" },
+        ...toSkipTake(query),
+      }),
+      prisma.executionCompany.count({ where }),
+    ]);
+
+    return {
+      items: rows.map((c) => ({
+        id: c.userId,
+        companyName: c.companyName,
+        contactPerson: c.contactPerson,
+        location: c.location,
+        serviceAreas: c.serviceAreasJson,
+        verified: true,
+        services: c.services.map((s) => ({
+          id: s.id,
+          serviceId: s.serviceId,
+          serviceName: s.service.name,
+          categoryName: s.service.category.name,
+          pricingReference: s.pricingReference,
+        })),
+      })),
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+      },
+    };
   }
 
   /**

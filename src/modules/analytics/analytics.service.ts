@@ -72,60 +72,86 @@ export async function refreshEventAnalytics(eventId: number): Promise<void> {
 }
 
 export class AnalyticsService {
+  private inFlightAdminAnalytics: ReturnType<AnalyticsService["computeAdminAnalytics"]> | null = null;
+
   /**
    * Organizer Dashboard: own data only.
    */
   async getOrganizerDashboard(organizerId: number) {
-    // 1. Events by status
-    const eventsStatusGroups = await prisma.event.groupBy({
-      by: ["status"],
+    const allOrganizerEvents = await prisma.event.findMany({
       where: { organizerId },
-      _count: { id: true },
+      select: {
+        id: true,
+        title: true,
+        startAt: true,
+        status: true,
+        capacity: true,
+        analytics: { select: { viewsCount: true } },
+      },
     });
+
+    // 1. Events by status
     const eventsByStatus: Record<string, number> = {};
-    for (const g of eventsStatusGroups) {
-      eventsByStatus[g.status] = g._count.id;
+    for (const ev of allOrganizerEvents) {
+      eventsByStatus[ev.status] = (eventsByStatus[ev.status] ?? 0) + 1;
     }
 
-    // 2. Tickets sold (all active tickets across confirmed/completed bookings of this organizer)
-    const ticketsSold = await prisma.ticket.count({
-      where: {
-        booking: {
-          event: { organizerId },
-          status: { in: ["CONFIRMED", "COMPLETED"] },
-        },
-        status: { not: "CANCELLED" },
-      },
-    });
+    const eventIds = allOrganizerEvents.map((e) => e.id);
 
-    // 3. Revenue (sum of SUCCESS payments for organizer's events)
-    const paymentsAgg = await prisma.payment.aggregate({
-      where: {
-        booking: {
-          event: { organizerId },
-        },
-        status: "SUCCESS",
-      },
-      _sum: { amount: true },
-    });
-    const revenue = Number((paymentsAgg._sum.amount ?? 0).toFixed(2));
-
-    // 4. Checked-in total
-    const checkedInTotal = await prisma.checkin.count({
-      where: {
-        ticket: {
-          booking: {
-            event: { organizerId },
-          },
-        },
-      },
-    });
-
-    // 5. Attendance rate
-    const attendanceRate = ticketsSold > 0 ? Number((checkedInTotal / ticketsSold).toFixed(2)) : 0;
-
-    // 6. Marketplace pipeline counts
-    const [openRfqs, quotationsAwaitingDecision, activeServiceOrders] = await Promise.all([
+    const [
+      ticketsSold,
+      bookingGroups,
+      checkinRows,
+      revenueRows,
+      openRfqs,
+      quotationsAwaitingDecision,
+      activeServiceOrders,
+    ] = await Promise.all([
+      // 2. Tickets sold (all active tickets across confirmed/completed bookings of this organizer)
+      eventIds.length > 0
+        ? prisma.ticket.count({
+            where: {
+              booking: {
+                eventId: { in: eventIds },
+                status: { in: ["CONFIRMED", "COMPLETED"] },
+              },
+              status: { not: "CANCELLED" },
+            },
+          })
+        : Promise.resolve(0),
+      // Per-event confirmed/completed booking counts
+      eventIds.length > 0
+        ? prisma.booking.groupBy({
+            by: ["eventId"],
+            where: {
+              eventId: { in: eventIds },
+              status: { in: ["CONFIRMED", "COMPLETED"] },
+            },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      // Per-event check-in counts (via ticket -> booking.event_id)
+      eventIds.length > 0
+        ? prisma.$queryRaw<Array<{ eventId: number; cnt: bigint | number }>>`
+            SELECT b.event_id AS eventId, COUNT(c.id) AS cnt
+            FROM checkins c
+            INNER JOIN tickets t ON t.id = c.ticket_id
+            INNER JOIN bookings b ON b.id = t.booking_id
+            WHERE b.event_id IN (${Prisma.join(eventIds)})
+            GROUP BY b.event_id
+          `
+        : Promise.resolve([]),
+      // Per-event SUCCESS payment revenue
+      eventIds.length > 0
+        ? prisma.$queryRaw<Array<{ eventId: number; rev: Prisma.Decimal | number | string | null }>>`
+            SELECT b.event_id AS eventId, SUM(p.amount) AS rev
+            FROM payments p
+            INNER JOIN bookings b ON b.id = p.booking_id
+            WHERE b.event_id IN (${Prisma.join(eventIds)}) AND p.status = 'SUCCESS'
+            GROUP BY b.event_id
+          `
+        : Promise.resolve([]),
+      // 6. Marketplace pipeline counts
       prisma.serviceRequest.count({
         where: { organizerId, status: "OPEN" },
       }),
@@ -143,84 +169,65 @@ export class AnalyticsService {
       }),
     ]);
 
+    const bookingCountMap = new Map<number, number>();
+    for (const g of bookingGroups) {
+      bookingCountMap.set(g.eventId, g._count.id);
+    }
+
+    const checkinCountMap = new Map<number, number>();
+    let checkedInTotal = 0;
+    for (const r of checkinRows) {
+      const c = Number(r.cnt);
+      checkinCountMap.set(Number(r.eventId), c);
+      checkedInTotal += c;
+    }
+
+    const revenueMap = new Map<number, number>();
+    let totalRevenue = 0;
+    for (const r of revenueRows) {
+      const rev = Number(r.rev ?? 0);
+      revenueMap.set(Number(r.eventId), Number(rev.toFixed(2)));
+      totalRevenue += rev;
+    }
+
+    // 3. Revenue (sum of SUCCESS payments for organizer's events)
+    const revenue = Number(totalRevenue.toFixed(2));
+
+    // 5. Attendance rate
+    const attendanceRate = ticketsSold > 0 ? Number((checkedInTotal / ticketsSold).toFixed(2)) : 0;
+
     // 7. Upcoming events (next 5 by start date)
-    const upcomingEvents = await prisma.event.findMany({
-      where: {
-        organizerId,
-        status: { in: ["PUBLISHED", "ACTIVE"] },
-      },
-      orderBy: { startAt: "asc" },
-      take: 5,
-      select: {
-        id: true,
-        title: true,
-        startAt: true,
-        status: true,
-        capacity: true,
-      },
-    });
+    const upcomingEvents = allOrganizerEvents
+      .filter((ev) => ev.status === "PUBLISHED" || ev.status === "ACTIVE")
+      .sort((a, b) => a.startAt.getTime() - b.startAt.getTime())
+      .slice(0, 5)
+      .map((ev) => ({
+        id: ev.id,
+        title: ev.title,
+        startAt: ev.startAt,
+        status: ev.status,
+        capacity: ev.capacity,
+      }));
 
     // 8. Live attendance for each ACTIVE event
-    const activeEvents = await prisma.event.findMany({
-      where: { organizerId, status: "ACTIVE" },
-      select: { id: true, title: true, capacity: true },
-    });
-
-    const liveAttendance = await Promise.all(
-      activeEvents.map(async (ev) => {
-        const checkedIn = await prisma.checkin.count({
-          where: {
-            ticket: {
-              booking: { eventId: ev.id },
-            },
-          },
-        });
-        return {
-          eventId: ev.id,
-          title: ev.title,
-          checkedIn,
-          capacity: ev.capacity,
-        };
-      })
-    );
+    const liveAttendance = allOrganizerEvents
+      .filter((ev) => ev.status === "ACTIVE")
+      .map((ev) => ({
+        eventId: ev.id,
+        title: ev.title,
+        checkedIn: checkinCountMap.get(ev.id) ?? 0,
+        capacity: ev.capacity,
+      }));
 
     // 9. Top 5 events by revenue
-    const allOrganizerEvents = await prisma.event.findMany({
-      where: { organizerId },
-      select: {
-        id: true,
-        title: true,
-        status: true,
-        analytics: { select: { viewsCount: true } },
-      },
-    });
-
-    const eventStats = await Promise.all(
-      allOrganizerEvents.map(async (ev) => {
-        const [bookingsCount, checkedIn, revAgg] = await Promise.all([
-          prisma.booking.count({
-            where: { eventId: ev.id, status: { in: ["CONFIRMED", "COMPLETED"] } },
-          }),
-          prisma.checkin.count({
-            where: { ticket: { booking: { eventId: ev.id } } },
-          }),
-          prisma.payment.aggregate({
-            where: { booking: { eventId: ev.id }, status: "SUCCESS" },
-            _sum: { amount: true },
-          }),
-        ]);
-
-        const evRev = Number((revAgg._sum.amount ?? 0).toFixed(2));
-        return {
-          eventId: ev.id,
-          title: ev.title,
-          views: ev.analytics?.viewsCount ?? 0,
-          bookings: bookingsCount,
-          revenue: evRev,
-          checkedIn,
-        };
-      })
-    );
+    const eventStats = allOrganizerEvents.map((ev) => ({
+      eventId: ev.id,
+      title: ev.title,
+      views: ev.analytics?.viewsCount ?? 0,
+      bookings: bookingCountMap.get(ev.id) ?? 0,
+      revenue: revenueMap.get(ev.id) ?? 0,
+      checkedIn: checkinCountMap.get(ev.id) ?? 0,
+    }));
 
     eventStats.sort((a, b) => b.revenue - a.revenue);
     const topEvents = eventStats.slice(0, 5);
@@ -256,7 +263,19 @@ export class AnalyticsService {
       throw new AppError(404, "EVENT_NOT_FOUND", "Event not found");
     }
 
-    const [bookingsCount, checkedIn, revAgg] = await Promise.all([
+    const days30 = getLast30DaysUtc();
+    const startDate = new Date(`${days30[0]}T00:00:00.000Z`);
+    const ticketTypeIds = event.ticketTypes.map((t) => t.id);
+
+    const [
+      bookingsCount,
+      checkedIn,
+      revAgg,
+      ticketsSoldGroups,
+      salesRevRows,
+      salesQtyRows,
+      reviews,
+    ] = await Promise.all([
       prisma.booking.count({
         where: { eventId, status: { in: ["CONFIRMED", "COMPLETED"] } },
       }),
@@ -267,20 +286,37 @@ export class AnalyticsService {
         where: { booking: { eventId }, status: "SUCCESS" },
         _sum: { amount: true },
       }),
+      ticketTypeIds.length > 0
+        ? prisma.ticket.groupBy({
+            by: ["ticketTypeId"],
+            where: {
+              ticketTypeId: { in: ticketTypeIds },
+              status: { not: "CANCELLED" },
+              booking: { status: { in: ["CONFIRMED", "COMPLETED"] } },
+            },
+            _count: { id: true },
+          })
+        : Promise.resolve([]),
+      prisma.$queryRaw<Array<{ d: string; rev: Prisma.Decimal | number | string | null }>>`
+        SELECT DATE_FORMAT(p.created_at, '%Y-%m-%d') AS d, SUM(p.amount) AS rev
+        FROM payments p
+        INNER JOIN bookings b ON b.id = p.booking_id
+        WHERE b.event_id = ${eventId} AND p.status = 'SUCCESS' AND p.created_at >= ${startDate}
+        GROUP BY d
+      `,
+      prisma.$queryRaw<Array<{ d: string; qty: bigint | number | string | null }>>`
+        SELECT DATE_FORMAT(p.created_at, '%Y-%m-%d') AS d, COALESCE(SUM(bi.quantity), 0) AS qty
+        FROM payments p
+        INNER JOIN bookings b ON b.id = p.booking_id
+        INNER JOIN booking_items bi ON bi.booking_id = b.id
+        WHERE b.event_id = ${eventId} AND p.status = 'SUCCESS' AND p.created_at >= ${startDate}
+        GROUP BY d
+      `,
+      reviewsService.getEventRatingSummary(eventId),
     ]);
 
     const revenue = Number((revAgg._sum.amount ?? 0).toFixed(2));
 
-    // Tickets sold by type (active tickets across confirmed/completed bookings)
-    const ticketsSoldGroups = await prisma.ticket.groupBy({
-      by: ["ticketTypeId"],
-      where: {
-        ticketTypeId: { in: event.ticketTypes.map((t) => t.id) },
-        status: { not: "CANCELLED" },
-        booking: { status: { in: ["CONFIRMED", "COMPLETED"] } },
-      },
-      _count: { id: true },
-    });
     const soldMap = new Map(ticketsSoldGroups.map((g) => [g.ticketTypeId, g._count.id]));
 
     const ticketsSoldByType = event.ticketTypes.map((t) => ({
@@ -294,38 +330,22 @@ export class AnalyticsService {
     const attendanceRate = totalSold > 0 ? Number((checkedIn / totalSold).toFixed(2)) : 0;
 
     // Sales by day (last 30 days UTC, zero-filled)
-    const days30 = getLast30DaysUtc();
-    const startDate = new Date(`${days30[0]}T00:00:00.000Z`);
-
-    const recentPayments = await prisma.payment.findMany({
-      where: {
-        booking: { eventId },
-        status: "SUCCESS",
-        createdAt: { gte: startDate },
-      },
-      select: {
-        amount: true,
-        createdAt: true,
-        booking: {
-          select: {
-            items: { select: { quantity: true } },
-          },
-        },
-      },
-    });
-
     const dayMap = new Map<string, { revenue: number; ticketsSold: number }>();
     for (const d of days30) {
       dayMap.set(d, { revenue: 0, ticketsSold: 0 });
     }
 
-    for (const p of recentPayments) {
-      const dateKey = p.createdAt.toISOString().split("T")[0];
-      const entry = dayMap.get(dateKey);
+    for (const r of salesRevRows) {
+      const entry = dayMap.get(r.d);
       if (entry) {
-        entry.revenue += Number(p.amount);
-        const qty = p.booking.items.reduce((s, it) => s + it.quantity, 0);
-        entry.ticketsSold += qty;
+        entry.revenue = Number(r.rev ?? 0);
+      }
+    }
+
+    for (const r of salesQtyRows) {
+      const entry = dayMap.get(r.d);
+      if (entry) {
+        entry.ticketsSold = Number(r.qty ?? 0);
       }
     }
 
@@ -337,9 +357,6 @@ export class AnalyticsService {
         ticketsSold: val.ticketsSold,
       };
     });
-
-    // Reviews summary
-    const reviews = await reviewsService.getEventRatingSummary(eventId);
 
     return {
       views: event.analytics?.viewsCount ?? 0,
@@ -382,11 +399,49 @@ export class AnalyticsService {
       };
     }
 
-    // Matching open RFQs for verified vendor's catalog
-    const vendorServices = await prisma.companyService.findMany({
-      where: { companyId: vendorUserId, isAvailable: true },
-      select: { serviceId: true },
-    });
+    // Matching open RFQs, quotations, service orders, completed revenue, and reviews in parallel
+    const [
+      vendorServices,
+      quoteStatusGroups,
+      orderStatusGroups,
+      completedOrders,
+      ratingSummary,
+      recentReviewsRows,
+    ] = await Promise.all([
+      prisma.companyService.findMany({
+        where: { companyId: vendorUserId, isAvailable: true },
+        select: { serviceId: true },
+      }),
+      prisma.quotation.groupBy({
+        by: ["status"],
+        where: { companyId: vendorUserId },
+        _count: { id: true },
+      }),
+      prisma.serviceOrder.groupBy({
+        by: ["status"],
+        where: { contract: { quotation: { companyId: vendorUserId } } },
+        _count: { id: true },
+      }),
+      prisma.serviceOrder.findMany({
+        where: {
+          contract: { quotation: { companyId: vendorUserId } },
+          status: "COMPLETED",
+        },
+        include: {
+          contract: {
+            include: { quotation: { select: { proposedPrice: true } } },
+          },
+        },
+      }),
+      reviewsService.getCompanyRatingSummary(vendorUserId),
+      prisma.review.findMany({
+        where: { companyId: vendorUserId },
+        orderBy: { createdAt: "desc" },
+        take: 3,
+        include: { author: { select: { name: true } } },
+      }),
+    ]);
+
     const serviceIds = vendorServices.map((s) => s.serviceId);
 
     const matchingOpenRfqs =
@@ -399,12 +454,6 @@ export class AnalyticsService {
           })
         : 0;
 
-    // Quotations by status
-    const quoteStatusGroups = await prisma.quotation.groupBy({
-      by: ["status"],
-      where: { companyId: vendorUserId },
-      _count: { id: true },
-    });
     const quotationsByStatus: Record<string, number> = {};
     let acceptedQuotes = 0;
     let rejectedQuotes = 0;
@@ -420,51 +469,22 @@ export class AnalyticsService {
     const winRate = decided > 0 ? Number((acceptedQuotes / decided).toFixed(2)) : 0;
 
     // Service orders by status
-    const orderStatusGroups = await prisma.serviceOrder.groupBy({
-      by: ["status"],
-      where: { contract: { quotation: { companyId: vendorUserId } } },
-      _count: { id: true },
-    });
     const serviceOrdersByStatus: Record<string, number> = {};
     for (const g of orderStatusGroups) {
       serviceOrdersByStatus[g.status] = g._count.id;
     }
 
     // Active orders
-    const activeOrders = await prisma.serviceOrder.count({
-      where: {
-        contract: { quotation: { companyId: vendorUserId } },
-        status: { in: ["PENDING", "ACCEPTED", "IN_PROGRESS"] },
-      },
-    });
-
-    // Completed revenue: sum of accepted quotation price over COMPLETED orders
-    const completedOrders = await prisma.serviceOrder.findMany({
-      where: {
-        contract: { quotation: { companyId: vendorUserId } },
-        status: "COMPLETED",
-      },
-      include: {
-        contract: {
-          include: { quotation: { select: { proposedPrice: true } } },
-        },
-      },
-    });
+    const activeOrders =
+      (serviceOrdersByStatus["PENDING"] ?? 0) +
+      (serviceOrdersByStatus["ACCEPTED"] ?? 0) +
+      (serviceOrdersByStatus["IN_PROGRESS"] ?? 0);
 
     const completedRevenue = Number(
       completedOrders
         .reduce((sum, o) => sum + Number(o.contract.quotation.proposedPrice), 0)
         .toFixed(2)
     );
-
-    // Rating summary and recent reviews
-    const ratingSummary = await reviewsService.getCompanyRatingSummary(vendorUserId);
-    const recentReviewsRows = await prisma.review.findMany({
-      where: { companyId: vendorUserId },
-      orderBy: { createdAt: "desc" },
-      take: 3,
-      include: { author: { select: { name: true } } },
-    });
 
     const recentReviews = recentReviewsRows.map(presentReview);
 
@@ -484,70 +504,67 @@ export class AnalyticsService {
 
   /**
    * Admin Analytics: platform-wide KPIs, aggregates & health.
+   * Coalesces concurrent in-flight requests (singleflight) to prevent DB stampedes
+   * while guaranteeing every sequential call reads fresh state.
    */
   async getAdminAnalytics() {
-    // 1. Users by role (join with role name)
-    const roles = await prisma.role.findMany({ select: { id: true, name: true } });
-    const roleIdToName = new Map(roles.map((r) => [r.id, r.name]));
-
-    const usersRoleGroups = await prisma.user.groupBy({
-      by: ["roleId"],
-      _count: { id: true },
-    });
-    const usersByRole: Record<string, number> = {};
-    for (const g of usersRoleGroups) {
-      const roleName = roleIdToName.get(g.roleId) || String(g.roleId);
-      usersByRole[roleName] = g._count.id;
+    if (this.inFlightAdminAnalytics) {
+      return this.inFlightAdminAnalytics;
     }
-
-    // 2. Users by status
-    const userStatusGroups = await prisma.user.groupBy({
-      by: ["status"],
-      _count: { id: true },
+    const promise = this.computeAdminAnalytics().finally(() => {
+      this.inFlightAdminAnalytics = null;
     });
-    const usersByStatus: Record<string, number> = {};
-    for (const g of userStatusGroups) {
-      usersByStatus[g.status] = g._count.id;
-    }
+    this.inFlightAdminAnalytics = promise;
+    return promise;
+  }
 
-    // 3. Events by status
-    const eventStatusGroups = await prisma.event.groupBy({
-      by: ["status"],
-      _count: { id: true },
-    });
-    const eventsByStatus: Record<string, number> = {};
-    for (const g of eventStatusGroups) {
-      eventsByStatus[g.status] = g._count.id;
-    }
+  private async computeAdminAnalytics() {
+    const days30 = getLast30DaysUtc();
+    const startDate = new Date(`${days30[0]}T00:00:00.000Z`);
 
-    // 4. Verified companies & pending KYC
-    const [verifiedCompanies, pendingKyc] = await Promise.all([
-      prisma.executionCompany.count({ where: { verificationStatus: "VERIFIED" } }),
-      prisma.executionCompany.count({ where: { verificationStatus: "PENDING" } }),
-    ]);
-
-    // 5. Bookings by status
-    const bookingStatusGroups = await prisma.booking.groupBy({
-      by: ["status"],
-      _count: { id: true },
-    });
-    const bookingsByStatus: Record<string, number> = {};
-    for (const g of bookingStatusGroups) {
-      bookingsByStatus[g.status] = g._count.id;
-    }
-
-    // 6. Tickets sold & gross revenue
-    const [ticketsSold, paymentsAgg] = await Promise.all([
-      prisma.ticket.count({ where: { status: { not: "CANCELLED" } } }),
+    const [
+      roles,
+      usersRoleGroups,
+      userStatusGroups,
+      eventStatusGroups,
+      companyVerificationGroups,
+      bookingStatusGroups,
+      ticketStatusGroups,
+      paymentsAgg,
+      rfqStatusGroups,
+      orderStatusGroups,
+      userDayRows,
+      bookingDayRows,
+    ] = await Promise.all([
+      prisma.role.findMany({ select: { id: true, name: true } }),
+      prisma.user.groupBy({
+        by: ["roleId"],
+        _count: { id: true },
+      }),
+      prisma.user.groupBy({
+        by: ["status"],
+        _count: { id: true },
+      }),
+      prisma.event.groupBy({
+        by: ["status"],
+        _count: { id: true },
+      }),
+      prisma.executionCompany.groupBy({
+        by: ["verificationStatus"],
+        _count: { userId: true },
+      }),
+      prisma.booking.groupBy({
+        by: ["status"],
+        _count: { id: true },
+      }),
+      prisma.ticket.groupBy({
+        by: ["status"],
+        _count: { id: true },
+      }),
       prisma.payment.aggregate({
         where: { status: "SUCCESS" },
         _sum: { amount: true },
       }),
-    ]);
-    const grossRevenue = Number((paymentsAgg._sum.amount ?? 0).toFixed(2));
-
-    // 7. RFQs by status & Service Orders by status
-    const [rfqStatusGroups, orderStatusGroups] = await Promise.all([
       prisma.serviceRequest.groupBy({
         by: ["status"],
         _count: { id: true },
@@ -556,8 +573,62 @@ export class AnalyticsService {
         by: ["status"],
         _count: { id: true },
       }),
+      prisma.$queryRaw<Array<{ d: string; cnt: bigint | number }>>`
+        SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS d, COUNT(*) AS cnt
+        FROM users
+        WHERE created_at >= ${startDate}
+        GROUP BY d
+      `,
+      prisma.$queryRaw<Array<{ d: string; cnt: bigint | number }>>`
+        SELECT DATE_FORMAT(created_at, '%Y-%m-%d') AS d, COUNT(*) AS cnt
+        FROM bookings
+        WHERE created_at >= ${startDate}
+        GROUP BY d
+      `,
     ]);
 
+    // 1. Users by role (join with role name)
+    const roleIdToName = new Map(roles.map((r) => [r.id, r.name]));
+    const usersByRole: Record<string, number> = {};
+    for (const g of usersRoleGroups) {
+      const roleName = roleIdToName.get(g.roleId) || String(g.roleId);
+      usersByRole[roleName] = g._count.id;
+    }
+
+    // 2. Users by status
+    const usersByStatus: Record<string, number> = {};
+    for (const g of userStatusGroups) {
+      usersByStatus[g.status] = g._count.id;
+    }
+
+    // 3. Events by status
+    const eventsByStatus: Record<string, number> = {};
+    for (const g of eventStatusGroups) {
+      eventsByStatus[g.status] = g._count.id;
+    }
+
+    // 4. Verified companies & pending KYC
+    let verifiedCompanies = 0;
+    let pendingKyc = 0;
+    for (const g of companyVerificationGroups) {
+      if (g.verificationStatus === "VERIFIED") verifiedCompanies = g._count.userId;
+      if (g.verificationStatus === "PENDING") pendingKyc = g._count.userId;
+    }
+
+    // 5. Bookings by status
+    const bookingsByStatus: Record<string, number> = {};
+    for (const g of bookingStatusGroups) {
+      bookingsByStatus[g.status] = g._count.id;
+    }
+
+    // 6. Tickets sold & gross revenue
+    let ticketsSold = 0;
+    for (const g of ticketStatusGroups) {
+      if (g.status !== "CANCELLED") ticketsSold += g._count.id;
+    }
+    const grossRevenue = Number((paymentsAgg._sum.amount ?? 0).toFixed(2));
+
+    // 7. RFQs by status & Service Orders by status
     const rfqsByStatus: Record<string, number> = {};
     for (const g of rfqStatusGroups) {
       rfqsByStatus[g.status] = g._count.id;
@@ -569,20 +640,6 @@ export class AnalyticsService {
     }
 
     // 8. Last 30 days (new users & bookings by day)
-    const days30 = getLast30DaysUtc();
-    const startDate = new Date(`${days30[0]}T00:00:00.000Z`);
-
-    const [recentUsers, recentBookings] = await Promise.all([
-      prisma.user.findMany({
-        where: { createdAt: { gte: startDate } },
-        select: { createdAt: true },
-      }),
-      prisma.booking.findMany({
-        where: { createdAt: { gte: startDate } },
-        select: { createdAt: true },
-      }),
-    ]);
-
     const userDayCount = new Map<string, number>();
     const bookingDayCount = new Map<string, number>();
     for (const d of days30) {
@@ -590,14 +647,12 @@ export class AnalyticsService {
       bookingDayCount.set(d, 0);
     }
 
-    for (const u of recentUsers) {
-      const d = u.createdAt.toISOString().split("T")[0];
-      if (userDayCount.has(d)) userDayCount.set(d, userDayCount.get(d)! + 1);
+    for (const r of userDayRows) {
+      if (userDayCount.has(r.d)) userDayCount.set(r.d, Number(r.cnt));
     }
 
-    for (const b of recentBookings) {
-      const d = b.createdAt.toISOString().split("T")[0];
-      if (bookingDayCount.has(d)) bookingDayCount.set(d, bookingDayCount.get(d)! + 1);
+    for (const r of bookingDayRows) {
+      if (bookingDayCount.has(r.d)) bookingDayCount.set(r.d, Number(r.cnt));
     }
 
     const newUsersByDay = days30.map((d) => ({ date: d, count: userDayCount.get(d)! }));
