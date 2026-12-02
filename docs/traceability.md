@@ -224,10 +224,10 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `A08` | Booking Confirmation | `DONE` | `GET /api/v1/bookings/{id}` | `scripts/verify-bookings.ts` :: `"Booking paid and confirmed via mock gateway"` | Returns confirmed booking & tickets. |
 | `A09` | My Tickets | `DONE` | `GET /api/v1/tickets/me` | `scripts/verify-bookings.ts` :: `"Tickets appear in GET /tickets/me with event title and start date"` | Paginated ticket wallet. |
 | `A10` | Digital Ticket View | `DONE` | `GET /api/v1/tickets/{id}/qr` | `scripts/verify-bookings.ts` :: `"Exactly 2 tickets created for 2 units booked"` | Signed QR token payload. |
-| `A11` | My Bookings History | `DONE` | `GET /api/v1/bookings`, `POST /api/v1/bookings/{id}/cancel` | `scripts/verify-bookings.ts` :: `"Confirmed booking cancelled"` | Status filter & cancellation. |
+| `A11` | My Bookings History | `PARTIAL` | `GET /api/v1/bookings`, `POST /api/v1/bookings/{id}/cancel` | `scripts/verify-bookings.ts` :: `"Confirmed booking cancelled"` | Status filter & cancellation exist; invoice download is not implemented. |
 | `A12` | Saved Favorites | `DONE` | `GET /api/v1/favorites`, `POST /api/v1/events/{id}/favorite`, `DELETE /api/v1/events/{id}/favorite` | `scripts/verify-engagement.ts` :: `"Anonymous review POST returns 401"` | Paginated saved list. |
 | `A13` | Notifications Center | `DONE` | `GET /api/v1/notifications`, `PATCH /api/v1/notifications/{id}/read`, `POST /api/v1/notifications/read-all` | `scripts/verify-notifications.ts` :: `"GET /users/me/notification-preferences returns 200"` | Unread filter + Socket.IO push. |
-| `A14` | Attendee Profile | `DONE` | `GET /api/v1/users/me`, `PATCH /api/v1/users/me`, `PATCH /api/v1/users/me/notification-preferences` | `scripts/verify-notifications.ts` :: `"Default emailEnabled is true"` | Updates profile, city, preferences. |
+| `A14` | Attendee Profile | `PARTIAL` | `GET /api/v1/users/me`, `PATCH /api/v1/users/me`, `PATCH /api/v1/users/me/notification-preferences` | `scripts/verify-notifications.ts` :: `"Default emailEnabled is true"` | Updates profile, city, preferences; profile photo upload, favourite interests, and change password not yet implemented. |
 | `A15` | Event Review Modal/Page | `DONE` | `POST /api/v1/events/{id}/reviews`, `PATCH /api/v1/reviews/{id}` | `scripts/verify-engagement.ts` :: `"Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED"` | Requires checked-in ticket & completed event. |
 | `O01` | Organizer Dashboard | `DONE` | `GET /api/v1/organizer/dashboard` | `scripts/verify-dashboards.ts` :: `"Organizer GET /organizer/dashboard returns 200"` | KPIs, live attendance, top events. |
 | `O02` | My Events List | `DONE` | `GET /api/v1/organizer/events` | `scripts/verify-events.ts` :: `"DRAFT -> publish directly returns 409 INVALID_STATE_TRANSITION"` | Filterable by status. |
@@ -258,7 +258,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `V02` | Vendor Onboarding | `DONE` | `PATCH /api/v1/users/me` | `scripts/verify-vendors.ts` :: `"PATCH /users/me allows vendor snake_case profile fields (Status 200)"` | Sets company name, contact person, location, service areas. |
 | `V03` | KYC Documents Upload | `DONE` | `POST /api/v1/companies/kyc`, `GET /api/v1/companies/kyc/documents/{type}` | `scripts/verify-vendors.ts` :: `"Vendor uploads both KYC documents successfully (Status 200)"` | Commercial register & tax card upload. |
 | `V04` | Vendor Dashboard | `DONE` | `GET /api/v1/vendor/dashboard` | `scripts/verify-dashboards.ts` :: `"Vendor GET /organizer/dashboard returns 403"` | KPIs, win rate, completed revenue, recent reviews. |
-| `V05` | Company Profile Editor | `DONE` | `PATCH /api/v1/users/me` | `scripts/verify-vendors.ts` :: `"Company name updated correctly"` | Updates company metadata. |
+| `V05` | Company Profile Editor | `PARTIAL` | `PATCH /api/v1/users/me` | `scripts/verify-vendors.ts` :: `"Company name updated correctly"` | Updates company metadata; logo upload, portfolio gallery, and working hours not implemented. |
 | `V06` | Services Catalog | `DONE` | `GET /api/v1/companies/services` | `scripts/verify-vendors.ts` :: `"Re-added service to catalog for deletion protection test"` | Lists vendor catalog items. |
 | `V07` | Add/Edit Service Modal | `DONE` | `POST /api/v1/companies/services`, `PATCH /api/v1/companies/services/{id}`, `DELETE /api/v1/companies/services/{id}` | `scripts/verify-vendors.ts` :: `"Vendor deletes catalog item (Status 200)"` | Full CRUD. |
 | `V08` | RFQ Opportunities Inbox | `DONE` | `GET /api/v1/rfq` | `scripts/verify-marketplace.ts` :: `"New RFQ has status OPEN"` | Verified vendors see matching open RFQs. |
@@ -295,12 +295,28 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 
 ---
 
-## 7. Gaps (Ordered by Importance for Defense)
+## 7. Gaps (All Non-DONE Rows, Grouped by Defense Importance)
 
-1. **`AI-01..AI-05` / `NFR-06` (`PARTIAL` — AI Microservice Runtime)**: The internal AI contract (`docs/ai-contract.md`, `docs/ai-contract.schemas.json`), HTTP client with circuit breaker (`src/modules/ai/aiClient.ts`), and in-process fallback (`src/modules/ai/fallback/`) are fully implemented and tested, but the external service is currently a deterministic TypeScript stub (`ai-stub/server.ts`) rather than a Python FastAPI + LLM service.
-2. **`FR-T02` (`PARTIAL` — Payment Gateway)**: `MockGateway` (`PaymentProvider.MOCK`) handles bookings, failures, and refunds cleanly, while `PaymentProvider.STRIPE` has no live Stripe SDK adapter.
-3. **`FR-A06` / `FR-I03` / `US-A12` (`PARTIAL` — Email & SMS Delivery)**: In-app notifications, Socket.IO pushes, and user preferences are fully implemented, but `SmtpMailerStub` falls back to `ConsoleMailer` and no SMS gateway is wired for `sms_enabled`.
-4. **`AD09` / `US-S05` (`MISSING` — Disputes & Complaints)**: `ContractStatus.DISPUTED` exists in `prisma/schema.prisma`, but no dispute/complaint endpoints or admin resolution workflow were built.
-5. **`AD11` / `US-S07` (`MISSING` — Admin Broadcast Notifications)**: No admin endpoint exists to broadcast system-wide announcements to all users or specific roles.
-6. **`FR-E07` (`MISSING` — Conditional External Event Search)**: `GET /api/v1/events` searches local MariaDB only; no external event search API fallback is implemented.
-7. **`O10` (`PARTIAL` — Event Bookings Export)**, **`V10` (`PARTIAL` — Quotation PDF Upload)**, and **`AD03` (`PARTIAL` — User Audit Log)**: JSON APIs exist for analytics/check-ins, quotation fields, and user status management, but Excel/PDF export, quotation PDF attachments, and a user activity audit log endpoint are not implemented.
+### Tier 1 — High Defense Importance (Core Architecture / AI / Payments / Notifications)
+- **`AI-01`..`AI-05`, `NFR-06`, `EP-43`..`EP-46`, `US-A04`, `US-A05`, `US-O04`, `US-O06`, `A03`, `A04`, `O13`, `O14`, `O19` (`PARTIAL`)**: The internal AI HTTP contract (`docs/ai-contract.md`), circuit breaker (`aiClient.ts`), and in-process fallback (`src/modules/ai/fallback/`) are fully implemented and tested, while the external service is a deterministic TypeScript stub (`ai-stub/server.ts`) rather than a Python FastAPI + LLM service.
+- **`FR-T02` (`PARTIAL`)**: `MockGateway` (`PaymentProvider.MOCK`) handles bookings, failures, and refunds; `PaymentProvider.STRIPE` has no live Stripe SDK adapter.
+- **`FR-A06`, `FR-I03`, `US-A12` (`PARTIAL`)**: In-app notifications, Socket.IO pushes, and user preferences work; `SmtpMailerStub` falls back to `ConsoleMailer` and no SMS provider is wired for `sms_enabled`.
+
+### Tier 2 — Medium Defense Importance (Feature Completeness)
+- **`AD11`, `US-S07` (`MISSING`)**: Admin broadcast system announcements endpoint not yet implemented.
+- **`FR-E07` (`MISSING`)**: `GET /api/v1/events` searches local MariaDB only; no conditional external event search fallback.
+- **`A14` (`PARTIAL`)**: Attendee profile supports name, phone, city, and notification preferences; password change, profile photo upload, and favourite interests are not implemented.
+- **`O10` (`PARTIAL`)**: Organizer analytics and check-in lists exist; dedicated per-event bookings list + CSV/Excel/PDF export is not implemented.
+- **`AD09`, `US-S05` (`MISSING`)**: `ContractStatus.DISPUTED` exists in `prisma/schema.prisma`, but no disputes/complaints API exists.
+- **`AD03` (`PARTIAL`)**: Admin user status toggle exists; no dedicated user activity audit-log endpoint.
+- **`V05` (`PARTIAL`)**: Vendor metadata update exists; logo upload, portfolio gallery, and working hours are not implemented.
+- **`V10` (`PARTIAL`)**: Quotation JSON submission exists; quotation PDF file upload is not implemented.
+- **`A11` (`PARTIAL`)**: Bookings history & cancellation exist; invoice download is not implemented.
+
+### Tier 3 — Frontend / Non-Backend Scope (`NOT_BACKEND`)
+- **`FR-Q02`, `O12` (`NOT_BACKEND`)**: Gate QR camera scanner UI (backend `POST /api/v1/checkins/verify` is `DONE`).
+- **`NFR-08` (`NOT_BACKEND`)**: WCAG 2.1 accessibility and responsive UI/UX.
+- **`AD12` (`NOT_BACKEND`)**: Platform system settings UI (backend uses validated env vars in `src/config/env.ts`).
+- **`S06`, `S10` (`NOT_BACKEND`)**: Static frontend Help Center/FAQs and Terms of Service/Privacy pages.
+
+> **DONE rows without a verifying test reference**: None (`trace:check` enforces that every `DONE` row cites at least one verified test in `scripts/`).

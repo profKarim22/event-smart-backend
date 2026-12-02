@@ -38,6 +38,7 @@ for (const [idx, line] of traceText.split("\n").entries()) {
   const id = cols[1].replace(/`/g, "");
   if (!id || id === "id" || id.startsWith(":---")) continue;
 
+  const status = cols[3].replace(/`/g, "");
   const endpointsCol = cols[4];
   const testsCol = cols[5];
 
@@ -56,8 +57,10 @@ for (const [idx, line] of traceText.split("\n").entries()) {
   // Check every `scripts/... :: "..."` in testsCol
   const testRegex = /`(scripts\/[^`]+)`\s*::\s*`"([^"]+)"`/g;
   let tMatch: RegExpExecArray | null;
+  let rowTestCount = 0;
   while ((tMatch = testRegex.exec(testsCol)) !== null) {
     checkedTests++;
+    rowTestCount++;
     const scriptRel = tMatch[1];
     const testName = tMatch[2];
     const txt = getScriptText(scriptRel);
@@ -68,6 +71,11 @@ for (const [idx, line] of traceText.split("\n").entries()) {
       console.error(`❌ Line ${idx + 1} (${id}): Test name "${testName}" not found in ${scriptRel}`);
       failures++;
     }
+  }
+
+  if (status === "DONE" && rowTestCount === 0) {
+    console.error(`❌ Line ${idx + 1} (${id}): Status is DONE but has no verifying test reference`);
+    failures++;
   }
 }
 
