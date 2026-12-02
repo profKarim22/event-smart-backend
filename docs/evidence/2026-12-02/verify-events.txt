@@ -1,0 +1,1277 @@
+
+> smartevent-backend@1.0.0 verify:events
+> tsx scripts/verify-events.ts
+
+🚀 Starting SmartEvent Comprehensive Events & Content Verification Suite...
+
+📡 Testing against: http://localhost:33169/api/v1
+
+--- 1. Health Check ---
+[0mGET /api/v1/health [32m200[0m 2.011 ms - 52[0m
+  ✅ PASS: Health check returns up
+
+--- 2. Public Categories & Venues ---
+[0mGET /api/v1/categories [32m200[0m 105.956 ms - 593[0m
+  ✅ PASS: Categories returned (9 items)
+  ✅ PASS: Conference category found
+[0mGET /api/v1/venues?city=Cairo [32m200[0m 11.184 ms - 368[0m
+  ✅ PASS: Venues in Cairo returned (2 items)
+  ✅ PASS: All returned venues are in Cairo
+
+--- 3. Authentication ---
+[0mPOST /api/v1/auth/login [32m200[0m 100.508 ms - 404[0m
+  ✅ PASS: Admin login successful
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796219888286@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Organizer One,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 458a8e46debc0dbdfa648fac67a893a1b8918f94dd32995a360536117be3ae52
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=458a8e46debc0dbdfa648fac67a893a1b8918f94dd32995a360536117be3ae52
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 67.578 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org2_1796219888286@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Organizer Two,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 3f00a7ef920b2127ab4c3392966292720229559c481b6dd31d5c077df8b4837c
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=3f00a7ef920b2127ab4c3392966292720229559c481b6dd31d5c077df8b4837c
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 56.359 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_1796219888286@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Attendee One,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 919e289052fbb18fe8a44a4645dac5736212f7452521dbeea6578c1c3f52fc2e
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=919e289052fbb18fe8a44a4645dac5736212f7452521dbeea6578c1c3f52fc2e
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 57.351 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 57.766 ms - 420[0m
+[0mPOST /api/v1/auth/login [32m200[0m 54.465 ms - 420[0m
+[0mPOST /api/v1/auth/login [32m200[0m 53.343 ms - 416[0m
+  ✅ PASS: All test users registered, activated, and logged in
+
+--- 4. RBAC & Validation Checks ---
+[0mPOST /api/v1/events [33m403[0m 7.330 ms - 215[0m
+  ✅ PASS: Attendee cannot create event (Status 403 - FORBIDDEN)
+[0mPOST /api/v1/events [33m400[0m 6.288 ms - 214[0m
+  ✅ PASS: Rejected endAt before startAt (Status 400)
+[0mPOST /api/v1/events [33m400[0m 3.601 ms - 214[0m
+  ✅ PASS: ONLINE event with a venue rejected with 400
+[0mPOST /api/v1/events [33m400[0m 1.544 ms - 240[0m
+  ✅ PASS: IN_PERSON event without a venue rejected with 400
+
+--- 5. Submit with Past Date (400) ---
+[0mPOST /api/v1/events/966/submit [33m400[0m 7.708 ms - 269[0m
+  ✅ PASS: Submitting event with dates in the past rejected with 400 EVENT_INCOMPLETE (Status 400)
+
+--- 6. Create Event (DRAFT) & Edit in DRAFT ---
+[0mPOST /api/v1/events [32m201[0m 10.421 ms - 824[0m
+  ✅ PASS: Event created in DRAFT state
+[0mGET /api/v1/events [32m200[0m 7.583 ms - 13786[0m
+  ✅ PASS: Draft event excluded from public GET /events
+[0mGET /api/v1/events/967 [33m404[0m 4.738 ms - 194[0m
+[0mGET /api/v1/events/967 [32m200[0m 5.407 ms - 862[0m
+  ✅ PASS: Anonymous GET /events/:id on a DRAFT returns 404 while the owner sees it
+[0mPOST /api/v1/events/967/publish [33m409[0m 2.360 ms - 229[0m
+  ✅ PASS: DRAFT -> publish directly returns 409 INVALID_STATE_TRANSITION
+[0mPATCH /api/v1/events/967 [32m200[0m 10.700 ms - 840[0m
+  ✅ PASS: PATCH /events/:id allowed in DRAFT status
+
+--- 7. Organizer Isolation (404 for Second Organizer) ---
+[0mGET /api/v1/events/967 [33m404[0m 4.078 ms - 194[0m
+  ✅ PASS: Second organizer GET /events/:id returns 404 (Status 404)
+[0mPATCH /api/v1/events/967 [33m404[0m 2.265 ms - 194[0m
+  ✅ PASS: Second organizer PATCH /events/:id returns 404 (Status 404)
+
+--- 8. Speaker Library Management ---
+[0mPOST /api/v1/speakers [32m201[0m 5.492 ms - 331[0m
+  ✅ PASS: Speaker created in organizer's library
+[0mGET /api/v1/organizer/speakers [32m200[0m 2.816 ms - 333[0m
+  ✅ PASS: Speaker appears in organizer's speaker library list
+[0mPATCH /api/v1/speakers/29 [32m200[0m 8.230 ms - 298[0m
+  ✅ PASS: Speaker updated in library
+[0mPATCH /api/v1/speakers/29 [33m404[0m 2.208 ms - 198[0m
+  ✅ PASS: Second organizer cannot edit speaker (Status 404)
+[0mDELETE /api/v1/speakers/29 [33m404[0m 2.217 ms - 198[0m
+  ✅ PASS: Second organizer cannot delete speaker (Status 404)
+
+--- 9. Event Speakers Linking ---
+[0mPOST /api/v1/events/967/speakers [32m201[0m 6.827 ms - 67[0m
+  ✅ PASS: Speaker linked to event
+[0mPOST /api/v1/events/967/speakers [33m409[0m 3.072 ms - 217[0m
+  ✅ PASS: Linking speaker twice fails with 409 ALREADY_LINKED (Status 409)
+[0mDELETE /api/v1/speakers/29 [33m409[0m 2.536 ms - 232[0m
+  ✅ PASS: Deleting speaker linked to an event rejected with 409 SPEAKER_IN_USE (Status 409)
+
+--- 10. Schedules Management ---
+[0mPOST /api/v1/events/967/schedules [32m201[0m 4.992 ms - 201[0m
+  ✅ PASS: Schedule session created within event dates
+[0mPOST /api/v1/events/967/schedules [33m400[0m 1.914 ms - 249[0m
+  ✅ PASS: Schedule session outside event dates rejected with 400 SCHEDULE_OUTSIDE_EVENT_DATES (Status 400)
+
+--- 11. Sponsors Management ---
+[0mPOST /api/v1/events/967/sponsors [32m201[0m 4.840 ms - 138[0m
+  ✅ PASS: Sponsor created for event
+
+--- 12. Ticket Types Management ---
+[0mPOST /api/v1/events/967/ticket-types [33m400[0m 2.136 ms - 227[0m
+  ✅ PASS: Negative ticket price rejected with 400 (Status 400)
+[0mPOST /api/v1/events/967/ticket-types [32m201[0m 6.660 ms - 236[0m
+  ✅ PASS: Free ticket type (price: 0) created successfully
+[0mPOST /api/v1/events/967/ticket-types [32m201[0m 5.642 ms - 237[0m
+  ✅ PASS: Paid ticket type created successfully
+[0mPOST /api/v1/events/967/ticket-types [33m409[0m 2.774 ms - 251[0m
+  ✅ PASS: Ticket type exceeding event capacity rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status 409)
+[0mPATCH /api/v1/events/967/ticket-types/824 [32m200[0m 12.604 ms - 237[0m
+  ✅ PASS: Ticket type capacity updated successfully
+[0mPATCH /api/v1/events/967 [33m409[0m 3.486 ms - 261[0m
+  ✅ PASS: Lowering event capacity below ticket sum rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status 409)
+[0mPATCH /api/v1/events/967/schedules/29 [33m404[0m 2.479 ms - 194[0m
+  ✅ PASS: Second organizer cannot edit event schedule (Status 404)
+[0mPATCH /api/v1/events/967/ticket-types/824 [33m404[0m 1.662 ms - 194[0m
+  ✅ PASS: Second organizer cannot edit event ticket type (Status 404)
+
+--- 13. Submit Validation: Must Have Ticket Types ---
+[0mPOST /api/v1/events/968/submit [33m400[0m 2.515 ms - 238[0m
+  ✅ PASS: Submitting event without ticket types rejected with 400 (Status 400)
+
+--- 14. Lifecycle & Lock on Sub-Resources in PENDING_APPROVAL ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/967/submit [32m200[0m 28.178 ms - 1507[0m
+  ✅ PASS: Event with ticket types transitioned to PENDING_APPROVAL
+[0mPOST /api/v1/events/967/schedules [33m409[0m 2.563 ms - 263[0m
+  ✅ PASS: Adding schedule on PENDING_APPROVAL event rejected with 409 EVENT_NOT_EDITABLE (Status 409)
+[0mPATCH /api/v1/events/967 [33m409[0m 3.644 ms - 263[0m
+  ✅ PASS: PATCH returns 409 EVENT_NOT_EDITABLE in PENDING_APPROVAL
+[0mPOST /api/v1/events/967/publish [33m409[0m 2.016 ms - 240[0m
+  ✅ PASS: Publish only works from APPROVED (rejected from PENDING_APPROVAL with 409)
+
+--- 15. Sub-resource Write on REJECTED Event Resets to DRAFT ---
+[0mPOST /api/v1/admin/events/967/review [33m400[0m 4.618 ms - 221[0m
+  ✅ PASS: Admin reject without reason returns 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796219888286@test.com
+│ Subject: Event Revision Required
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cairo AI Conference 2026 - Updated Draft" was not approved. Reason: Need sponsor tier correction.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/967/review [32m200[0m 11.519 ms - 1526[0m
+[0mPATCH /api/v1/events/967/sponsors/29 [32m200[0m 10.875 ms - 137[0m
+  ✅ PASS: Updating sub-resource on REJECTED event succeeded
+  ✅ PASS: Event status auto-reverted to DRAFT and rejectionReason cleared after sub-resource write
+
+--- 16. Publish Event & Verify Public Discovery Content & Price Filters ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo AI Conference 2026 - Updated Draft" (ID: 967) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/967/submit [32m200[0m 22.970 ms - 1506[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796219888286@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cairo AI Conference 2026 - Updated Draft" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/967/review [32m200[0m 9.584 ms - 1498[0m
+[0mPATCH /api/v1/events/967 [33m409[0m 2.085 ms - 255[0m
+  ✅ PASS: PATCH returns 409 EVENT_NOT_EDITABLE in APPROVED
+[0mPOST /api/v1/events/967/publish [32m200[0m 6.229 ms - 1521[0m
+  ✅ PASS: Event published
+[0mPATCH /api/v1/events/967 [33m409[0m 2.049 ms - 256[0m
+  ✅ PASS: PATCH returns 409 EVENT_NOT_EDITABLE in PUBLISHED
+[0mGET /api/v1/events/967 [32m200[0m 3.058 ms - 1559[0m
+  ✅ PASS: Anonymous GET /events/:id returns all 4 content lists (schedules, speakers, sponsors, ticketTypes)
+[0mGET /api/v1/events?city=Cairo [32m200[0m 6.212 ms - 14647[0m
+  ✅ PASS: City filter returns only events with venue in Cairo
+[0mGET /api/v1/events?category=conference [32m200[0m 5.372 ms - 13786[0m
+  ✅ PASS: Category slug filter returns only conference events
+[0mGET /api/v1/events?page=1&limit=5 [32m200[0m 3.785 ms - 3362[0m
+  ✅ PASS: Public GET /events returns pagination meta (page, limit, total)
+[0mDELETE /api/v1/admin/categories/1 [33m409[0m 3.097 ms - 234[0m
+  ✅ PASS: Deleting a category that has events returns 409 CATEGORY_HAS_EVENTS
+[0mGET /api/v1/events?minPrice=100&maxPrice=300 [32m200[0m 8.492 ms - 15259[0m
+  ✅ PASS: GET /events?minPrice=100&maxPrice=300 returns matching events and minTicketPrice on each item
+[0mGET /api/v1/events?minPrice=2000 [32m200[0m 4.275 ms - 78[0m
+  ✅ PASS: GET /events?minPrice=2000 does not return event out of price range
+
+--- 17. Cancel Event ---
+[0mPOST /api/v1/events/967/cancel [32m200[0m 19.037 ms - 2049[0m
+  ✅ PASS: Event cancelled successfully
+
+--- 18. Event Lifecycle Automation Sweeper ---
+  ✅ PASS: PUBLISHED event became ACTIVE after startAt arrived (sweep activated: 3)
+[0mPOST /api/v1/bookings [32m201[0m 16.378 ms - 481[0m
+  ✅ PASS: Attendee booked ticket on ACTIVE event
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_1796219888286@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1238 for "Lifecycle Sweep Summit" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1238/pay [32m200[0m 21.809 ms - 818[0m
+  ✅ PASS: Booking paid and CONFIRMED
+  ✅ PASS: ACTIVE event became COMPLETED after endAt arrived (sweep completed: 1)
+  ✅ PASS: CONFIRMED booking transitioned to COMPLETED when event completed
+[0mGET /api/v1/events/969 [32m200[0m 3.210 ms - 944[0m
+[0mGET /api/v1/events [32m200[0m 3.723 ms - 13786[0m
+  ✅ PASS: A COMPLETED event is visible in GET /events/:id but absent from the public GET /events list
+
+--- 19. Cancellation Cascade on Events ---
+[0mPOST /api/v1/bookings [32m201[0m 8.149 ms - 484[0m
+  ✅ PASS: Created PENDING booking for cascade test
+[0mPOST /api/v1/bookings [32m201[0m 8.804 ms - 484[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_1796219888286@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1240 for "Cascade Cancellation Expo" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1240/pay [32m200[0m 18.759 ms - 900[0m
+  ✅ PASS: Created CONFIRMED booking with 2 tickets
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_1796219888286@test.com
+│ Subject: Event Cancelled
+├─────────────────────────────────────────────────────────────────────────────
+│ The event "Cascade Cancellation Expo" has been cancelled. Reason: Unforeseen circumstances, cancelling event.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/970/cancel [32m200[0m 16.946 ms - 1490[0m
+  ✅ PASS: Event cancelled successfully with cascade
+  ✅ PASS: Cascade summary accurate (cancelled: 2 bookings, 2 tickets, 1 payments, untouched: 0)
+  ✅ PASS: PENDING booking set to CANCELLED
+  ✅ PASS: CONFIRMED booking set to CANCELLED
+  ✅ PASS: Tickets of cancelled booking set to CANCELLED
+  ✅ PASS: Payments of cancelled booking marked REFUNDED
+  ✅ PASS: Waiting list entry set to CANCELLED
+
+--- 20. Cancellation Cascade on ACTIVE Event with USED Ticket ---
+[0mPOST /api/v1/bookings [32m201[0m 6.883 ms - 495[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_1796219888286@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1241 for "Active Event With Checked-In Attendee" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1241/pay [32m200[0m 15.572 ms - 832[0m
+[0mPOST /api/v1/events/971/cancel [32m200[0m 11.987 ms - 1471[0m
+  ✅ PASS: Active event cancelled
+  ✅ PASS: Booking with USED ticket left untouched (untouched: 1)
+  ✅ PASS: Booking with USED ticket remains CONFIRMED
+
+==================================================
+Verification Complete: 75 Passed, 0 Failed
+==================================================

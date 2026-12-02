@@ -1,0 +1,1759 @@
+
+> smartevent-backend@1.0.0 verify:vendors
+> tsx scripts/verify-vendors.ts
+
+🚀 Starting SmartEvent Vendor KYC & Service Catalog Verification Suite...
+
+📡 Testing against: http://localhost:45275/api/v1
+
+--- 0. Admin Login ---
+[0mPOST /api/v1/auth/login [32m200[0m 197.558 ms - 404[0m
+  ✅ PASS: Admin login successful (Status 200)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_vendor_test_1796219895697@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Attendee For Vendor Check,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: eca77c266cc20f98846195f8dfbb73b89b02af4ea144cf2f2c91c1208e6e46f9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=eca77c266cc20f98846195f8dfbb73b89b02af4ea144cf2f2c91c1208e6e46f9
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 67.829 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 53.999 ms - 441[0m
+
+--- 1. Vendor Registration, Profile Completion & Initial Upload ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor_1796219895697@logistics.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Alpha Logistics Lead,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 8df3f94350bc7cd0a321859b01e2316502be414f02475f5a625fb11a7512b03a
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8df3f94350bc7cd0a321859b01e2316502be414f02475f5a625fb11a7512b03a
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 60.665 ms - 123[0m
+  ✅ PASS: Vendor registered successfully (Status 201)
+[0mPOST /api/v1/auth/login [32m200[0m 54.889 ms - 427[0m
+  ✅ PASS: Vendor logged in successfully (Status 200)
+[0mPATCH /api/v1/users/me [32m200[0m 14.495 ms - 963[0m
+  ✅ PASS: PATCH /users/me allows vendor snake_case profile fields (Status 200)
+  ✅ PASS: Company name updated correctly
+  ✅ PASS: Company location updated correctly
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/companies/kyc [32m200[0m 54.864 ms - 226[0m
+  ✅ PASS: Vendor uploads both KYC documents successfully (Status 200)
+  ✅ PASS: Company verificationStatus is PENDING after upload
+
+--- 2. Upload Security & Magic Bytes Validation ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor2_1796219895697@logistics.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Beta Logistics Lead,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 8d205ab7ae89266cee47695f879e544c353569332db433f8572e89fddc90011d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8d205ab7ae89266cee47695f879e544c353569332db433f8572e89fddc90011d
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 57.462 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.128 ms - 427[0m
+[0mPOST /api/v1/companies/kyc [33m400[0m 4.201 ms - 277[0m
+  ✅ PASS: Fake PDF with invalid magic bytes rejected with 400 INVALID_FILE_TYPE
+[0mPOST /api/v1/companies/kyc [33m400[0m 12.322 ms - 206[0m
+  ✅ PASS: File exceeding 5 MB limit rejected with 400 (FILE_TOO_LARGE / LIMIT_FILE_SIZE)
+[0mPOST /api/v1/companies/kyc [33m400[0m 2.438 ms - 257[0m
+  ✅ PASS: Missing taxCard on initial submission rejected with 400 (Status 400)
+
+--- 3. Admin Lists Pending & Document Streaming Access ---
+[0mGET /api/v1/admin/companies?status=PENDING [32m200[0m 11.557 ms - 3764[0m
+  ✅ PASS: Admin lists pending companies (Status 200)
+  ✅ PASS: Vendor 1 appears in admin pending list
+[0mGET /api/v1/admin/companies/1769/documents/commercial-register [32m200[0m 3.545 ms - -[0m
+  ✅ PASS: Admin downloads commercial register (Status 200)
+  ✅ PASS: Document stream has Content-Type: application/pdf
+[0mGET /api/v1/admin/companies/1769/documents/tax-card [32m200[0m 2.420 ms - -[0m
+  ✅ PASS: Admin downloads tax card (Status 200)
+  ✅ PASS: Tax card stream has Content-Type: image/png
+[0mGET /api/v1/companies/kyc/documents/commercial-register [32m200[0m 2.440 ms - -[0m
+  ✅ PASS: Vendor downloads own KYC document via /companies/kyc/documents/:type (Status 200)
+[0mGET /api/v1/companies/1769/documents/commercial-register [33m404[0m 0.295 ms - 245[0m
+  ✅ PASS: Removed route /companies/:id/documents/:type returns 404
+[0mGET /api/v1/admin/companies/1769/documents/commercial-register [33m403[0m 1.566 ms - 218[0m
+  ✅ PASS: Different vendor accessing /admin/companies/:id/documents/:type returns 403
+[0mGET /api/v1/admin/companies/1769/documents/commercial-register [33m403[0m 3.199 ms - 218[0m
+  ✅ PASS: Attendee accessing /admin/companies/:id/documents/:type returns 403
+[0mGET /api/v1/admin/companies/1769/documents/commercial-register [33m401[0m 0.213 ms - 214[0m
+  ✅ PASS: Anonymous access to /admin/companies/:id/documents/:type rejected with 401
+
+--- 4. Admin Revision Request & Partial Resubmission ---
+[0mPATCH /api/v1/admin/companies/1769/kyc [33m400[0m 2.657 ms - 242[0m
+  ✅ PASS: Revision request without reason rejected with 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor_1796219895697@logistics.com
+│ Subject: KYC Review: REVISION_REQUESTED
+├─────────────────────────────────────────────────────────────────────────────
+│ Your company KYC verification status has been updated to REVISION_REQUESTED. Reason: Tax card scan is blurry. Please provide a clear PNG or PDF.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/companies/1769/kyc [32m200[0m 21.428 ms - 252[0m
+  ✅ PASS: Admin revision request with reason succeeds (Status 200)
+  ✅ PASS: Status updated to REVISION_REQUESTED
+  ✅ PASS: Old tax card file exists on disk before replacement
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Alpha Event Logistics" (User ID: 1769) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/companies/kyc [32m200[0m 34.455 ms - 226[0m
+  ✅ PASS: Vendor resubmits only one file after REVISION_REQUESTED (Status 200)
+  ✅ PASS: Status auto-restored to PENDING after resubmission
+  ✅ PASS: Old file was deleted from disk after replacement
+
+--- 5. Admin Verification & Public Profile Visibility ---
+[0mGET /api/v1/companies/1769 [33m404[0m 6.100 ms - 198[0m
+  ✅ PASS: public profile 404 before VERIFIED
+[0mGET /api/v1/companies/1769 [32m200[0m 6.068 ms - 395[0m
+  ✅ PASS: Owner can view own profile before verification
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor_1796219895697@logistics.com
+│ Subject: KYC Review: VERIFIED
+├─────────────────────────────────────────────────────────────────────────────
+│ Your company KYC verification status has been updated to VERIFIED.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/companies/1769/kyc [32m200[0m 8.124 ms - 185[0m
+  ✅ PASS: Admin verified company (Status 200)
+  ✅ PASS: Status updated to VERIFIED
+[0mGET /api/v1/companies/1769 [32m200[0m 2.668 ms - 256[0m
+  ✅ PASS: public profile 200 after VERIFIED with no file paths
+  ✅ PASS: Public profile has verified: true
+  ✅ PASS: Public profile does NOT expose commercialRegisterPath
+  ✅ PASS: Public profile does NOT expose taxCardPath
+  ✅ PASS: Public profile does NOT expose rejectionReason
+[0mPOST /api/v1/companies/kyc [33m409[0m 2.523 ms - 246[0m
+  ✅ PASS: Resubmitting KYC after VERIFIED returns 409 KYC_NOT_ALLOWED
+[0mPATCH /api/v1/admin/companies/1769/kyc [33m409[0m 2.552 ms - 254[0m
+  ✅ PASS: Second review of a non-PENDING company returns 409
+
+--- 6. Service Taxonomy & Vendor Catalog ---
+[0mGET /api/v1/service-categories [32m200[0m 3.524 ms - 3196[0m
+  ✅ PASS: GET /service-categories returns 200
+  ✅ PASS: Seeded 6 service categories present
+[0mGET /api/v1/services [32m200[0m 1.996 ms - 4063[0m
+  ✅ PASS: GET /services returns 200
+  ✅ PASS: Seeded services present
+[0mPOST /api/v1/companies/services [32m201[0m 12.211 ms - 382[0m
+  ✅ PASS: Vendor adds service to catalog (Status 201)
+[0mPOST /api/v1/companies/services [33m409[0m 2.523 ms - 228[0m
+  ✅ PASS: Adding duplicate service to catalog rejected with 409
+[0mPATCH /api/v1/companies/services/210 [32m200[0m 6.430 ms - 382[0m
+  ✅ PASS: Vendor updates catalog item (Status 200)
+  ✅ PASS: Catalog item pricing updated
+[0mGET /api/v1/companies/services [32m200[0m 3.317 ms - 384[0m
+  ✅ PASS: Vendor lists own catalog (Status 200)
+  ✅ PASS: Catalog contains added service
+[0mDELETE /api/v1/companies/services/210 [32m200[0m 5.014 ms - 53[0m
+  ✅ PASS: Vendor deletes catalog item (Status 200)
+[0mDELETE /api/v1/admin/service-categories/1 [33m409[0m 2.375 ms - 245[0m
+  ✅ PASS: Deleting service category with services rejected with 409 CATEGORY_HAS_SERVICES
+[0mPOST /api/v1/companies/services [32m201[0m 5.892 ms - 335[0m
+  ✅ PASS: Re-added service to catalog for deletion protection test
+[0mDELETE /api/v1/admin/services/18 [33m409[0m 2.431 ms - 242[0m
+  ✅ PASS: Deleting service in use by company catalog rejected with 409 SERVICE_IN_USE
+
+--- 7. Concurrency: Simultaneous Admin Reviews ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor3_1796219895697@logistics.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Gamma Logistics Lead,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 418875cbdaf1a62f6c4602444a6547755141a2ca4c7760bf97825d82e7a90e99
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=418875cbdaf1a62f6c4602444a6547755141a2ca4c7760bf97825d82e7a90e99
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 54.839 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.566 ms - 428[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Vendor KYC Submission
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Gamma Logistics Lead" (User ID: 1771) submitted KYC documents for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/companies/kyc [32m200[0m 20.132 ms - 225[0m
+  ✅ PASS: Vendor 3 uploaded KYC documents (PENDING)
+[0mPATCH /api/v1/admin/companies/1771/kyc [33m409[0m 2.886 ms - 254[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor3_1796219895697@logistics.com
+│ Subject: KYC Review: VERIFIED
+├─────────────────────────────────────────────────────────────────────────────
+│ Your company KYC verification status has been updated to VERIFIED.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/companies/1771/kyc [32m200[0m 9.013 ms - 184[0m
+  ✅ PASS: Two simultaneous admin reviews (concurrent race): exactly one review request succeeded with 200 (got 1)
+  ✅ PASS: Two simultaneous admin reviews (concurrent race): exactly one review request rejected with 409 (got 1)
+
+--- 8. Part A: Admin User Management & Suspension ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      susp_user_1796219895697@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Suspension Target User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: a96f586109c1e692988d893d17e67d6ded6116210fab4d58841b503dee1a21f6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a96f586109c1e692988d893d17e67d6ded6116210fab4d58841b503dee1a21f6
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 54.743 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 53.489 ms - 432[0m
+[0mGET /api/v1/admin/users [33m403[0m 1.494 ms - 220[0m
+  ✅ PASS: Non-admin gets 403 on GET /admin/users
+[0mPATCH /api/v1/admin/users/1772/status [33m403[0m 1.525 ms - 220[0m
+  ✅ PASS: Non-admin gets 403 on PATCH /admin/users/:id/status
+[0mPATCH /api/v1/admin/users/1/status [33m409[0m 1.914 ms - 221[0m
+  ✅ PASS: Admin cannot suspend self (409 CANNOT_MODIFY_SELF)
+[0mPATCH /api/v1/admin/users/1773/status [33m409[0m 2.740 ms - 242[0m
+  ✅ PASS: Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)
+[0mPATCH /api/v1/admin/users/1772/status [32m200[0m 7.509 ms - 314[0m
+  ✅ PASS: Admin suspends target user successfully (Status 200)
+  ✅ PASS: User status updated to SUSPENDED
+[0mGET /api/v1/users/me [33m403[0m 1.377 ms - 212[0m
+  ✅ PASS: Held access token stops working on next request (403 ACCOUNT_SUSPENDED)
+[0mPOST /api/v1/auth/login [33m403[0m 50.101 ms - 212[0m
+  ✅ PASS: Suspended user cannot log in (403 ACCOUNT_SUSPENDED)
+[0mPOST /api/v1/auth/refresh [33m401[0m 3.488 ms - 274[0m
+  ✅ PASS: Refresh with old refresh token fails (401/403)
+[0mPATCH /api/v1/admin/users/1772/status [32m200[0m 6.016 ms - 311[0m
+  ✅ PASS: Admin reactivates user (Status 200)
+  ✅ PASS: User status restored to ACTIVE
+[0mPOST /api/v1/auth/login [32m200[0m 52.090 ms - 432[0m
+  ✅ PASS: Reactivation restores login successfully (Status 200)
+[0mGET /api/v1/admin/users?page=1&limit=5 [32m200[0m 4.762 ms - 1926[0m
+  ✅ PASS: GET /admin/users returns 200
+  ✅ PASS: Pagination meta page is 1
+  ✅ PASS: Pagination meta limit is 5
+  ✅ PASS: Pagination meta total is a number
+  ✅ PASS: Password hash is NEVER returned
+[0mGET /api/v1/admin/users?role=VENDOR [32m200[0m 6.322 ms - 8071[0m
+  ✅ PASS: Filter by role returns 200
+  ✅ PASS: All items match role VENDOR
+[0mGET /api/v1/admin/users?q=susp_user_1796219895697%40test.com [32m200[0m 7.341 ms - 428[0m
+  ✅ PASS: Search by q returns 200
+  ✅ PASS: Search q matched target email
+
+--- 8. Public GET /companies List ---
+[0mGET /api/v1/companies?page=1&limit=50 [32m200[0m 5.310 ms - 12642[0m
+  ✅ PASS: GET /companies returns 200
+  ✅ PASS: GET /companies returns valid pagination meta
+  ✅ PASS: GET /companies returns only VERIFIED companies
+  ✅ PASS: GET /companies never exposes email, phone, file paths, or rejectionReason
+  ✅ PASS: PENDING, REJECTED, and REVISION_REQUESTED companies never appear in GET /companies
+[0mGET /api/v1/companies?limit=100 [33m400[0m 0.521 ms - 222[0m
+  ✅ PASS: GET /companies caps page size at 50 (limit=100 -> 400)
+[0mGET /api/v1/companies?serviceId=18 [32m200[0m 4.892 ms - 6292[0m
+  ✅ PASS: GET /companies?serviceId filters successfully (200)
+  ✅ PASS: GET /companies?serviceId returns only companies offering that service
+[0mGET /api/v1/companies?categoryId=5 [32m200[0m 4.000 ms - 6292[0m
+  ✅ PASS: GET /companies?categoryId filters successfully (200)
+  ✅ PASS: GET /companies?categoryId returns matching companies
+[0mGET /api/v1/companies?location=Cairo [32m200[0m 3.570 ms - 5882[0m
+  ✅ PASS: GET /companies?location=Cairo returns 200
+  ✅ PASS: GET /companies?location=Cairo returns only matching locations
+[0mGET /api/v1/companies?search=Alpha [32m200[0m 3.501 ms - 5882[0m
+  ✅ PASS: GET /companies?search=Alpha returns 200
+  ✅ PASS: GET /companies?search=Alpha returns only matching company names
+
+==================================================
+Verification Complete: 92 Passed, 0 Failed
+==================================================
+
