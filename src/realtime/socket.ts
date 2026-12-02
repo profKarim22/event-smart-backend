@@ -20,6 +20,9 @@ let io: SocketIOServer | null = null;
 export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   io = new SocketIOServer(httpServer, {
     path: "/realtime",
+    maxHttpBufferSize: 16 * 1024, // 16 KB cap against memory exhaustion
+    pingTimeout: 20000,
+    pingInterval: 25000,
     cors: {
       origin: "*",
       methods: ["GET", "POST"],
