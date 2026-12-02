@@ -145,12 +145,9 @@ export class EventsService {
 
   async listPublic(query: PublicEventsQuery) {
     const searchText = query.search || query.q;
-    const minPrice = query.minPrice ?? query.priceMin;
-    const maxPrice = query.maxPrice ?? query.priceMax;
 
     const where: Prisma.EventWhereInput = {
       status: { in: [...PUBLIC_LIST_STATUSES] },
-      ...(query.categoryId && { categoryId: query.categoryId }),
       ...(query.category && { category: { slug: query.category } }),
       ...(query.city && { venue: { city: query.city } }),
       ...(query.format && { format: query.format }),
@@ -160,13 +157,13 @@ export class EventsService {
       ...(searchText && {
         OR: [{ title: { contains: searchText } }, { description: { contains: searchText } }],
       }),
-      ...(minPrice !== undefined || maxPrice !== undefined
+      ...(query.minPrice !== undefined || query.maxPrice !== undefined
         ? {
             ticketTypes: {
               some: {
                 price: {
-                  ...(minPrice !== undefined && { gte: minPrice }),
-                  ...(maxPrice !== undefined && { lte: maxPrice }),
+                  ...(query.minPrice !== undefined && { gte: query.minPrice }),
+                  ...(query.maxPrice !== undefined && { lte: query.maxPrice }),
                 },
               },
             },
@@ -174,17 +171,11 @@ export class EventsService {
         : {}),
     };
 
-    const sortDir: Prisma.SortOrder = query.sortOrder ?? "asc";
-    const orderBy: Prisma.EventOrderByWithRelationInput[] =
-      query.sortBy === "created_at" || query.sortBy === "createdAt"
-        ? [{ createdAt: sortDir }, { id: "asc" }]
-        : [{ startAt: sortDir }, { id: "asc" }];
-
     const [rows, total] = await Promise.all([
       prisma.event.findMany({
         where,
         select: listEventSelect,
-        orderBy,
+        orderBy: [{ startAt: "asc" }, { id: "asc" }],
         ...toSkipTake(query),
       }),
       prisma.event.count({ where }),
@@ -1013,7 +1004,11 @@ export class EventsService {
     if (existing.capacity !== existing.availableQuantity) {
       throw new AppError(409, "TICKET_ALREADY_SOLD", "Cannot delete ticket type with sold tickets");
     }
-    // TODO(step: bookings): Also verify against bookings table once bookings module is implemented.
+
+    const bookingItemCount = await prisma.bookingItem.count({ where: { ticketTypeId } });
+    if (bookingItemCount > 0) {
+      throw new AppError(409, "TICKET_ALREADY_SOLD", "Cannot delete ticket type with existing bookings");
+    }
 
     await prisma.ticketType.delete({ where: { id: ticketTypeId } });
     return { deleted: true };

@@ -72,8 +72,6 @@ export async function refreshEventAnalytics(eventId: number): Promise<void> {
 }
 
 export class AnalyticsService {
-  private inFlightAdminAnalytics: ReturnType<AnalyticsService["computeAdminAnalytics"]> | null = null;
-
   /**
    * Organizer Dashboard: own data only.
    */
@@ -504,21 +502,8 @@ export class AnalyticsService {
 
   /**
    * Admin Analytics: platform-wide KPIs, aggregates & health.
-   * Coalesces concurrent in-flight requests (singleflight) to prevent DB stampedes
-   * while guaranteeing every sequential call reads fresh state.
    */
   async getAdminAnalytics() {
-    if (this.inFlightAdminAnalytics) {
-      return this.inFlightAdminAnalytics;
-    }
-    const promise = this.computeAdminAnalytics().finally(() => {
-      this.inFlightAdminAnalytics = null;
-    });
-    this.inFlightAdminAnalytics = promise;
-    return promise;
-  }
-
-  private async computeAdminAnalytics() {
     const days30 = getLast30DaysUtc();
     const startDate = new Date(`${days30[0]}T00:00:00.000Z`);
 

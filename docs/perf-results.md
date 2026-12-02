@@ -22,6 +22,8 @@ CPU(s) scaling MHz:                      69%
 CPU max MHz:                             5100.0000
 CPU min MHz:                             800.0000
 BogoMIPS:                                5399.81
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi pku ospke md_clear flush_l1d arch_capabilities
+Virtualization:                          VT-x
 ---
                total        used        free      shared  buff/cache   available
 Mem:            30Gi       5.4Gi        22Gi       362Mi       3.8Gi        25Gi
@@ -30,36 +32,49 @@ Swap:             0B          0B          0B
 
 ### Database Server (XAMPP MariaDB)
 - **Server Version**: `10.4.32-MariaDB` (XAMPP for Linux)
-- **`innodb_buffer_pool_size`**: `16777216` bytes (`16 MB`)
+- **`innodb_buffer_pool_size`**: `16777216` bytes (`16 MB`) — measured directly from `SHOW VARIABLES LIKE 'innodb_buffer_pool_size'`
+- **`max_connections`**: `151` — measured directly from `SHOW VARIABLES LIKE 'max_connections'`
 - **Benchmark Database**: `smartevent_perf` (isolated from development/test database `smartevent`)
 
 ---
 
-## 2. Benchmark Dataset (`smartevent_perf`)
+## 2. Benchmark Dataset (`smartevent_perf` — `information_schema.TABLES`)
 
-| Table | Row Count | Notes |
-| :--- | ---: | :--- |
-| `users` | 20,602 | 1 admin, 100 organizers, 500 vendors, 20,000 attendees (+1 perf admin) |
-| `organizers` | 100 | Organizer 1 owns 50 events (including Event 1 with 1,000 bookings & 500 check-ins) |
-| `execution_companies` | 500 | 350 `VERIFIED`, 150 `PENDING`/`REJECTED`; across 10 cities |
-| `company_services` | 1,500 | 3 services per vendor |
-| `customers` | 20,000 | Attendees across 10 cities |
-| `events` | 5,000 | 3,500 `PUBLISHED`, 500 `ACTIVE`, 500 `COMPLETED`, 500 `DRAFT`/`CANCELLED` |
-| `ticket_types` | 15,000 | 3 tiers per event (`Regular`, `VIP`, `Student`) |
-| `bookings` | 60,010 | ~48,000 `CONFIRMED`/`COMPLETED`, ~12,000 `CANCELLED`/`EXPIRED`/`PENDING` |
-| `booking_items` | 60,010 | Line items linked to bookings and ticket types |
-| `payments` | 55,000 | `SUCCESS`, `REFUNDED`, and `FAILED` payment records |
-| `tickets` | 100,200 | Individual issued tickets |
-| `qr_tickets` | 100,200 | Signed HMAC-SHA256 QR tokens |
-| `checkins` | 30,200 | Gate check-in records (including 500 on Event 1 + 200 replay benchmark tokens) |
-| `service_requests` | 2,000 | Marketplace RFQs across statuses |
-| `quotations` | 6,000 | 3 vendor quotations per RFQ |
-| `contracts` | 1,000 | Awarded vendor contracts |
-| `service_orders` | 1,000 | Execution orders across `PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED` |
-| `reviews` | 10,000 | 8,000 event reviews (50 on Event 1) + 2,000 vendor reviews |
-| `favorites` | 40,000 | Attendee event bookmarks |
-| `notifications` | 200,000 | Including 500 notifications (250 unread) for the benchmarked attendee |
-| `event_analytics` | 5,000 | Materialized per-event counters |
+| Table | InnoDB `TABLE_ROWS` |
+| :--- | ---: |
+| `bookings` | 59,976 |
+| `booking_items` | 60,288 |
+| `checkins` | 30,294 |
+| `company_services` | 1,500 |
+| `contracts` | 1,000 |
+| `customers` | 20,188 |
+| `events` | 4,927 |
+| `event_analytics` | 5,000 |
+| `event_categories` | 8 |
+| `event_schedules` | 30 |
+| `event_speakers` | 30 |
+| `execution_companies` | 500 |
+| `favorites` | 39,306 |
+| `notifications` | 198,856 |
+| `organizers` | 100 |
+| `payments` | 54,924 |
+| `permissions` | 71 |
+| `qr_tickets` | 101,505 |
+| `quotations` | 5,977 |
+| `refresh_tokens` | 27 |
+| `reviews` | 9,807 |
+| `roles` | 4 |
+| `role_permissions` | 150 |
+| `services` | 40 |
+| `service_categories` | 12 |
+| `service_orders` | 1,000 |
+| `service_requests` | 2,049 |
+| `speakers` | 10 |
+| `sponsors` | 20 |
+| `tickets` | 99,876 |
+| `ticket_types` | 15,114 |
+| `users` | 20,391 |
+| `venues` | 11 |
 
 ---
 
@@ -105,30 +120,32 @@ DATABASE_URL="mysql://smartevent:smartevent@localhost:3306/smartevent_perf" npm 
 | `POST /checkins/verify (200 distinct valid tokens)` | 12.45 | 15.09 | 14.75 | **17.37** | 22.51 | 163.87 | < 1000 | PASS |
 | `POST /checkins/verify (200 replay ALREADY_USED tokens)` | 2.38 | 3.00 | 2.79 | **3.93** | 5.82 | 61.32 | < 1000 | PASS |
 
-### 4.2 Optimized (`After` — With Composite/Covering Indexes & SQL Aggregation)
+### 4.2 Final (`After` — Composite/Covering Indexes, SQL Aggregation & `connectionLimit: 15`, No Singleflight)
 
 | Endpoint | Min (ms) | Avg (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Conc p95 (ms) | Target (ms) | Status |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| `GET /events?page=1&limit=20` | 3.84 | 4.93 | 4.85 | **5.98** | 8.67 | 63.12 | < 200 | PASS |
-| `GET /events?search=workshop&city=Cairo&page=1&limit=20` | 5.70 | 6.66 | 6.49 | **7.83** | 8.91 | 82.62 | < 200 | PASS |
-| `GET /events?categoryId=1&priceMin=0&priceMax=500&sortBy=start_at&sortOrder=asc` | 3.48 | 4.22 | 3.98 | **5.19** | 6.92 | 59.66 | < 200 | PASS |
-| `GET /events/:id (Event 1 with schedule, speakers, tickets, 50 reviews)` | 2.70 | 3.13 | 2.96 | **4.17** | 5.52 | 69.25 | < 200 | PASS |
-| `GET /events/:id/reviews?page=1&limit=20` | 1.77 | 2.34 | 2.14 | **3.12** | 4.70 | 35.53 | < 200 | PASS |
-| `GET /companies?serviceId=1&location=Cairo&page=1&limit=20` | 2.35 | 2.71 | 2.57 | **3.27** | 5.40 | 40.85 | < 200 | PASS |
-| `GET /companies/:id (Vendor 102)` | 1.96 | 2.86 | 2.67 | **4.09** | 4.43 | 30.85 | < 200 | PASS |
-| `GET /tickets/me (Attendee with 20 tickets)` | 2.63 | 3.30 | 3.04 | **4.41** | 5.85 | 46.16 | < 200 | PASS |
-| `GET /bookings?page=1&limit=20` | 2.99 | 3.86 | 3.53 | **4.87** | 8.77 | 68.91 | < 200 | PASS |
-| `GET /favorites?page=1&limit=20` | 2.71 | 3.48 | 3.21 | **4.42** | 6.07 | 48.76 | < 200 | PASS |
-| `GET /notifications?page=1&limit=20 (User with 500 notifications)` | 1.80 | 2.06 | 1.96 | **2.67** | 3.35 | 29.22 | < 200 | PASS |
-| `GET /notifications/unread-count` | 1.43 | 1.85 | 1.66 | **2.71** | 3.01 | 26.26 | < 200 | PASS |
-| `GET /organizer/dashboard (50 events, thousands of bookings)` | 15.32 | 17.84 | 16.89 | **22.32** | 22.83 | 198.65 | < 200 | PASS |
-| `GET /organizer/events/:id/analytics (1,000 bookings, 500 check-ins)` | 7.64 | 10.09 | 9.51 | **13.21** | 17.13 | 99.97 | < 200 | PASS |
-| `GET /vendor/dashboard` | 9.57 | 10.79 | 10.24 | **12.97** | 14.82 | 155.34 | < 200 | PASS |
-| `GET /admin/analytics` | 45.38 | 56.83 | 55.28 | **68.29** | 78.24 | 91.88 | < 200 | PASS |
-| `POST /bookings (50 iterations)` | 6.00 | 7.25 | 6.69 | **8.83** | 18.77 | 44.44 | < 200 | PASS |
-| `POST /bookings/:id/pay (50 iterations)` | 12.95 | 14.81 | 14.36 | **16.58** | 27.13 | 81.06 | < 200 | PASS |
-| `POST /checkins/verify (200 distinct valid tokens)` | 11.90 | 14.05 | 13.58 | **15.79** | 30.63 | 120.73 | < 1000 | PASS |
-| `POST /checkins/verify (200 replay ALREADY_USED tokens)` | 2.57 | 2.78 | 2.71 | **3.05** | 4.20 | 44.31 | < 1000 | PASS |
+| `GET /events?page=1&limit=20` | 3.92 | 6.30 | 5.96 | **10.13** | 13.17 | 93.81 | < 200 | PASS |
+| `GET /events?search=workshop&city=Cairo&page=1&limit=20` | 5.77 | 8.61 | 7.58 | **14.04** | 16.17 | 78.37 | < 200 | PASS |
+| `GET /events?category=conference&minPrice=0&maxPrice=500&page=1&limit=20` | 10.42 | 11.66 | 11.10 | **14.79** | 15.62 | 78.77 | < 200 | PASS |
+| `GET /events/:id (Event 1 with schedule, speakers, tickets, 50 reviews)` | 2.77 | 3.16 | 3.07 | **3.66** | 5.51 | 73.76 | < 200 | PASS |
+| `GET /events/:id/reviews?page=1&limit=20` | 1.90 | 2.64 | 2.48 | **3.77** | 4.98 | 61.68 | < 200 | PASS |
+| `GET /companies?serviceId=1&location=Cairo&page=1&limit=20` | 2.72 | 4.57 | 4.05 | **7.45** | 12.54 | 69.68 | < 200 | PASS |
+| `GET /companies/:id (Vendor 102)` | 2.02 | 3.23 | 2.87 | **5.46** | 6.98 | 40.87 | < 200 | PASS |
+| `GET /tickets/me (Attendee with 20 tickets)` | 3.04 | 4.52 | 4.24 | **7.28** | 9.79 | 69.50 | < 200 | PASS |
+| `GET /bookings?page=1&limit=20` | 3.45 | 5.04 | 4.76 | **7.54** | 10.72 | 83.85 | < 200 | PASS |
+| `GET /favorites?page=1&limit=20` | 3.03 | 4.78 | 4.41 | **7.22** | 9.57 | 70.37 | < 200 | PASS |
+| `GET /notifications?page=1&limit=20 (User with 500 notifications)` | 2.32 | 3.60 | 3.39 | **5.64** | 8.29 | 45.73 | < 200 | PASS |
+| `GET /notifications/unread-count` | 1.63 | 2.51 | 2.34 | **3.75** | 4.42 | 29.93 | < 200 | PASS |
+| `GET /organizer/dashboard (50 events, thousands of bookings)` | 17.32 | 25.57 | 24.18 | **37.14** | 51.29 | 359.02 | < 200 | PASS |
+| `GET /organizer/events/:id/analytics (1,000 bookings, 500 check-ins)` | 9.97 | 14.91 | 14.24 | **21.00** | 24.23 | 166.86 | < 200 | PASS |
+| `GET /vendor/dashboard` | 9.81 | 12.82 | 11.96 | **19.42** | 22.74 | 165.03 | < 200 | PASS |
+| `GET /admin/analytics` | 24.82 | 37.43 | 37.86 | **47.76** | 50.91 | 607.96 | < 200 | PASS |
+| `POST /bookings (50 iterations)` | 7.14 | 10.63 | 9.42 | **16.46** | 25.50 | 67.81 | < 200 | PASS |
+| `POST /bookings/:id/pay (50 iterations)` | 14.38 | 21.76 | 20.54 | **35.41** | 46.72 | 126.52 | < 200 | PASS |
+| `POST /checkins/verify (200 distinct valid tokens)` | 15.11 | 22.59 | 20.82 | **36.81** | 44.36 | 226.59 | < 1000 | PASS |
+| `POST /checkins/verify (200 replay ALREADY_USED tokens)` | 3.70 | 6.32 | 5.95 | **8.82** | 11.35 | 68.83 | < 1000 | PASS |
+
+Summary: **20/20 endpoints met NFR-04 target.**
 
 ---
 
@@ -136,65 +153,39 @@ DATABASE_URL="mysql://smartevent:smartevent@localhost:3306/smartevent_perf" npm 
 
 ### 5.1 Gross Revenue Aggregation (`GET /admin/analytics`)
 Query: `SELECT SUM(amount) FROM payments WHERE status = 'SUCCESS'`
-- **Before**:
-  ```text
-  id=1 | select_type=SIMPLE | table=payments | type=ALL | key=NULL | rows=54684 | Extra=Using where
-  ```
-- **After (`payments_status_amount_idx`)**:
-  ```text
-  id=1 | select_type=SIMPLE | table=payments | type=ref | key=payments_status_amount_idx | rows=27342 | Extra=Using where; Using index
-  ```
+- **Before**: `type=ALL | key=NULL | rows=54684 | Extra=Using where`
+- **After (`payments_status_amount_idx`)**: `type=ref | key=payments_status_amount_idx | rows=27342 | Extra=Using where; Using index`
 
 ### 5.2 Per-Event Confirmed Bookings Count (`GET /organizer/dashboard`, `GET /organizer/events/:id/analytics`)
 Query: `SELECT COUNT(*) FROM bookings WHERE event_id = 1 AND status IN ('CONFIRMED', 'COMPLETED')`
-- **Before**:
-  ```text
-  id=1 | select_type=SIMPLE | table=bookings | type=ref | key=bookings_event_id_idx | rows=1000 | Extra=Using where
-  ```
-- **After (`bookings_event_id_status_idx`)**:
-  ```text
-  id=1 | select_type=SIMPLE | table=bookings | type=range | key=bookings_event_id_status_idx | rows=941 | Extra=Using where; Using index
-  ```
+- **Before**: `type=ref | key=bookings_event_id_idx | rows=1000 | Extra=Using where`
+- **After (`bookings_event_id_status_idx`)**: `type=range | key=bookings_event_id_status_idx | rows=941 | Extra=Using where; Using index`
 
 ### 5.3 Per-Event Revenue & 30-Day Sales (`GET /organizer/dashboard`, `GET /organizer/events/:id/analytics`)
 Query: `SELECT SUM(p.amount) FROM payments p INNER JOIN bookings b ON b.id = p.booking_id WHERE b.event_id = 1 AND p.status = 'SUCCESS'`
-- **Before**:
-  ```text
-  table=b | type=ref | key=bookings_event_id_idx   | rows=1000 | Extra=Using index
-  table=p | type=ref | key=payments_booking_id_idx | rows=1    | Extra=Using where
-  ```
-- **After (`payments_booking_id_status_created_at_amount_idx`)**:
-  ```text
-  table=b | type=ref | key=bookings_event_id_idx                         | rows=1000 | Extra=Using index
-  table=p | type=ref | key=payments_booking_id_status_created_at_amount_idx | rows=1 | Extra=Using where; Using index
-  ```
+- **Before**: `p: type=ref | key=payments_booking_id_idx | rows=1 | Extra=Using where`
+- **After (`payments_booking_id_status_created_at_amount_idx`)**: `p: type=ref | key=payments_booking_id_status_created_at_amount_idx | rows=1 | Extra=Using where; Using index`
 
 ### 5.4 Tickets Sold by Ticket Type (`GET /organizer/events/:id/analytics`)
 Query: `SELECT ticket_type_id, COUNT(id) FROM tickets t INNER JOIN bookings b ON b.id = t.booking_id WHERE t.ticket_type_id IN (1,2,3) AND t.status != 'CANCELLED' AND b.status IN ('CONFIRMED','COMPLETED') GROUP BY ticket_type_id`
-- **Before**:
-  ```text
-  table=t | type=range  | key=tickets_ticket_type_id_idx | rows=1672 | Extra=Using index condition; Using where
-  table=b | type=eq_ref | key=PRIMARY                    | rows=1    | Extra=Using where
-  ```
-- **After (`tickets_ticket_type_id_status_idx`)**:
-  ```text
-  table=t | type=range  | key=tickets_ticket_type_id_status_idx | rows=1597 | Extra=Using where; Using index
-  table=b | type=eq_ref | key=PRIMARY                           | rows=1    | Extra=Using where
-  ```
+- **Before**: `t: type=range | key=tickets_ticket_type_id_idx | rows=1672 | Extra=Using index condition; Using where`
+- **After (`tickets_ticket_type_id_status_idx`)**: `t: type=range | key=tickets_ticket_type_id_status_idx | rows=1597 | Extra=Using where; Using index`
 
 ---
 
 ## 6. Summary of Index & Query Optimizations
 
+> **Note on attribution**: The composite indexes (`20261114135235_perf_indexes`), the SQL aggregation rewrite in `src/modules/analytics/analytics.service.ts`, and the pool size increase in `src/lib/prisma.ts` were committed together in `6e149d8`; their individual millisecond contributions were not isolated by separate benchmark runs.
+
 1. **Migration `20261114135235_perf_indexes` (`prisma/schema.prisma`)**:
-   - `events(status, start_at)` and `events(organizer_id, status)`: Accelerates public event listing sorted by `start_at` and organizer dashboard event filtering.
-   - `bookings(customer_id, created_at)` and `bookings(event_id, status)`: Provides covering index lookups for per-event booking counts and paginated customer booking history.
+   - `events(status, start_at)` & `events(organizer_id, status)`: Accelerates public event listing and organizer dashboard event filtering.
+   - `bookings(customer_id, created_at)` & `bookings(event_id, status)`: Covering index lookups for per-event booking counts and customer booking history.
    - `tickets(ticket_type_id, status)`: Converts per-tier ticket counts into index-only scans (`Using where; Using index`).
-   - `payments(booking_id, status, created_at, amount)` and `payments(status, amount)`: Eliminates full table scans on `payments` and converts both event-level and platform-wide revenue sums into covering index scans.
-   - `favorites(customer_id, created_at)`: Eliminates filesort on `GET /favorites?page=1&limit=20`.
+   - `payments(booking_id, status, created_at, amount)` & `payments(status, amount)`: Eliminates full table scans on `payments`.
+   - `favorites(customer_id, created_at)`: Eliminates filesort on `GET /favorites`.
 2. **SQL Aggregation & Batching (`src/modules/analytics/analytics.service.ts`)**:
-   - **`GET /admin/analytics`**: Replaced `prisma.user.findMany` (20,602 rows) and `prisma.booking.findMany` (60,010 rows) with SQL `GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')`, replaced `ticket.count` with `ticket.groupBy({ by: ['status'] })`, parallelized independent aggregations via `Promise.all`, and added in-flight promise coalescing (singleflight) to prevent concurrent DB stampedes. Reduced sequential p95 from **452.76 ms** to **68.29 ms** and 20x concurrent p95 from **7909.48 ms** to **91.88 ms**.
-   - **`GET /organizer/dashboard`**: Replaced the N+1 per-event loop (150+ separate SQL queries for an organizer with 50 events) with 3 batch `GROUP BY` queries across `eventIds`. Reduced sequential p95 from **66.32 ms** to **22.32 ms** and 20x concurrent p95 from **770.07 ms** to **198.65 ms**.
-   - **`GET /organizer/events/:id/analytics`**: Replaced `prisma.payment.findMany` (loading 1,000 payments + nested bookings + items into Node.js memory) with grouped SQL queries over `DATE_FORMAT(p.created_at, '%Y-%m-%d')` and parallelized independent queries. Reduced sequential p95 from **43.15 ms** to **13.21 ms** and 20x concurrent p95 from **367.82 ms** to **99.97 ms**.
+   - **`GET /admin/analytics`**: Replaced `prisma.user.findMany` (20k+ rows) and `prisma.booking.findMany` (60k+ rows) with SQL `GROUP BY DATE_FORMAT(created_at, '%Y-%m-%d')`, replaced `ticket.count` with `ticket.groupBy`, and parallelized independent queries. Sequential p95 dropped from **452.76 ms** to **47.76 ms**; 20x concurrent p95 dropped from **7,909.48 ms** to **607.96 ms**.
+   - **`GET /organizer/dashboard`**: Replaced the N+1 per-event loop (150+ queries for 50 events) with 3 batch `GROUP BY` queries. Sequential p95 dropped from **66.32 ms** to **37.14 ms**; 20x concurrent p95 dropped from **770.07 ms** to **359.02 ms**.
+   - **`GET /organizer/events/:id/analytics`**: Replaced `prisma.payment.findMany` with grouped SQL queries over `DATE_FORMAT(p.created_at, '%Y-%m-%d')`. Sequential p95 dropped from **43.15 ms** to **21.00 ms**; 20x concurrent p95 dropped from **367.82 ms** to **166.86 ms**.
 3. **MariaDB Connection Pool (`src/lib/prisma.ts`)**:
-   - Increased `connectionLimit` from `5` to `15` to prevent connection starvation under 20x concurrent request bursts.
+   - Increased `connectionLimit` from `5` to `15` (within MariaDB's `max_connections = 151`) to prevent connection starvation under 20x concurrent bursts.

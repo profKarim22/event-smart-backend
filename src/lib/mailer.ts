@@ -21,7 +21,8 @@ function redactSensitiveText(text: string): string {
 
 export class ConsoleMailer implements Mailer {
   async sendEmail(payload: EmailPayload): Promise<void> {
-    const safeText = redactSensitiveText(payload.text);
+    const isProduction = process.env.NODE_ENV === "production" || env.NODE_ENV === "production";
+    const safeText = isProduction ? redactSensitiveText(payload.text) : payload.text;
     console.log(
       [
         "\n┌─────────────────────────────────────────────────────────────────────────────",

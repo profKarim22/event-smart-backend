@@ -156,7 +156,8 @@ async function main() {
     name: string,
     path: string,
     token?: string,
-    targetMs = 200
+    targetMs = 200,
+    verifyBody?: (body: any) => void
   ) {
     const headers: Record<string, string> = token
       ? { Authorization: `Bearer ${token}` }
@@ -167,6 +168,9 @@ async function main() {
       const w = await timedFetch(path, { headers });
       if (w.status !== 200) {
         throw new Error(`Warmup failed for ${name} (${path}): status=${w.status} body=${JSON.stringify(w.body)}`);
+      }
+      if (i === 0 && verifyBody) {
+        verifyBody(w.body);
       }
     }
 
@@ -212,17 +216,55 @@ async function main() {
 
   origStdoutWrite("\nRunning GET Endpoint Benchmarks (5 warmup, 200 sequential, 10x20 concurrent)...\n");
 
+  const unfilteredEventsRes = await timedFetch("/events?page=1&limit=20");
+  const unfilteredEventsTotal = unfilteredEventsRes.body?.meta?.total ?? 0;
+  const unfilteredCompaniesRes = await timedFetch("/companies?page=1&limit=20");
+  const unfilteredCompaniesTotal = unfilteredCompaniesRes.body?.meta?.total ?? 0;
+
   await benchmarkGetEndpoint(
     "GET /events?page=1&limit=20",
     "/events?page=1&limit=20"
   );
   await benchmarkGetEndpoint(
     "GET /events?search=workshop&city=Cairo&page=1&limit=20",
-    "/events?search=workshop&city=Cairo&page=1&limit=20"
+    "/events?search=workshop&city=Cairo&page=1&limit=20",
+    undefined,
+    200,
+    (body) => {
+      const items = body.data ?? [];
+      const meta = body.meta;
+      if (!(meta.total < unfilteredEventsTotal)) {
+        throw new Error(`Filter did not reduce total: ${meta.total} >= ${unfilteredEventsTotal}`);
+      }
+      for (const ev of items) {
+        const text = `${ev.title} ${ev.description ?? ""}`.toLowerCase();
+        if (!text.includes("workshop") || ev.venue?.city !== "Cairo") {
+          throw new Error(`Filtered event ${ev.id} does not match search=workshop&city=Cairo`);
+        }
+      }
+    }
   );
   await benchmarkGetEndpoint(
-    "GET /events?categoryId=1&priceMin=0&priceMax=500&sortBy=start_at&sortOrder=asc",
-    "/events?categoryId=1&priceMin=0&priceMax=500&sortBy=start_at&sortOrder=asc"
+    "GET /events?category=conference&minPrice=0&maxPrice=500&page=1&limit=20",
+    "/events?category=conference&minPrice=0&maxPrice=500&page=1&limit=20",
+    undefined,
+    200,
+    (body) => {
+      const items = body.data ?? [];
+      const meta = body.meta;
+      if (!(meta.total < unfilteredEventsTotal)) {
+        throw new Error(`Filter did not reduce total: ${meta.total} >= ${unfilteredEventsTotal}`);
+      }
+      for (const ev of items) {
+        if (ev.category?.slug !== "conference") {
+          throw new Error(`Filtered event ${ev.id} does not match category=conference`);
+        }
+        const prices = (ev.ticketTypes ?? []).map((t: any) => Number(t.price));
+        if (prices.length > 0 && !prices.some((p: number) => p >= 0 && p <= 500)) {
+          throw new Error(`Filtered event ${ev.id} has no ticket in [0, 500]`);
+        }
+      }
+    }
   );
   await benchmarkGetEndpoint(
     "GET /events/:id (Event 1 with schedule, speakers, tickets, 50 reviews)",
@@ -234,7 +276,22 @@ async function main() {
   );
   await benchmarkGetEndpoint(
     "GET /companies?serviceId=1&location=Cairo&page=1&limit=20",
-    "/companies?serviceId=1&location=Cairo&page=1&limit=20"
+    "/companies?serviceId=1&location=Cairo&page=1&limit=20",
+    undefined,
+    200,
+    (body) => {
+      const items = body.data ?? [];
+      const meta = body.meta;
+      if (!(meta.total < unfilteredCompaniesTotal)) {
+        throw new Error(`Filter did not reduce companies total: ${meta.total} >= ${unfilteredCompaniesTotal}`);
+      }
+      for (const c of items) {
+        const hasSvc = (c.services ?? []).some((s: any) => s.serviceId === 1);
+        if (!hasSvc || !String(c.location).toLowerCase().includes("cairo")) {
+          throw new Error(`Filtered company ${c.id} does not match serviceId=1&location=Cairo`);
+        }
+      }
+    }
   );
   await benchmarkGetEndpoint(
     "GET /companies/:id (Vendor 102)",

@@ -696,13 +696,32 @@ async function run() {
     "Logs never contain user passwords"
   );
   assert(
-    !fullLogText.includes(secretVerifyToken) && !fullLogText.includes(secretResetToken),
-    "Logs never contain email verification or password reset tokens"
+    fullLogText.includes(secretVerifyToken) && fullLogText.includes(secretResetToken),
+    "Dev/test ConsoleMailer prints verification and reset tokens for manual testing"
   );
+  // Production mode ConsoleMailer (with MAILER_ALLOW_CONSOLE=true) must redact tokens
+  const prodLogs: string[] = [];
+  const origLog = console.log;
+  const prevNodeEnv = process.env.NODE_ENV;
+  try {
+    process.env.NODE_ENV = "production";
+    console.log = (...args: any[]) => {
+      prodLogs.push(args.map(String).join(" "));
+    };
+    const { ConsoleMailer } = await import("../src/lib/mailer.js");
+    const prodConsoleMailer = new ConsoleMailer();
+    await prodConsoleMailer.sendVerificationEmail("prod@test.com", "Prod User", secretVerifyToken);
+    await prodConsoleMailer.sendPasswordResetEmail("prod@test.com", "Prod User", secretResetToken);
+  } finally {
+    process.env.NODE_ENV = prevNodeEnv;
+    console.log = origLog;
+  }
+  const prodLogText = prodLogs.join("\n");
   assert(
-    !/Token:\s*[0-9a-f]{32,}/i.test(fullLogText) &&
-      !/[?&]token=[0-9a-f]{32,}/i.test(fullLogText),
-    "ConsoleMailer redacts all generated verification and reset tokens in stdout"
+    !prodLogText.includes(secretVerifyToken) &&
+      !prodLogText.includes(secretResetToken) &&
+      prodLogText.includes("[REDACTED]"),
+    "Production-mode ConsoleMailer (MAILER_ALLOW_CONSOLE=true) redacts verification and reset tokens"
   );
   assert(
     !fullLogText.includes(capturedRefreshToken),

@@ -299,7 +299,6 @@ export class MarketplaceService {
       );
     }
 
-    // TODO: Notify vendor of KYC review decision in notifications step
     const updateResult = await prisma.executionCompany.updateMany({
       where: {
         userId: companyId,

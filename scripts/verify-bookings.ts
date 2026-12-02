@@ -651,6 +651,17 @@ async function run() {
   });
   assert(leaveRes.status === 200 && leaveRes.body.data.left === true, "Successfully left waiting list");
 
+  // Deleting a ticket type that has bookings returns 409
+  await prisma.event.update({ where: { id: eventId }, data: { status: "DRAFT" } });
+  const deleteTtWithBookings = await request(`/events/${eventId}/ticket-types/${regTicketId}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${orgToken}` },
+  });
+  assert(
+    deleteTtWithBookings.status === 409 && deleteTtWithBookings.body.error?.code === "TICKET_ALREADY_SOLD",
+    `Deleting ticket type with existing bookings rejected with 409 TICKET_ALREADY_SOLD (Status ${deleteTtWithBookings.status})`
+  );
+
   // Summary
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);

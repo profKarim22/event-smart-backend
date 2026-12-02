@@ -795,6 +795,86 @@ async function run() {
     "Search q matched target email"
   );
 
+  // 8. Public GET /companies list: verified-only, privacy, filters & pagination
+  console.log("\n--- 8. Public GET /companies List ---");
+  const allPublicCompanies = await request("/companies?page=1&limit=50");
+  assert(allPublicCompanies.status === 200, "GET /companies returns 200");
+  const pubItems = allPublicCompanies.body.data as any[];
+  const pubMeta = allPublicCompanies.body.meta;
+  assert(
+    pubMeta && pubMeta.page === 1 && pubMeta.limit === 50 && typeof pubMeta.total === "number" && pubMeta.total >= pubItems.length,
+    "GET /companies returns valid pagination meta"
+  );
+  assert(
+    pubItems.every((c) => c.verified === true),
+    "GET /companies returns only VERIFIED companies"
+  );
+  assert(
+    pubItems.every(
+      (c) =>
+        c.email === undefined &&
+        c.phone === undefined &&
+        c.commercialRegisterPath === undefined &&
+        c.taxCardPath === undefined &&
+        c.rejectionReason === undefined
+    ),
+    "GET /companies never exposes email, phone, file paths, or rejectionReason"
+  );
+
+  // Ensure PENDING, REJECTED, and REVISION_REQUESTED companies never appear
+  const nonVerified = await prisma.executionCompany.findMany({
+    where: { verificationStatus: { in: ["PENDING", "REJECTED", "REVISION_REQUESTED"] } },
+    select: { userId: true },
+  });
+  const nonVerifiedIds = new Set(nonVerified.map((c) => c.userId));
+  assert(
+    pubItems.every((c) => !nonVerifiedIds.has(c.id)),
+    "PENDING, REJECTED, and REVISION_REQUESTED companies never appear in GET /companies"
+  );
+
+  // Page size cap (> 50 returns 400)
+  const overLimitCompanies = await request("/companies?limit=100");
+  assert(overLimitCompanies.status === 400, "GET /companies caps page size at 50 (limit=100 -> 400)");
+
+  // Filter by serviceId
+  const byService = await request(`/companies?serviceId=${firstService.id}`);
+  assert(byService.status === 200, "GET /companies?serviceId filters successfully (200)");
+  assert(
+    byService.body.data.length > 0 &&
+      byService.body.data.every((c: any) =>
+        c.services.some((s: any) => s.serviceId === firstService.id)
+      ),
+    "GET /companies?serviceId returns only companies offering that service"
+  );
+
+  // Filter by categoryId
+  const byCategory = await request(`/companies?categoryId=${firstService.categoryId}`);
+  assert(byCategory.status === 200, "GET /companies?categoryId filters successfully (200)");
+  assert(
+    byCategory.body.data.length > 0,
+    "GET /companies?categoryId returns matching companies"
+  );
+
+  // Filter by location
+  const byLocation = await request("/companies?location=Cairo");
+  assert(byLocation.status === 200, "GET /companies?location=Cairo returns 200");
+  assert(
+    byLocation.body.data.every((c: any) =>
+      String(c.location).toLowerCase().includes("cairo")
+    ),
+    "GET /companies?location=Cairo returns only matching locations"
+  );
+
+  // Filter by search
+  const bySearch = await request("/companies?search=Alpha");
+  assert(bySearch.status === 200, "GET /companies?search=Alpha returns 200");
+  assert(
+    bySearch.body.data.every((c: any) =>
+      String(c.companyName).toLowerCase().includes("alpha")
+    ),
+    "GET /companies?search=Alpha returns only matching company names"
+  );
+
   console.log(`\n==================================================`);
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log(`==================================================\n`);
