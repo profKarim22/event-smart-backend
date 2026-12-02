@@ -5,51 +5,51 @@
 ==================================================
 SmartEvent - Reviews & Favorites Verification Suite
 ==================================================
-Testing against: http://localhost:34413/api/v1
+Testing against: http://localhost:34899/api/v1
 
-[0mPOST /api/v1/auth/login [32m200[0m 210.000 ms - 404[0m
+[0mPOST /api/v1/auth/login [32m200[0m 228.989 ms - 404[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello org1_1796219919396 User,
+│ Hello org1_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 8cc6fe1fc10f873c54267012efba4836f525c3f7f12495fc7727f3763f221a9b
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8cc6fe1fc10f873c54267012efba4836f525c3f7f12495fc7727f3763f221a9b
+│ Token: dad70e369dde8d65e85cc5b9466fe23525075cec383fde82dbc08a11fc4975ec
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=dad70e369dde8d65e85cc5b9466fe23525075cec383fde82dbc08a11fc4975ec
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 67.929 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 54.272 ms - 444[0m
+[0mPOST /api/v1/auth/register [32m201[0m 101.494 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 73.850 ms - 444[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org2_1796219919396_1796219919396@test.com
+│ To:      org2_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello org2_1796219919396 User,
+│ Hello org2_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: eb2f4aacfae35db5a9aba30691ca45d60c89543cff4f32fdc08608a58be91130
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=eb2f4aacfae35db5a9aba30691ca45d60c89543cff4f32fdc08608a58be91130
+│ Token: 2b383f2fd1f16199c6bc21ee27cac6501aadab5d06f093ad07ec2a44109092f0
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=2b383f2fd1f16199c6bc21ee27cac6501aadab5d06f093ad07ec2a44109092f0
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 54.702 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 52.294 ms - 444[0m
+[0mPOST /api/v1/auth/register [32m201[0m 72.038 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 69.200 ms - 444[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att1_1796219919396_1796219919396@test.com
+│ To:      att1_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Sarah Miller,
@@ -57,101 +57,101 @@ Testing against: http://localhost:34413/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 43cc4b3aa5bd2e8a344e0e4fc4ec73dd42dbe74696d4d93e13e74446010c1675
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=43cc4b3aa5bd2e8a344e0e4fc4ec73dd42dbe74696d4d93e13e74446010c1675
+│ Token: 179ef4248552ee4000eee30542ee0e2958787eb58e815cdb89c33de9d018b550
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=179ef4248552ee4000eee30542ee0e2958787eb58e815cdb89c33de9d018b550
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 55.808 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 53.365 ms - 431[0m
+[0mPOST /api/v1/auth/register [32m201[0m 77.521 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 74.315 ms - 431[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att2_1796219919396_1796219919396@test.com
+│ To:      att2_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att2_1796219919396 User,
+│ Hello att2_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: ca92f61c4cce34f4ec51645b29fc4b44f04f8e45e988409e12192c962253e13a
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ca92f61c4cce34f4ec51645b29fc4b44f04f8e45e988409e12192c962253e13a
+│ Token: cb6c38085dd06d97b084967dc1946efcf2a40af0742a1f5d489ec9960bbba24f
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=cb6c38085dd06d97b084967dc1946efcf2a40af0742a1f5d489ec9960bbba24f
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 59.724 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 68.044 ms - 442[0m
+[0mPOST /api/v1/auth/register [32m201[0m 75.266 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 72.252 ms - 442[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att3_1796219919396_1796219919396@test.com
+│ To:      att3_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att3_1796219919396 User,
+│ Hello att3_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: f2de5a3c802726123390a92b65dad2389054140c292562a68a8e240f654ed27d
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f2de5a3c802726123390a92b65dad2389054140c292562a68a8e240f654ed27d
+│ Token: e1cdddd25c8f36c36d841d15491a1fb6d0bb7065004c3a6166c79fe7474ab7e9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e1cdddd25c8f36c36d841d15491a1fb6d0bb7065004c3a6166c79fe7474ab7e9
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 73.452 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 68.587 ms - 442[0m
+[0mPOST /api/v1/auth/register [32m201[0m 73.000 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.246 ms - 442[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven1_1796219919396_1796219919396@test.com
+│ To:      ven1_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello ven1_1796219919396 User,
+│ Hello ven1_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: de9e1c98db5ae6e07228fd146f64eadd6e90b941e4c12b158bb6c65f4887f1bd
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=de9e1c98db5ae6e07228fd146f64eadd6e90b941e4c12b158bb6c65f4887f1bd
+│ Token: df0b3be1b45f2a3663d8d659ff940d9d65b249018a3f04952efbec04f81f0ec6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=df0b3be1b45f2a3663d8d659ff940d9d65b249018a3f04952efbec04f81f0ec6
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 72.676 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 69.333 ms - 437[0m
+[0mPOST /api/v1/auth/register [32m201[0m 83.015 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 76.057 ms - 437[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven_unverified_1796219919396_1796219919396@test.com
+│ To:      ven_unverified_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello ven_unverified_1796219919396 User,
+│ Hello ven_unverified_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 20faf97353a283b1ab8f9afa3cd4a41d3cf731d6f0cb6d79f521d265339fb584
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=20faf97353a283b1ab8f9afa3cd4a41d3cf731d6f0cb6d79f521d265339fb584
+│ Token: 807b7704792a38288d79e3053972c9a33e0cf80fd9c3d9faaf902b8867245d70
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=807b7704792a38288d79e3053972c9a33e0cf80fd9c3d9faaf902b8867245d70
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 74.795 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.740 ms - 457[0m
+[0mPOST /api/v1/auth/register [32m201[0m 78.528 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 72.185 ms - 457[0m
 
 --- 1. Event Reviews Eligibility Matrix ---
-[0mPOST /api/v1/events [32m201[0m 21.087 ms - 623[0m
-[0mPOST /api/v1/events/990/ticket-types [32m201[0m 17.228 ms - 231[0m
+[0mPOST /api/v1/events [32m201[0m 20.283 ms - 624[0m
+[0mPOST /api/v1/events/1051/ticket-types [32m201[0m 20.523 ms - 232[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -160,7 +160,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -169,7 +169,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -178,7 +178,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -187,7 +187,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -196,7 +196,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -205,7 +205,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -214,7 +214,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -223,7 +223,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -232,7 +232,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -241,7 +241,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -250,7 +250,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -259,7 +259,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -268,7 +268,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -277,7 +277,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -286,7 +286,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -295,7 +295,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -304,7 +304,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -313,7 +313,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -322,7 +322,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -331,7 +331,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -340,7 +340,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -349,7 +349,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -358,7 +358,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -367,7 +367,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -376,7 +376,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -385,7 +385,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -394,7 +394,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -403,7 +403,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -412,7 +412,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -421,7 +421,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -430,7 +430,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -439,7 +439,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -448,7 +448,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -457,7 +457,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -466,7 +466,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -475,7 +475,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -484,7 +484,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -493,7 +493,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -502,7 +502,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -511,7 +511,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -520,7 +520,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -529,7 +529,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -538,7 +538,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -547,7 +547,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -556,7 +556,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -565,7 +565,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -574,7 +574,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -583,7 +583,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -592,7 +592,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -601,7 +601,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -610,7 +610,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -619,7 +619,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -628,7 +628,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -637,7 +637,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -646,30 +646,48 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Completed Tech Fest 1796219919396" (ID: 990) has been submitted for review.
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/990/submit [32m200[0m 43.911 ms - 736[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
-│ Subject: Event Approved
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Completed Tech Fest 1796219919396" has been approved and is ready to publish!
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/990/review [32m200[0m 19.536 ms - 728[0m
-[0mPOST /api/v1/events/990/publish [32m200[0m 9.962 ms - 751[0m
-[0mPOST /api/v1/events [32m201[0m 6.245 ms - 627[0m
-[0mPOST /api/v1/events/991/ticket-types [32m201[0m 8.352 ms - 231[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796221548104" (ID: 1051) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1051/submit [32m200[0m 57.552 ms - 737[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796221548104_1796221548104@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796221548104" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1051/review [32m200[0m 21.500 ms - 729[0m
+[0mPOST /api/v1/events/1051/publish [32m200[0m 9.438 ms - 752[0m
+[0mPOST /api/v1/events [32m201[0m 6.469 ms - 628[0m
+[0mPOST /api/v1/events/1052/ticket-types [32m201[0m 5.353 ms - 232[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -678,7 +696,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -687,7 +705,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -696,7 +714,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -705,7 +723,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -714,7 +732,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -723,7 +741,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -732,7 +750,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -741,7 +759,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -750,7 +768,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -759,7 +777,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -768,7 +786,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -777,7 +795,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -786,7 +804,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -795,7 +813,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -804,7 +822,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -813,7 +831,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -822,7 +840,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -831,7 +849,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -840,7 +858,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -849,7 +867,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -858,7 +876,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -867,7 +885,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -876,7 +894,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -885,7 +903,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -894,7 +912,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -903,7 +921,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -912,7 +930,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -921,7 +939,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -930,7 +948,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -939,7 +957,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -948,7 +966,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -957,7 +975,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -966,7 +984,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -975,7 +993,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -984,7 +1002,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -993,7 +1011,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1002,7 +1020,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1011,7 +1029,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1020,7 +1038,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1029,7 +1047,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1038,7 +1056,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1047,7 +1065,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1056,7 +1074,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1065,7 +1083,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1074,7 +1092,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1083,7 +1101,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1092,7 +1110,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1101,7 +1119,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1110,7 +1128,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1119,7 +1137,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1128,7 +1146,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1137,7 +1155,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1146,7 +1164,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1155,7 +1173,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1164,208 +1182,226 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Active Published Summit 1796219919396" (ID: 991) has been submitted for review.
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/991/submit [32m200[0m 27.489 ms - 740[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796221548104" (ID: 1052) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1052/submit [32m200[0m 24.588 ms - 741[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: Event Approved
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Active Published Summit 1796219919396" has been approved and is ready to publish!
+│ Your event "Active Published Summit 1796221548104" has been approved and is ready to publish!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/991/review [32m200[0m 10.529 ms - 732[0m
-[0mPOST /api/v1/events/991/publish [32m200[0m 8.559 ms - 755[0m
-[0mPOST /api/v1/bookings [32m201[0m 24.049 ms - 488[0m
+[0mPOST /api/v1/admin/events/1052/review [32m200[0m 8.440 ms - 733[0m
+[0mPOST /api/v1/events/1052/publish [32m200[0m 5.790 ms - 756[0m
+[0mPOST /api/v1/bookings [32m201[0m 21.432 ms - 490[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att1_1796219919396_1796219919396@test.com
+│ To:      att1_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1268 for "Completed Tech Fest 1796219919396" has been confirmed!
+│ Your booking #1335 for "Completed Tech Fest 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1268/pay [32m200[0m 29.608 ms - 824[0m
-[0mPOST /api/v1/bookings [32m201[0m 9.360 ms - 488[0m
+[0mPOST /api/v1/bookings/1335/pay [32m200[0m 24.331 ms - 826[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.479 ms - 490[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att2_1796219919396_1796219919396@test.com
+│ To:      att2_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1269 for "Completed Tech Fest 1796219919396" has been confirmed!
+│ Your booking #1336 for "Completed Tech Fest 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1269/pay [32m200[0m 18.632 ms - 824[0m
+[0mPOST /api/v1/bookings/1336/pay [32m200[0m 15.994 ms - 826[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_cancelled_1796219919396_1796219919396@test.com
+│ To:      att_cancelled_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att_cancelled_1796219919396 User,
+│ Hello att_cancelled_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: e6c801aa8e159839f61d6ffa8d52b65d419d4f114b5af67d2c2c234a257e08fc
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e6c801aa8e159839f61d6ffa8d52b65d419d4f114b5af67d2c2c234a257e08fc
+│ Token: 252b5da0ae75323ed75bfb2de2fad68d19f863b12d0df66d5ec368f19ee51555
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=252b5da0ae75323ed75bfb2de2fad68d19f863b12d0df66d5ec368f19ee51555
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 80.512 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.098 ms - 460[0m
-[0mPOST /api/v1/bookings [32m201[0m 9.353 ms - 488[0m
+[0mPOST /api/v1/auth/register [32m201[0m 56.897 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 53.868 ms - 460[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.116 ms - 490[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_cancelled_1796219919396_1796219919396@test.com
+│ To:      att_cancelled_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1270 for "Completed Tech Fest 1796219919396" has been confirmed!
+│ Your booking #1337 for "Completed Tech Fest 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1270/pay [32m200[0m 19.978 ms - 824[0m
+[0mPOST /api/v1/bookings/1337/pay [32m200[0m 17.168 ms - 826[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_conc_1796219919396_1796219919396@test.com
+│ To:      att_conc_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att_conc_1796219919396 User,
+│ Hello att_conc_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b0f27ba7c46a6dad8998caea815f25be2c23f39af94b9518d307af4ab2e1b536
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b0f27ba7c46a6dad8998caea815f25be2c23f39af94b9518d307af4ab2e1b536
+│ Token: 5f94937a94033bc8eeeb7e1675d59236b9d35af6fe088c5f6500052eb795f63a
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=5f94937a94033bc8eeeb7e1675d59236b9d35af6fe088c5f6500052eb795f63a
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 69.487 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 69.733 ms - 450[0m
-[0mPOST /api/v1/bookings [32m201[0m 9.196 ms - 488[0m
+[0mPOST /api/v1/auth/register [32m201[0m 54.580 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 55.672 ms - 450[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.413 ms - 490[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_conc_1796219919396_1796219919396@test.com
+│ To:      att_conc_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1271 for "Completed Tech Fest 1796219919396" has been confirmed!
+│ Your booking #1338 for "Completed Tech Fest 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1271/pay [32m200[0m 22.199 ms - 824[0m
+[0mPOST /api/v1/bookings/1338/pay [32m200[0m 17.086 ms - 826[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_mailer_fail_1796219919396_1796219919396@test.com
+│ To:      att_mailer_fail_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att_mailer_fail_1796219919396 User,
+│ Hello att_mailer_fail_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 0143b39ddc96943522afbf91431be17f2b609799d6d281b877bb8c9693c39758
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=0143b39ddc96943522afbf91431be17f2b609799d6d281b877bb8c9693c39758
+│ Token: 54ef00b7b72c5727ec63314d5d6609b429a8d53db9a30edb2fdea20221c41b55
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=54ef00b7b72c5727ec63314d5d6609b429a8d53db9a30edb2fdea20221c41b55
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 71.943 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 57.264 ms - 464[0m
-[0mPOST /api/v1/bookings [32m201[0m 7.752 ms - 488[0m
+[0mPOST /api/v1/auth/register [32m201[0m 55.614 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 53.660 ms - 464[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.173 ms - 490[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_mailer_fail_1796219919396_1796219919396@test.com
+│ To:      att_mailer_fail_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1272 for "Completed Tech Fest 1796219919396" has been confirmed!
+│ Your booking #1339 for "Completed Tech Fest 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1272/pay [32m200[0m 16.386 ms - 824[0m
-[0mPOST /api/v1/bookings [32m201[0m 6.924 ms - 492[0m
+[0mPOST /api/v1/bookings/1339/pay [32m200[0m 15.848 ms - 826[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.035 ms - 494[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att3_1796219919396_1796219919396@test.com
+│ To:      att3_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1273 for "Active Published Summit 1796219919396" has been confirmed!
+│ Your booking #1340 for "Active Published Summit 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1273/pay [32m200[0m 15.084 ms - 828[0m
-[0mPOST /api/v1/events/990/reviews [33m401[0m 1.051 ms - 214[0m
+[0mPOST /api/v1/bookings/1340/pay [32m200[0m 14.655 ms - 830[0m
+[0mPOST /api/v1/events/1051/reviews [33m401[0m 1.337 ms - 214[0m
   ✅ PASS: Anonymous review POST returns 401
-[0mPOST /api/v1/events/990/reviews [33m403[0m 4.198 ms - 269[0m
+[0mPOST /api/v1/events/1051/reviews [33m403[0m 6.450 ms - 269[0m
   ✅ PASS: Attendee without USED ticket gets 403 with reason NO_CHECKIN
-[0mPOST /api/v1/events/991/reviews [33m403[0m 1.889 ms - 236[0m
+[0mPOST /api/v1/events/1052/reviews [33m403[0m 2.199 ms - 236[0m
   ✅ PASS: Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED
-[0mPOST /api/v1/events/990/reviews [33m403[0m 2.283 ms - 269[0m
+[0mPOST /api/v1/events/1051/reviews [33m403[0m 2.516 ms - 269[0m
   ✅ PASS: Attendee with cancelled ticket gets 403
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_stranger_1796219919396_1796219919396@test.com
+│ To:      att_stranger_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello att_stranger_1796219919396 User,
+│ Hello att_stranger_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 56c1fb8dbd7a2cbb72e902320d80ecd090cd4320d061dd739bc2f582ed5b2afd
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=56c1fb8dbd7a2cbb72e902320d80ecd090cd4320d061dd739bc2f582ed5b2afd
+│ Token: 8b926620586418b21734ef057301dc2b4bd63d6d2a31c30b3d13fc951e745648
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8b926620586418b21734ef057301dc2b4bd63d6d2a31c30b3d13fc951e745648
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 53.670 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 51.508 ms - 458[0m
-[0mPOST /api/v1/events/990/reviews [33m403[0m 2.508 ms - 269[0m
+[0mPOST /api/v1/auth/register [32m201[0m 72.412 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 68.881 ms - 458[0m
+[0mPOST /api/v1/events/1051/reviews [33m403[0m 3.331 ms - 269[0m
   ✅ PASS: Attendee who never booked gets 403
-[0mPOST /api/v1/events/990/reviews [33m400[0m 1.806 ms - 225[0m
+[0mPOST /api/v1/events/1051/reviews [33m400[0m 3.708 ms - 225[0m
   ✅ PASS: Rating out of range (>5) returns 400
-[0mPOST /api/v1/events/990/reviews [33m400[0m 1.466 ms - 226[0m
+[0mPOST /api/v1/events/1051/reviews [33m400[0m 1.757 ms - 226[0m
   ✅ PASS: Comment exceeding 2000 chars returns 400
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Event Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Completed Tech Fest 1796219919396" received a new 5-star review.
+│ Your event "Completed Tech Fest 1796221548104" received a new 5-star review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/990/reviews [32m201[0m 10.155 ms - 341[0m
+[0mPOST /api/v1/events/1051/reviews [32m201[0m 13.464 ms - 342[0m
   ✅ PASS: Eligible attendee review POST returns 201
   ✅ PASS: Author display name formatted properly
   ✅ PASS: Author email is never leaked
   ✅ PASS: Author phone is never leaked
   ✅ PASS: Organizer received EVENT_REVIEW_SUBMITTED notification
-[0mPOST /api/v1/events/990/reviews [33m409[0m 2.905 ms - 216[0m
+[0mPOST /api/v1/events/1051/reviews [33m409[0m 3.404 ms - 216[0m
   ✅ PASS: Second review of same event returns 409 ALREADY_REVIEWED
-[0mPOST /api/v1/events/990/reviews [33m409[0m 29.980 ms - 216[0m
+[0mPOST /api/v1/events/1051/reviews [33m409[0m 35.150 ms - 216[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Event Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Completed Tech Fest 1796219919396" received a new 4-star review.
+│ Your event "Completed Tech Fest 1796221548104" received a new 4-star review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/990/reviews [32m201[0m 33.607 ms - 345[0m
+[0mPOST /api/v1/events/1051/reviews [32m201[0m 41.539 ms - 346[0m
   ✅ PASS: Two simultaneous review POSTs yield exactly one 201 and one 409
   ✅ PASS: Exactly one review row persisted in database
-[0mPOST /api/v1/events/990/reviews [32m201[0m 10.141 ms - 379[0m
+[0mPOST /api/v1/events/1051/reviews [32m201[0m 11.776 ms - 380[0m
   ✅ PASS: Review creation succeeds with 201 even when mailer throws an error (failure isolation)
   ✅ PASS: Review row remains committed in database despite mailer throwing
 
@@ -1376,7 +1412,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793820937905_1793820937905@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1385,7 +1421,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793820991039_1793820991039@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1394,7 +1430,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793821071999_1793821071999@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1403,7 +1439,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793821091309_1793821091309@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1412,7 +1448,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821249618_1793821249618@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1421,7 +1457,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821276683_1793821276683@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1430,7 +1466,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821308654_1793821308654@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1439,7 +1475,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821364974_1793821364974@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1448,7 +1484,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821384158_1793821384158@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1457,7 +1493,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821415110_1793821415110@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1466,7 +1502,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821455654_1793821455654@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1475,7 +1511,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821499783_1793821499783@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1484,7 +1520,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793821819159_1793821819159@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1493,7 +1529,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821823743_1793821823743@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1502,7 +1538,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793821992600_1793821992600@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1511,7 +1547,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793821996999_1793821996999@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1520,7 +1556,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793822219203_1793822219203@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1529,7 +1565,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793822223460_1793822223460@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1538,7 +1574,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793822256465_1793822256465@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1547,7 +1583,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793822269782_1793822269782@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1556,7 +1592,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793966053667_1793966053667@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1565,7 +1601,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793966058060_1793966058060@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1574,7 +1610,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793966083785_1793966083785@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1583,7 +1619,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793966087858_1793966087858@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1592,7 +1628,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793967072930_1793967072930@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1601,7 +1637,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793967077533_1793967077533@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1610,7 +1646,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793970421240_1793970421240@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1619,7 +1655,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793970425460_1793970425460@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1628,7 +1664,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1793970785653_1793970785653@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1637,7 +1673,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1793970790132_1793970790132@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1646,7 +1682,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1794660047415_1794660047415@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1655,7 +1691,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1794660051657_1794660051657@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1664,7 +1700,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1794660078761_1794660078761@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1673,7 +1709,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1794660091268_1794660091268@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1682,7 +1718,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1794661349091_1794661349091@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1691,7 +1727,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1794665363532_1794665363532@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1700,7 +1736,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1794665367937_1794665367937@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1709,7 +1745,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1795176479178_1795176479178@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1718,7 +1754,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1795176485419_1795176485419@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1727,7 +1763,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1795176523527_1795176523527@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1736,7 +1772,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1795176537087_1795176537087@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1745,7 +1781,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1796217143039_1796217143039@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1754,7 +1790,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1796217148870_1796217148870@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1763,7 +1799,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1796217403713_1796217403713@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1772,7 +1808,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1796217409384_1796217409384@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1781,7 +1817,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1796219013447_1796219013447@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1790,7 +1826,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1796219021423_1796219021423@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1799,7 +1835,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1796219217451_1796219217451@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1808,7 +1844,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven_ver_1796219222305_1796219222305@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1817,75 +1853,111 @@ Testing against: http://localhost:34413/api/v1
 │ To:      ven1_1796219919396_1796219919396@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new request for quote "Stage Sound RFQ 1796219919396" is open for bids in your service area.
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 20.632 ms - 494[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      ven_ver_1796219923882_1796219923882@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796221267639_1796221267639@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796221323999_1796221323999@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796221548104_1796221548104@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796221548104" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/rfq [32m201[0m 28.674 ms - 496[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Elite Stage & Sound" submitted a quotation for your RFQ "Stage Sound RFQ 1796219919396".
+│ Vendor "Elite Stage & Sound" submitted a quotation for your RFQ "Stage Sound RFQ 1796221548104".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 13.717 ms - 380[0m
+[0mPOST /api/v1/quotations [32m201[0m 16.316 ms - 380[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven1_1796219919396_1796219919396@test.com
+│ To:      ven1_1796221548104_1796221548104@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "Stage Sound RFQ 1796219919396" was selected. Service order SO-A7C98E54 is pending.
+│ Congratulations! Your quotation for "Stage Sound RFQ 1796221548104" was selected. Service order SO-DC19F21D is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/563/select-vendor [32m200[0m 13.126 ms - 766[0m
-[0mPOST /api/v1/companies/1802/reviews [33m403[0m 5.227 ms - 227[0m
+[0mPATCH /api/v1/rfq/590/select-vendor [32m200[0m 20.259 ms - 767[0m
+[0mPOST /api/v1/companies/1911/reviews [33m403[0m 7.811 ms - 227[0m
   ✅ PASS: Reviewing non-COMPLETED order returns 403
-[0mPOST /api/v1/companies/1802/reviews [33m403[0m 8.686 ms - 227[0m
+[0mPOST /api/v1/companies/1911/reviews [33m403[0m 13.043 ms - 227[0m
   ✅ PASS: Order of another organizer returns 403
-[0mPOST /api/v1/companies/1803/reviews [33m403[0m 3.285 ms - 227[0m
+[0mPOST /api/v1/companies/1912/reviews [33m403[0m 7.117 ms - 227[0m
   ✅ PASS: Wrong company ID returns 403
-[0mPOST /api/v1/companies/1802/reviews [33m400[0m 1.512 ms - 302[0m
+[0mPOST /api/v1/companies/1911/reviews [33m400[0m 2.106 ms - 302[0m
   ✅ PASS: Missing required sub-scores for vendor review returns 400
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven1_1796219919396_1796219919396@test.com
+│ To:      ven1_1796221548104_1796221548104@test.com
 │ Subject: New Vendor Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ You received a new 5-star review for order #SO-A7C98E54.
+│ You received a new 5-star review for order #SO-DC19F21D.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/companies/1802/reviews [32m201[0m 9.347 ms - 340[0m
+[0mPOST /api/v1/companies/1911/reviews [32m201[0m 13.081 ms - 340[0m
   ✅ PASS: Valid vendor review returns 201
   ✅ PASS: Vendor received VENDOR_REVIEW_SUBMITTED notification
-[0mPOST /api/v1/companies/1802/reviews [33m409[0m 3.263 ms - 224[0m
+[0mPOST /api/v1/companies/1911/reviews [33m409[0m 4.559 ms - 224[0m
   ✅ PASS: Duplicate review on same service order returns 409
 
 --- 3. Edit & Delete Reviews + Authorization Rules ---
-[0mPATCH /api/v1/reviews/164 [33m404[0m 3.100 ms - 196[0m
+[0mPATCH /api/v1/reviews/172 [33m404[0m 5.797 ms - 196[0m
   ✅ PASS: Non-author editing review gets 404
-[0mPATCH /api/v1/reviews/164 [32m200[0m 4.730 ms - 327[0m
+[0mPATCH /api/v1/reviews/172 [32m200[0m 5.452 ms - 328[0m
   ✅ PASS: Author editing own review returns 200
   ✅ PASS: Updated ratingOverall is 4
-[0mDELETE /api/v1/reviews/164 [33m404[0m 2.080 ms - 196[0m
+[0mDELETE /api/v1/reviews/172 [33m404[0m 2.644 ms - 196[0m
   ✅ PASS: Non-author deleting review gets 404
-[0mDELETE /api/v1/admin/reviews/164 [32m200[0m 4.306 ms - 53[0m
+[0mDELETE /api/v1/admin/reviews/172 [32m200[0m 7.525 ms - 53[0m
   ✅ PASS: Admin deleting review via /admin/reviews/:id returns 200
   ✅ PASS: Review is deleted from DB
 
 --- 4. Rating Aggregates & Public Listing ---
-[0mPOST /api/v1/events [32m201[0m 5.026 ms - 621[0m
-[0mPOST /api/v1/events/992/ticket-types [32m201[0m 4.274 ms - 231[0m
+[0mPOST /api/v1/events [32m201[0m 5.962 ms - 622[0m
+[0mPOST /api/v1/events/1053/ticket-types [32m201[0m 7.362 ms - 232[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1894,7 +1966,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1903,7 +1975,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1912,7 +1984,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1921,7 +1993,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1930,7 +2002,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1939,7 +2011,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1948,7 +2020,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1957,7 +2029,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1966,7 +2038,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1975,7 +2047,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1984,7 +2056,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1993,7 +2065,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2002,7 +2074,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2011,7 +2083,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2020,7 +2092,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2029,7 +2101,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2038,7 +2110,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2047,7 +2119,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2056,7 +2128,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2065,7 +2137,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2074,7 +2146,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2083,7 +2155,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2092,7 +2164,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2101,7 +2173,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2110,7 +2182,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2119,7 +2191,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2128,7 +2200,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2137,7 +2209,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2146,7 +2218,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2155,7 +2227,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2164,7 +2236,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2173,7 +2245,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2182,7 +2254,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2191,7 +2263,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2200,7 +2272,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2209,7 +2281,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2218,7 +2290,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2227,7 +2299,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2236,7 +2308,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2245,7 +2317,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2254,7 +2326,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2263,7 +2335,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2272,7 +2344,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2281,7 +2353,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2290,7 +2362,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2299,7 +2371,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2308,7 +2380,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2317,7 +2389,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2326,7 +2398,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2335,7 +2407,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2344,7 +2416,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2353,7 +2425,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2362,7 +2434,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2371,7 +2443,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2380,192 +2452,210 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Ratings Agg Event 1796219919396" (ID: 992) has been submitted for review.
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/992/submit [32m200[0m 17.199 ms - 734[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796221548104" (ID: 1053) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1053/submit [32m200[0m 24.075 ms - 735[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: Event Approved
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Ratings Agg Event 1796219919396" has been approved and is ready to publish!
+│ Your event "Ratings Agg Event 1796221548104" has been approved and is ready to publish!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/992/review [32m200[0m 7.745 ms - 726[0m
-[0mPOST /api/v1/events/992/publish [32m200[0m 4.746 ms - 749[0m
+[0mPOST /api/v1/admin/events/1053/review [32m200[0m 11.354 ms - 727[0m
+[0mPOST /api/v1/events/1053/publish [32m200[0m 6.717 ms - 750[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r1_1796219919396_1796219919396@test.com
+│ To:      r1_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello r1_1796219919396 User,
+│ Hello r1_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: c05d1e683c55211896938275c5daa4ae8dd41c4eceba846c6fcae150129c6332
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c05d1e683c55211896938275c5daa4ae8dd41c4eceba846c6fcae150129c6332
+│ Token: 9bacb8aa7068706111baa292cd2caed7f3bde1ab1f3c0bf5c4ee366853e907c0
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9bacb8aa7068706111baa292cd2caed7f3bde1ab1f3c0bf5c4ee366853e907c0
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 55.434 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 51.196 ms - 438[0m
+[0mPOST /api/v1/auth/register [32m201[0m 72.424 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 69.366 ms - 438[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r2_1796219919396_1796219919396@test.com
+│ To:      r2_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello r2_1796219919396 User,
+│ Hello r2_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 4bba14a0122b77b8c69de41d7d2cd5e2cb5f11ec1fca082a725836ecb87f55e5
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=4bba14a0122b77b8c69de41d7d2cd5e2cb5f11ec1fca082a725836ecb87f55e5
+│ Token: d20f5e57532b0f855d2310e5314b7636ddb17afd09591bdaf2efb0baadec8cf4
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d20f5e57532b0f855d2310e5314b7636ddb17afd09591bdaf2efb0baadec8cf4
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 74.601 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.963 ms - 438[0m
+[0mPOST /api/v1/auth/register [32m201[0m 71.058 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 67.972 ms - 438[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r3_1796219919396_1796219919396@test.com
+│ To:      r3_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello r3_1796219919396 User,
+│ Hello r3_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 66d7d7203a29a685af1d367ffccc80fb10630ce5c01488bb602a74b44874959b
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=66d7d7203a29a685af1d367ffccc80fb10630ce5c01488bb602a74b44874959b
+│ Token: e504a24a7877508d9782b18a870719012b8b41b78201225bb1c1ed65f65d8904
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e504a24a7877508d9782b18a870719012b8b41b78201225bb1c1ed65f65d8904
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 70.771 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 68.642 ms - 438[0m
-[0mPOST /api/v1/bookings [32m201[0m 9.419 ms - 486[0m
+[0mPOST /api/v1/auth/register [32m201[0m 71.456 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 68.871 ms - 438[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.963 ms - 488[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r1_1796219919396_1796219919396@test.com
+│ To:      r1_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1274 for "Ratings Agg Event 1796219919396" has been confirmed!
+│ Your booking #1341 for "Ratings Agg Event 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1274/pay [32m200[0m 18.411 ms - 822[0m
-[0mPOST /api/v1/bookings [32m201[0m 8.341 ms - 486[0m
+[0mPOST /api/v1/bookings/1341/pay [32m200[0m 19.063 ms - 824[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.954 ms - 488[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r2_1796219919396_1796219919396@test.com
+│ To:      r2_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1275 for "Ratings Agg Event 1796219919396" has been confirmed!
+│ Your booking #1342 for "Ratings Agg Event 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1275/pay [32m200[0m 16.611 ms - 822[0m
-[0mPOST /api/v1/bookings [32m201[0m 7.520 ms - 486[0m
+[0mPOST /api/v1/bookings/1342/pay [32m200[0m 18.450 ms - 824[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.822 ms - 488[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      r3_1796219919396_1796219919396@test.com
+│ To:      r3_1796221548104_1796221548104@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1276 for "Ratings Agg Event 1796219919396" has been confirmed!
+│ Your booking #1343 for "Ratings Agg Event 1796221548104" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1276/pay [32m200[0m 18.607 ms - 822[0m
+[0mPOST /api/v1/bookings/1343/pay [32m200[0m 22.351 ms - 824[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Event Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Ratings Agg Event 1796219919396" received a new 5-star review.
+│ Your event "Ratings Agg Event 1796221548104" received a new 5-star review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/992/reviews [32m201[0m 11.491 ms - 327[0m
+[0mPOST /api/v1/events/1053/reviews [32m201[0m 9.393 ms - 328[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Event Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Ratings Agg Event 1796219919396" received a new 4-star review.
+│ Your event "Ratings Agg Event 1796221548104" received a new 4-star review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/992/reviews [32m201[0m 8.359 ms - 327[0m
+[0mPOST /api/v1/events/1053/reviews [32m201[0m 11.617 ms - 328[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
+│ To:      org1_1796221548104_1796221548104@test.com
 │ Subject: New Event Review
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Ratings Agg Event 1796219919396" received a new 3-star review.
+│ Your event "Ratings Agg Event 1796221548104" received a new 3-star review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/992/reviews [32m201[0m 9.882 ms - 327[0m
-[0mGET /api/v1/events/992 [32m200[0m 3.745 ms - 783[0m
+[0mPOST /api/v1/events/1053/reviews [32m201[0m 10.530 ms - 328[0m
+[0mGET /api/v1/events/1053 [32m200[0m 4.143 ms - 784[0m
   ✅ PASS: GET /events/:id returns 200
   ✅ PASS: Event ratingAverage === 4.0 (got 4)
   ✅ PASS: Event reviewsCount === 3 (got 3)
-[0mGET /api/v1/events/992/reviews?page=1&limit=10 [32m200[0m 5.998 ms - 950[0m
+[0mGET /api/v1/events/1053/reviews?page=1&limit=10 [32m200[0m 4.664 ms - 953[0m
   ✅ PASS: GET /events/:id/reviews returns 200
   ✅ PASS: Public listing returns 3 reviews
   ✅ PASS: Newest review is first
   ✅ PASS: Author display name formatted
   ✅ PASS: No email in public reviews
-[0mGET /api/v1/companies/1803/reviews [33m404[0m 1.525 ms - 198[0m
+[0mGET /api/v1/companies/1912/reviews [33m404[0m 2.788 ms - 198[0m
   ✅ PASS: Public reviews of unverified company return 404
-[0mGET /api/v1/companies/1802 [32m200[0m 3.903 ms - 379[0m
+[0mGET /api/v1/companies/1911 [32m200[0m 4.504 ms - 379[0m
   ✅ PASS: GET /companies/:id returns 200
   ✅ PASS: Company reviewsCount is present
-[0mGET /api/v1/vendor/reviews [32m200[0m 4.990 ms - 381[0m
+[0mGET /api/v1/vendor/reviews [32m200[0m 5.363 ms - 381[0m
   ✅ PASS: GET /vendor/reviews returns 200
   ✅ PASS: Vendor feed returns reviews
 
 --- 5. Favorites Functionality & Concurrency ---
-[0mPOST /api/v1/events/992/favorite [33m403[0m 2.560 ms - 217[0m
+[0mPOST /api/v1/events/1053/favorite [33m403[0m 3.217 ms - 217[0m
   ✅ PASS: Organizer gets 403 on favorites
-[0mPOST /api/v1/events/992/favorite [33m403[0m 1.414 ms - 217[0m
+[0mPOST /api/v1/events/1053/favorite [33m403[0m 1.729 ms - 217[0m
   ✅ PASS: Vendor gets 403 on favorites
-[0mPOST /api/v1/events/992/favorite [33m403[0m 1.562 ms - 208[0m
+[0mPOST /api/v1/events/1053/favorite [33m403[0m 1.942 ms - 208[0m
   ✅ PASS: Admin gets 403 on favorites
-[0mPOST /api/v1/events [32m201[0m 6.516 ms - 615[0m
-[0mPOST /api/v1/events/993/ticket-types [32m201[0m 6.448 ms - 231[0m
-[0mPOST /api/v1/events/993/favorite [33m404[0m 2.216 ms - 194[0m
+[0mPOST /api/v1/events [32m201[0m 10.194 ms - 616[0m
+[0mPOST /api/v1/events/1054/ticket-types [32m201[0m 6.495 ms - 232[0m
+[0mPOST /api/v1/events/1054/favorite [33m404[0m 4.443 ms - 194[0m
   ✅ PASS: Draft event returns 404 on favorite
-[0mPOST /api/v1/events/992/favorite [32m200[0m 7.651 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 5.672 ms - 71[0m
   ✅ PASS: POST /events/:id/favorite returns 200
-[0mPOST /api/v1/events/992/favorite [32m200[0m 3.255 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 3.170 ms - 71[0m
   ✅ PASS: POST /events/:id/favorite again is idempotent (200)
-[0mGET /api/v1/events/992 [32m200[0m 5.358 ms - 801[0m
+[0mGET /api/v1/events/1053 [32m200[0m 6.701 ms - 802[0m
   ✅ PASS: GET /events/:id has isFavorite: true for attendee
-[0mGET /api/v1/events/992 [32m200[0m 4.584 ms - 783[0m
+[0mGET /api/v1/events/1053 [32m200[0m 3.398 ms - 784[0m
   ✅ PASS: GET /events/:id omits isFavorite for anonymous
-[0mGET /api/v1/favorites [32m200[0m 4.803 ms - 309[0m
+[0mGET /api/v1/favorites [32m200[0m 4.815 ms - 310[0m
   ✅ PASS: GET /favorites returns 200
   ✅ PASS: Favorites list contains items
   ✅ PASS: minTicketPrice returned properly
-[0mPOST /api/v1/events [32m201[0m 6.655 ms - 625[0m
-[0mPOST /api/v1/events/994/ticket-types [32m201[0m 5.268 ms - 231[0m
+[0mPOST /api/v1/events [32m201[0m 7.924 ms - 626[0m
+[0mPOST /api/v1/events/1055/ticket-types [32m201[0m 5.506 ms - 232[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2574,7 +2664,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2583,7 +2673,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2592,7 +2682,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2601,7 +2691,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2610,7 +2700,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2619,7 +2709,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2628,7 +2718,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2637,7 +2727,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2646,7 +2736,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2655,7 +2745,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2664,7 +2754,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2673,7 +2763,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2682,7 +2772,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2691,7 +2781,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2700,7 +2790,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2709,7 +2799,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2718,7 +2808,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2727,7 +2817,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2736,7 +2826,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2745,7 +2835,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2754,7 +2844,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2763,7 +2853,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2772,7 +2862,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2781,7 +2871,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2790,7 +2880,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2799,7 +2889,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2808,7 +2898,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2817,7 +2907,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2826,7 +2916,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2835,7 +2925,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2844,7 +2934,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2853,7 +2943,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2862,7 +2952,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2871,7 +2961,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2880,7 +2970,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2889,7 +2979,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2898,7 +2988,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2907,7 +2997,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2916,7 +3006,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2925,7 +3015,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2934,7 +3024,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2943,7 +3033,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2952,7 +3042,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2961,7 +3051,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2970,7 +3060,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2979,7 +3069,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2988,7 +3078,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -2997,7 +3087,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3006,7 +3096,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3015,7 +3105,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3024,7 +3114,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3033,7 +3123,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3042,7 +3132,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3051,7 +3141,7 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -3060,69 +3150,87 @@ Testing against: http://localhost:34413/api/v1
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Cancel Favorite Event 1796219919396" (ID: 994) has been submitted for review.
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/994/submit [32m200[0m 22.423 ms - 738[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796219919396_1796219919396@test.com
-│ Subject: Event Approved
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Cancel Favorite Event 1796219919396" has been approved and is ready to publish!
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/994/review [32m200[0m 10.315 ms - 730[0m
-[0mPOST /api/v1/events/994/publish [32m200[0m 6.434 ms - 753[0m
-[0mPOST /api/v1/events/994/favorite [32m200[0m 10.638 ms - 71[0m
-[0mPOST /api/v1/events/994/cancel [32m200[0m 20.935 ms - 1281[0m
-[0mGET /api/v1/favorites [32m200[0m 3.104 ms - 545[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796221548104" (ID: 1055) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1055/submit [32m200[0m 25.626 ms - 739[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796221548104_1796221548104@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cancel Favorite Event 1796221548104" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1055/review [32m200[0m 10.980 ms - 731[0m
+[0mPOST /api/v1/events/1055/publish [32m200[0m 6.150 ms - 754[0m
+[0mPOST /api/v1/events/1055/favorite [32m200[0m 13.119 ms - 71[0m
+[0mPOST /api/v1/events/1055/cancel [32m200[0m 21.463 ms - 1282[0m
+[0mGET /api/v1/favorites [32m200[0m 4.456 ms - 547[0m
   ✅ PASS: Cancelled event stays listed in favorites
   ✅ PASS: Cancelled event shows CANCELLED status
-[0mDELETE /api/v1/events/992/favorite [32m200[0m 3.257 ms - 72[0m
+[0mDELETE /api/v1/events/1053/favorite [32m200[0m 3.218 ms - 72[0m
   ✅ PASS: DELETE /events/:id/favorite returns 200
-[0mDELETE /api/v1/events/992/favorite [32m200[0m 1.538 ms - 72[0m
+[0mDELETE /api/v1/events/1053/favorite [32m200[0m 1.713 ms - 72[0m
   ✅ PASS: DELETE /events/:id/favorite again is idempotent (200)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      fav_concurrency_1796219919396_1796219919396@test.com
+│ To:      fav_concurrency_1796221548104_1796221548104@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello fav_concurrency_1796219919396 User,
+│ Hello fav_concurrency_1796221548104 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: d2251f95117def1b236c3b55024deec23dc241f43ae99c5016960eb73c491015
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d2251f95117def1b236c3b55024deec23dc241f43ae99c5016960eb73c491015
+│ Token: bbd9c3352e18754f935211d6a6b4c00f0f0a3ecb5241f600a7a658262628b70f
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=bbd9c3352e18754f935211d6a6b4c00f0f0a3ecb5241f600a7a658262628b70f
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 69.155 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.181 ms - 464[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 15.510 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 18.070 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 17.999 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 19.374 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 21.089 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 19.506 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 18.321 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 17.420 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 15.837 ms - 71[0m
-[0mPOST /api/v1/events/992/favorite [32m200[0m 12.374 ms - 71[0m
+[0mPOST /api/v1/auth/register [32m201[0m 60.820 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 55.286 ms - 464[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 11.932 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 14.396 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 14.400 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 15.040 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 15.721 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 15.588 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 14.784 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 13.887 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 12.210 ms - 71[0m
+[0mPOST /api/v1/events/1053/favorite [32m200[0m 9.004 ms - 71[0m
   ✅ PASS: All 10 simultaneous favorite POSTs returned 200 (no 500s)
   ✅ PASS: Exactly 1 favorite row in DB after 10 simultaneous POSTs (got 1)
 
 ==================================================
 Verification Complete: 60 Passed, 0 Failed
 ==================================================
-[Notifications] Email send error for user 1797: Error: Simulated SMTP transport crash during review notification
+[Notifications] Email send error for user 1906: Error: Simulated SMTP transport crash during review notification
     at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-engagement.ts:401:13)
     at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
-    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:79:24)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
     at async ReviewsService.createEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.service.ts:134:7)
     at async postEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.controller.ts:18:20)

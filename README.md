@@ -118,6 +118,9 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `MAILER` | `console` | Yes (`smtp` unless allowed) | Email transport (`console` or `smtp`). |
 | `MAILER_ALLOW_CONSOLE` | `false` | No | Explicitly permits `MAILER=console` in production (tokens are redacted). |
 | `API_DOCS_ENABLED` | `false` | No | Serves `/api/docs` and `/api/docs.json` in production when `true`. |
+| `EXTERNAL_SEARCH_ENABLED` | `false` | No | Enables conditional external event fallback when `GET /events?q=...` returns fewer than `EXTERNAL_SEARCH_MIN_RESULTS` internal results. |
+| `EXTERNAL_SEARCH_MIN_RESULTS` | `3` | No | Minimum internal search total before calling `ExternalEventProvider`. |
+| `EXTERNAL_SEARCH_TIMEOUT_MS` | `2000` | No | Timeout in milliseconds for external event provider calls. |
 | `TRUST_PROXY` | `false` | No | Express `trust proxy` setting (`false`, `true`, or hop count integer). |
 
 ---
@@ -149,8 +152,11 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:dashboards` | `tsx scripts/verify-dashboards.ts` | Verify organizer, vendor, and admin analytics dashboards. |
 | `verify:ai` | `tsx scripts/verify-ai.ts` | Verify AI contract schemas, chat, recommendations, logistics, vendor matches, circuit breaker. |
 | `verify:security` | `tsx scripts/verify-security.ts` | Verify production env validation, CORS, 100 KB limit, log redaction, error sanitization. |
-| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 119-route Express parity, RBAC slugs, rate limits, auth. |
+| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 122-route Express parity, RBAC slugs, rate limits, auth. |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
+| `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
+| `evidence` | `tsx scripts/evidence.ts` | Run all 14 `verify:*` suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
+| `audit:prod` | `npm audit --omit=dev` | Run npm vulnerability audit on production dependencies. |
 | `verify:all` | *(runs all 14 `verify:*` scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
@@ -174,6 +180,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 - JSON bodies are capped at `100kb` (`413 PAYLOAD_TOO_LARGE`).
 - Every response includes `X-Request-Id`; production `500` errors omit stack traces and database details.
 - Auth endpoints and KYC document download streams emit `Cache-Control: no-store`.
+- **Dependency Audit (`2026-12-02`)**: `npm run audit:prod` (`npm audit --omit=dev`) reports **0 critical** and **3 high** advisories, all inside `effect <=3.22.0` (`prisma -> @prisma/config -> effect`, used only by the Prisma CLI at build/migrate/seed time, not at runtime). Socket.IO server (`socket.io@4.8.4`) uses patched `ws@8.23.1` and `engine.io@6.6.13` with `maxHttpBufferSize: 16 KB`.
 
 ---
 
@@ -199,4 +206,5 @@ Latest measurements and `EXPLAIN` plans are recorded in [docs/perf-results.md](d
 - **Event Views**: `event_analytics.views_count` increments per public `GET /events/:id` request and is not deduplicated per unique visitor/IP.
 - **AI Microservice**: Implemented via a deterministic TypeScript HTTP stub (`ai-stub/server.ts`) and in-process fallback rather than a live Python/LLM service.
 - **Single-Instance Assumptions**: Rate-limit counters, the AI circuit breaker, the 60-second booking expiry sweeper, and Socket.IO rooms are in-memory (single Node.js process).
-- **Deferred Admin Features**: No disputes/complaints resolution endpoints (`AD09`), no admin broadcast announcement endpoint (`AD11`), and no external event search fallback (`FR-E07`).
+- **Deferred Features**: No disputes/complaints resolution endpoints (`AD09`), no PDF export for organizer bookings (`O10` provides JSON + UTF-8 BOM CSV), no invoice PDF download (`A11`), no quotation PDF upload (`V10`), and no profile photo upload (`A14` / `V05`).
+- **New Step 15 Endpoints**: `POST /api/v1/admin/notifications/broadcast` (5/hr rate limit), `POST /api/v1/users/me/password` (auth rate limit + `Cache-Control: no-store`), `GET /api/v1/organizer/events/:id/bookings?format=csv` (UTF-8 BOM CSV), and conditional `meta.externalResults` on `GET /api/v1/events?q=...`.

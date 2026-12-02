@@ -13,16 +13,16 @@ SmartEvent - Smoke Test on Built Entrypoint (node dist/server.js)
 
   ✅ PASS: Build (npm run build) succeeded
 
---- 2. Spawning server process on port 45069 (AI_SERVICE_URL pointing at closed port 35583) ---
-[server stdout] 🚀 SmartEvent API listening on http://localhost:45069/api/v1
+--- 2. Spawning server process on port 43789 (AI_SERVICE_URL pointing at closed port 42833) ---
+[server stdout] 🚀 SmartEvent API listening on http://localhost:43789/api/v1
   ✅ PASS: Server started and /api/v1/health responds 200 OK when AI_SERVICE_URL points at a closed port
 
 --- 3. Register -> Verify -> Login Flow ---
-[server stdout] [0mGET /api/v1/health [32m200[0m 3.172 ms - 52[0m
+[server stdout] [0mGET /api/v1/health [32m200[0m 2.761 ms - 52[0m
 [server stdout] 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      smoke_1796219916680@test.com
+│ To:      smoke_1796221545296@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Smoke Attendee,
@@ -30,21 +30,21 @@ SmartEvent - Smoke Test on Built Entrypoint (node dist/server.js)
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 54a8a34a98eef487f9aabb3bc352723168909069a7e2f1dca697c80ac7ada9a5
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=54a8a34a98eef487f9aabb3bc352723168909069a7e2f1dca697c80ac7ada9a5
+│ Token: f5c8ee320595ca3cfcd99dbb3e2da107f5fcce38dc7f713b05aa48f3ec66eda6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f5c8ee320595ca3cfcd99dbb3e2da107f5fcce38dc7f713b05aa48f3ec66eda6
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
   ✅ PASS: POST /auth/register returns 201 Created
-[server stdout] [0mPOST /api/v1/auth/register [32m201[0m 257.211 ms - 123[0m
+[server stdout] [0mPOST /api/v1/auth/register [32m201[0m 276.142 ms - 123[0m
   ✅ PASS: POST /auth/verify-email returns 200 OK
-[server stdout] [0mPOST /api/v1/auth/verify-email [32m200[0m 17.543 ms - 99[0m
+[server stdout] [0mPOST /api/v1/auth/verify-email [32m200[0m 19.190 ms - 99[0m
   ✅ PASS: POST /auth/login returns 200 OK
   ✅ PASS: Access token and user ID returned
 
 --- 4. Socket.IO Connection & User Room Verification ---
-[server stdout] [0mPOST /api/v1/auth/login [32m200[0m 82.465 ms - 420[0m
+[server stdout] [0mPOST /api/v1/auth/login [32m200[0m 90.516 ms - 420[0m
   ✅ PASS: Socket.IO connected and authenticated on built server
   ✅ PASS: Socket.IO cleanly disconnected
 

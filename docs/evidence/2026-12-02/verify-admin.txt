@@ -4,15 +4,15 @@
 
 ==================================================
 Admin User Management & Suspension Verification
-Testing against: http://localhost:38995/api/v1
+Testing against: http://localhost:45585/api/v1
 ==================================================
 
-[0mPOST /api/v1/auth/login [32m200[0m 216.444 ms - 404[0m
+[0mPOST /api/v1/auth/login [32m200[0m 230.312 ms - 404[0m
   ✅ PASS: Admin login successful
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      susp_target_1796219898150_1zht5@test.com
+│ To:      susp_target_1796221520831_3mppx@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Suspension Target User,
@@ -20,47 +20,47 @@ Testing against: http://localhost:38995/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b5cb01f1b051ace855398b35c155eb22116347d8c719f180ea5c10521513f057
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b5cb01f1b051ace855398b35c155eb22116347d8c719f180ea5c10521513f057
+│ Token: e8bb75d3481abda331c1ddcf9b7e9f3be443896065bb42dd336fc3f2e0153c7c
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e8bb75d3481abda331c1ddcf9b7e9f3be443896065bb42dd336fc3f2e0153c7c
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 73.072 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 53.400 ms - 440[0m
+[0mPOST /api/v1/auth/register [32m201[0m 74.871 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 54.094 ms - 440[0m
   ✅ PASS: Target attendee logged in successfully
-[0mGET /api/v1/admin/users [33m403[0m 6.882 ms - 220[0m
+[0mGET /api/v1/admin/users [33m403[0m 7.441 ms - 220[0m
   ✅ PASS: Non-admin gets 403 on GET /admin/users
-[0mPATCH /api/v1/admin/users/1774/status [33m403[0m 2.331 ms - 220[0m
+[0mPATCH /api/v1/admin/users/1882/status [33m403[0m 3.185 ms - 220[0m
   ✅ PASS: Non-admin gets 403 on PATCH /admin/users/:id/status
-[0mPATCH /api/v1/admin/users/1/status [33m409[0m 5.085 ms - 221[0m
+[0mPATCH /api/v1/admin/users/1/status [33m409[0m 5.362 ms - 221[0m
   ✅ PASS: Admin cannot suspend self (409 CANNOT_MODIFY_SELF)
-[0mPATCH /api/v1/admin/users/1775/status [33m409[0m 3.658 ms - 242[0m
+[0mPATCH /api/v1/admin/users/1883/status [33m409[0m 4.216 ms - 242[0m
   ✅ PASS: Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)
-[0mPATCH /api/v1/admin/users/1774/status [32m200[0m 10.812 ms - 322[0m
+[0mPATCH /api/v1/admin/users/1882/status [32m200[0m 11.145 ms - 322[0m
   ✅ PASS: Admin suspends target user successfully (Status 200)
   ✅ PASS: User status updated to SUSPENDED
-[0mGET /api/v1/users/me [33m403[0m 1.674 ms - 212[0m
+[0mGET /api/v1/users/me [33m403[0m 1.918 ms - 212[0m
   ✅ PASS: Held access token stops working on next request (403 ACCOUNT_SUSPENDED)
-[0mPOST /api/v1/auth/login [33m403[0m 48.680 ms - 212[0m
+[0mPOST /api/v1/auth/login [33m403[0m 65.356 ms - 212[0m
   ✅ PASS: Suspended user cannot log in (403 ACCOUNT_SUSPENDED)
-[0mPOST /api/v1/auth/refresh [33m401[0m 4.085 ms - 274[0m
+[0mPOST /api/v1/auth/refresh [33m401[0m 5.968 ms - 274[0m
   ✅ PASS: Refresh with old refresh token fails (401/403)
-[0mPATCH /api/v1/admin/users/1774/status [32m200[0m 6.977 ms - 319[0m
+[0mPATCH /api/v1/admin/users/1882/status [32m200[0m 9.359 ms - 319[0m
   ✅ PASS: Admin reactivates user (Status 200)
   ✅ PASS: User status restored to ACTIVE
-[0mPOST /api/v1/auth/login [32m200[0m 51.435 ms - 440[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.251 ms - 440[0m
   ✅ PASS: Reactivation restores login successfully (Status 200)
-[0mGET /api/v1/admin/users?page=1&limit=5 [32m200[0m 9.467 ms - 1798[0m
+[0mGET /api/v1/admin/users?page=1&limit=5 [32m200[0m 14.145 ms - 1798[0m
   ✅ PASS: GET /admin/users returns 200
   ✅ PASS: Pagination meta page is 1
   ✅ PASS: Pagination meta limit is 5
   ✅ PASS: Pagination meta total is a number
   ✅ PASS: Password hash is NEVER returned
-[0mGET /api/v1/admin/users?role=VENDOR [32m200[0m 7.565 ms - 8071[0m
+[0mGET /api/v1/admin/users?role=VENDOR [32m200[0m 10.537 ms - 8081[0m
   ✅ PASS: Filter by role returns 200
   ✅ PASS: All items match role VENDOR
-[0mGET /api/v1/admin/users?q=susp_target_1796219898150_1zht5%40test.com [32m200[0m 10.309 ms - 436[0m
+[0mGET /api/v1/admin/users?q=susp_target_1796221520831_3mppx%40test.com [32m200[0m 14.937 ms - 436[0m
   ✅ PASS: Search by q returns 200
   ✅ PASS: Search q matched target email
 

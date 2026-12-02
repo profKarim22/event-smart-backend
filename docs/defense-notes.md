@@ -47,7 +47,7 @@
 
 - كل تذكرة مؤكدة تحصل على `token` موقّع بـ `HMAC-SHA256` باستخدام `QR_SIGNING_SECRET` ويُتحقق منه بمقارنة آمنة زمنياً (`timing-safe`) قبل لمس قاعدة البيانات.
 - أي تلاعب بالتوقيع يُرفض فوراً بـ `400 FORGED`، وأي إعادة استخدام تُرفض بـ `ALREADY_USED` (`docs/evidence/2026-12-02/verify-checkin.txt:L850` — `30 Passed, 0 Failed`).
-- زمن التحقق المقاس للتذاكر الصالحة: `P95 = 14.82 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L762`)؛ ولمحاولات الإعادة: `P95 = 4.57 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L818`) — وكلاهما أقل بكثير من هدف `< 1000 ms`.
+- زمن التحقق المقاس للتذاكر الصالحة: `P95 = 54.71 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L762`)؛ ولمحاولات الإعادة: `P95 = 10.74 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L818`) — وكلاهما أقل بكثير من هدف `< 1000 ms`.
 
 ---
 
@@ -100,7 +100,8 @@
 3. خدمة الذكاء الاصطناعي تعمل عبر `ai-stub/server.ts` و Fallback حتمي؛ استبدالها بخدمة Python FastAPI + LLM دون تغيير العقد `docs/ai-contract.md`.
 4. تخزين وثائق الـ KYC على القرص المحلي (`storage/kyc/`) قابل للاستبدال بـ S3/Object Storage.
 5. الـ Rate Limiters والـ Circuit Breaker والـ Sweeper و Socket.IO تعمل في ذاكرة عملية واحدة (Single-instance) وتحتاج Redis عند التوسع الأفقي.
-6. الميزات المؤجلة الموثقة في `docs/traceability.md`: النزاعات (`AD09`)، الإشعارات الجماعية (`AD11`)، والبحث الخارجي المشروط (`FR-E07`).
+6. الميزات المؤجلة المطابقة لقسم Gaps في `docs/traceability.md`: النزاعات (`AD09` / `US-S05`)، تصدير PDF لحجوزات المنظم (`O10` يدعم JSON و UTF-8 BOM CSV فقط)، تحميل فاتورة PDF (`A11`)، إرفاق PDF لعرض السعر (`V10`)، رفع صورة البروفايل/الشعار (`A14` / `V05`)، وسجل تدقيق المستخدم (`AD03`).
+7. ملاحظة فحص الاعتماديات (`2026-12-02`): `npm audit --omit=dev` لا يسجل أي ثغرات `critical` وتبقى فقط `3 high` في `effect <=3.22.0` (`prisma` CLI وقت التطوير/البناء وليس وقت التشغيل)، مع تقييد `maxHttpBufferSize = 16 KB` في `Socket.IO`.
 
 ---
 
@@ -115,4 +116,4 @@
 - **س4: لماذا استُخدم XAMPP MariaDB 10.4 بدلاً من MySQL 8؟**
   - *ج:* بناءً على بيئة التشغيل المحلية، وتم التحقق من التوافق الكامل عبر `verify:compat` (`OVERALL COMPATIBILITY: ALL CHECKS OK`) واختبارات التزامن والأداء.
 - **س5: هل كل المتطلبات في Phase 1 مكتملة 100%؟**
-  - *ج:* بشفافية كاملة في `docs/traceability.md`: معظم المتطلبات `DONE`، مع توثيق صريح للعناصر الـ `PARTIAL` (Stub للـ AI، Mock للدفع، Console للبريد) والـ `MISSING` (النزاعات `AD09`، البث الجماعي `AD11`، البحث الخارجي `FR-E07`).
+  - *ج:* بشفافية كاملة في `docs/traceability.md`: معظم المتطلبات `DONE`، مع توثيق صريح للعناصر الـ `PARTIAL` (Stub للـ AI، Mock للدفع، Console للبريد، تصدير CSV بدون PDF في `O10`، تعديل البروفايل/تغيير كلمة المرور بدون رفع صور في `A14`/`V05`) والـ `MISSING` (النزاعات `AD09` / `US-S05`).

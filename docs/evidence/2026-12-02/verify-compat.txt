@@ -4,14 +4,14 @@
 
 ==================================================
 MariaDB Specific Compatibility Verification Suite
-Testing against: http://localhost:34263/api/v1
+Testing against: http://localhost:33653/api/v1
 ==================================================
 
 >>> CHECK 1: JSON Columns (Customer preferencesJson & Vendor service_areas_json)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796219899922_t2d89@test.com
+│ To:      cust_json_1796221522899_th0qw@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Customer Json Test,
@@ -19,23 +19,23 @@ Testing against: http://localhost:34263/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: fcb7e625c9e963802a606f35791e4bfc589d33ac528ec8b8eeea705df4ef40e1
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=fcb7e625c9e963802a606f35791e4bfc589d33ac528ec8b8eeea705df4ef40e1
+│ Token: 4d5e665780fa64cb0059abd4c3c0c1ce0b3d64b8cb3c50081a76bd77c8221ff4
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=4d5e665780fa64cb0059abd4c3c0c1ce0b3d64b8cb3c50081a76bd77c8221ff4
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 210.317 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 64.081 ms - 434[0m
-[0mPATCH /api/v1/users/me [32m200[0m 16.145 ms - 545[0m
-[0mGET /api/v1/users/me [32m200[0m 3.997 ms - 545[0m
+[0mPOST /api/v1/auth/register [32m201[0m 252.672 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 73.935 ms - 434[0m
+[0mPATCH /api/v1/users/me [32m200[0m 15.438 ms - 545[0m
+[0mGET /api/v1/users/me [32m200[0m 3.788 ms - 545[0m
 Customer preferencesJson Raw Returned: {"theme":"dark","categories":["music","tech"]}
 Type of preferencesJson: object
 Is real object (not string): true
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor_json_1796219899922_t2d89@test.com
+│ To:      vendor_json_1796221522899_th0qw@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Json Test,
@@ -43,16 +43,16 @@ Is real object (not string): true
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 2c004f133661859d2267713686a5602c0d663c7d76c84eadb2d281dbf82e265c
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=2c004f133661859d2267713686a5602c0d663c7d76c84eadb2d281dbf82e265c
+│ Token: dae81fee975751eea44bab641489b0edcc5e6d55d87be9a99709938c9f3cba48
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=dae81fee975751eea44bab641489b0edcc5e6d55d87be9a99709938c9f3cba48
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 58.857 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 65.883 ms - 429[0m
-[0mPATCH /api/v1/users/me [32m200[0m 11.395 ms - 973[0m
-[0mGET /api/v1/users/me [32m200[0m 3.454 ms - 973[0m
+[0mPOST /api/v1/auth/register [32m201[0m 61.122 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.788 ms - 429[0m
+[0mPATCH /api/v1/users/me [32m200[0m 8.723 ms - 973[0m
+[0mGET /api/v1/users/me [32m200[0m 3.179 ms - 973[0m
 Vendor serviceAreasJson Raw Returned: ["Cairo","Giza","Alexandria"]
 Is real Array object (not string): true
 ✅ JSON Columns Status: OK
@@ -61,7 +61,7 @@ Is real Array object (not string): true
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796219899922_t2d89@test.com
+│ To:      org_dec_1796221522899_th0qw@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Org Decimal Test,
@@ -69,23 +69,23 @@ Is real Array object (not string): true
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: d13451bc6d9df8fb778d9d909e62ac1437617d2fdec548429805be68301aee2c
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d13451bc6d9df8fb778d9d909e62ac1437617d2fdec548429805be68301aee2c
+│ Token: 70e105d4eca198bd941e321e5172b253a97392a36b7b88204c7d348128377fa6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=70e105d4eca198bd941e321e5172b253a97392a36b7b88204c7d348128377fa6
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 97.905 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 76.222 ms - 432[0m
-[0mPOST /api/v1/events [32m201[0m 22.977 ms - 650[0m
-[0mPOST /api/v1/events/979/ticket-types [32m201[0m 22.049 ms - 242[0m
+[0mPOST /api/v1/auth/register [32m201[0m 60.962 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 54.824 ms - 432[0m
+[0mPOST /api/v1/events [32m201[0m 18.407 ms - 651[0m
+[0mPOST /api/v1/events/1040/ticket-types [32m201[0m 36.345 ms - 243[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -94,7 +94,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -103,7 +103,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -112,7 +112,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -121,7 +121,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -130,7 +130,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -139,7 +139,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -148,7 +148,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -157,7 +157,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -166,7 +166,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -175,7 +175,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -184,7 +184,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -193,7 +193,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -202,7 +202,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -211,7 +211,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -220,7 +220,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -229,7 +229,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -238,7 +238,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -247,7 +247,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -256,7 +256,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -265,7 +265,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -274,7 +274,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -283,7 +283,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -292,7 +292,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -301,7 +301,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -310,7 +310,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -319,7 +319,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -328,7 +328,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -337,7 +337,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -346,7 +346,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -355,7 +355,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -364,7 +364,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -373,7 +373,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -382,7 +382,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -391,7 +391,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -400,7 +400,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -409,7 +409,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -418,7 +418,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -427,7 +427,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -436,7 +436,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -445,7 +445,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -454,7 +454,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -463,7 +463,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -472,7 +472,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -481,7 +481,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -490,7 +490,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -499,7 +499,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -508,7 +508,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -517,7 +517,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -526,7 +526,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -535,7 +535,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -544,7 +544,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -553,7 +553,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -562,7 +562,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -571,7 +571,7 @@ Is real Array object (not string): true
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -580,23 +580,41 @@ Is real Array object (not string): true
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796219899922_t2d89" (ID: 979) has been submitted for review.
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/979/submit [32m200[0m 72.486 ms - 774[0m
-[0mPOST /api/v1/auth/login [32m200[0m 76.835 ms - 404[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796219899922_t2d89@test.com
-│ Subject: Event Approved
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Decimal Precision Event 1796219899922_t2d89" has been approved and is ready to publish!
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/979/review [32m200[0m 32.278 ms - 766[0m
-[0mPOST /api/v1/events/979/publish [32m200[0m 11.137 ms - 789[0m
-[0mPOST /api/v1/bookings [32m201[0m 46.746 ms - 512[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Decimal Precision Event 1796221522899_th0qw" (ID: 1040) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1040/submit [32m200[0m 67.052 ms - 775[0m
+[0mPOST /api/v1/auth/login [32m200[0m 138.131 ms - 404[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_dec_1796221522899_th0qw@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Decimal Precision Event 1796221522899_th0qw" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1040/review [32m200[0m 29.306 ms - 767[0m
+[0mPOST /api/v1/events/1040/publish [32m200[0m 13.493 ms - 790[0m
+[0mPOST /api/v1/bookings [32m201[0m 36.337 ms - 514[0m
 Ticket Type Price in API response: 100.5
 Ticket Type Price in Database: 100.5
 Booking Total in API response: 201
@@ -604,8 +622,8 @@ Booking Total in Database: 201
 ✅ Decimal Precision Status: OK
 
 >>> CHECK 3: Dates (Explicit UTC ISO string round-trip without timezone drift)
-[0mPOST /api/v1/events [32m201[0m 14.008 ms - 633[0m
-[0mGET /api/v1/events/980 [32m200[0m 11.276 ms - 671[0m
+[0mPOST /api/v1/events [32m201[0m 8.818 ms - 634[0m
+[0mGET /api/v1/events/1041 [32m200[0m 7.599 ms - 672[0m
 Input StartAt UTC:    2027-11-20T14:30:00.000Z
 Returned StartAt UTC: 2027-11-20T14:30:00.000Z
 Input EndAt UTC:      2027-11-20T20:45:00.000Z
@@ -613,15 +631,15 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 ✅ Dates Round-trip Status: OK
 
 >>> CHECK 4: Concurrency (20 concurrent bookings for 5 seats & 10 concurrent scans)
-[0mPOST /api/v1/events [32m201[0m 11.567 ms - 630[0m
-[0mPOST /api/v1/events/981/ticket-types [32m201[0m 8.635 ms - 228[0m
+[0mPOST /api/v1/events [32m201[0m 6.966 ms - 631[0m
+[0mPOST /api/v1/events/1042/ticket-types [32m201[0m 10.346 ms - 229[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -630,7 +648,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793148527268@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -639,7 +657,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793149389493_lt4wy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -648,7 +666,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793149412184@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -657,7 +675,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793149438715@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -666,7 +684,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793150888388@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -675,7 +693,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793150898228_m5jiq@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -684,7 +702,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793150962993@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -693,7 +711,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793150965988_avddy@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -702,7 +720,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793186106460@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -711,7 +729,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793186124796@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -720,7 +738,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793186127567_evk00@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -729,7 +747,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793187477038@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -738,7 +756,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793187479785_z5l3s@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -747,7 +765,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793187492587@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -756,7 +774,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793187494718_86hz3@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -765,7 +783,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793188256467@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -774,7 +792,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793188259479_ubcx7@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -783,7 +801,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793190339237@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -792,7 +810,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793190342142_j4cir@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -801,7 +819,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793815412092@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -810,7 +828,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793815414515_qce0c@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -819,7 +837,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793818934516@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -828,7 +846,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793818937919_hfktd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -837,7 +855,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793819292928@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -846,7 +864,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793819295679_a0qc8@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -855,7 +873,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793821790087@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -864,7 +882,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793821793514_5uu1u@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -873,7 +891,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793821971552@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -882,7 +900,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793821974428_m3cjl@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -891,7 +909,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793822199333@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -900,7 +918,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793822202238_2mzhh@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -909,7 +927,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793966031764@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -918,7 +936,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793966034679_hcf4q@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -927,7 +945,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793967050925@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -936,7 +954,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793967053898_zf1sz@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -945,7 +963,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793970399826@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -954,7 +972,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793970402421_2giqa@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -963,7 +981,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793970763946@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -972,7 +990,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1793970766601_hncz9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -981,7 +999,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1794660027845@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -990,7 +1008,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1794660030237_rvq2v@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -999,7 +1017,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1794665341257@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1008,7 +1026,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1794665343919_febpd@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1017,7 +1035,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1795176452344@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1026,7 +1044,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1795176455972_k3g55@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1035,7 +1053,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796217112336@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1044,7 +1062,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796217115507_i96z4@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1053,7 +1071,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796217380114@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1062,7 +1080,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796217383178_lyij9@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1071,7 +1089,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796218971855@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1080,7 +1098,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796218977474_ohj02@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1089,7 +1107,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796219192983@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1098,7 +1116,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796219195724_0pol0@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1107,7 +1125,7 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796219895697@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
@@ -1116,42 +1134,60 @@ Returned EndAt UTC:   2027-11-20T20:45:00.000Z
 │ To:      second_admin_1796219898150_1zht5@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796219899922_t2d89" (ID: 981) has been submitted for review.
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/981/submit [32m200[0m 41.454 ms - 740[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796219899922_t2d89@test.com
-│ Subject: Event Approved
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Concurrency Event 1796219899922_t2d89" has been approved and is ready to publish!
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/981/review [32m200[0m 14.649 ms - 732[0m
-[0mPOST /api/v1/events/981/publish [32m200[0m 9.030 ms - 755[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Event 1796221522899_th0qw" (ID: 1042) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1042/submit [32m200[0m 32.065 ms - 741[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_dec_1796221522899_th0qw@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Concurrency Event 1796221522899_th0qw" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1042/review [32m200[0m 11.768 ms - 733[0m
+[0mPOST /api/v1/events/1042/publish [32m200[0m 6.607 ms - 756[0m
 Firing 20 simultaneous booking requests using attendee token...
-[0mPOST /api/v1/bookings [32m201[0m 69.672 ms - 493[0m
-[0mPOST /api/v1/bookings [32m201[0m 111.847 ms - 493[0m
-[0mPOST /api/v1/bookings [32m201[0m 137.634 ms - 493[0m
-[0mPOST /api/v1/bookings [32m201[0m 146.284 ms - 493[0m
-[0mPOST /api/v1/bookings [32m201[0m 153.242 ms - 493[0m
-[0mPOST /api/v1/bookings [33m409[0m 154.127 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 155.166 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 153.254 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 150.806 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 143.288 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 140.527 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 134.215 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 130.889 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 126.479 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 116.467 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 107.154 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 100.278 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 92.364 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 87.369 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 84.634 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 60.987 ms - 495[0m
+[0mPOST /api/v1/bookings [32m201[0m 88.982 ms - 495[0m
+[0mPOST /api/v1/bookings [32m201[0m 111.626 ms - 495[0m
+[0mPOST /api/v1/bookings [32m201[0m 117.050 ms - 495[0m
+[0mPOST /api/v1/bookings [33m409[0m 118.725 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 122.529 ms - 495[0m
+[0mPOST /api/v1/bookings [33m409[0m 116.844 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 114.648 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 112.285 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 104.851 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 100.444 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 96.698 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 90.912 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 87.104 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 83.757 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 77.636 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 73.576 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 70.295 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 67.380 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 64.811 ms - 256[0m
 Concurrent Booking Results: 5 Succeeded (201), 15 Sold Out (409)
 Database availableQuantity: 0
 
@@ -1159,35 +1195,35 @@ Preparing 1 ticket for 10 concurrent scans...
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796219899922_t2d89@test.com
+│ To:      cust_json_1796221522899_th0qw@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1261 for "Concurrency Event 1796219899922_t2d89" has been confirmed!
+│ Your booking #1328 for "Concurrency Event 1796221522899_th0qw" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1261/pay [32m200[0m 66.921 ms - 829[0m
-[0mGET /api/v1/tickets/me [32m200[0m 8.436 ms - 294[0m
-[0mGET /api/v1/tickets/2272/qr [32m200[0m 70.395 ms - 6039[0m
+[0mPOST /api/v1/bookings/1328/pay [32m200[0m 34.491 ms - 831[0m
+[0mGET /api/v1/tickets/me [32m200[0m 5.073 ms - 294[0m
+[0mGET /api/v1/tickets/2372/qr [32m200[0m 41.196 ms - 5761[0m
 Firing 10 simultaneous check-in scan requests...
-[0mPOST /api/v1/checkins/verify [33m400[0m 83.915 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 83.869 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 85.531 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 89.670 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 101.338 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 102.356 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 99.949 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 103.187 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 113.435 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 63.027 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 65.432 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 67.977 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 70.117 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 80.596 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 81.954 ms - 308[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796219899922_t2d89@test.com
+│ To:      cust_json_1796221522899_th0qw@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-680CC5E1 for "Concurrency Event 1796219899922_t2d89" was checked in successfully. Enjoy the event!
+│ Ticket SE-FBCB2D3C for "Concurrency Event 1796221522899_th0qw" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 125.390 ms - 201[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 83.186 ms - 201[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 78.333 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 82.099 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 87.808 ms - 308[0m
 Concurrent Scan Results: 1 Succeeded (200), 9 Already Used (400)
 Database checkins row count: 1
 ✅ Concurrency Status: OK
