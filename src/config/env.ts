@@ -129,6 +129,9 @@ const envSchema = z.object({
   MAILER: z.enum(["console", "smtp"]).default("console"),
   MAILER_ALLOW_CONSOLE: booleanPreprocess(false),
   API_DOCS_ENABLED: booleanPreprocess(false),
+  EXTERNAL_SEARCH_ENABLED: booleanPreprocess(false),
+  EXTERNAL_SEARCH_MIN_RESULTS: z.coerce.number().int().min(1).default(3),
+  EXTERNAL_SEARCH_TIMEOUT_MS: z.coerce.number().int().positive().default(2000),
   TRUST_PROXY: trustProxyPreprocess,
 });
 

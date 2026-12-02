@@ -209,3 +209,6 @@ Content-Type: application/json
 DELETE {{baseUrl}}/admin/categories/1
 Authorization: Bearer {{adminToken}}
 Content-Type: application/json
+
+### Public Event Search with Conditional External Fallback (FR-E07)
+GET {{baseUrl}}/events?q=QuantumSummit&city=Cairo

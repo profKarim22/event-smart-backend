@@ -14,6 +14,7 @@ export interface PageMeta {
   page: number;
   limit: number;
   total: number;
+  externalResults?: unknown[];
 }
 
 export function toSkipTake({ page, limit }: Pagination) {

@@ -4,6 +4,8 @@ import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { roleHasPermission } from "../../common/middleware/rbac.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import { Prisma, type EventFormat, type EventStatus } from "../../generated/prisma/client.js";
+import { env } from "../../config/env.js";
+import { searchExternalWithIsolation } from "./external/externalSearch.js";
 import {
   assertEventEditable,
   assertTransition,
@@ -181,7 +183,29 @@ export class EventsService {
       prisma.event.count({ where }),
     ]);
 
+    const externalEnabled =
+      process.env.EXTERNAL_SEARCH_ENABLED !== undefined
+        ? process.env.EXTERNAL_SEARCH_ENABLED.toLowerCase() === "true" ||
+          process.env.EXTERNAL_SEARCH_ENABLED === "1"
+        : env.EXTERNAL_SEARCH_ENABLED;
+    const minResults = process.env.EXTERNAL_SEARCH_MIN_RESULTS
+      ? Number(process.env.EXTERNAL_SEARCH_MIN_RESULTS)
+      : env.EXTERNAL_SEARCH_MIN_RESULTS;
+    const timeoutMs = process.env.EXTERNAL_SEARCH_TIMEOUT_MS
+      ? Number(process.env.EXTERNAL_SEARCH_TIMEOUT_MS)
+      : env.EXTERNAL_SEARCH_TIMEOUT_MS;
+
     const meta: PageMeta = { page: query.page, limit: query.limit, total };
+    if (externalEnabled && searchText && total < minResults) {
+      const externalResults = await searchExternalWithIsolation(
+        { q: searchText, city: query.city, category: query.category },
+        timeoutMs
+      );
+      if (externalResults.length > 0) {
+        meta.externalResults = externalResults;
+      }
+    }
+
     return { items: rows.map(presentList), meta };
   }
 

@@ -939,6 +939,120 @@ async function run() {
   const dbUntouchedBooking = await prisma.booking.findUnique({ where: { id: usedBookingId } });
   assert(dbUntouchedBooking?.status === "CONFIRMED", "Booking with USED ticket remains CONFIRMED");
 
+  // ---------------------------------------------------------------------------
+  // 20. Conditional External Search Fallback (FR-E07)
+  // ---------------------------------------------------------------------------
+  console.log("\n--- 20. Conditional External Search Fallback (FR-E07) ---");
+  const {
+    getExternalStubCallCount,
+    resetExternalStubCallCount,
+    getExternalEventProvider,
+    setExternalEventProvider,
+  } = await import("../src/modules/events/external/externalSearch.js");
+
+  const uniqueQuery = `UniqueExternalQuery_${Date.now()}`;
+  const eventsCountBefore = await prisma.event.count();
+
+  // 20a. Flag off -> no externalResults and stub not called
+  process.env.EXTERNAL_SEARCH_ENABLED = "false";
+  resetExternalStubCallCount();
+  const flagOffRes = await request(`/events?q=${encodeURIComponent(uniqueQuery)}`);
+  assert(
+    flagOffRes.status === 200 &&
+      flagOffRes.body.meta.externalResults === undefined &&
+      getExternalStubCallCount() === 0,
+    "External search flag off returns no externalResults and skips provider"
+  );
+
+  // 20b. Flag on, but enough internal results (>= 3) -> skips provider
+  process.env.EXTERNAL_SEARCH_ENABLED = "true";
+  process.env.EXTERNAL_SEARCH_MIN_RESULTS = "3";
+  resetExternalStubCallCount();
+  const enoughInternalRes = await request("/events?q=a");
+  assert(
+    enoughInternalRes.status === 200 &&
+      enoughInternalRes.body.meta.total >= 3 &&
+      enoughInternalRes.body.meta.externalResults === undefined &&
+      getExternalStubCallCount() === 0,
+    "Enough internal results skips external provider (call count stays 0)"
+  );
+
+  // 20c. Flag on and internal total < min -> returns sanitized EXTERNAL items, never persisted
+  resetExternalStubCallCount();
+  const extFallbackRes = await request(`/events?q=${encodeURIComponent(uniqueQuery)}`);
+  const extItems = extFallbackRes.body.meta.externalResults as any[];
+  assert(
+    extFallbackRes.status === 200 &&
+      Array.isArray(extItems) &&
+      extItems.length > 0 &&
+      extItems.length <= 5 &&
+      extItems.every((x) => x.source === "EXTERNAL" && x.bookable === false),
+    "External search returns sanitized EXTERNAL items when flag on and internal total < min"
+  );
+  const eventsCountAfter = await prisma.event.count();
+  assert(eventsCountAfter === eventsCountBefore, "External search results are never persisted to DB");
+
+  // 20d. Hostile provider output is sanitized (HTML stripped, non-https URLs dropped, capped at 5)
+  const origExtProvider = getExternalEventProvider();
+  setExternalEventProvider({
+    async search() {
+      return Array.from({ length: 8 }, (_, idx) => ({
+        externalId: `hostile-${idx}`,
+        title: `<script>alert(1)</script><b>Event ${idx}</b>`,
+        description: `<img src=x onerror=alert(1)>Desc ${idx}`,
+        city: `<i>Cairo</i>`,
+        category: `<u>Tech</u>`,
+        url: idx === 0 ? "javascript:alert(1)" : idx === 1 ? "http://insecure.example.com" : `https://safe.example.com/${idx}`,
+      }));
+    },
+  });
+  const hostileRes = await request(`/events?q=${encodeURIComponent(uniqueQuery)}`);
+  const hostileItems = hostileRes.body.meta.externalResults as any[];
+  assert(
+    hostileRes.status === 200 &&
+      hostileItems.length === 5 &&
+      !hostileItems[0].title.includes("<script>") &&
+      !hostileItems[0].description.includes("<img") &&
+      hostileItems[0].url === null &&
+      hostileItems[1].url === null &&
+      hostileItems[2].url === "https://safe.example.com/2",
+    "Hostile provider output is capped at 5, stripped of HTML, and drops non-https URLs"
+  );
+
+  // 20e. Provider timeout leaves internal results intact (200 OK)
+  process.env.EXTERNAL_SEARCH_TIMEOUT_MS = "50";
+  setExternalEventProvider({
+    async search(_params, signal) {
+      return await new Promise((resolve) => {
+        const t = setTimeout(() => resolve([]), 500);
+        signal.addEventListener("abort", () => clearTimeout(t), { once: true });
+      });
+    },
+  });
+  const timeoutRes = await request(`/events?q=${encodeURIComponent(uniqueQuery)}`);
+  assert(
+    timeoutRes.status === 200 && timeoutRes.body.meta.externalResults === undefined,
+    "External provider timeout leaves internal search results intact (200 OK)"
+  );
+
+  // 20f. Provider error leaves internal results intact (200 OK)
+  setExternalEventProvider({
+    async search() {
+      throw new Error("Simulated external search outage");
+    },
+  });
+  const errRes = await request(`/events?q=${encodeURIComponent(uniqueQuery)}`);
+  assert(
+    errRes.status === 200 && errRes.body.meta.externalResults === undefined,
+    "External provider error leaves internal search results intact (200 OK)"
+  );
+
+  // Restore defaults
+  setExternalEventProvider(origExtProvider);
+  process.env.EXTERNAL_SEARCH_ENABLED = "false";
+  delete process.env.EXTERNAL_SEARCH_MIN_RESULTS;
+  delete process.env.EXTERNAL_SEARCH_TIMEOUT_MS;
+
   // Summary
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
