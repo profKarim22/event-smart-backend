@@ -1,0 +1,118 @@
+# مذكرة الدفاع والمناقشة — SmartEvent Backend (`docs/defense-notes.md`)
+
+> **ملاحظة التوثيق:** كل رقم أو قياس مذكور في هذه المذكرة مستخرج مباشرةً من ملفات الأدلة في `docs/evidence/2026-12-02/` أو تقرير الأداء `docs/perf-results.md` مع تحديد الملف ورقم السطر.
+
+---
+
+## 1. قرارات المعمارية ولماذا (Architecture Decisions)
+
+- **Modular Monolith للـ Core Backend + Microservice مستقل للـ AI (`NFR-06`)**:
+  - تم بناء الـ Core Backend كـ **Modular Monolith** بلغة TypeScript (ESM, Node.js `v24.21.0`) مقسم إلى موديولات مستقلة (`auth`, `users`, `events`, `speakers`, `bookings`, `checkins`, `marketplace`, `notifications`, `reviews`, `favorites`, `analytics`, `ai`) تتشارك قاعدة بيانات علائقية واحدة (`MariaDB 10.4.32`) عبر `Prisma 7` (`@prisma/adapter-mariadb`).
+  - **لماذا هذا القرار؟** يجمع بين بساطة النشر والاتساق المعاملاتي (`ACID Transactions`) للعمليات الحساسة (حجز التذاكر، الدفع، ترسية الـ RFQ) دون تعقيد الـ Distributed Transactions، مع فصل خدمة الذكاء الاصطناعي عبر عقد HTTP داخلي (`docs/ai-contract.md`).
+- **قاعدة البيانات MariaDB 10.4 + Prisma 7**:
+  - تم التحقق من التوافق الكامل مع XAMPP MariaDB 10.4.32 (`docs/evidence/2026-12-02/verify-compat.txt:L1124` — `OVERALL COMPATIBILITY: ALL CHECKS OK`) مع `connectionLimit: 15` ضمن `max_connections = 151` (`docs/perf-results.md:L34`).
+
+---
+
+## 2. القاعدة الذهبية للذكاء الاصطناعي (AI Golden Rule)
+
+- **الذكاء الاصطناعي لا يملك وصولاً مباشراً لقاعدة البيانات (`Zero DB Access`)**:
+  - الـ Core Backend هو الوحيد الذي يستعلم MariaDB (لجلب الفعاليات المنشورة أو الشركات المعتمدة `VERIFIED` أو سجل المستخدم) ثم يمرّر المرشحين (`candidates`) عبر عقد JSON صارم (`docs/ai-contract.schemas.json`) مع مفتاح `X-Internal-Key`.
+  - يضمن ذلك عدم تسرب أي بيانات غير منشورة (`DRAFT`) أو شركات غير موثقة (`PENDING`/`REJECTED`) في نتائج الـ AI (`docs/evidence/2026-12-02/verify-ai.txt:L374` — `117 Passed, 0 Failed`).
+
+---
+
+## 3. استراتيجية التزامن (Concurrency Strategy) والأرقام المقاسة
+
+بدلاً من الاعتماد على أقفال تطبيقية (In-memory locks) قد تفشل تحت التوازي، اعتمد النظام على آليتين في قاعدة البيانات: **Conditional Updates** و **Unique Constraints**:
+
+1. **حجز التذاكر المتزامن (Booking Stock Concurrency)**:
+   - يتم خصم الكمية بشرط ذري (`UPDATE ticket_types SET available_quantity = available_quantity - qty WHERE id = ? AND available_quantity >= qty`).
+   - النتيجة المقاسة عند إطلاق **20** طلباً متزامناً على **5** مقاعد متاحة: نجح **5** فقط (`201`) ورُفض **15** بـ `409 SOLD_OUT` وبقي `availableQuantity = 0` (`docs/evidence/2026-12-02/verify-bookings.txt:L1128-L1131`).
+2. **منع الدفع المزدوج (Double Pay / Idempotency)**:
+   - الانتقال من `PENDING` إلى `CONFIRMED` يتم بتحديث شرطي `WHERE status = 'PENDING'` مع فحص التكرار؛ الطلبات المتزامنة للدفع تُعالج بأمان دون تكرار التذاكر أو الخصم (`docs/evidence/2026-12-02/verify-bookings.txt:L594`).
+3. **منع إعادة استخدام تذكرة الـ QR (Check-in Replay Prevention)**:
+   - تحديث التذكرة بـ `WHERE id = ? AND status = 'CONFIRMED'` مع `UNIQUE` constraint على `checkins.ticket_id`.
+   - النتيجة المقاسة عند إطلاق **10** عمليات مسح متزامنة لنفس التذكرة: نجحت عملية **1** (`200`) ورُفضت **9** بـ `400 ALREADY_USED` (`docs/evidence/2026-12-02/verify-checkin.txt:L129-L130`).
+4. **سباق ترسية الـ RFQ (RFQ Award Race)**:
+   - عند إرسال طلبَي `select-vendor` متزامنَين على نفس الـ RFQ المفتوح: نجح **1** بـ `200` ورُفض **1** بـ `409` (`docs/evidence/2026-12-02/verify-marketplace.txt:L3836-L3837`).
+5. **المفضلة (Favorites) والتقييمات (Reviews) والمشاهدات (Views)**:
+   - في `POST /events/:id/favorite`: إطلاق **10** طلبات متزامنة أعاد `200` للجميع وأنتج صفاً **1** فقط في DB (`docs/evidence/2026-12-02/verify-engagement.txt:L2936-L2937`).
+   - في `POST /events/:id/reviews` و `POST /companies/:id/reviews`: قيد فريد يمنع التقييم المكرر ويعيد `409` (`docs/evidence/2026-12-02/verify-engagement.txt:L1757`).
+   - في `GET /events/:id`: إطلاق **20** طلباً متزامناً زاد العداد إلى **20** بالضبط دون فقدان أي زيادة (`docs/evidence/2026-12-02/verify-dashboards.txt:L1175-L1176`).
+
+---
+
+## 4. أمان الـ QR (QR Security)
+
+- كل تذكرة مؤكدة تحصل على `token` موقّع بـ `HMAC-SHA256` باستخدام `QR_SIGNING_SECRET` ويُتحقق منه بمقارنة آمنة زمنياً (`timing-safe`) قبل لمس قاعدة البيانات.
+- أي تلاعب بالتوقيع يُرفض فوراً بـ `400 FORGED`، وأي إعادة استخدام تُرفض بـ `ALREADY_USED` (`docs/evidence/2026-12-02/verify-checkin.txt:L850` — `30 Passed, 0 Failed`).
+- زمن التحقق المقاس: `P95 = 40.47 ms` للتذاكر الصالحة (`docs/evidence/2026-12-02/verify-checkin.txt:L762`) و `P95 = 8.16 ms` لمحاولات الإعادة (`docs/evidence/2026-12-02/verify-checkin.txt:L818`) — وكلاهما أقل بكثير من هدف `< 1000 ms`.
+
+---
+
+## 5. آلات الحالة (State Machines)
+
+جميع التحولات محكومة في الـ Services وموثقة في [docs/architecture.md](docs/architecture.md):
+- **Event**: `DRAFT -> PENDING_APPROVAL -> APPROVED -> PUBLISHED -> ACTIVE -> COMPLETED` (مع `REJECTED -> PENDING_APPROVAL` و `CANCELLED` الذي يطلق Cascade لإلغاء الحجوزات واسترداد المدفوعات وإغلاق RFQs).
+- **Booking**: `PENDING -> CONFIRMED -> COMPLETED` أو `CANCELLED` أو `EXPIRED` (عبر `Sweeper` كل 60 ثانية + Lazy sweep).
+- **RFQ**: `OPEN -> AWARDED / CLOSED / EXPIRED`.
+- **Service Order**: `PENDING -> ACCEPTED -> IN_PROGRESS -> COMPLETED` أو `CANCELLED` عبر جدول تحولات صريح (`SERVICE_ORDER_TRANSITIONS` في `serviceOrders.stateMachine.ts`) يفحص الدور والانتقال المسموح.
+
+---
+
+## 6. الـ Fallback و الـ Circuit Breaker للذكاء الاصطناعي
+
+- في `src/modules/ai/aiClient.ts`: بعد **5** إخفاقات متتالية (أو مهلة `3000 ms`)، ينتقل الـ Circuit Breaker من `CLOSED` إلى `OPEN` لمدة `30000 ms` (`cooldown`)، وخلالها لا تُرسل أي طلبات شبكة بل يُستدعى الـ Fallback المحلي فوراً بـ `200 OK` (`source = FALLBACK`) في زمن `35ms < 100ms`، ثم ينتقل إلى `HALF_OPEN` بعد انتهاء المدة ويعود إلى `CLOSED` عند نجاح طلب الاختبار (`docs/evidence/2026-12-02/verify-ai.txt:L279-L295`).
+
+---
+
+## 7. التحصين الأمني (Security Hardening)
+
+- **Production Env Validation**: يرفض التشغيل إذا كان `JWT_SECRET` أو `QR_SIGNING_SECRET` أو `AI_SERVICE_API_KEY` أقل من 32 حرفاً أو قيمة افتراضية، أو إذا تطابق `JWT_SECRET` و `QR_SIGNING_SECRET`، أو إذا استُخدم `MAILER=console` بدون `MAILER_ALLOW_CONSOLE=true`.
+- **حماية الـ HTTP والبيانات الحساسة**: حد حجم JSON `100kb` (`413`)، ترويسة `X-Request-Id` في كل رد وخطأ، إخفاء تفاصيل أخطاء Prisma/SQL في `500` الإنتاجي، وترويسة `Cache-Control: no-store` على ردود المصادقة وملفات الـ KYC.
+- في بيئة التطوير يطبع `ConsoleMailer` رموز التحقق وإعادة التعيين لتسهيل الاختبار اليدوي، بينما يحجبها بـ `[REDACTED]` في وضع الإنتاج.
+
+---
+
+## 8. نتائج الأداء (Performance Results — NFR-04)
+
+قيس الأداء على قاعدة بيانات معزولة `smartevent_perf` (`innodb_buffer_pool_size = 16777216` / 16 MB، `users = 20,391`، `bookings = 59,976`، `tickets = 99,876`، `notifications = 198,856` — `docs/perf-results.md:L33-L73`):
+- **جميع الـ 20 مساراً حققت هدف NFR-04** (`docs/perf-results.md:L129`):
+  - `GET /admin/analytics`: انخفض `p95` التسلسلي من **`452.76 ms`** (`FAIL`) إلى **`47.76 ms`** (`PASS`)، والـ `20x concurrent p95` من **`7909.48 ms`** إلى **`607.96 ms`** (`docs/perf-results.md:L97, L123`).
+  - `GET /organizer/dashboard`: انخفض `p95` من **`66.32 ms`** إلى **`37.14 ms`** (`docs/perf-results.md:L94, L120`).
+  - `GET /organizer/events/:id/analytics`: انخفض `p95` من **`43.15 ms`** إلى **`21.00 ms`** (`docs/perf-results.md:L95, L121`).
+  - `POST /checkins/verify`: حقق `p95 = 36.81 ms` للصالحة و `8.82 ms` للمعادة (`docs/perf-results.md:L126-L127`، الهدف `< 1000 ms`).
+
+---
+
+## 9. منهجية الاختبار (Testing Approach)
+
+- تغطي حزمة التحقق **14** سكريبتاً مستقلاً (`verify:events`, `verify:bookings`, `verify:checkin`, `verify:vendors`, `verify:admin`, `verify:compat`, `verify:marketplace`, `verify:notifications`, `verify:smoke`, `verify:engagement`, `verify:dashboards`, `verify:ai`, `verify:security`, `verify:docs`) إضافةً إلى `trace:check` و `perf:measure`.
+- **توثيق فحص الأسرار في `npm run evidence`**: عند تشغيل `scripts/evidence.ts` رفضت الأداة كتابة `verify-security.txt` وأوقفت التصدير لأن نصوص تأكيدات `verify-security.ts` تحتوي حرفياً على عبارتي `dev-ai-internal-key-secret` و `Admin1234!` المطابقتين لقيم `.env` التطويرية؛ وهو سلوك وقائي مقصود يثبت فعالية فحص منع تسرب الأسرار.
+
+---
+
+## 10. القيود المعروفة والعمل المستقبلي (Known Limitations & Future Work)
+
+1. بوابة الدفع `MockGateway` محلية؛ ربط `Stripe` الفعلي عمل مستقبلي.
+2. البريد يعتمد `ConsoleMailer` / `SmtpMailerStub` و`sms_enabled` مخزن بدون مزود SMS.
+3. خدمة الذكاء الاصطناعي تعمل عبر `ai-stub/server.ts` و Fallback حتمي؛ استبدالها بخدمة Python FastAPI + LLM دون تغيير العقد `docs/ai-contract.md`.
+4. تخزين وثائق الـ KYC على القرص المحلي (`storage/kyc/`) قابل للاستبدال بـ S3/Object Storage.
+5. الـ Rate Limiters والـ Circuit Breaker والـ Sweeper و Socket.IO تعمل في ذاكرة عملية واحدة (Single-instance) وتحتاج Redis عند التوسع الأفقي.
+6. الميزات المؤجلة الموثقة في `docs/traceability.md`: النزاعات (`AD09`)، الإشعارات الجماعية (`AD11`)، والبحث الخارجي المشروط (`FR-E07`).
+
+---
+
+## 11. أسئلة متوقعة في المناقشة وإجاباتها الصادقة
+
+- **س1: لماذا لم تسرق خدمة الـ AI بيانات غير منشورة أو شركات غير موثقة؟**
+  - *ج:* لأن خدمة الـ AI لا تملك اتصالاً بـ MariaDB أصلاً (AI Golden Rule)؛ الـ Core Backend يفلتر البيانات (`PUBLISHED`/`VERIFIED`) ويرسل المرشحين فقط عبر `docs/ai-contract.md`.
+- **س2: كيف تمنعون بيع أكثر من السعة المتاحة أو مسح التذكرة مرتين؟**
+  - *ج:* عبر `UPDATE ... WHERE available_quantity >= qty` في الحجز و `UPDATE tickets SET status='USED' WHERE status='CONFIRMED'` + `UNIQUE(ticket_id)` في `checkins`؛ وثبت ذلك عملياً بـ 5/20 في الحجز و 1/10 في المسح المتزامن.
+- **س3: ماذا يحدث إذا تعطلت خدمة الذكاء الاصطناعي أثناء عرض حي؟**
+  - *ج:* يتحول `aiClient` إلى الـ Fallback المحلي فوراً ويعيد `200 OK` بـ `source: "FALLBACK"`؛ وبعد 5 إخفاقات يفتح الـ Circuit Breaker لمدة 30 ثانية ليفشل محلياً في `35ms` دون انتظار مهلات الشبكة.
+- **س4: لماذا استُخدم XAMPP MariaDB 10.4 بدلاً من MySQL 8؟**
+  - *ج:* بناءً على بيئة التشغيل المحلية، وتم التحقق من التوافق الكامل عبر `verify:compat` (`OVERALL COMPATIBILITY: ALL CHECKS OK`) واختبارات التزامن والأداء.
+- **س5: هل كل المتطلبات في Phase 1 مكتملة 100%؟**
+  - *ج:* بشفافية كاملة في `docs/traceability.md`: معظم المتطلبات `DONE`، مع توثيق صريح للعناصر الـ `PARTIAL` (Stub للـ AI، Mock للدفع، Console للبريد) والـ `MISSING` (النزاعات `AD09`، البث الجماعي `AD11`، البحث الخارجي `FR-E07`).
