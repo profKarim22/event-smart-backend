@@ -2,6 +2,9 @@
   "name": "smartevent-backend",
   "version": "1.0.0",
   "description": "SmartEvent backend API",
+  "engines": {
+    "node": ">=24.21.0"
+  },
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
