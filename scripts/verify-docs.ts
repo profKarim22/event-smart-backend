@@ -22,6 +22,10 @@ import {
   CHECKIN_RATE_LIMIT_MAX,
   CHECKIN_RATE_LIMIT_WINDOW_MS,
 } from "../src/modules/checkins/checkins.router.js";
+import {
+  BROADCAST_RATE_LIMIT_MAX,
+  BROADCAST_RATE_LIMIT_WINDOW_MS,
+} from "../src/modules/notifications/notifications.router.js";
 
 let passed = 0;
 let failed = 0;
@@ -169,6 +173,10 @@ async function run() {
     "GET /api/v1/events": { max: SEARCH_RATE_LIMIT_MAX, windowMs: SEARCH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/ai/chat": { max: CHAT_RATE_LIMIT_MAX, windowMs: CHAT_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/checkins/verify": { max: CHECKIN_RATE_LIMIT_MAX, windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/admin/notifications/broadcast": {
+      max: BROADCAST_RATE_LIMIT_MAX,
+      windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS,
+    },
   };
   let rateLimitFailures = 0;
   for (const [key, expected] of Object.entries(expectedLimits)) {

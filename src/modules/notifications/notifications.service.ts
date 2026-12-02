@@ -8,7 +8,14 @@ import {
   NotificationCategory,
   NOTIFICATION_CATEGORIES,
 } from "./notifications.types.js";
-import { UpdateNotificationPreferencesInput } from "./notifications.schemas.js";
+import {
+  UpdateNotificationPreferencesInput,
+  BroadcastNotificationInput,
+} from "./notifications.schemas.js";
+
+function stripHtml(text: string): string {
+  return text.replace(/<[^>]*>/g, "").trim();
+}
 
 export class NotificationsService {
   /**
@@ -146,44 +153,54 @@ export class NotificationsService {
 
       let createdCount = 0;
       if (inAppUserIds.length > 0) {
-        const createResult = await prisma.notification.createMany({
-          data: inAppUserIds.map((uid) => ({
-            userId: uid,
-            type: payload.type,
-            title: payload.title,
-            message: payload.message,
-            actionUrl: payload.actionUrl ?? null,
-          })),
-        });
-        createdCount = createResult.count;
-
-        // Realtime emissions per user
-        for (const uid of inAppUserIds) {
-          try {
-            emitToUser(uid, "notification", {
+        const CHUNK_SIZE = 1000;
+        for (let i = 0; i < inAppUserIds.length; i += CHUNK_SIZE) {
+          const chunk = inAppUserIds.slice(i, i + CHUNK_SIZE);
+          const createResult = await prisma.notification.createMany({
+            data: chunk.map((uid) => ({
+              userId: uid,
               type: payload.type,
               title: payload.title,
               message: payload.message,
               actionUrl: payload.actionUrl ?? null,
-              createdAt: new Date(),
-            });
-          } catch (socketErr) {
-            console.error(`[Notifications] Socket emit error for user ${uid}:`, socketErr);
+            })),
+          });
+          createdCount += createResult.count;
+
+          // Realtime emissions per user after commit
+          for (const uid of chunk) {
+            try {
+              emitToUser(uid, "notification", {
+                type: payload.type,
+                title: payload.title,
+                message: payload.message,
+                actionUrl: payload.actionUrl ?? null,
+                createdAt: new Date(),
+              });
+            } catch (socketErr) {
+              console.error(`[Notifications] Socket emit error for user ${uid}:`, socketErr);
+            }
           }
         }
       }
 
-      // Send emails, catching errors per recipient
-      for (const eu of emailUsers) {
-        try {
-          await mailer.sendEmail({
-            to: eu.email,
-            subject: payload.title,
-            text: payload.message,
-          });
-        } catch (mailErr) {
-          console.error(`[Notifications] Email send error for user ${eu.id}:`, mailErr);
-        }
+      // Send emails in chunks, catching errors per recipient
+      const EMAIL_CHUNK = 50;
+      for (let i = 0; i < emailUsers.length; i += EMAIL_CHUNK) {
+        const chunk = emailUsers.slice(i, i + EMAIL_CHUNK);
+        await Promise.allSettled(
+          chunk.map(async (eu) => {
+            try {
+              await mailer.sendEmail({
+                to: eu.email,
+                subject: payload.title,
+                text: payload.message,
+              });
+            } catch (mailErr) {
+              console.error(`[Notifications] Email send error for user ${eu.id}:`, mailErr);
+            }
+          })
+        );
       }
 
       return createdCount;
@@ -191,6 +208,54 @@ export class NotificationsService {
       console.error(`[Notifications] notifyMany failed:`, err);
       return 0;
     }
+  }
+
+  /**
+   * Admin broadcast notification to ACTIVE users of the target audience (excluding sender).
+   */
+  async broadcast(senderUserId: number, input: BroadcastNotificationInput) {
+    const cleanTitle = stripHtml(input.title);
+    const cleanMessage = stripHtml(input.message);
+    if (!cleanTitle || !cleanMessage) {
+      throw new AppError(400, "VALIDATION_ERROR", "Title and message cannot be empty after HTML removal");
+    }
+
+    const audienceRoleMap: Record<
+      BroadcastNotificationInput["audience"],
+      "ATTENDEE" | "ORGANIZER" | "VENDOR" | undefined
+    > = {
+      ALL: undefined,
+      ATTENDEES: "ATTENDEE",
+      ORGANIZERS: "ORGANIZER",
+      VENDORS: "VENDOR",
+    };
+
+    const roleName = audienceRoleMap[input.audience];
+    const recipients = await prisma.user.findMany({
+      where: {
+        status: "ACTIVE",
+        id: { not: senderUserId },
+        ...(roleName ? { role: { name: roleName } } : {}),
+      },
+      select: { id: true },
+    });
+
+    if (recipients.length === 0) {
+      return { recipients: 0 };
+    }
+
+    const sentCount = await this.notifyMany(
+      recipients.map((u) => u.id),
+      {
+        type: NotificationType.SYSTEM_BROADCAST,
+        title: cleanTitle,
+        message: cleanMessage,
+        actionUrl: input.actionUrl,
+        category: "GENERAL",
+      }
+    );
+
+    return { recipients: sentCount };
   }
 
   // ---------------------------------------------------------------------------

@@ -44,7 +44,10 @@ import {
   quotationsRouter,
   serviceOrdersRouter,
 } from "./modules/marketplace/rfq.router.js";
-import { notificationsRouter } from "./modules/notifications/notifications.router.js";
+import {
+  notificationsRouter,
+  adminNotificationsRouter,
+} from "./modules/notifications/notifications.router.js";
 import {
   reviewsRouter,
   adminReviewsRouter,
@@ -182,6 +185,7 @@ mountApi("/service-orders", serviceOrdersRouter);
 
 // Notifications routes
 mountApi("/notifications", notificationsRouter);
+mountApi("/admin/notifications", adminNotificationsRouter);
 
 // Reviews routes
 mountApi("/reviews", reviewsRouter);

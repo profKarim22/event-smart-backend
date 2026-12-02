@@ -16,6 +16,7 @@ export enum NotificationType {
   CHECKIN_SUCCESSFUL = "CHECKIN_SUCCESSFUL",
   EVENT_REVIEW_SUBMITTED = "EVENT_REVIEW_SUBMITTED",
   VENDOR_REVIEW_SUBMITTED = "VENDOR_REVIEW_SUBMITTED",
+  SYSTEM_BROADCAST = "SYSTEM_BROADCAST",
 }
 
 export type NotificationCategory = "BOOKING" | "MARKETING" | "GENERAL";
@@ -38,6 +39,7 @@ export const NOTIFICATION_CATEGORIES: Record<NotificationType, NotificationCateg
   [NotificationType.CHECKIN_SUCCESSFUL]: "GENERAL",
   [NotificationType.EVENT_REVIEW_SUBMITTED]: "GENERAL",
   [NotificationType.VENDOR_REVIEW_SUBMITTED]: "GENERAL",
+  [NotificationType.SYSTEM_BROADCAST]: "GENERAL",
 };
 
 export interface NotificationPayload {

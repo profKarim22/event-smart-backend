@@ -1097,6 +1097,163 @@ async function run() {
   assert(c2Notifs === 1, "Concurrent attendee c2 received exactly 1 notification (never duplicate)");
 
   // ===========================================================================
+  // 8. Admin Broadcast Notifications (POST /admin/notifications/broadcast)
+  // ===========================================================================
+  console.log("\n--- 8. Admin Broadcast Notifications ---");
+
+  // 8a. Anonymous -> 401; Non-admin -> 403
+  const anonBroadcast = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    body: JSON.stringify({ title: "Hi", message: "Msg", audience: "ALL" }),
+  });
+  assert(anonBroadcast.status === 401, "Anonymous POST /admin/notifications/broadcast returns 401");
+
+  const nonAdminBroadcast = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attendee.token}` },
+    body: JSON.stringify({ title: "Hi", message: "Msg", audience: "ALL" }),
+  });
+  assert(nonAdminBroadcast.status === 403, "Non-admin POST /admin/notifications/broadcast returns 403");
+
+  // Connect attendee2 via Socket.IO to verify realtime broadcast delivery
+  const bcSocket = ioClient(socketUrl, {
+    path: "/realtime",
+    auth: { token: attendee2.token },
+    transports: ["websocket"],
+  });
+  await new Promise<void>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("Broadcast socket connect timeout")), 3000);
+    bcSocket.on("connect", () => {
+      clearTimeout(t);
+      resolve();
+    });
+  });
+
+  const bcEventPromise = new Promise<any>((resolve) => {
+    const handler = (data: any) => {
+      if (data?.type === NotificationType.SYSTEM_BROADCAST) {
+        bcSocket.off("notification", handler);
+        resolve(data);
+      }
+    };
+    bcSocket.on("notification", handler);
+  });
+
+  // Ensure a suspended attendee exists (from earlier or create one)
+  const suspBcUser = await registerAndLogin("ATTENDEE", `susp_bc_${timestamp}`);
+  await prisma.user.update({ where: { id: suspBcUser.userId }, data: { status: "SUSPENDED" } });
+
+  // 8b. Broadcast #1: ATTENDEES with HTML tags + relative actionUrl
+  const expectedAttendees = await prisma.user.count({
+    where: { status: "ACTIVE", id: { not: adminId }, role: { name: "ATTENDEE" } },
+  });
+  const bcAttRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({
+      title: "<b>System Update</b>",
+      message: "<script>alert(1)</script>Hello attendees!",
+      audience: "ATTENDEES",
+      actionUrl: "/events",
+    }),
+  });
+  assert(bcAttRes.status === 200, "Broadcast to ATTENDEES returns 200");
+  assert(
+    bcAttRes.body.data.recipients === expectedAttendees,
+    `Broadcast ATTENDEES exact count matches DB (${bcAttRes.body.data.recipients} == ${expectedAttendees})`
+  );
+
+  const bcSocketPayload = await Promise.race([
+    bcEventPromise,
+    new Promise((resolve) => setTimeout(() => resolve(null), 2000)),
+  ]);
+  bcSocket.disconnect();
+  assert(
+    Boolean(bcSocketPayload && bcSocketPayload.title === "System Update" && bcSocketPayload.message === "alert(1)Hello attendees!"),
+    "Realtime SYSTEM_BROADCAST delivered to connected recipient with HTML stripped"
+  );
+
+  const suspBcNotifCount = await prisma.notification.count({
+    where: { userId: suspBcUser.userId, type: NotificationType.SYSTEM_BROADCAST },
+  });
+  assert(suspBcNotifCount === 0, "Suspended user received 0 broadcast notifications");
+
+  // 8c. Broadcast #2: ORGANIZERS
+  const expectedOrgs = await prisma.user.count({
+    where: { status: "ACTIVE", id: { not: adminId }, role: { name: "ORGANIZER" } },
+  });
+  const bcOrgRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ title: "Org Notice", message: "Check your events", audience: "ORGANIZERS" }),
+  });
+  assert(
+    bcOrgRes.status === 200 && bcOrgRes.body.data.recipients === expectedOrgs,
+    `Broadcast ORGANIZERS exact count matches DB (${bcOrgRes.body.data?.recipients} == ${expectedOrgs})`
+  );
+
+  // 8d. Broadcast #3: VENDORS
+  const expectedVendors = await prisma.user.count({
+    where: { status: "ACTIVE", id: { not: adminId }, role: { name: "VENDOR" } },
+  });
+  const bcVenRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ title: "Vendor Notice", message: "New RFQs open", audience: "VENDORS" }),
+  });
+  assert(
+    bcVenRes.status === 200 && bcVenRes.body.data.recipients === expectedVendors,
+    `Broadcast VENDORS exact count matches DB (${bcVenRes.body.data?.recipients} == ${expectedVendors})`
+  );
+
+  // 8e. Broadcast #4: ALL with throwing mailer (sender excluded, 200 OK)
+  const expectedAll = await prisma.user.count({
+    where: { status: "ACTIVE", id: { not: adminId } },
+  });
+  const savedMailerForBc = getMailer();
+  setMailer({
+    async sendEmail() {
+      throw new Error("Simulated SMTP outage during broadcast");
+    },
+    async sendVerificationEmail() {},
+    async sendPasswordResetEmail() {},
+  });
+  const bcAllRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ title: "All Notice", message: "Platform announcement", audience: "ALL" }),
+  });
+  setMailer(savedMailerForBc);
+
+  assert(
+    bcAllRes.status === 200 && bcAllRes.body.data.recipients === expectedAll,
+    `Broadcast ALL with throwing mailer returns 200 and exact DB count (${bcAllRes.body.data?.recipients} == ${expectedAll})`
+  );
+  const senderBcCount = await prisma.notification.count({
+    where: { userId: adminId, type: NotificationType.SYSTEM_BROADCAST },
+  });
+  assert(senderBcCount === 0, "Broadcast sender (admin) receives 0 broadcast notifications");
+
+  // 8f. Broadcast #5: Invalid audience -> 400 (also counts as 5th rate-limit hit)
+  const invalidAudienceRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ title: "Bad", message: "Bad", audience: "ADMINS_ONLY" }),
+  });
+  assert(invalidAudienceRes.status === 400, "Invalid broadcast audience returns 400");
+
+  // 8g. Broadcast #6: Rate limit 429 (5/hour exceeded)
+  const rateLimitedBcRes = await request("/admin/notifications/broadcast", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ title: "6th", message: "Over limit", audience: "ATTENDEES" }),
+  });
+  assert(
+    rateLimitedBcRes.status === 429 && rateLimitedBcRes.body.error?.code === "RATE_LIMIT_EXCEEDED",
+    "6th broadcast within 1 hour returns 429 RATE_LIMIT_EXCEEDED"
+  );
+
+  // ===========================================================================
   // Summary
   // ===========================================================================
   console.log("\n==================================================");

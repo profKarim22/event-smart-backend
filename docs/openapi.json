@@ -7380,6 +7380,94 @@
         }
       }
     },
+    "/api/v1/admin/notifications/broadcast": {
+      "post": {
+        "tags": [
+          "Admin"
+        ],
+        "summary": "Broadcast system notification to target audience",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "x-auth": "bearer",
+        "x-roles": [
+          "ADMIN"
+        ],
+        "x-permission": "admin.users.manage",
+        "x-rate-limit": {
+          "max": 5,
+          "windowMs": 3600000,
+          "scope": "user"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnifiedSuccessEnvelope"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden403"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests429"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "audience": {
+                    "type": "string",
+                    "enum": [
+                      "ALL",
+                      "ATTENDEES",
+                      "ORGANIZERS",
+                      "VENDORS"
+                    ]
+                  },
+                  "actionUrl": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "title",
+                  "message",
+                  "audience"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/reviews/{id}": {
       "patch": {
         "tags": [

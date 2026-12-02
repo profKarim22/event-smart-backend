@@ -110,7 +110,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `US-S04` | Manage event & service categories | `DONE` | `POST /api/v1/admin/categories`, `POST /api/v1/admin/service-categories`, `POST /api/v1/admin/services` | `scripts/verify-vendors.ts` :: `"Deleting service category with services rejected with 409 CATEGORY_HAS_SERVICES"` | Covered by FR-E06/FR-M08. |
 | `US-S05` | Monitor transactions & resolve disputes | `MISSING` | `GET /api/v1/admin/analytics` | `scripts/verify-dashboards.ts` :: `"Admin GET /admin/analytics returns 200"` | `ContractStatus.DISPUTED` exists in schema, but no dispute resolution API exists. |
 | `US-S06` | View platform-wide analytics & health | `DONE` | `GET /api/v1/admin/analytics` | `scripts/verify-dashboards.ts` :: `"Admin GET /admin/analytics returns 200"` | Covered by FR-I04. |
-| `US-S07` | Broadcast system announcements | `MISSING` | `notifications` | `scripts/verify-notifications.ts` :: `"GET /users/me/notification-preferences returns 200"` | No admin broadcast notification endpoint exists. |
+| `US-S07` | Broadcast system announcements | `DONE` | `POST /api/v1/admin/notifications/broadcast`, `notifications` | `scripts/verify-notifications.ts` :: `"Broadcast to ATTENDEES returns 200"` | Admin broadcast with audience filtering, HTML stripping & 5/hr rate limit. |
 
 ---
 
@@ -280,7 +280,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `AD08` | Categories & Taxonomy | `DONE` | `POST /api/v1/admin/categories`, `POST /api/v1/admin/service-categories`, `POST /api/v1/admin/services` | `scripts/verify-vendors.ts` :: `"Deleting service category with services rejected with 409 CATEGORY_HAS_SERVICES"` | Full CRUD with in-use 409 guards. |
 | `AD09` | Disputes & Complaints | `MISSING` | — | — | No disputes/complaints module or endpoints exist. |
 | `AD10` | System Health & Analytics | `DONE` | `GET /api/v1/admin/analytics` | `scripts/verify-dashboards.ts` :: `"Health uptimeSeconds is numeric and >= 0"` | Includes DB ping, memory, request metrics, AI circuit breaker state. |
-| `AD11` | Broadcast Notifications | `MISSING` | — | — | No admin broadcast announcement endpoint exists. |
+| `AD11` | Broadcast Notifications | `DONE` | `POST /api/v1/admin/notifications/broadcast` | `scripts/verify-notifications.ts` :: `"6th broadcast within 1 hour returns 429 RATE_LIMIT_EXCEEDED"` | Chunked `notifyMany`, Socket.IO push & throwing-mailer isolation. |
 | `AD12` | Platform System Settings | `NOT_BACKEND` | — | `scripts/verify-security.ts` :: `"Valid production configuration passes validateEnv"` | Configured via validated environment variables (`src/config/env.ts`). |
 | `S01` | Unified Login | `DONE` | `POST /api/v1/auth/login` | `scripts/smoke-built.ts` :: `"POST /auth/login returns 200 OK"` | Returns JWT + refresh token + user role. |
 | `S02` | Role Selection Register | `DONE` | `POST /api/v1/auth/register` | `scripts/smoke-built.ts` :: `"POST /auth/register returns 201 Created"` | Supports ATTENDEE, ORGANIZER, VENDOR. |
@@ -303,7 +303,6 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 - **`FR-A06`, `FR-I03`, `US-A12` (`PARTIAL`)**: In-app notifications, Socket.IO pushes, and user preferences work; `SmtpMailerStub` falls back to `ConsoleMailer` and no SMS provider is wired for `sms_enabled`.
 
 ### Tier 2 — Medium Defense Importance (Feature Completeness)
-- **`AD11`, `US-S07` (`MISSING`)**: Admin broadcast system announcements endpoint not yet implemented.
 - **`FR-E07` (`MISSING`)**: `GET /api/v1/events` searches local MariaDB only; no conditional external event search fallback.
 - **`A14` (`PARTIAL`)**: Attendee profile supports name, phone, city, and notification preferences; password change, profile photo upload, and favourite interests are not implemented.
 - **`O10` (`PARTIAL`)**: Organizer analytics and check-in lists exist; dedicated per-event bookings list + CSV/Excel/PDF export is not implemented.

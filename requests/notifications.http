@@ -40,3 +40,15 @@ Authorization: Bearer {{token}}
 ### 8. Delete Single Notification
 DELETE {{baseUrl}}/notifications/1
 Authorization: Bearer {{token}}
+
+### 9. Admin Broadcast Notification
+POST {{baseUrl}}/admin/notifications/broadcast
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "title": "Scheduled Maintenance",
+  "message": "Platform maintenance tonight at 02:00 UTC.",
+  "audience": "ALL",
+  "actionUrl": "/events"
+}

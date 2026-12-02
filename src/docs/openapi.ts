@@ -14,6 +14,10 @@ import {
   CHECKIN_RATE_LIMIT_WINDOW_MS,
 } from "../modules/checkins/checkins.router.js";
 import {
+  BROADCAST_RATE_LIMIT_MAX,
+  BROADCAST_RATE_LIMIT_WINDOW_MS,
+} from "../modules/notifications/notifications.router.js";
+import {
   forgotPasswordSchema,
   loginSchema,
   refreshTokenSchema,
@@ -86,6 +90,7 @@ import {
   updateServiceOrderStatusSchema,
 } from "../modules/marketplace/rfq.schemas.js";
 import {
+  broadcastNotificationSchema,
   queryNotificationsSchema,
   updateNotificationPreferencesSchema,
 } from "../modules/notifications/notifications.schemas.js";
@@ -220,6 +225,7 @@ const PAY_LIMIT = { max: PAYMENT_RATE_LIMIT_MAX, windowMs: PAYMENT_RATE_LIMIT_WI
 const SEARCH_LIMIT = { max: SEARCH_RATE_LIMIT_MAX, windowMs: SEARCH_RATE_LIMIT_WINDOW_MS, scope: "ip" };
 const CHAT_LIMIT = { max: CHAT_RATE_LIMIT_MAX, windowMs: CHAT_RATE_LIMIT_WINDOW_MS, scope: "user" };
 const CHECKIN_LIMIT = { max: CHECKIN_RATE_LIMIT_MAX, windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS, scope: "user" };
+const BROADCAST_LIMIT = { max: BROADCAST_RATE_LIMIT_MAX, windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS, scope: "user" };
 
 export function buildOpenApiSpec() {
   return {
@@ -1364,6 +1370,18 @@ export function buildOpenApiSpec() {
           auth: "bearer",
           roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
           params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/admin/notifications/broadcast": {
+        post: op({
+          tag: "Admin",
+          summary: "Broadcast system notification to target audience",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "admin.users.manage",
+          body: broadcastNotificationSchema,
+          rateLimit: BROADCAST_LIMIT,
+          errors: [400, 401, 403, 429],
         }),
       },
 
