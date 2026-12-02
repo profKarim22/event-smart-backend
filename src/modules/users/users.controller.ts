@@ -3,7 +3,12 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { usersService } from "./users.service.js";
-import { updateMeSchema, adminUsersQuerySchema, updateUserStatusSchema } from "./users.schemas.js";
+import {
+  updateMeSchema,
+  adminUsersQuerySchema,
+  updateUserStatusSchema,
+  changePasswordSchema,
+} from "./users.schemas.js";
 
 export const getMe: RequestHandler = async (req, res, next) => {
   try {
@@ -48,6 +53,20 @@ export const patchUserStatus: RequestHandler = async (req, res, next) => {
     const { id } = idParamSchema.parse(req.params);
     const input = updateUserStatusSchema.parse(req.body);
     const result = await usersService.updateUserStatus(req.user.id, id, input);
+    res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const changePassword: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    }
+    const input = changePasswordSchema.parse(req.body);
+    const result = await usersService.changePassword(req.user.id, input);
+    res.setHeader("Cache-Control", "no-store");
     res.json(ok(result));
   } catch (err) {
     next(err);

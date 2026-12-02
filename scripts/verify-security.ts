@@ -798,6 +798,163 @@ async function run() {
     "Admin KYC document stream sets Cache-Control: no-store"
   );
 
+  // ===========================================================================
+  // SECTION 7: Authenticated Password Change (POST /users/me/password)
+  // ===========================================================================
+  console.log("\n--- 7. Authenticated Password Change (POST /users/me/password) ---");
+
+  // 7a. Unauthenticated -> 401
+  const unauthPwRes = await request("/users/me/password", {
+    method: "POST",
+    body: JSON.stringify({ currentPassword: "Any12345", newPassword: "NewPassword123!" }),
+  });
+  assert(unauthPwRes.status === 401, "POST /users/me/password without token returns 401");
+
+  // Register and login a fresh user for password-change tests
+  const pwUserEmail = `pw_change_${ts}@test.com`;
+  const initialPw = "InitialPass123!";
+  const nextPw = "UpdatedPass456!";
+  await request("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({
+      email: pwUserEmail,
+      password: initialPw,
+      name: "Password Change User",
+      role: "ATTENDEE",
+    }),
+  });
+  await prisma.user.update({
+    where: { email: pwUserEmail },
+    data: { status: "ACTIVE", emailVerifiedAt: new Date() },
+  });
+  const pwLogin = await request("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: pwUserEmail, password: initialPw }),
+  });
+  const pwAccessToken = pwLogin.body.data.accessToken;
+  const oldRefreshToken = pwLogin.body.data.refreshToken;
+
+  // 7b. Wrong current password -> 401 INVALID_CREDENTIALS
+  const wrongCurRes = await request("/users/me/password", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${pwAccessToken}` },
+    body: JSON.stringify({ currentPassword: "WrongPassword99!", newPassword: nextPw }),
+  });
+  assert(
+    wrongCurRes.status === 401 && wrongCurRes.body.error?.code === "INVALID_CREDENTIALS",
+    "Wrong currentPassword returns 401 INVALID_CREDENTIALS"
+  );
+
+  // 7c. Weak new password -> 400
+  const weakNewRes = await request("/users/me/password", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${pwAccessToken}` },
+    body: JSON.stringify({ currentPassword: initialPw, newPassword: "weak" }),
+  });
+  assert(weakNewRes.status === 400, "Weak newPassword returns 400");
+
+  // 7d. Same password -> 400
+  const samePwRes = await request("/users/me/password", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${pwAccessToken}` },
+    body: JSON.stringify({ currentPassword: initialPw, newPassword: initialPw }),
+  });
+  assert(samePwRes.status === 400, "Same newPassword as currentPassword returns 400");
+
+  // 7e. Success -> 200, Cache-Control: no-store, mailer called once, no password in response/logs
+  const { getMailer, setMailer } = await import("../src/lib/mailer.js");
+  const prevMailer = getMailer();
+  let pwMailCalls = 0;
+  let pwMailText = "";
+  setMailer({
+    async sendEmail(payload) {
+      pwMailCalls++;
+      pwMailText = payload.text;
+    },
+    async sendVerificationEmail() {},
+    async sendPasswordResetEmail() {},
+  });
+
+  const pwCapturedLogs: string[] = [];
+  const origOut = process.stdout.write.bind(process.stdout);
+  process.stdout.write = ((chunk: any, ...rest: any[]) => {
+    pwCapturedLogs.push(String(chunk));
+    return origOut(chunk, ...rest);
+  }) as any;
+
+  let changePwRes: any;
+  try {
+    changePwRes = await fetch(`${baseUrl}/users/me/password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${pwAccessToken}`,
+      },
+      body: JSON.stringify({ currentPassword: initialPw, newPassword: nextPw }),
+    });
+  } finally {
+    process.stdout.write = origOut;
+    setMailer(prevMailer);
+  }
+  const changePwBody = await changePwRes.json();
+  const changePwRaw = JSON.stringify(changePwBody);
+  const pwLogStr = pwCapturedLogs.join("");
+
+  assert(
+    changePwRes.status === 200 && changePwRes.headers.get("cache-control") === "no-store",
+    "POST /users/me/password succeeds and sets Cache-Control: no-store"
+  );
+  assert(
+    pwMailCalls === 1 && !pwMailText.includes(initialPw) && !pwMailText.includes(nextPw),
+    "Password changed email sent once without including passwords"
+  );
+  assert(
+    !changePwRaw.includes(initialPw) &&
+      !changePwRaw.includes(nextPw) &&
+      !pwLogStr.includes(initialPw) &&
+      !pwLogStr.includes(nextPw),
+    "Response and logs contain neither old nor new password"
+  );
+
+  // 7f. Old password cannot log in; new password can
+  const oldLoginRes = await request("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: pwUserEmail, password: initialPw }),
+  });
+  assert(oldLoginRes.status === 401, "Old password cannot log in after password change");
+
+  const newLoginRes = await request("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: pwUserEmail, password: nextPw }),
+  });
+  assert(newLoginRes.status === 200, "New password logs in successfully");
+
+  // 7g. Returned refresh token works; old refresh token rejected
+  const newRefreshRes = await request("/auth/refresh", {
+    method: "POST",
+    body: JSON.stringify({ refreshToken: changePwBody.data.refreshToken }),
+  });
+  assert(newRefreshRes.status === 200, "Returned refresh token from password change works");
+
+  const oldRefreshRes = await request("/auth/refresh", {
+    method: "POST",
+    body: JSON.stringify({ refreshToken: oldRefreshToken }),
+  });
+  assert(oldRefreshRes.status === 401, "Old refresh token rejected after password change");
+
+  // 7h. Rate limit 429
+  process.env.AUTH_RATE_LIMIT_MAX = "1";
+  const rlHit = await request("/users/me/password", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${pwAccessToken}` },
+    body: JSON.stringify({ currentPassword: "bad", newPassword: nextPw }),
+  });
+  process.env.AUTH_RATE_LIMIT_MAX = "1000";
+  assert(
+    rlHit.status === 429 && rlHit.body.error?.code === "RATE_LIMIT_EXCEEDED",
+    "POST /users/me/password enforces authRateLimiter (429 RATE_LIMIT_EXCEEDED)"
+  );
+
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");

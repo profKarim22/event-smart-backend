@@ -27,6 +27,7 @@ import {
 } from "../modules/auth/auth.schemas.js";
 import {
   adminUsersQuerySchema,
+  changePasswordSchema,
   updateMeSchema,
   updateUserStatusSchema,
 } from "../modules/users/users.schemas.js";
@@ -412,6 +413,17 @@ export function buildOpenApiSpec() {
           auth: "bearer",
           roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
           body: updateMeSchema,
+        }),
+      },
+      "/api/v1/users/me/password": {
+        post: op({
+          tag: "Users",
+          summary: "Change current user password, revoke old refresh tokens, and issue new pair",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
+          body: changePasswordSchema,
+          rateLimit: AUTH_LIMIT,
+          errors: [400, 401, 429],
         }),
       },
       "/api/v1/users/me/notification-preferences": {

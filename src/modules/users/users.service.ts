@@ -1,8 +1,22 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
+import { mailer } from "../../lib/mailer.js";
+import { env } from "../../config/env.js";
+import {
+  generateRandomToken,
+  hashPassword,
+  hashToken,
+  signAccessToken,
+  verifyPassword,
+} from "../../common/security.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { RoleName } from "../../generated/prisma/client.js";
-import type { UpdateMeInput, AdminUsersQuery, UpdateUserStatusInput } from "./users.schemas.js";
+import type {
+  UpdateMeInput,
+  AdminUsersQuery,
+  UpdateUserStatusInput,
+  ChangePasswordInput,
+} from "./users.schemas.js";
 
 export class UsersService {
   /**
@@ -171,6 +185,74 @@ export class UsersService {
     });
 
     return this.getMe(userId);
+  }
+
+  /**
+   * Change current user's password:
+   * - Verifies currentPassword (401 INVALID_CREDENTIALS if wrong)
+   * - Updates passwordHash with Argon2id
+   * - Revokes ALL existing refresh tokens and issues a fresh token pair in one transaction
+   * - Sends confirmation email (failure-isolated, never includes passwords)
+   */
+  async changePassword(userId: number, input: ChangePasswordInput) {
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        passwordHash: true,
+        role: { select: { name: true } },
+      },
+    });
+    if (!user) {
+      throw new AppError(404, "USER_NOT_FOUND", "User not found");
+    }
+
+    const isValid = await verifyPassword(user.passwordHash, input.currentPassword);
+    if (!isValid) {
+      throw new AppError(401, "INVALID_CREDENTIALS", "Current password is incorrect");
+    }
+
+    const newHash = await hashPassword(input.newPassword);
+    const accessToken = signAccessToken(user.id, user.role.name);
+    const rawRefreshToken = generateRandomToken(40);
+    const refreshTokenHash = hashToken(rawRefreshToken);
+    const expiresAt = new Date(Date.now() + env.REFRESH_TOKEN_DAYS * 24 * 60 * 60 * 1000);
+    const now = new Date();
+
+    await prisma.$transaction(async (tx) => {
+      await tx.user.update({
+        where: { id: userId },
+        data: { passwordHash: newHash },
+      });
+      await tx.refreshToken.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      });
+      await tx.refreshToken.create({
+        data: {
+          userId,
+          tokenHash: refreshTokenHash,
+          expiresAt,
+        },
+      });
+    });
+
+    try {
+      await mailer.sendEmail({
+        to: user.email,
+        subject: "SmartEvent - Your password was changed",
+        text: `Hello ${user.name},\n\nYour SmartEvent account password was just changed. If you did not perform this change, please reset your password immediately.`,
+      });
+    } catch (mailErr) {
+      console.error("[Users] Failed to send password changed email:", mailErr);
+    }
+
+    return {
+      accessToken,
+      refreshToken: rawRefreshToken,
+    };
   }
 
   /**

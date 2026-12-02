@@ -169,6 +169,7 @@ async function run() {
     "POST /api/v1/auth/register": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/auth/login": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/auth/forgot-password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/users/me/password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/bookings/{id}/pay": { max: PAYMENT_RATE_LIMIT_MAX, windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS },
     "GET /api/v1/events": { max: SEARCH_RATE_LIMIT_MAX, windowMs: SEARCH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/ai/chat": { max: CHAT_RATE_LIMIT_MAX, windowMs: CHAT_RATE_LIMIT_WINDOW_MS },

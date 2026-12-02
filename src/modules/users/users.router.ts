@@ -1,7 +1,14 @@
 import { Router } from "express";
 import { authenticate } from "../../common/middleware/authenticate.js";
 import { requirePermission } from "../../common/middleware/rbac.js";
-import { getMe, updateMe, getAdminUsers, patchUserStatus } from "./users.controller.js";
+import { authRateLimiter } from "../../common/middleware/rateLimiter.js";
+import {
+  getMe,
+  updateMe,
+  changePassword,
+  getAdminUsers,
+  patchUserStatus,
+} from "./users.controller.js";
 import {
   getNotificationPreferences,
   updateNotificationPreferences,
@@ -13,6 +20,7 @@ usersRouter.use(authenticate);
 
 usersRouter.get("/me", getMe);
 usersRouter.patch("/me", updateMe);
+usersRouter.post("/me/password", authRateLimiter, changePassword);
 usersRouter.get("/me/notification-preferences", getNotificationPreferences);
 usersRouter.patch("/me/notification-preferences", updateNotificationPreferences);
 

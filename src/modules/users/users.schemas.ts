@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { paginationSchema } from "../../common/pagination.js";
+import { passwordSchema } from "../auth/auth.schemas.js";
 
 export const updateMeSchema = z
   .object({
@@ -50,4 +51,17 @@ export const updateUserStatusSchema = z.object({
 });
 
 export type UpdateUserStatusInput = z.infer<typeof updateUserStatusSchema>;
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required"),
+    newPassword: passwordSchema,
+  })
+  .strict()
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: "New password must differ from current password",
+    path: ["newPassword"],
+  });
+
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 

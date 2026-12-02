@@ -241,3 +241,13 @@ Authorization: Bearer {{accessToken}}
 ### 23. Admin accesses Admin Ping (Must return 200 OK)
 GET {{baseUrl}}/admin/ping
 Authorization: Bearer {{adminAccessToken}}
+
+### Change Password (Authenticated)
+POST {{baseUrl}}/users/me/password
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "currentPassword": "{{userPassword}}",
+  "newPassword": "{{newUserPassword}}"
+}

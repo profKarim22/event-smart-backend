@@ -227,7 +227,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `A11` | My Bookings History | `PARTIAL` | `GET /api/v1/bookings`, `POST /api/v1/bookings/{id}/cancel` | `scripts/verify-bookings.ts` :: `"Confirmed booking cancelled"` | Status filter & cancellation exist; invoice download is not implemented. |
 | `A12` | Saved Favorites | `DONE` | `GET /api/v1/favorites`, `POST /api/v1/events/{id}/favorite`, `DELETE /api/v1/events/{id}/favorite` | `scripts/verify-engagement.ts` :: `"Anonymous review POST returns 401"` | Paginated saved list. |
 | `A13` | Notifications Center | `DONE` | `GET /api/v1/notifications`, `PATCH /api/v1/notifications/{id}/read`, `POST /api/v1/notifications/read-all` | `scripts/verify-notifications.ts` :: `"GET /users/me/notification-preferences returns 200"` | Unread filter + Socket.IO push. |
-| `A14` | Attendee Profile | `PARTIAL` | `GET /api/v1/users/me`, `PATCH /api/v1/users/me`, `PATCH /api/v1/users/me/notification-preferences` | `scripts/verify-notifications.ts` :: `"Default emailEnabled is true"` | Updates profile, city, preferences; profile photo upload, favourite interests, and change password not yet implemented. |
+| `A14` | Attendee Profile | `PARTIAL` | `GET /api/v1/users/me`, `PATCH /api/v1/users/me`, `POST /api/v1/users/me/password`, `PATCH /api/v1/users/me/notification-preferences` | `scripts/verify-security.ts` :: `"POST /users/me/password succeeds and sets Cache-Control: no-store"` | Updates profile, city, preferences, and password; profile photo upload and favourite interests not yet implemented. |
 | `A15` | Event Review Modal/Page | `DONE` | `POST /api/v1/events/{id}/reviews`, `PATCH /api/v1/reviews/{id}` | `scripts/verify-engagement.ts` :: `"Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED"` | Requires checked-in ticket & completed event. |
 | `O01` | Organizer Dashboard | `DONE` | `GET /api/v1/organizer/dashboard` | `scripts/verify-dashboards.ts` :: `"Organizer GET /organizer/dashboard returns 200"` | KPIs, live attendance, top events. |
 | `O02` | My Events List | `DONE` | `GET /api/v1/organizer/events` | `scripts/verify-events.ts` :: `"DRAFT -> publish directly returns 409 INVALID_STATE_TRANSITION"` | Filterable by status. |
@@ -304,7 +304,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 
 ### Tier 2 — Medium Defense Importance (Feature Completeness)
 - **`FR-E07` (`MISSING`)**: `GET /api/v1/events` searches local MariaDB only; no conditional external event search fallback.
-- **`A14` (`PARTIAL`)**: Attendee profile supports name, phone, city, and notification preferences; password change, profile photo upload, and favourite interests are not implemented.
+- **`A14` (`PARTIAL`)**: Attendee profile supports name, phone, city, notification preferences, and change password (`POST /api/v1/users/me/password`); profile photo upload and favourite interests are not implemented.
 - **`O10` (`PARTIAL`)**: Organizer analytics and check-in lists exist; dedicated per-event bookings list + CSV/Excel/PDF export is not implemented.
 - **`AD09`, `US-S05` (`MISSING`)**: `ContractStatus.DISPUTED` exists in `prisma/schema.prisma`, but no disputes/complaints API exists.
 - **`AD03` (`PARTIAL`)**: Admin user status toggle exists; no dedicated user activity audit-log endpoint.
