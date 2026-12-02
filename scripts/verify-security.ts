@@ -157,11 +157,11 @@ async function run() {
   }
   assert(
     devAiKeyErr.includes("AI_SERVICE_API_KEY"),
-    "Production rejects default dev-ai-internal-key-secret"
+    "Production rejects known default AI internal key"
   );
   assert(
     !devAiKeyErr.includes("dev-ai-internal-key-secret"),
-    "Error message never leaks dev-ai-internal-key-secret value"
+    "Error message never leaks known default AI internal key value"
   );
 
   // Identical JWT_SECRET and QR_SIGNING_SECRET rejected in production
@@ -274,7 +274,7 @@ async function run() {
   }
   assert(
     defaultAdminPassErr.includes("known default"),
-    "Production seed refuses default Admin1234! password"
+    "Production seed refuses known default admin password"
   );
   assert(
     !defaultAdminPassErr.includes(defaultAdminPass),
