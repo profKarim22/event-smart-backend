@@ -3,7 +3,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import swaggerUi from "swagger-ui-express";
 import { env } from "./config/env.js";
+import { buildOpenApiSpec } from "./docs/openapi.js";
 import { ok } from "./common/response.js";
 import { notFound } from "./common/middleware/notFound.js";
 import { errorHandler } from "./common/middleware/errorHandler.js";
@@ -124,74 +126,97 @@ app.use(requestMetricsMiddleware);
 
 const api = express.Router();
 
+function mountApi(prefix: string, router: express.Router) {
+  if (prefix) {
+    api.use(prefix, router);
+  } else {
+    api.use(router);
+  }
+  const stack = (api as any).stack;
+  if (Array.isArray(stack) && stack.length > 0) {
+    stack[stack.length - 1].__mountPath = prefix;
+  }
+}
+
 api.get("/health", (_req, res) => {
   res.json(ok({ status: "up" }));
 });
 
 // Auth & Users routes
-api.use("/auth", authRouter);
-api.use("/users", usersRouter);
-api.use("/admin/users", adminUsersRouter);
+mountApi("/auth", authRouter);
+mountApi("/users", usersRouter);
+mountApi("/admin/users", adminUsersRouter);
 
 // Categories & Venues routes
-api.use(publicCategoriesRouter);
-api.use("/admin/categories", adminCategoriesRouter);
+mountApi("", publicCategoriesRouter);
+mountApi("/admin/categories", adminCategoriesRouter);
 
 // Events routes
-api.use("/events", eventsRouter);
-api.use("/organizer/events", organizerEventsRouter);
-api.use("/admin/events", adminEventsRouter);
+mountApi("/events", eventsRouter);
+mountApi("/organizer/events", organizerEventsRouter);
+mountApi("/admin/events", adminEventsRouter);
 
 // Speakers routes
-api.use("/speakers", speakersRouter);
-api.use("/organizer/speakers", organizerSpeakersRouter);
+mountApi("/speakers", speakersRouter);
+mountApi("/organizer/speakers", organizerSpeakersRouter);
 
 // Bookings & Tickets routes
-api.use("/bookings", bookingsRouter);
-api.use("/tickets", ticketsRouter);
+mountApi("/bookings", bookingsRouter);
+mountApi("/tickets", ticketsRouter);
 
 // Checkins routes
-api.use("/checkins", checkinsRouter);
+mountApi("/checkins", checkinsRouter);
 
 // Marketplace, KYC & Catalog routes
-api.use("/companies", companiesRouter);
-api.use("/admin/companies", adminCompaniesRouter);
-api.use("/service-categories", publicServiceCategoriesRouter);
-api.use("/services", publicServicesRouter);
-api.use("/admin/service-categories", adminServiceCategoriesRouter);
-api.use("/admin/services", adminServicesRouter);
+mountApi("/companies", companiesRouter);
+mountApi("/admin/companies", adminCompaniesRouter);
+mountApi("/service-categories", publicServiceCategoriesRouter);
+mountApi("/services", publicServicesRouter);
+mountApi("/admin/service-categories", adminServiceCategoriesRouter);
+mountApi("/admin/services", adminServicesRouter);
 
 // Marketplace RFQs, Quotations & Service Orders routes
-api.use("/rfq", rfqRouter);
-api.use("/quotations", quotationsRouter);
-api.use("/service-orders", serviceOrdersRouter);
+mountApi("/rfq", rfqRouter);
+mountApi("/quotations", quotationsRouter);
+mountApi("/service-orders", serviceOrdersRouter);
 
 // Notifications routes
-api.use("/notifications", notificationsRouter);
+mountApi("/notifications", notificationsRouter);
 
 // Reviews routes
-api.use("/reviews", reviewsRouter);
-api.use("/admin/reviews", adminReviewsRouter);
-api.use("/vendor/reviews", vendorReviewsRouter);
+mountApi("/reviews", reviewsRouter);
+mountApi("/admin/reviews", adminReviewsRouter);
+mountApi("/vendor/reviews", vendorReviewsRouter);
 
 // Favorites routes
-api.use("/favorites", favoritesRouter);
+mountApi("/favorites", favoritesRouter);
 
 // AI routes
-api.use("/ai", aiRouter);
+mountApi("/ai", aiRouter);
 
 // Dashboards & Analytics routes
-api.use("/organizer", organizerAnalyticsRouter);
-api.use("/vendor", vendorAnalyticsRouter);
-api.use("/admin", adminAnalyticsRouter);
+mountApi("/organizer", organizerAnalyticsRouter);
+mountApi("/vendor", vendorAnalyticsRouter);
+mountApi("/admin", adminAnalyticsRouter);
 
 // Test/Demonstration RBAC route requiring specific permission slug
 api.get("/admin/ping", authenticate, requirePermission("admin.users.manage"), (req, res) => {
   res.json(ok({ ping: "pong", user: req.user }));
 });
 
+if (env.NODE_ENV !== "production" || env.API_DOCS_ENABLED) {
+  const openApiSpec = buildOpenApiSpec();
+  app.get("/api/docs.json", (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+}
 
 app.use("/api/v1", api);
+const rootRouterStack = (app as any).router?.stack ?? (app as any)._router?.stack;
+if (Array.isArray(rootRouterStack) && rootRouterStack.length > 0) {
+  rootRouterStack[rootRouterStack.length - 1].__mountPath = "/api/v1";
+}
 
 app.use(notFound);
 app.use(errorHandler);

@@ -28,11 +28,11 @@
     "verify:dashboards": "tsx scripts/verify-dashboards.ts",
     "verify:ai": "tsx scripts/verify-ai.ts",
     "verify:security": "tsx scripts/verify-security.ts",
-    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security",
+    "verify:docs": "tsx scripts/verify-docs.ts",
+    "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security && npm run verify:docs",
     "perf:seed": "tsx scripts/perf/seed-perf.ts",
     "perf:measure": "tsx scripts/perf/measure.ts"
   },
-
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -51,9 +51,11 @@
     "multer": "^2.5.0",
     "qrcode": "^1.5.4",
     "socket.io": "^4.8.4",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@readme/openapi-parser": "^11.0.0",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
@@ -61,6 +63,7 @@
     "@types/multer": "^2.3.0",
     "@types/node": "^26.6.5",
     "@types/qrcode": "^1.5.6",
+    "@types/swagger-ui-express": "^4.1.8",
     "prisma": "7.10.1",
     "socket.io-client": "^4.8.4",
     "tsx": "^4.23.15",

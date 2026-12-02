@@ -128,6 +128,7 @@ const envSchema = z.object({
   CORS_ORIGINS: z.string().optional(),
   MAILER: z.enum(["console", "smtp"]).default("console"),
   MAILER_ALLOW_CONSOLE: booleanPreprocess(false),
+  API_DOCS_ENABLED: booleanPreprocess(false),
   TRUST_PROXY: trustProxyPreprocess,
 });
 
