@@ -696,7 +696,11 @@ async function run() {
     "Logs never contain user passwords"
   );
   assert(
-    fullLogText.includes(secretVerifyToken) && fullLogText.includes(secretResetToken),
+    !fullLogText.includes(secretVerifyToken) && !fullLogText.includes(secretResetToken),
+    "Logs never contain submitted verification or reset request tokens"
+  );
+  assert(
+    /Token:\s*[0-9a-f]{32,}/i.test(fullLogText),
     "Dev/test ConsoleMailer prints verification and reset tokens for manual testing"
   );
   // Production mode ConsoleMailer (with MAILER_ALLOW_CONSOLE=true) must redact tokens
