@@ -10,7 +10,7 @@
   - تم بناء الـ Core Backend كـ **Modular Monolith** بلغة TypeScript (ESM, Node.js `v24.21.0`) مقسم إلى موديولات مستقلة (`auth`, `users`, `events`, `speakers`, `bookings`, `checkins`, `marketplace`, `notifications`, `reviews`, `favorites`, `analytics`, `ai`) تتشارك قاعدة بيانات علائقية واحدة (`MariaDB 10.4.32`) عبر `Prisma 7` (`@prisma/adapter-mariadb`).
   - **لماذا هذا القرار؟** يجمع بين بساطة النشر والاتساق المعاملاتي (`ACID Transactions`) للعمليات الحساسة (حجز التذاكر، الدفع، ترسية الـ RFQ) دون تعقيد الـ Distributed Transactions، مع فصل خدمة الذكاء الاصطناعي عبر عقد HTTP داخلي (`docs/ai-contract.md`).
 - **قاعدة البيانات MariaDB 10.4 + Prisma 7**:
-  - تم التحقق من التوافق الكامل مع XAMPP MariaDB 10.4.32 (`docs/evidence/2026-12-02/verify-compat.txt:L1124` — `OVERALL COMPATIBILITY: ALL CHECKS OK`) مع `connectionLimit: 15` ضمن `max_connections = 151` (`docs/perf-results.md:L34`).
+  - تم التحقق من التوافق الكامل مع XAMPP MariaDB 10.4.32 (`docs/evidence/2026-12-02/verify-compat.txt:L1124` — `OVERALL COMPATIBILITY: ALL CHECKS OK`) مع `connectionLimit: 15` ضمن `max_connections = 151` (`docs/perf-results.md:L36`).
 
 ---
 
@@ -47,7 +47,7 @@
 
 - كل تذكرة مؤكدة تحصل على `token` موقّع بـ `HMAC-SHA256` باستخدام `QR_SIGNING_SECRET` ويُتحقق منه بمقارنة آمنة زمنياً (`timing-safe`) قبل لمس قاعدة البيانات.
 - أي تلاعب بالتوقيع يُرفض فوراً بـ `400 FORGED`، وأي إعادة استخدام تُرفض بـ `ALREADY_USED` (`docs/evidence/2026-12-02/verify-checkin.txt:L850` — `30 Passed, 0 Failed`).
-- زمن التحقق المقاس: `P95 = 40.47 ms` للتذاكر الصالحة (`docs/evidence/2026-12-02/verify-checkin.txt:L762`) و `P95 = 8.16 ms` لمحاولات الإعادة (`docs/evidence/2026-12-02/verify-checkin.txt:L818`) — وكلاهما أقل بكثير من هدف `< 1000 ms`.
+- زمن التحقق المقاس للتذاكر الصالحة: `P95 = 14.82 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L762`)؛ ولمحاولات الإعادة: `P95 = 4.57 ms` (`docs/evidence/2026-12-02/verify-checkin.txt:L818`) — وكلاهما أقل بكثير من هدف `< 1000 ms`.
 
 ---
 
@@ -77,12 +77,12 @@
 
 ## 8. نتائج الأداء (Performance Results — NFR-04)
 
-قيس الأداء على قاعدة بيانات معزولة `smartevent_perf` (`innodb_buffer_pool_size = 16777216` / 16 MB، `users = 20,391`، `bookings = 59,976`، `tickets = 99,876`، `notifications = 198,856` — `docs/perf-results.md:L33-L73`):
-- **جميع الـ 20 مساراً حققت هدف NFR-04** (`docs/perf-results.md:L129`):
-  - `GET /admin/analytics`: انخفض `p95` التسلسلي من **`452.76 ms`** (`FAIL`) إلى **`47.76 ms`** (`PASS`)، والـ `20x concurrent p95` من **`7909.48 ms`** إلى **`607.96 ms`** (`docs/perf-results.md:L97, L123`).
-  - `GET /organizer/dashboard`: انخفض `p95` من **`66.32 ms`** إلى **`37.14 ms`** (`docs/perf-results.md:L94, L120`).
-  - `GET /organizer/events/:id/analytics`: انخفض `p95` من **`43.15 ms`** إلى **`21.00 ms`** (`docs/perf-results.md:L95, L121`).
-  - `POST /checkins/verify`: حقق `p95 = 36.81 ms` للصالحة و `8.82 ms` للمعادة (`docs/perf-results.md:L126-L127`، الهدف `< 1000 ms`).
+قيس الأداء على قاعدة بيانات معزولة `smartevent_perf` (`innodb_buffer_pool_size = 16777216` / 16 MB — `docs/perf-results.md:L35`، `users = 20,391`، `bookings = 59,976`، `tickets = 99,876`، `notifications = 198,856` — `docs/perf-results.md:L43-L73`):
+- **جميع الـ 20 مساراً حققت هدف NFR-04** (`docs/perf-results.md:L148`):
+  - `GET /admin/analytics`: قبل التحسين `p95 = 452.76 ms` و `conc p95 = 7909.48 ms` (`docs/perf-results.md:L117`)؛ وبعد التحسين `p95 = 47.76 ms` و `conc p95 = 607.96 ms` (`docs/perf-results.md:L142`).
+  - `GET /organizer/dashboard`: قبل التحسين `p95 = 66.32 ms` (`docs/perf-results.md:L114`)؛ وبعد التحسين `p95 = 37.14 ms` (`docs/perf-results.md:L139`).
+  - `GET /organizer/events/:id/analytics`: قبل التحسين `p95 = 43.15 ms` (`docs/perf-results.md:L115`)؛ وبعد التحسين `p95 = 21.00 ms` (`docs/perf-results.md:L140`).
+  - `POST /checkins/verify`: حقق `p95 = 36.81 ms` للصالحة (`docs/perf-results.md:L145`) و `p95 = 8.82 ms` للمعادة (`docs/perf-results.md:L146`، الهدف `< 1000 ms`).
 
 ---
 

@@ -33,6 +33,7 @@
     "verify:security": "tsx scripts/verify-security.ts",
     "verify:docs": "tsx scripts/verify-docs.ts",
     "trace:check": "tsx scripts/trace-check.ts",
+    "docs:citations": "tsx scripts/check-citations.ts",
     "evidence": "tsx scripts/evidence.ts",
     "verify:all": "npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security && npm run verify:docs",
     "perf:seed": "tsx scripts/perf/seed-perf.ts",
