@@ -238,7 +238,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 | `O07` | Agenda Builder | `DONE` | `POST /api/v1/events/{id}/schedules`, `PATCH /api/v1/events/{id}/schedules/{scheduleId}`, `DELETE /api/v1/events/{id}/schedules/{scheduleId}` | `scripts/verify-events.ts` :: `"Adding schedule on PENDING_APPROVAL event rejected with 409 EVENT_NOT_EDITABLE"` | Full CRUD. |
 | `O08` | Speakers Management | `DONE` | `POST /api/v1/speakers`, `GET /api/v1/organizer/speakers`, `POST /api/v1/events/{id}/speakers` | `scripts/verify-events.ts` :: `"Deleting speaker linked to an event rejected with 409 SPEAKER_IN_USE"` | Organizer speaker library + linking. |
 | `O09` | Sponsors Management | `DONE` | `POST /api/v1/events/{id}/sponsors`, `PATCH /api/v1/events/{id}/sponsors/{sponsorId}`, `DELETE /api/v1/events/{id}/sponsors/{sponsorId}` | `scripts/verify-events.ts` :: `"PATCH returns 409 EVENT_NOT_EDITABLE in PUBLISHED"` | Full CRUD. |
-| `O10` | Event Bookings List | `PARTIAL` | `GET /api/v1/organizer/events/{id}/analytics`, `GET /api/v1/organizer/events/{id}/checkins` | `scripts/verify-dashboards.ts` :: `"GET /organizer/events/:id/analytics returns 200"` | Analytics & check-in lists exist; no dedicated per-event bookings export (Excel/PDF) endpoint. |
+| `O10` | Event Bookings List | `PARTIAL` | `GET /api/v1/organizer/events/{id}/bookings`, `GET /api/v1/organizer/events/{id}/analytics` | `scripts/verify-dashboards.ts` :: `"GET /organizer/events/:id/bookings returns 200 for owner"` | Bookings list + UTF-8 BOM CSV export implemented; PDF export is out of scope. |
 | `O11` | Gate Check-in Dashboard | `DONE` | `GET /api/v1/organizer/events/{id}/attendance`, `GET /api/v1/organizer/events/{id}/checkins` | `scripts/verify-checkin.ts` :: `"GET /organizer/events/:id/checkins lists latest check-in record"` | Live Socket.IO `attendance:update`. |
 | `O12` | Gate QR Scanner | `NOT_BACKEND` | `POST /api/v1/checkins/verify` | `scripts/verify-checkin.ts` :: `"Ticket status marked as USED in database"` | Camera UI is frontend; verify API is ready. |
 | `O13` | AI Event Planner Input | `PARTIAL` | `POST /api/v1/ai/logistics/suggest` | `scripts/verify-ai.ts` :: `"logisticsSuggestRequestSchema accepts valid payload"` | Backed by deterministic AI stub/fallback. |
@@ -305,7 +305,7 @@ Generated from [docs/phase1.md](file:///media/prof/New%20Volume/02_Projects/PROJ
 ### Tier 2 — Medium Defense Importance (Feature Completeness)
 - **`FR-E07` (`MISSING`)**: `GET /api/v1/events` searches local MariaDB only; no conditional external event search fallback.
 - **`A14` (`PARTIAL`)**: Attendee profile supports name, phone, city, notification preferences, and change password (`POST /api/v1/users/me/password`); profile photo upload and favourite interests are not implemented.
-- **`O10` (`PARTIAL`)**: Organizer analytics and check-in lists exist; dedicated per-event bookings list + CSV/Excel/PDF export is not implemented.
+- **`O10` (`PARTIAL`)**: Organizer per-event bookings list and UTF-8 BOM CSV export (`GET /api/v1/organizer/events/:id/bookings?format=csv`) are implemented; PDF export is out of scope.
 - **`AD09`, `US-S05` (`MISSING`)**: `ContractStatus.DISPUTED` exists in `prisma/schema.prisma`, but no disputes/complaints API exists.
 - **`AD03` (`PARTIAL`)**: Admin user status toggle exists; no dedicated user activity audit-log endpoint.
 - **`V05` (`PARTIAL`)**: Vendor metadata update exists; logo upload, portfolio gallery, and working hours are not implemented.

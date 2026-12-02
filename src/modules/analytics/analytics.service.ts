@@ -4,6 +4,19 @@ import { Prisma } from "../../generated/prisma/client.js";
 import { reviewsService, presentReview } from "../reviews/reviews.service.js";
 import { getRequestMetrics } from "./analytics.middleware.js";
 import { aiClient } from "../ai/aiClient.js";
+import { toSkipTake } from "../../common/pagination.js";
+import type { OrganizerEventBookingsQuery } from "./analytics.schemas.js";
+
+function escapeCsvCell(val: unknown): string {
+  let str = String(val ?? "");
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
+  if (/[",\r\n]/.test(str)) {
+    str = `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
 
 /**
  * Generates an array of YYYY-MM-DD strings for the last 30 calendar days in UTC.
@@ -365,6 +378,126 @@ export class AnalyticsService {
       attendanceRate,
       salesByDay,
       reviews,
+    };
+  }
+
+  /**
+   * Organizer Event Bookings List & CSV Export (owner or admin).
+   * Never returns customer email or phone.
+   */
+  async getOrganizerEventBookings(
+    eventId: number,
+    actorId: number,
+    actorRole: string,
+    query: OrganizerEventBookingsQuery
+  ) {
+    const event = await prisma.event.findUnique({
+      where: { id: eventId },
+      select: { id: true, organizerId: true },
+    });
+
+    if (!event || (event.organizerId !== actorId && actorRole !== "ADMIN")) {
+      throw new AppError(404, "EVENT_NOT_FOUND", "Event not found");
+    }
+
+    const searchText = query.search || query.q;
+    const where: Prisma.BookingWhereInput = {
+      eventId,
+      ...(query.status && { status: query.status }),
+      ...(searchText && {
+        customer: {
+          user: {
+            name: { contains: searchText },
+          },
+        },
+      }),
+    };
+
+    const isCsv = query.format === "csv";
+    const [rows, total] = await Promise.all([
+      prisma.booking.findMany({
+        where,
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+        ...(isCsv ? { skip: 0, take: 10000 } : toSkipTake(query)),
+        select: {
+          id: true,
+          totalAmount: true,
+          status: true,
+          createdAt: true,
+          customer: {
+            select: {
+              user: { select: { name: true } },
+            },
+          },
+          items: {
+            select: {
+              quantity: true,
+              ticketType: { select: { name: true } },
+            },
+          },
+          payments: {
+            orderBy: { createdAt: "desc" },
+            take: 1,
+            select: { status: true },
+          },
+        },
+      }),
+      isCsv ? Promise.resolve(0) : prisma.booking.count({ where }),
+    ]);
+
+    const items = rows.map((b) => {
+      const ticketCountByType: Record<string, number> = {};
+      for (const it of b.items) {
+        const name = it.ticketType.name;
+        ticketCountByType[name] = (ticketCountByType[name] ?? 0) + it.quantity;
+      }
+      return {
+        bookingId: b.id,
+        customerName: b.customer.user.name,
+        ticketCountByType,
+        totalAmount: Number(b.totalAmount),
+        paymentStatus: b.payments[0]?.status ?? "NONE",
+        bookingStatus: b.status,
+        createdAt: b.createdAt,
+      };
+    });
+
+    if (isCsv) {
+      const header = [
+        "bookingId",
+        "customerName",
+        "ticketCountByType",
+        "totalAmount",
+        "paymentStatus",
+        "bookingStatus",
+        "createdAt",
+      ].join(",");
+      const csvRows = items.map((row) => {
+        const typeSummary = Object.entries(row.ticketCountByType)
+          .map(([k, v]) => `${k}:${v}`)
+          .join("; ");
+        return [
+          escapeCsvCell(row.bookingId),
+          escapeCsvCell(row.customerName),
+          escapeCsvCell(typeSummary),
+          escapeCsvCell(row.totalAmount.toFixed(2)),
+          escapeCsvCell(row.paymentStatus),
+          escapeCsvCell(row.bookingStatus),
+          escapeCsvCell(row.createdAt.toISOString()),
+        ].join(",");
+      });
+      return {
+        csv: "\uFEFF" + [header, ...csvRows].join("\r\n"),
+      };
+    }
+
+    return {
+      items,
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+      },
     };
   }
 

@@ -819,6 +819,111 @@ async function run() {
   assert(typeof health.requests.total === "number" && health.requests.total > 0, "Health requests.total is numeric and > 0");
   assert(typeof health.requests.byStatusClass["2xx"] === "number" && health.requests.byStatusClass["2xx"] > 0, "Health 2xx requests count is > 0");
 
+  // ---------------------------------------------------------------------------
+  // 9. Organizer Event Bookings List & CSV Export (GET /organizer/events/:id/bookings)
+  // ---------------------------------------------------------------------------
+  console.log("\n--- 9. Organizer Event Bookings List & CSV Export ---");
+
+  // Access control: owner -> 200, other organizer -> 404, attendee -> 403
+  const ownerBookingsRes = await request(`/organizer/events/${ev1Id}/bookings?page=1&limit=2`, {
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  assert(ownerBookingsRes.status === 200, "GET /organizer/events/:id/bookings returns 200 for owner");
+  assert(
+    ownerBookingsRes.body.meta &&
+      ownerBookingsRes.body.meta.page === 1 &&
+      ownerBookingsRes.body.meta.limit === 2 &&
+      ownerBookingsRes.body.meta.total === 6,
+    `Pagination meta matches DB total (got total=${ownerBookingsRes.body.meta?.total}, expected 6)`
+  );
+  assert(
+    ownerBookingsRes.body.data.every((b: any) => b.email === undefined && b.phone === undefined),
+    "Organizer bookings list never exposes customer email or phone"
+  );
+
+  const otherOrgBookingsRes = await request(`/organizer/events/${ev1Id}/bookings`, {
+    headers: { Authorization: `Bearer ${org2.token}` },
+  });
+  assert(otherOrgBookingsRes.status === 404, "Other organizer GET /organizer/events/:id/bookings returns 404");
+
+  const attBookingsRes = await request(`/organizer/events/${ev1Id}/bookings`, {
+    headers: { Authorization: `Bearer ${att1.token}` },
+  });
+  assert(attBookingsRes.status === 403, "Attendee GET /organizer/events/:id/bookings returns 403");
+
+  // Status filter
+  const confirmedOnlyRes = await request(`/organizer/events/${ev1Id}/bookings?status=CONFIRMED`, {
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  assert(
+    confirmedOnlyRes.status === 200 &&
+      confirmedOnlyRes.body.meta.total === 3 &&
+      confirmedOnlyRes.body.data.every((b: any) => b.bookingStatus === "CONFIRMED"),
+    "Status filter CONFIRMED returns exact 3 confirmed bookings"
+  );
+
+  // Create Arabic-named attendee and formula-injection-named attendee on ev1
+  const arabicUser = await prisma.user.findUniqueOrThrow({ where: { id: att1.userId } });
+  const prevAtt1Name = arabicUser.name;
+  await prisma.user.update({ where: { id: att1.userId }, data: { name: "أحمد محمد" } });
+  const prevAtt2Name = (await prisma.user.findUniqueOrThrow({ where: { id: att2.userId } })).name;
+  await prisma.user.update({ where: { id: att2.userId }, data: { name: "=CMD('calc')" } });
+
+  // Search by customer name
+  const searchArabicRes = await request(
+    `/organizer/events/${ev1Id}/bookings?search=${encodeURIComponent("أحمد")}`,
+    { headers: { Authorization: `Bearer ${org1.token}` } }
+  );
+  assert(
+    searchArabicRes.status === 200 &&
+      searchArabicRes.body.meta.total === 2 &&
+      searchArabicRes.body.data.every((b: any) => b.customerName.includes("أحمد")),
+    "Search by Arabic customer name filters accurately"
+  );
+
+  // CSV export check (BOM, headers, Arabic row, formula neutralization)
+  const csvRawRes = await fetch(`${baseUrl}/organizer/events/${ev1Id}/bookings?format=csv`, {
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  const csvBuf = Buffer.from(await csvRawRes.arrayBuffer());
+  const csvText = csvBuf.subarray(3).toString("utf-8");
+  assert(csvRawRes.status === 200, "GET /organizer/events/:id/bookings?format=csv returns 200");
+  assert(
+    (csvRawRes.headers.get("content-type") || "").includes("text/csv") &&
+      (csvRawRes.headers.get("content-disposition") || "").includes(`event-${ev1Id}-bookings.csv`),
+    "CSV response sets text/csv and safe Content-Disposition filename"
+  );
+  assert(
+    csvBuf[0] === 0xef &&
+      csvBuf[1] === 0xbb &&
+      csvBuf[2] === 0xbf &&
+      csvText.startsWith("bookingId,customerName,ticketCountByType,totalAmount,paymentStatus,bookingStatus,createdAt"),
+    "CSV starts with UTF-8 BOM and expected header row"
+  );
+  assert(csvText.includes("أحمد محمد"), "CSV contains Arabic customer name intact");
+  assert(csvText.includes("'=CMD('calc')"), "CSV neutralizes customer name starting with '=' using leading apostrophe");
+
+  // Restore attendee names
+  await prisma.user.update({ where: { id: att1.userId }, data: { name: prevAtt1Name } });
+  await prisma.user.update({ where: { id: att2.userId }, data: { name: prevAtt2Name } });
+
+  // Event with zero bookings (JSON & CSV)
+  const emptyJsonRes = await request(`/organizer/events/${ev2Id}/bookings`, {
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  assert(
+    emptyJsonRes.status === 200 && emptyJsonRes.body.data.length === 0 && emptyJsonRes.body.meta.total === 0,
+    "Event with zero bookings returns empty array and total=0"
+  );
+  const emptyCsvRes = await fetch(`${baseUrl}/organizer/events/${ev2Id}/bookings?format=csv`, {
+    headers: { Authorization: `Bearer ${org1.token}` },
+  });
+  const emptyCsvText = await emptyCsvRes.text();
+  assert(
+    emptyCsvRes.status === 200 && emptyCsvText.trim().split(/\r?\n/).length === 1,
+    "Event with zero bookings CSV returns header row only"
+  );
+
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");

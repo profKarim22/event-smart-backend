@@ -20,3 +20,11 @@ Authorization: Bearer {{vendorToken}}
 GET {{baseUrl}}/admin/analytics
 Authorization: Bearer {{adminToken}}
 
+### 5. Organizer Event Bookings (JSON & CSV Export)
+GET {{baseUrl}}/organizer/events/1/bookings?page=1&limit=20
+Authorization: Bearer {{organizerToken}}
+
+### 6. Organizer Event Bookings CSV Export
+GET {{baseUrl}}/organizer/events/1/bookings?format=csv
+Authorization: Bearer {{organizerToken}}
+

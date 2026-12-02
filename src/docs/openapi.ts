@@ -108,6 +108,7 @@ import {
   logisticsSuggestInputSchema,
   recommendationsQuerySchema,
 } from "../modules/ai/ai.schemas.js";
+import { organizerEventBookingsQuerySchema } from "../modules/analytics/analytics.schemas.js";
 
 function zodToJsonSchema(schema: z.ZodTypeAny): Record<string, any> {
   const raw = z.toJSONSchema(schema, { unrepresentable: "any" }) as Record<string, any>;
@@ -816,6 +817,17 @@ export function buildOpenApiSpec() {
           roles: ["ORGANIZER", "ADMIN"],
           permission: "events.analytics.view",
           params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/organizer/events/{id}/bookings": {
+        get: op({
+          tag: "Analytics",
+          summary: "List organizer event bookings or export UTF-8 BOM CSV (PDF export out of scope)",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.analytics.view",
+          params: [pathParam("id")],
+          query: organizerEventBookingsQuerySchema,
         }),
       },
       "/api/v1/admin/events": {
