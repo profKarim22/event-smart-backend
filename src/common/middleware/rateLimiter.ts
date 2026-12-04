@@ -109,3 +109,31 @@ export const chatRateLimiter = rateLimit({
       );
   },
 });
+
+// 5. Dispute Creation Rate Limiting (10 requests per 15 minutes per user)
+export const DISPUTES_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+export const DISPUTES_RATE_LIMIT_MAX = 10;
+
+export const disputesRateLimiter = rateLimit({
+  windowMs: DISPUTES_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.DISPUTES_RATE_LIMIT_MAX
+      ? Number(process.env.DISPUTES_RATE_LIMIT_MAX)
+      : DISPUTES_RATE_LIMIT_MAX,
+  keyGenerator: (req) =>
+    (req as { user?: { id?: number } }).user?.id
+      ? `user_${(req as { user?: { id?: number } }).user!.id}`
+      : ipKeyGenerator(req.ip || "127.0.0.1"),
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Dispute creation rate limit exceeded. Please try again later."
+        )
+      );
+  },
+});

@@ -14,10 +14,23 @@ import { notificationsService } from "../notifications/notifications.service.js"
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
 
+function stripHtml(text: string): string {
+  return text.replace(/<[^>]*>/g, "").trim();
+}
+
 export async function createDispute(
   reporterId: number,
   data: z.infer<typeof createDisputeSchema>
 ) {
+  const cleanReason = stripHtml(data.reason);
+  const cleanDescription = stripHtml(data.description);
+  if (cleanReason.length < 5) {
+    throw new AppError(400, "VALIDATION_ERROR", "Reason must be at least 5 non-HTML characters");
+  }
+  if (cleanDescription.length < 10) {
+    throw new AppError(400, "VALIDATION_ERROR", "Description must be at least 10 non-HTML characters");
+  }
+
   let bookingId: number | null = data.bookingId ?? null;
   let serviceOrderId: number | null = data.serviceOrderId ?? null;
   let contractId: number | null = data.contractId ?? null;
@@ -28,16 +41,11 @@ export async function createDispute(
       where: { id: bookingId },
       include: { event: { select: { organizerId: true } } },
     });
-    if (!booking) {
+    if (!booking || (booking.customerId !== reporterId && booking.event.organizerId !== reporterId)) {
       throw new AppError(404, "BOOKING_NOT_FOUND", "Booking not found");
     }
-    const isCustomer = booking.customerId === reporterId;
-    const isOrganizer = booking.event.organizerId === reporterId;
-    if (!isCustomer && !isOrganizer) {
-      throw new AppError(403, "FORBIDDEN", "You are not a party to this booking");
-    }
-    if (isCustomer) counterpartyIds.add(booking.event.organizerId);
-    if (isOrganizer) counterpartyIds.add(booking.customerId);
+    if (booking.customerId === reporterId) counterpartyIds.add(booking.event.organizerId);
+    if (booking.event.organizerId === reporterId) counterpartyIds.add(booking.customerId);
   }
 
   if (serviceOrderId !== null) {
@@ -61,7 +69,7 @@ export async function createDispute(
     const organizerId = order.contract.quotation.request.organizerId;
     const vendorId = order.contract.quotation.companyId;
     if (reporterId !== organizerId && reporterId !== vendorId) {
-      throw new AppError(403, "FORBIDDEN", "You are not a party to this service order");
+      throw new AppError(404, "ORDER_NOT_FOUND", "Service order not found");
     }
     contractId = order.contractId;
     counterpartyIds.add(reporterId === organizerId ? vendorId : organizerId);
@@ -82,9 +90,21 @@ export async function createDispute(
     const organizerId = contract.quotation.request.organizerId;
     const vendorId = contract.quotation.companyId;
     if (reporterId !== organizerId && reporterId !== vendorId) {
-      throw new AppError(403, "FORBIDDEN", "You are not a party to this contract");
+      throw new AppError(404, "CONTRACT_NOT_FOUND", "Contract not found");
     }
     counterpartyIds.add(reporterId === organizerId ? vendorId : organizerId);
+  }
+
+  // Enforce maximum 5 OPEN disputes per user
+  const openCount = await prisma.dispute.count({
+    where: { reporterId, status: "OPEN" },
+  });
+  if (openCount >= 5) {
+    throw new AppError(
+      409,
+      "MAX_OPEN_DISPUTES_EXCEEDED",
+      "You already have the maximum of 5 open disputes"
+    );
   }
 
   // Prevent duplicate active dispute by same reporter on the same target
@@ -112,8 +132,8 @@ export async function createDispute(
         bookingId,
         serviceOrderId,
         contractId,
-        reason: data.reason,
-        description: data.description,
+        reason: cleanReason,
+        description: cleanDescription,
         status: "OPEN",
       },
     });
@@ -306,17 +326,37 @@ export async function adminResolveDispute(
   );
 
   const isTerminal = data.status === "RESOLVED" || data.status === "DISMISSED";
+  const cleanNotes =
+    data.resolutionNotes !== undefined
+      ? stripHtml(data.resolutionNotes)
+      : dispute.resolutionNotes;
+  if (isTerminal && (!cleanNotes || cleanNotes.length < 3)) {
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      "resolutionNotes (at least 3 non-HTML characters) is required when closing a dispute"
+    );
+  }
 
   const updated = await prisma.$transaction(async (tx) => {
-    const res = await tx.dispute.update({
-      where: { id: disputeId },
+    const updateRes = await tx.dispute.updateMany({
+      where: { id: disputeId, status: dispute.status },
       data: {
         status: data.status,
-        resolutionNotes: data.resolutionNotes ?? dispute.resolutionNotes,
+        resolutionNotes: cleanNotes,
         resolvedById: isTerminal ? adminId : null,
         resolvedAt: isTerminal ? new Date() : null,
       },
     });
+    if (updateRes.count !== 1) {
+      throw new AppError(
+        409,
+        "INVALID_DISPUTE_TRANSITION",
+        "Dispute status was concurrently modified"
+      );
+    }
+
+    const res = await tx.dispute.findUniqueOrThrow({ where: { id: disputeId } });
 
     if (
       data.status === "DISMISSED" &&
@@ -351,7 +391,9 @@ export async function adminResolveDispute(
     ),
   };
   for (const uid of recipients) {
-    await notificationsService.notify(uid, payload).catch(() => {});
+    if (uid !== adminId) {
+      await notificationsService.notify(uid, payload).catch(() => {});
+    }
   }
 
   return updated;
