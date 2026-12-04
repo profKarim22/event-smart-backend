@@ -2,6 +2,7 @@ process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 process.env.AI_STUB_MODE_PASSTHROUGH = "true";
 
 import type { Server } from "node:http";
+import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import fs from "node:fs";
 import path from "node:path";
 import { app } from "../src/app.js";
@@ -917,19 +918,16 @@ async function run() {
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");
 
-  if (server) server.close();
-  if (stubServer) stubServer.close();
+  await closeHttpServer(server);
+  await closeHttpServer(stubServer);
   await prisma.$disconnect();
-
-  if (failed > 0) {
-    process.exit(1);
-  }
+  await flushAndSetExitCode(failed > 0 ? 1 : 0);
 }
 
 run().catch(async (err) => {
   console.error("FATAL Exception in verify-ai:", err);
-  if (server) server.close();
-  if (stubServer) stubServer.close();
+  await closeHttpServer(server);
+  await closeHttpServer(stubServer);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

@@ -197,7 +197,9 @@ export class NotificationsService {
                 text: payload.message,
               });
             } catch (mailErr) {
-              console.error(`[Notifications] Email send error for user ${eu.id}:`, mailErr);
+              if (process.env.SUPPRESS_MAILER_ERROR_LOGS !== "true") {
+                console.error(`[Notifications] Email send error for user ${eu.id}:`, mailErr);
+              }
             }
           })
         );

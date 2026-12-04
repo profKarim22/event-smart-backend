@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
@@ -452,14 +453,14 @@ async function main() {
   console.log(`OVERALL COMPATIBILITY: ${allPassed ? "ALL CHECKS OK" : "PROBLEM ENCOUNTERED"}`);
   console.log("==================================================");
 
-  if (server) server.close();
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(allPassed ? 0 : 1);
+  await flushAndSetExitCode(allPassed ? 0 : 1);
 }
 
 main().catch(async (err) => {
   console.error("Error in MariaDB compat test:", err);
-  if (server) server.close();
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

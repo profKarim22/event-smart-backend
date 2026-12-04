@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { futureDate, futureIso } from "./lib/testDates.js";
 import { io as ioClient } from "socket.io-client";
 import { app } from "../src/app.js";
@@ -1221,11 +1222,13 @@ async function run() {
     async sendVerificationEmail() {},
     async sendPasswordResetEmail() {},
   });
+  process.env.SUPPRESS_MAILER_ERROR_LOGS = "true";
   const bcAllRes = await request("/admin/notifications/broadcast", {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ title: "All Notice", message: "Platform announcement", audience: "ALL" }),
   });
+  delete process.env.SUPPRESS_MAILER_ERROR_LOGS;
   setMailer(savedMailerForBc);
 
   assert(
@@ -1321,9 +1324,8 @@ async function run() {
 
 run().catch(async (err) => {
   console.error("FATAL in verify-notifications:", err);
-  if (server) {
-    server.close();
-  }
+  if (io) io.close();
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

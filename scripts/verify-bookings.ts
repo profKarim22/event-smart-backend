@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { futureIso } from "./lib/testDates.js";
 import jwt from "jsonwebtoken";
 import { app } from "../src/app.js";
@@ -668,18 +669,14 @@ async function run() {
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");
 
-  if (server) {
-    server.close();
-  }
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(failed > 0 ? 1 : 0);
+  await flushAndSetExitCode(failed > 0 ? 1 : 0);
 }
 
 run().catch(async (err) => {
   console.error("Test execution failed:", err);
-  if (server) {
-    server.close();
-  }
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

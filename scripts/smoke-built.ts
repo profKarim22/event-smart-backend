@@ -1,6 +1,7 @@
 import { spawn, execSync } from "node:child_process";
 import net from "node:net";
 import crypto from "node:crypto";
+import { flushAndSetExitCode } from "./lib/exit.js";
 import { io as ioClient } from "socket.io-client";
 import { prisma } from "../src/lib/prisma.js";
 
@@ -235,11 +236,11 @@ async function main() {
   console.log("==================================================");
 
   await prisma.$disconnect();
-  process.exit(failed > 0 ? 1 : 0);
+  await flushAndSetExitCode(failed > 0 ? 1 : 0);
 }
 
 main().catch(async (err) => {
   console.error("FATAL in smoke-built:", err);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

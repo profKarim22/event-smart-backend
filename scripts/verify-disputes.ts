@@ -4,6 +4,7 @@ import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { initSocketServer } from "../src/realtime/socket.js";
 import { hashPassword } from "../src/common/security.js";
+import { flushAndSetExitCode } from "./lib/exit.js";
 
 let passCount = 0;
 let failCount = 0;
@@ -356,8 +357,8 @@ async function main() {
     await prisma.notification.deleteMany({ where: { userId: { in: createdUserIds } } });
     await prisma.user.deleteMany({ where: { id: { in: createdUserIds } } });
 
-    console.log(`\nverify-disputes summary: ${passCount} PASS, ${failCount} FAIL`);
-    if (failCount > 0) process.exit(1);
+    console.log(`\nVerification Complete: ${passCount} Passed, ${failCount} Failed`);
+    await flushAndSetExitCode(failCount > 0 ? 1 : 0);
   } finally {
     io.close();
     server.closeAllConnections?.();
@@ -366,7 +367,7 @@ async function main() {
   }
 }
 
-main().catch((err) => {
+main().catch(async (err) => {
   console.error(err);
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });

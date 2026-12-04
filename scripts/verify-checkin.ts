@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { io as ioClient } from "socket.io-client";
 import jwt from "jsonwebtoken";
 import { app } from "../src/app.js";
@@ -45,6 +46,8 @@ async function request(path: string, options: RequestInit = {}) {
   return { status: res.status, body: json };
 }
 
+let io: ReturnType<typeof initSocketServer> | null = null;
+
 async function ensureServerRunning() {
   if (process.env.TEST_API_URL) {
     baseUrl = process.env.TEST_API_URL;
@@ -54,7 +57,7 @@ async function ensureServerRunning() {
 
   await new Promise<void>((resolve) => {
     server = app.listen(0, () => {
-      initSocketServer(server!);
+      io = initSocketServer(server!);
       const addr = server?.address();
       if (addr && typeof addr === "object") {
         baseUrl = `http://localhost:${addr.port}/api/v1`;
@@ -727,18 +730,16 @@ async function run() {
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");
 
-  if (server) {
-    server.close();
-  }
+  if (io) io.close();
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(failed > 0 ? 1 : 0);
+  await flushAndSetExitCode(failed > 0 ? 1 : 0);
 }
 
 run().catch(async (err) => {
   console.error("Test execution failed:", err);
-  if (server) {
-    server.close();
-  }
+  if (io) io.close();
+  await closeHttpServer(server);
   await prisma.$disconnect();
-  process.exit(1);
+  await flushAndSetExitCode(1);
 });
