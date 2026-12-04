@@ -953,6 +953,21 @@ async function run() {
   } = await import("../src/modules/events/external/externalSearch.js");
 
   const uniqueQuery = `UniqueExternalQuery_${Date.now()}`;
+  const extSeedToken = `ExtSeed_${Date.now()}`;
+  await prisma.event.createMany({
+    data: [1, 2, 3].map((i) => ({
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: `${extSeedToken} Alpha Event ${i}`,
+      description: "Published event seeded for external-search min-results check",
+      format: "IN_PERSON",
+      capacity: 50,
+      startAt: futureDate(35, 10),
+      endAt: futureDate(35, 18),
+      status: "PUBLISHED",
+    })),
+  });
   const eventsCountBefore = await prisma.event.count();
 
   // 20a. Flag off -> no externalResults and stub not called
@@ -1050,6 +1065,7 @@ async function run() {
   );
 
   // Restore defaults
+  await prisma.event.deleteMany({ where: { title: { startsWith: extSeedToken } } });
   setExternalEventProvider(origExtProvider);
   process.env.EXTERNAL_SEARCH_ENABLED = "false";
   delete process.env.EXTERNAL_SEARCH_MIN_RESULTS;
