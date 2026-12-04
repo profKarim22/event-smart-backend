@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { getMailer, setMailer } from "../src/lib/mailer.js";
@@ -145,8 +146,8 @@ async function run() {
     orgToken: string,
     title: string,
     status: "DRAFT" | "PUBLISHED" | "COMPLETED",
-    startAt = "2027-12-01T10:00:00.000Z",
-    endAt = "2027-12-31T18:00:00.000Z"
+    startAt = futureIso(30, 10),
+    endAt = futureIso(60, 18)
   ) {
     const res = await request("/events", {
       method: "POST",
@@ -459,8 +460,8 @@ async function run() {
       title: `Stage Sound RFQ ${ts}`,
       requirementsText: "Professional audio setup",
       serviceId: srv.id,
-      executionDate: "2027-12-20T12:00:00.000Z",
-      quotationDeadline: "2027-12-10T12:00:00.000Z",
+      executionDate: futureIso(50, 12),
+      quotationDeadline: futureIso(40, 12),
     }),
   });
   const rfqId = rfqRes.body.data.id;

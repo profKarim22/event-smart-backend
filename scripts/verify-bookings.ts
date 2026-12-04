@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import jwt from "jsonwebtoken";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
@@ -133,8 +134,8 @@ async function run() {
       categoryId: category!.id,
       venueId: venue!.id,
       capacity: 500,
-      startAt: "2026-12-25T18:00:00.000Z",
-      endAt: "2026-12-25T23:00:00.000Z",
+      startAt: futureIso(25, 18),
+      endAt: futureIso(25, 23),
     }),
   });
   const eventId = eventRes.body.data.id;
@@ -541,8 +542,8 @@ async function run() {
       categoryId: category!.id,
       venueId: venue!.id,
       capacity: 100,
-      startAt: "2026-12-30T10:00:00.000Z",
-      endAt: "2026-12-30T18:00:00.000Z",
+      startAt: futureIso(30, 10),
+      endAt: futureIso(30, 18),
     }),
   });
   const concEventId = concEventRes.body.data.id;

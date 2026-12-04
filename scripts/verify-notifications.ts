@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureDate, futureIso } from "./lib/testDates.js";
 import { io as ioClient } from "socket.io-client";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
@@ -383,8 +384,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 50,
-      startAt: "2027-11-01T10:00:00.000Z",
-      endAt: "2027-11-01T18:00:00.000Z",
+      startAt: futureIso(30, 10),
+      endAt: futureIso(30, 18),
     }),
   });
   const eventId = createEventRes.body.data.id;
@@ -560,8 +561,8 @@ async function run() {
   await prisma.event.update({
     where: { id: eventId },
     data: {
-      startAt: new Date("2027-11-01T10:00:00.000Z"),
-      endAt: new Date("2027-11-01T18:00:00.000Z"),
+      startAt: futureDate(30, 10),
+      endAt: futureDate(30, 18),
     },
   });
 
@@ -590,8 +591,8 @@ async function run() {
       title: `Sound System Setup ${timestamp}`,
       requirementsText: "High quality line-array audio setup for conference hall",
       estimatedBudget: 800,
-      executionDate: "2027-11-01T08:00:00.000Z",
-      quotationDeadline: "2027-10-25T18:00:00.000Z",
+      executionDate: futureIso(30, 8),
+      quotationDeadline: futureIso(23, 18),
     }),
   });
   const rfqId = rfqRes.body.data.id;
@@ -832,8 +833,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 30,
-      startAt: "2027-12-01T10:00:00.000Z",
-      endAt: "2027-12-01T18:00:00.000Z",
+      startAt: futureIso(40, 10),
+      endAt: futureIso(40, 18),
     }),
   });
   const isoEventId = isoEventRes.body.data.id;
@@ -937,8 +938,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 5,
-      startAt: "2027-12-15T10:00:00.000Z",
-      endAt: "2027-12-15T18:00:00.000Z",
+      startAt: futureIso(50, 10),
+      endAt: futureIso(50, 18),
     }),
   });
   const wlEventId = wlEventRes.body.data.id;
@@ -1054,8 +1055,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 10,
-      startAt: "2027-12-20T10:00:00.000Z",
-      endAt: "2027-12-20T18:00:00.000Z",
+      startAt: futureIso(55, 10),
+      endAt: futureIso(55, 18),
     }),
   });
   const cEventId = concurrentEventRes.body.data.id;

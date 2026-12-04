@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { runEventLifecycleSweep } from "../src/modules/events/events.sweeper.js";
@@ -144,8 +145,8 @@ async function run() {
       format: "ONLINE",
       categoryId: catConference.id,
       capacity: 100,
-      startAt: "2026-11-01T10:00:00.000Z",
-      endAt: "2026-11-01T12:00:00.000Z",
+      startAt: futureIso(10, 10),
+      endAt: futureIso(10, 12),
     }),
   });
   assert(attCreate.status === 403, `Attendee cannot create event (Status ${attCreate.status} - ${attCreate.body.error?.code})`);
@@ -160,8 +161,8 @@ async function run() {
       format: "ONLINE",
       categoryId: catConference.id,
       capacity: 100,
-      startAt: "2026-11-01T12:00:00.000Z",
-      endAt: "2026-11-01T10:00:00.000Z",
+      startAt: futureIso(10, 12),
+      endAt: futureIso(10, 10),
     }),
   });
   assert(invalidDates.status === 400, `Rejected endAt before startAt (Status ${invalidDates.status})`);
@@ -177,8 +178,8 @@ async function run() {
       categoryId: catConference.id,
       venueId,
       capacity: 100,
-      startAt: "2026-11-01T10:00:00.000Z",
-      endAt: "2026-11-01T12:00:00.000Z",
+      startAt: futureIso(10, 10),
+      endAt: futureIso(10, 12),
     }),
   });
   assert(onlineWithVenue.status === 400, "ONLINE event with a venue rejected with 400");
@@ -193,8 +194,8 @@ async function run() {
       format: "IN_PERSON",
       categoryId: catConference.id,
       capacity: 100,
-      startAt: "2026-11-01T10:00:00.000Z",
-      endAt: "2026-11-01T12:00:00.000Z",
+      startAt: futureIso(10, 10),
+      endAt: futureIso(10, 12),
     }),
   });
   assert(inPersonNoVenue.status === 400, "IN_PERSON event without a venue rejected with 400");
@@ -235,8 +236,8 @@ async function run() {
       categoryId: catConference.id,
       venueId,
       capacity: 1000,
-      startAt: "2026-12-15T09:00:00.000Z",
-      endAt: "2026-12-15T18:00:00.000Z",
+      startAt: futureIso(15, 9),
+      endAt: futureIso(15, 18),
     }),
   });
   assert(createRes.status === 201 && createRes.body.data.status === "DRAFT", "Event created in DRAFT state");
@@ -377,8 +378,8 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({
       title: "Opening Keynote & AI Roadmap",
-      startAt: "2026-12-15T09:30:00.000Z",
-      endAt: "2026-12-15T11:00:00.000Z",
+      startAt: futureIso(15, 9, 30),
+      endAt: futureIso(15, 11),
       locationRoom: "Grand Hall A",
     }),
   });
@@ -392,8 +393,8 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({
       title: "Early Morning Session",
-      startAt: "2026-12-15T07:00:00.000Z", // event starts at 09:00
-      endAt: "2026-12-15T08:30:00.000Z",
+      startAt: futureIso(15, 7), // event starts at 09:00
+      endAt: futureIso(15, 8, 30),
     }),
   });
   assert(schedOutside.status === 400 && schedOutside.body.error?.code === "SCHEDULE_OUTSIDE_EVENT_DATES",
@@ -514,8 +515,8 @@ async function run() {
       description: "Should fail submission because no ticket types exist.",
       format: "IN_PERSON",
       capacity: 500,
-      startAt: "2026-12-20T09:00:00.000Z",
-      endAt: "2026-12-20T17:00:00.000Z",
+      startAt: futureIso(20, 9),
+      endAt: futureIso(20, 17),
       status: "DRAFT",
     },
   });
@@ -541,8 +542,8 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({
       title: "Late Session",
-      startAt: "2026-12-15T14:00:00.000Z",
-      endAt: "2026-12-15T15:00:00.000Z",
+      startAt: futureIso(15, 14),
+      endAt: futureIso(15, 15),
     }),
   });
   assert(pendingSchedWrite.status === 409 && pendingSchedWrite.body.error?.code === "EVENT_NOT_EDITABLE",

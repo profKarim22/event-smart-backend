@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { refreshEventAnalytics } from "../src/modules/analytics/analytics.service.js";
@@ -158,8 +159,8 @@ async function run() {
     orgToken: string,
     title: string,
     status: "DRAFT" | "PUBLISHED" | "ACTIVE",
-    startAt = "2027-11-01T10:00:00.000Z",
-    endAt = "2027-11-30T18:00:00.000Z"
+    startAt = futureIso(30, 10),
+    endAt = futureIso(60, 18)
   ) {
     const res = await request("/events", {
       method: "POST",
@@ -366,8 +367,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 100,
-      startAt: "2027-10-01T10:00:00.000Z",
-      endAt: "2027-10-31T18:00:00.000Z",
+      startAt: futureIso(20, 10),
+      endAt: futureIso(50, 18),
     }),
   });
   const ev1Id = ev1Res.body.data.id;
@@ -432,8 +433,8 @@ async function run() {
       categoryId: cat.id,
       format: "ONLINE",
       capacity: 100,
-      startAt: "2027-11-01T10:00:00.000Z",
-      endAt: "2027-11-30T18:00:00.000Z",
+      startAt: futureIso(30, 10),
+      endAt: futureIso(60, 18),
     }),
   });
   const ev2Id = ev2Res.body.data.id;
@@ -675,8 +676,8 @@ async function run() {
       serviceId: srv.id,
       title: `Vendor Analytics RFQ 1 ${ts}`,
       requirementsText: "Requirement text for RFQ 1 vendor analytics test",
-      executionDate: "2027-11-20T12:00:00.000Z",
-      quotationDeadline: "2027-11-10T12:00:00.000Z",
+      executionDate: futureIso(45, 12),
+      quotationDeadline: futureIso(35, 12),
     }),
   });
   const rfq1Id = rfq1Res.body.data.id;
@@ -716,8 +717,8 @@ async function run() {
       serviceId: srv.id,
       title: `Vendor Analytics RFQ 2 ${ts}`,
       requirementsText: "Requirement text for RFQ 2 vendor analytics test",
-      executionDate: "2027-11-25T12:00:00.000Z",
-      quotationDeadline: "2027-11-15T12:00:00.000Z",
+      executionDate: futureIso(50, 12),
+      quotationDeadline: futureIso(40, 12),
     }),
   });
   const rfq2Id = rfq2Res.body.data.id;

@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { runRfqExpirySweep } from "../src/modules/marketplace/rfq.sweeper.js";
@@ -143,8 +144,8 @@ async function run() {
       title: `Grand Tech Expo ${ts}`,
       description: "Annual Tech Expo with multiple stages",
       format: "IN_PERSON",
-      startAt: "2027-10-10T10:00:00.000Z",
-      endAt: "2027-10-15T20:00:00.000Z",
+      startAt: futureIso(30, 10),
+      endAt: futureIso(35, 20),
       capacity: 500,
     }),
   });
@@ -160,8 +161,8 @@ async function run() {
       title: `Cancelled Expo ${ts}`,
       description: "Will be cancelled immediately",
       format: "IN_PERSON",
-      startAt: "2027-11-10T10:00:00.000Z",
-      endAt: "2027-11-15T20:00:00.000Z",
+      startAt: futureIso(60, 10),
+      endAt: futureIso(65, 20),
       capacity: 100,
     }),
   });
@@ -183,8 +184,8 @@ async function run() {
       title: "Audio Visual & Lighting Rigging for Main Hall",
       requirementsText: "Require full high-definition line arrays, lighting trusses, 4 wireless mics, and 2 on-site sound engineers.",
       estimatedBudget: 25000,
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   assert(createRfqRes.status === 201, "Organizer creates RFQ successfully (Status 201)");
@@ -313,8 +314,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Catering Logistics and Buffet",
       requirementsText: "Catering service for 300 VIP guests including desserts and coffee breaks.",
-      executionDate: "2027-10-13T12:00:00.000Z",
-      quotationDeadline: "2027-10-06T18:00:00.000Z",
+      executionDate: futureIso(33, 12),
+      quotationDeadline: futureIso(26, 18),
     }),
   });
   const freshRfqId = freshRfqRes.body.data.id;
@@ -356,8 +357,8 @@ async function run() {
       serviceId: otherServiceId,
       title: "Security & Guarding Services",
       requirementsText: "Armed guards and perimeter security for the venue entrance.",
-      executionDate: "2027-10-14T08:00:00.000Z",
-      quotationDeadline: "2027-10-07T18:00:00.000Z",
+      executionDate: futureIso(34, 8),
+      quotationDeadline: futureIso(27, 18),
     }),
   });
   const uncataloguedRfqId = uncataloguedRfqRes.body.data.id;
@@ -469,7 +470,7 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Past Deadline Date",
       requirementsText: "Valid requirements text for testing past quotation deadline.",
-      executionDate: "2027-10-12T10:00:00.000Z",
+      executionDate: futureIso(32, 10),
       quotationDeadline: "2020-01-01T10:00:00.000Z",
     }),
   });
@@ -484,8 +485,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Deadline After Execution",
       requirementsText: "Valid requirements text for testing deadline after execution date.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-13T10:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(33, 10),
     }),
   });
   assert(deadlineAfterExec.status === 400, "Deadline after execution date rejected with 400");
@@ -499,8 +500,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Other Organizer Event RFQ",
       requirementsText: "Valid requirements text for testing unowned event RFQ creation.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   assert(notOwnedEvent.status === 404, "Creating RFQ on an event not owned returns 404");
@@ -514,8 +515,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Cancelled Event RFQ",
       requirementsText: "Valid requirements text for testing cancelled event RFQ creation.",
-      executionDate: "2027-11-12T10:00:00.000Z",
-      quotationDeadline: "2027-11-05T18:00:00.000Z",
+      executionDate: futureIso(62, 10),
+      quotationDeadline: futureIso(55, 18),
     }),
   });
   assert(cancelledEventRfq.status === 400, "Creating RFQ on a CANCELLED event returns 400");
@@ -530,8 +531,8 @@ async function run() {
       title: "Negative Budget RFQ",
       requirementsText: "Valid requirements text for testing negative estimated budget.",
       estimatedBudget: -500,
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   assert(negativeBudget.status === 400, "Negative estimated budget rejected with 400");
@@ -598,8 +599,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "RFQ to be closed",
       requirementsText: "Requirements text for closed RFQ test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const rfqToCloseId = rfqToClose.body.data.id;
@@ -667,8 +668,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "RFQ with Withdrawn Quotation",
       requirementsText: "Requirements text for withdrawn quote selection test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const rfqWithWithdrawnId = rfqWithWithdrawn.body.data.id;
@@ -710,8 +711,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Concurrent Award RFQ",
       requirementsText: "Requirements text for concurrent select-vendor race condition test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const concRfqId = concRfqRes.body.data.id;
@@ -778,8 +779,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Concurrent Quotation RFQ",
       requirementsText: "Requirements text for duplicate quotation race test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const quoteRaceRfqId = quoteRaceRfq.body.data.id;
@@ -828,8 +829,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Concurrent Order Status Transition RFQ",
       requirementsText: "Requirements text for concurrent ACCEPT vs CANCEL transition.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const orderRaceRfqId = orderRaceRfq.body.data.id;
@@ -887,8 +888,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "State Machine Tests RFQ",
       requirementsText: "Requirements text for state machine transitions.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const smQuote = await request("/quotations", {
@@ -1007,8 +1008,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "Order Cancellation Contract Status Test",
       requirementsText: "Requirements text for order cancellation contract status test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const cancelQuote = await request("/quotations", {
@@ -1053,8 +1054,8 @@ async function run() {
       serviceId: matchingServiceId,
       title: "RFQ for Expiry Sweeper Test",
       requirementsText: "Requirements text for automated deadline expiry sweeper test.",
-      executionDate: "2027-10-12T10:00:00.000Z",
-      quotationDeadline: "2027-10-05T18:00:00.000Z",
+      executionDate: futureIso(32, 10),
+      quotationDeadline: futureIso(25, 18),
     }),
   });
   const sweepRfqId = sweepRfq.body.data.id;
@@ -1117,8 +1118,8 @@ async function run() {
       title: `Event with Marketplace Work ${Date.now()}`,
       description: "Testing cancellation cascade on RFQs, contracts and service orders",
       format: "ONLINE",
-      startAt: "2027-11-01T10:00:00.000Z",
-      endAt: "2027-11-02T18:00:00.000Z",
+      startAt: futureIso(50, 10),
+      endAt: futureIso(51, 18),
       capacity: 100,
     }),
   });
@@ -1153,8 +1154,8 @@ async function run() {
       title: `Control Unaffected Event ${Date.now()}`,
       description: "Testing unaffected RFQs during cancellation of another event",
       format: "ONLINE",
-      startAt: "2027-11-01T10:00:00.000Z",
-      endAt: "2027-11-02T18:00:00.000Z",
+      startAt: futureIso(50, 10),
+      endAt: futureIso(51, 18),
       capacity: 100,
     }),
   });
@@ -1170,8 +1171,8 @@ async function run() {
         serviceId: matchingServiceId,
         title,
         requirementsText: "Detailed requirements text for marketplace cascade verification.",
-        executionDate: "2027-11-01T14:00:00.000Z",
-        quotationDeadline: "2027-10-25T18:00:00.000Z",
+        executionDate: futureIso(50, 14),
+        quotationDeadline: futureIso(44, 18),
       }),
     });
     return res.body.data.id;

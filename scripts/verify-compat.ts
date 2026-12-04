@@ -1,6 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
+import { futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 
@@ -193,8 +194,8 @@ async function main() {
       title: `Decimal Precision Event ${ts}`,
       description: "Testing exact decimal storage and calculations",
       format: "ONLINE",
-      startAt: "2027-09-01T10:00:00.000Z",
-      endAt: "2027-09-01T18:00:00.000Z",
+      startAt: futureIso(60, 10),
+      endAt: futureIso(60, 18),
       capacity: 100,
     }),
   });
@@ -274,8 +275,8 @@ async function main() {
   // -------------------------------------------------------------------------
   console.log(">>> CHECK 3: Dates (Explicit UTC ISO string round-trip without timezone drift)");
 
-  const explicitStartUtc = "2027-11-20T14:30:00.000Z";
-  const explicitEndUtc = "2027-11-20T20:45:00.000Z";
+  const explicitStartUtc = futureIso(90, 14, 30);
+  const explicitEndUtc = futureIso(90, 20, 45);
 
   const dateEventRes = await request("/events", {
     method: "POST",
@@ -325,8 +326,8 @@ async function main() {
       title: `Concurrency Event ${ts}`,
       description: "20 concurrent requests for 5 seats",
       format: "ONLINE",
-      startAt: "2027-12-01T10:00:00.000Z",
-      endAt: "2027-12-01T18:00:00.000Z",
+      startAt: futureIso(95, 10),
+      endAt: futureIso(95, 18),
       capacity: 5,
     }),
   });
