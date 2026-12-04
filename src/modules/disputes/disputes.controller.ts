@@ -41,30 +41,30 @@ function parseSchema<T>(
 export async function postDispute(req: Request, res: Response) {
   const data = parseSchema(createDisputeSchema, req.body);
   const dispute = await createDispute(req.user!.id, data);
-  res.status(201).json(ok(dispute, req.id));
+  res.status(201).json(ok(dispute));
 }
 
 export async function getMyDisputes(req: Request, res: Response) {
   const query = parseSchema(queryDisputesSchema, req.query);
   const result = await listMyDisputes(req.user!.id, query);
-  res.json(ok(result.items, req.id, { pagination: result.pagination }));
+  res.json(ok(result.items, { pagination: result.pagination }));
 }
 
 export async function getDispute(req: Request, res: Response) {
   const id = parsePositiveInt(req.params.id, "dispute id");
   const dispute = await getDisputeById(req.user!.id, req.user!.role, id);
-  res.json(ok(dispute, req.id));
+  res.json(ok(dispute));
 }
 
 export async function getAdminDisputes(req: Request, res: Response) {
   const query = parseSchema(queryDisputesSchema, req.query);
   const result = await adminListDisputes(query);
-  res.json(ok(result.items, req.id, { pagination: result.pagination }));
+  res.json(ok(result.items, { pagination: result.pagination }));
 }
 
 export async function patchAdminDispute(req: Request, res: Response) {
   const id = parsePositiveInt(req.params.id, "dispute id");
   const data = parseSchema(resolveDisputeSchema, req.body);
   const updated = await adminResolveDispute(req.user!.id, id, data);
-  res.json(ok(updated, req.id));
+  res.json(ok(updated));
 }
