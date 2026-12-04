@@ -1256,6 +1256,49 @@ async function run() {
     "6th broadcast within 1 hour returns 429 RATE_LIMIT_EXCEEDED"
   );
 
+  // 9. Stable Pagination Tiebreaker (25 notifications with identical createdAt)
+  console.log("\n--- 9. Stable Pagination Tiebreaker (GET /notifications) ---");
+  const tieEmail = `tie_notif_${Date.now()}@test.com`;
+  await request("/auth/register", {
+    method: "POST",
+    body: JSON.stringify({ name: "Tie Notif User", email: tieEmail, password: "Password123!", role: "ATTENDEE" }),
+  });
+  await prisma.user.update({ where: { email: tieEmail }, data: { status: "ACTIVE" } });
+  const tieUser = await prisma.user.findUniqueOrThrow({ where: { email: tieEmail } });
+  const tieLogin = await request("/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email: tieEmail, password: "Password123!" }),
+  });
+  const tieToken = tieLogin.body.data.accessToken;
+  const fixedCreatedAt = new Date();
+  await prisma.notification.createMany({
+    data: Array.from({ length: 25 }, (_, i) => ({
+      userId: tieUser.id,
+      type: "SYSTEM_BROADCAST",
+      title: `Tie Notification ${i + 1}`,
+      message: `Identical timestamp item ${i + 1}`,
+      createdAt: fixedCreatedAt,
+    })),
+  });
+  const notifTieIds: number[] = [];
+  for (const page of [1, 2, 3]) {
+    const nRes = await request(`/notifications?limit=10&page=${page}`, {
+      headers: { Authorization: `Bearer ${tieToken}` },
+    });
+    assert(nRes.status === 200, `GET /notifications tiebreaker page ${page} returns 200`);
+    for (const item of nRes.body.data) {
+      notifTieIds.push(item.id);
+    }
+  }
+  const uniqueNotifIds = new Set(notifTieIds);
+  const isSortedDesc = notifTieIds.every((id, idx) => idx === 0 || id < notifTieIds[idx - 1]);
+  assert(
+    notifTieIds.length === 25 && uniqueNotifIds.size === 25 && isSortedDesc,
+    `GET /notifications with 25 identical createdAt rows paginates 25 unique IDs with no duplicates or gaps (got ${notifTieIds.length}, unique=${uniqueNotifIds.size})`
+  );
+  await prisma.notification.deleteMany({ where: { userId: tieUser.id } });
+  await prisma.user.delete({ where: { id: tieUser.id } });
+
   // ===========================================================================
   // Summary
   // ===========================================================================

@@ -323,7 +323,7 @@ export class ReviewsService {
     const [rows, total] = await Promise.all([
       prisma.review.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         include: { author: { select: { name: true } } },
         ...toSkipTake(query),
       }),
@@ -358,7 +358,7 @@ export class ReviewsService {
     const [rows, total] = await Promise.all([
       prisma.review.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         include: { author: { select: { name: true } } },
         ...toSkipTake(query),
       }),
@@ -386,7 +386,7 @@ export class ReviewsService {
     const [rows, total] = await Promise.all([
       prisma.review.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         include: { author: { select: { name: true } } },
         ...toSkipTake(query),
       }),

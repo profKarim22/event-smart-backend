@@ -25,7 +25,7 @@ export async function onSeatsReleased(
     while (remainingToNotify > 0) {
       const candidates = await prisma.waitingListEntry.findMany({
         where: { eventId, status: "WAITING" },
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         take: remainingToNotify,
         select: { id: true, customerId: true },
       });

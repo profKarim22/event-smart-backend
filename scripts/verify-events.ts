@@ -1,7 +1,7 @@
 process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "1000";
 
 import type { Server } from "node:http";
-import { futureIso } from "./lib/testDates.js";
+import { futureDate, futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { runEventLifecycleSweep } from "../src/modules/events/events.sweeper.js";
@@ -1054,6 +1054,41 @@ async function run() {
   process.env.EXTERNAL_SEARCH_ENABLED = "false";
   delete process.env.EXTERNAL_SEARCH_MIN_RESULTS;
   delete process.env.EXTERNAL_SEARCH_TIMEOUT_MS;
+
+  // 21. Stable Pagination Tiebreaker (25 identical startAt events, limit=10)
+  console.log("\n--- 21. Stable Pagination Tiebreaker (GET /events) ---");
+  const tieToken = `TIE_${Date.now()}`;
+  const tieStart = futureDate(45, 10);
+  const tieEnd = futureDate(45, 18);
+  await prisma.event.createMany({
+    data: Array.from({ length: 25 }, (_, i) => ({
+      organizerId: org1UserId,
+      categoryId: catConference.id,
+      venueId,
+      title: `${tieToken} Event ${String(i + 1).padStart(2, "0")}`,
+      description: "Pagination stability tiebreaker test event",
+      format: "IN_PERSON",
+      capacity: 50,
+      startAt: tieStart,
+      endAt: tieEnd,
+      status: "PUBLISHED",
+    })),
+  });
+  const tieIds: number[] = [];
+  for (const page of [1, 2, 3]) {
+    const pRes = await request(`/events?q=${tieToken}&limit=10&page=${page}`);
+    assert(pRes.status === 200, `GET /events tiebreaker page ${page} returns 200`);
+    for (const item of pRes.body.data) {
+      tieIds.push(item.id);
+    }
+  }
+  const uniqueTieIds = new Set(tieIds);
+  const isSortedAsc = tieIds.every((id, idx) => idx === 0 || id > tieIds[idx - 1]);
+  assert(
+    tieIds.length === 25 && uniqueTieIds.size === 25 && isSortedAsc,
+    `GET /events with 25 identical startAt rows paginates 25 unique IDs with no duplicates or gaps (got ${tieIds.length}, unique=${uniqueTieIds.size})`
+  );
+  await prisma.event.deleteMany({ where: { title: { startsWith: tieToken } } });
 
   // Summary
   console.log("\n==================================================");

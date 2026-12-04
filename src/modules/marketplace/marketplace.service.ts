@@ -233,7 +233,7 @@ export class MarketplaceService {
         where,
         skip,
         take,
-        orderBy: { kycSubmittedAt: "desc" },
+        orderBy: [{ kycSubmittedAt: "desc" }, { userId: "desc" }],
         include: {
           user: {
             select: {
@@ -353,7 +353,7 @@ export class MarketplaceService {
         _count: { select: { services: true } },
         services: true,
       },
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
     });
   }
 
@@ -366,7 +366,7 @@ export class MarketplaceService {
       include: {
         category: true,
       },
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
     });
   }
 

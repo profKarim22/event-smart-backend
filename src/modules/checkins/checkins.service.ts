@@ -296,7 +296,7 @@ export class CheckinsService {
     const [rows, total] = await Promise.all([
       prisma.checkin.findMany({
         where: { eventId },
-        orderBy: { checkedInAt: "desc" },
+        orderBy: [{ checkedInAt: "desc" }, { id: "desc" }],
         include: {
           ticket: {
             select: {

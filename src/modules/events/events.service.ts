@@ -61,7 +61,7 @@ const eventDetailSelect = {
   ...eventBaseSelect,
   schedules: {
     select: { id: true, title: true, startAt: true, endAt: true, locationRoom: true },
-    orderBy: { startAt: "asc" },
+    orderBy: [{ startAt: "asc" }, { id: "asc" }],
   },
   speakers: {
     select: {
@@ -91,7 +91,7 @@ const eventDetailSelect = {
       availableQuantity: true,
       cancellable: true,
     },
-    orderBy: { price: "asc" },
+    orderBy: [{ price: "asc" }, { id: "asc" }],
   },
 } satisfies Prisma.EventSelect;
 

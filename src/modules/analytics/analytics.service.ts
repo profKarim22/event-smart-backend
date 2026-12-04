@@ -436,7 +436,7 @@ export class AnalyticsService {
             },
           },
           payments: {
-            orderBy: { createdAt: "desc" },
+            orderBy: [{ createdAt: "desc" }, { id: "desc" }],
             take: 1,
             select: { status: true },
           },
@@ -567,7 +567,7 @@ export class AnalyticsService {
       reviewsService.getCompanyRatingSummary(vendorUserId),
       prisma.review.findMany({
         where: { companyId: vendorUserId },
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         take: 3,
         include: { author: { select: { name: true } } },
       }),

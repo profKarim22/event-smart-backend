@@ -118,7 +118,7 @@ export class AiService {
     // 3. Load previous messages for context (last 10 messages)
     const prevMessages = await prisma.aiMessage.findMany({
       where: { conversationId: conversation.id },
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       take: 11, // includes user message just added
     });
     // Reverse to chronological order and exclude the latest user message from history
@@ -286,7 +286,7 @@ export class AiService {
     const events = await prisma.event.findMany({
       where,
       take: 5,
-      orderBy: { startAt: "asc" },
+      orderBy: [{ startAt: "asc" }, { id: "asc" }],
       include: {
         category: { select: { id: true, name: true, slug: true } },
         venue: { select: { id: true, name: true, city: true } },
@@ -336,7 +336,7 @@ export class AiService {
     const events = await prisma.event.findMany({
       where,
       take: 5,
-      orderBy: { startAt: "asc" },
+      orderBy: [{ startAt: "asc" }, { id: "asc" }],
       include: {
         category: { select: { id: true, name: true, slug: true } },
         venue: { select: { id: true, name: true, city: true } },
@@ -360,7 +360,7 @@ export class AiService {
         where: { customerId },
         skip,
         take: limit,
-        orderBy: { updatedAt: "desc" },
+        orderBy: [{ updatedAt: "desc" }, { id: "desc" }],
         include: {
           _count: { select: { messages: true } },
         },
@@ -392,7 +392,7 @@ export class AiService {
         : { sessionId: idOrSession, customerId },
       include: {
         messages: {
-          orderBy: { createdAt: "asc" },
+          orderBy: [{ createdAt: "asc" }, { id: "asc" }],
         },
       },
     });
@@ -474,7 +474,7 @@ export class AiService {
         source: "HYBRID_V1",
         createdAt: { gte: tenMinutesAgo },
       },
-      orderBy: { score: "desc" },
+      orderBy: [{ score: "desc" }, { id: "desc" }],
       take: limit,
       include: {
         event: {
@@ -547,7 +547,7 @@ export class AiService {
         startAt: { gte: new Date() },
         id: { notIn: bookedEventIds.length > 0 ? bookedEventIds : [-1] },
       },
-      orderBy: { startAt: "asc" },
+      orderBy: [{ startAt: "asc" }, { id: "asc" }],
       take: 100,
       include: {
         category: { select: { id: true, name: true, slug: true } },

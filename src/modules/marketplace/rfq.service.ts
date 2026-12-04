@@ -193,7 +193,7 @@ export async function listRfqs(
       where,
       skip,
       take,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       include: {
         event: { select: { id: true, title: true } },
         service: { select: { id: true, name: true } },
@@ -552,7 +552,7 @@ export async function listMyQuotations(
       where,
       skip,
       take,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       include: {
         request: {
           select: {
@@ -878,7 +878,7 @@ export async function listServiceOrders(
       where,
       skip,
       take,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       include: {
         contract: {
           include: {

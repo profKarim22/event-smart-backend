@@ -63,7 +63,7 @@ export class FavoritesService {
     const [rows, total] = await Promise.all([
       prisma.favorite.findMany({
         where,
-        orderBy: { createdAt: "desc" },
+        orderBy: [{ createdAt: "desc" }, { eventId: "desc" }],
         include: {
           event: {
             select: {

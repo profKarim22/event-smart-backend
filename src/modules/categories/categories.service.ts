@@ -9,7 +9,7 @@ import type {
 export class CategoriesService {
   async listCategories() {
     return prisma.eventCategory.findMany({
-      orderBy: { name: "asc" },
+      orderBy: [{ name: "asc" }, { id: "asc" }],
     });
   }
 
@@ -84,7 +84,7 @@ export class CategoriesService {
       where: {
         ...(query.city && { city: { contains: query.city } }),
       },
-      orderBy: [{ city: "asc" }, { name: "asc" }],
+      orderBy: [{ city: "asc" }, { name: "asc" }, { id: "asc" }],
     });
   }
 }

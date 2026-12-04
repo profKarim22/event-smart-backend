@@ -166,7 +166,7 @@ export async function listMyDisputes(
       where,
       skip,
       take: query.limit,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
     }),
     prisma.dispute.count({ where }),
   ]);
@@ -256,7 +256,7 @@ export async function adminListDisputes(
       where,
       skip,
       take: query.limit,
-      orderBy: { createdAt: "desc" },
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
       include: {
         reporter: { select: { id: true, name: true, email: true } },
       },
