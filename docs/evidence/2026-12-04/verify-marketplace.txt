@@ -4,14 +4,14 @@
 
 ==================================================
 SmartEvent Marketplace Core Verification Suite
-Testing against: http://localhost:45411/api/v1
+Testing against: http://localhost:45689/api/v1
 ==================================================
 
-[0mPOST /api/v1/auth/login [32m200[0m 206.953 ms - 404[0m
+[0mPOST /api/v1/auth/login [32m200[0m 226.861 ms - 404[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Organizer One,
@@ -19,18 +19,18 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: ee9ae108bb695c652932a9e412e232f6dca20416179fd87da5e9328877cc1228
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ee9ae108bb695c652932a9e412e232f6dca20416179fd87da5e9328877cc1228
+│ Token: 073c4d16402de8f035a554dddf650d6181f5dae595377ece28538372695da1fa
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=073c4d16402de8f035a554dddf650d6181f5dae595377ece28538372695da1fa
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 90.963 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 65.004 ms - 425[0m
+[0mPOST /api/v1/auth/register [32m201[0m 81.892 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.751 ms - 425[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org2_mkt_1796388863214_ootwa@test.com
+│ To:      org2_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Organizer Two,
@@ -38,18 +38,18 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 0d7c6e62fc4efc1eee195a77a3a69dff04ba1affde670ce0b0d7c2e5a622fdcb
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=0d7c6e62fc4efc1eee195a77a3a69dff04ba1affde670ce0b0d7c2e5a622fdcb
+│ Token: 198060b48603aea2b2bdc9ef824b2f77a82c7b3c193d6e1371294590f8a30778
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=198060b48603aea2b2bdc9ef824b2f77a82c7b3c193d6e1371294590f8a30778
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 66.650 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 64.226 ms - 425[0m
+[0mPOST /api/v1/auth/register [32m201[0m 63.687 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.802 ms - 425[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Alpha,
@@ -57,18 +57,18 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 793e77dcad753d2b2d6ce5427acce9f78b06a787ca2c1e5cd43e7567d0f0be34
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=793e77dcad753d2b2d6ce5427acce9f78b06a787ca2c1e5cd43e7567d0f0be34
+│ Token: f2d091d7ffc7bd7156e4713b582eb85db23eba5c6b51385cf26429f0988cdea6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f2d091d7ffc7bd7156e4713b582eb85db23eba5c6b51385cf26429f0988cdea6
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 70.605 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.548 ms - 420[0m
+[0mPOST /api/v1/auth/register [32m201[0m 61.435 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.446 ms - 420[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Beta,
@@ -76,18 +76,18 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 63bb9b2b6a47ccbcc31ac8071e394d92ed052a309eb94e0a73757c7f6257347d
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=63bb9b2b6a47ccbcc31ac8071e394d92ed052a309eb94e0a73757c7f6257347d
+│ Token: b2427b32815976b2713ac3abfc25f060462f6d12cd085cb88b75d1e8c44bfa01
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b2427b32815976b2713ac3abfc25f060462f6d12cd085cb88b75d1e8c44bfa01
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 69.424 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 64.913 ms - 419[0m
+[0mPOST /api/v1/auth/register [32m201[0m 54.027 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.390 ms - 419[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor_unv_mkt_1796388863214_ootwa@test.com
+│ To:      vendor_unv_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Unverified,
@@ -95,18 +95,18 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b86bcab6769be9cde6b6f1bdb9ced2eb3112b9c794e11d8818e28b46f27c16b2
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b86bcab6769be9cde6b6f1bdb9ced2eb3112b9c794e11d8818e28b46f27c16b2
+│ Token: 96b812c15c6e9ceb1b585ca81ef122329a947e1b1c40370d614c78649b3c278f
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=96b812c15c6e9ceb1b585ca81ef122329a947e1b1c40370d614c78649b3c278f
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 90.468 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 65.154 ms - 428[0m
+[0mPOST /api/v1/auth/register [32m201[0m 56.142 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 51.390 ms - 428[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_mkt_1796388863214_ootwa@test.com
+│ To:      att_mkt_1796389301115_ljdau@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Attendee Buyer,
@@ -114,22 +114,22 @@ Testing against: http://localhost:45411/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 51c6f57c6d2162d61b954b7a6a027b1dd3096eac25aad3e8de16e61d950b1e18
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=51c6f57c6d2162d61b954b7a6a027b1dd3096eac25aad3e8de16e61d950b1e18
+│ Token: 1492d20638b20cc2291b86a4e5db1affa0d6101977b288d411d5c9c4922c933a
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=1492d20638b20cc2291b86a4e5db1affa0d6101977b288d411d5c9c4922c933a
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 64.489 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 61.216 ms - 423[0m
-[0mPOST /api/v1/events [32m201[0m 19.914 ms - 799[0m
-[0mPOST /api/v1/events [32m201[0m 9.129 ms - 790[0m
+[0mPOST /api/v1/auth/register [32m201[0m 53.975 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.302 ms - 423[0m
+[0mPOST /api/v1/events [32m201[0m 17.822 ms - 799[0m
+[0mPOST /api/v1/events [32m201[0m 7.351 ms - 790[0m
 
 --- 1. Full Happy Path ---
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Audio Visual & Lighting Rigging for Main Hall" is open for bids in your service area.
@@ -138,38 +138,38 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Audio Visual & Lighting Rigging for Main Hall" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 23.411 ms - 601[0m
+[0mPOST /api/v1/rfq [32m201[0m 20.138 ms - 601[0m
   ✅ PASS: Organizer creates RFQ successfully (Status 201)
   ✅ PASS: New RFQ has status OPEN
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Audio Visual & Lighting Rigging for Main Hall".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 19.469 ms - 485[0m
+[0mPOST /api/v1/quotations [32m201[0m 16.703 ms - 485[0m
   ✅ PASS: Vendor 1 submits quotation successfully (Status 201)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Beta Audio Visual" submitted a quotation for your RFQ "Audio Visual & Lighting Rigging for Main Hall".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 16.333 ms - 443[0m
+[0mPOST /api/v1/quotations [32m201[0m 13.621 ms - 443[0m
   ✅ PASS: Vendor 2 submits quotation successfully (Status 201)
-[0mGET /api/v1/rfq/1/quotations?sort=price [32m200[0m 7.575 ms - 1079[0m
+[0mGET /api/v1/rfq/1/quotations?sort=price [32m200[0m 7.721 ms - 1079[0m
   ✅ PASS: Organizer compares quotations sorted by price (Status 200)
   ✅ PASS: Comparison view shows 2 non-withdrawn quotations
   ✅ PASS: First quote is cheapest (Beta 19500)
@@ -177,29 +177,29 @@ Testing against: http://localhost:45411/api/v1
   ✅ PASS: Fastest flag is false on quote 2
   ✅ PASS: Second quote is Alpha (22000)
   ✅ PASS: Fastest flag is true on quote 1 (2 days)
-[0mGET /api/v1/rfq/1/quotations?sort=deliveryDays [32m200[0m 4.292 ms - 1079[0m
+[0mGET /api/v1/rfq/1/quotations?sort=deliveryDays [32m200[0m 3.485 ms - 1079[0m
   ✅ PASS: Organizer compares quotations sorted by deliveryDays
   ✅ PASS: First quote sorted by deliveryDays has 2 days
   ✅ PASS: Second quote sorted by deliveryDays has 4 days
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "Audio Visual & Lighting Rigging for Main Hall" was selected. Service order SO-379314BD is pending.
+│ Congratulations! Your quotation for "Audio Visual & Lighting Rigging for Main Hall" was selected. Service order SO-AB249114 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Not Selected
 ├─────────────────────────────────────────────────────────────────────────────
 │ Another quotation was selected for "Audio Visual & Lighting Rigging for Main Hall". Thank you for bidding.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/1/select-vendor [32m200[0m 20.794 ms - 874[0m
+[0mPATCH /api/v1/rfq/1/select-vendor [32m200[0m 21.085 ms - 874[0m
   ✅ PASS: Organizer selects vendor successfully (Status 200)
   ✅ PASS: RFQ status updated to AWARDED
   ✅ PASS: Contract created with status ACTIVE
@@ -210,37 +210,37 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-379314BD ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-AB249114 ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-379314BD status changed to ACCEPTED by the VENDOR.
+│ Service order SO-AB249114 status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/1/status [32m200[0m 16.076 ms - 408[0m
+[0mPATCH /api/v1/service-orders/1/status [32m200[0m 13.250 ms - 408[0m
   ✅ PASS: Vendor accepts service order (PENDING -> ACCEPTED)
   ✅ PASS: Order status is ACCEPTED
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-379314BD IN_PROGRESS
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-AB249114 IN_PROGRESS
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-379314BD status changed to IN_PROGRESS by the VENDOR.
+│ Service order SO-AB249114 status changed to IN_PROGRESS by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/1/status [32m200[0m 10.134 ms - 411[0m
+[0mPATCH /api/v1/service-orders/1/status [32m200[0m 11.517 ms - 411[0m
   ✅ PASS: Vendor starts service order (ACCEPTED -> IN_PROGRESS)
   ✅ PASS: Order status is IN_PROGRESS
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-379314BD COMPLETED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-AB249114 COMPLETED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-379314BD status changed to COMPLETED by the VENDOR.
+│ Service order SO-AB249114 status changed to COMPLETED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/1/status [32m200[0m 9.957 ms - 434[0m
+[0mPATCH /api/v1/service-orders/1/status [32m200[0m 11.399 ms - 434[0m
   ✅ PASS: Vendor completes service order (IN_PROGRESS -> COMPLETED)
   ✅ PASS: Order status is COMPLETED
   ✅ PASS: Service order completionDate is recorded
@@ -250,7 +250,7 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Catering Logistics and Buffet" is open for bids in your service area.
@@ -259,84 +259,84 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Catering Logistics and Buffet" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 9.479 ms - 548[0m
+[0mPOST /api/v1/rfq [32m201[0m 9.682 ms - 548[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Catering Logistics and Buffet".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 10.742 ms - 359[0m
-[0mGET /api/v1/rfq/2 [32m200[0m 6.198 ms - 680[0m
+[0mPOST /api/v1/quotations [32m201[0m 10.959 ms - 359[0m
+[0mGET /api/v1/rfq/2 [32m200[0m 8.005 ms - 680[0m
   ✅ PASS: Vendor 2 views matching RFQ (Status 200)
   ✅ PASS: Vendor 2 myQuotation is null
   ✅ PASS: Vendor 2 NEVER sees other vendors' quotations list
   ✅ PASS: Vendor 2 does not receive quotationsCount
-[0mGET /api/v1/rfq/2 [32m200[0m 4.798 ms - 864[0m
+[0mGET /api/v1/rfq/2 [32m200[0m 3.720 ms - 864[0m
   ✅ PASS: Vendor 1 views RFQ (Status 200)
   ✅ PASS: Vendor 1 sees own quotation in myQuotation
-[0mPOST /api/v1/rfq [32m201[0m 4.951 ms - 524[0m
-[0mGET /api/v1/rfq/3 [33m404[0m 4.167 ms - 221[0m
+[0mPOST /api/v1/rfq [32m201[0m 5.034 ms - 524[0m
+[0mGET /api/v1/rfq/3 [33m404[0m 5.778 ms - 221[0m
   ✅ PASS: Vendor without matching service in catalog gets 404 on RFQ
-[0mPOST /api/v1/quotations [33m400[0m 3.907 ms - 246[0m
+[0mPOST /api/v1/quotations [33m400[0m 2.969 ms - 246[0m
   ✅ PASS: Vendor without service in catalog gets 400 when quoting (SERVICE_NOT_IN_CATALOG)
-[0mGET /api/v1/rfq [33m403[0m 2.183 ms - 225[0m
+[0mGET /api/v1/rfq [33m403[0m 2.392 ms - 225[0m
   ✅ PASS: Unverified vendor gets 403 COMPANY_NOT_VERIFIED on GET /rfq
-[0mGET /api/v1/rfq/2 [33m403[0m 3.061 ms - 221[0m
+[0mGET /api/v1/rfq/2 [33m403[0m 4.032 ms - 221[0m
   ✅ PASS: Unverified vendor gets 403 COMPANY_NOT_VERIFIED on GET /rfq/:id
-[0mPOST /api/v1/quotations [33m403[0m 1.799 ms - 233[0m
+[0mPOST /api/v1/quotations [33m403[0m 2.397 ms - 233[0m
   ✅ PASS: Unverified vendor gets 403 COMPANY_NOT_VERIFIED on POST /quotations
-[0mGET /api/v1/rfq/2 [33m404[0m 3.035 ms - 190[0m
+[0mGET /api/v1/rfq/2 [33m404[0m 3.076 ms - 190[0m
   ✅ PASS: Second organizer gets 404 on GET /rfq/:id
-[0mGET /api/v1/rfq/2/quotations [33m404[0m 2.644 ms - 190[0m
+[0mGET /api/v1/rfq/2/quotations [33m404[0m 2.085 ms - 190[0m
   ✅ PASS: Second organizer gets 404 on GET /rfq/:id/quotations
-[0mPATCH /api/v1/rfq/2/select-vendor [33m404[0m 4.140 ms - 216[0m
+[0mPATCH /api/v1/rfq/2/select-vendor [33m404[0m 4.837 ms - 216[0m
   ✅ PASS: Second organizer gets 404 on select-vendor
-[0mGET /api/v1/rfq [33m403[0m 1.477 ms - 212[0m
+[0mGET /api/v1/rfq [33m403[0m 2.024 ms - 212[0m
   ✅ PASS: Attendee gets 403 on GET /rfq
-[0mPOST /api/v1/rfq [33m403[0m 3.540 ms - 212[0m
+[0mPOST /api/v1/rfq [33m403[0m 3.635 ms - 212[0m
   ✅ PASS: Attendee gets 403 on POST /rfq
-[0mGET /api/v1/rfq [33m401[0m 0.447 ms - 214[0m
+[0mGET /api/v1/rfq [33m401[0m 0.255 ms - 214[0m
   ✅ PASS: Anonymous gets 401 on GET /rfq
-[0mPOST /api/v1/quotations [33m401[0m 0.381 ms - 214[0m
+[0mPOST /api/v1/quotations [33m401[0m 0.304 ms - 214[0m
   ✅ PASS: Anonymous gets 401 on POST /quotations
 
 --- 3. Validation Checks ---
-[0mPOST /api/v1/rfq [33m400[0m 2.839 ms - 222[0m
+[0mPOST /api/v1/rfq [33m400[0m 3.927 ms - 222[0m
   ✅ PASS: Execution date in the past rejected with 400
-[0mPOST /api/v1/rfq [33m400[0m 2.665 ms - 230[0m
+[0mPOST /api/v1/rfq [33m400[0m 3.293 ms - 230[0m
   ✅ PASS: Quotation deadline in the past rejected with 400
-[0mPOST /api/v1/rfq [33m400[0m 2.526 ms - 249[0m
+[0mPOST /api/v1/rfq [33m400[0m 2.680 ms - 249[0m
   ✅ PASS: Deadline after execution date rejected with 400
-[0mPOST /api/v1/rfq [33m404[0m 2.501 ms - 220[0m
+[0mPOST /api/v1/rfq [33m404[0m 2.363 ms - 220[0m
   ✅ PASS: Creating RFQ on an event not owned returns 404
-[0mPOST /api/v1/rfq [33m400[0m 2.439 ms - 220[0m
+[0mPOST /api/v1/rfq [33m400[0m 3.307 ms - 220[0m
   ✅ PASS: Creating RFQ on a CANCELLED event returns 400
-[0mPOST /api/v1/rfq [33m400[0m 2.305 ms - 232[0m
+[0mPOST /api/v1/rfq [33m400[0m 2.264 ms - 232[0m
   ✅ PASS: Negative estimated budget rejected with 400
-[0mPOST /api/v1/quotations [33m400[0m 1.400 ms - 235[0m
+[0mPOST /api/v1/quotations [33m400[0m 1.405 ms - 235[0m
   ✅ PASS: Proposed price 0 rejected with 400
-[0mPOST /api/v1/quotations [33m400[0m 1.346 ms - 226[0m
+[0mPOST /api/v1/quotations [33m400[0m 1.366 ms - 226[0m
   ✅ PASS: Delivery days 0 rejected with 400
 
 --- 4. Business Rules ---
-[0mPOST /api/v1/quotations [33m409[0m 33.249 ms - 236[0m
+[0mPOST /api/v1/quotations [33m409[0m 31.224 ms - 236[0m
   ✅ PASS: Duplicate quotation returns 409 ALREADY_QUOTED
-[0mPATCH /api/v1/rfq/2 [33m409[0m 5.402 ms - 241[0m
+[0mPATCH /api/v1/rfq/2 [33m409[0m 4.114 ms - 241[0m
   ✅ PASS: Editing an RFQ with quotations returns 409 RFQ_NOT_EDITABLE
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ to be closed" is open for bids in your service area.
@@ -345,29 +345,29 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ to be closed" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 8.788 ms - 500[0m
-[0mPOST /api/v1/rfq/4/close [32m200[0m 5.159 ms - 385[0m
+[0mPOST /api/v1/rfq [32m201[0m 10.575 ms - 500[0m
+[0mPOST /api/v1/rfq/4/close [32m200[0m 5.260 ms - 385[0m
   ✅ PASS: Organizer closes RFQ (OPEN -> CLOSED)
-[0mPOST /api/v1/quotations [33m409[0m 2.939 ms - 224[0m
+[0mPOST /api/v1/quotations [33m409[0m 3.640 ms - 224[0m
   ✅ PASS: Quoting on CLOSED RFQ returns 409 (RFQ_NOT_OPEN)
-[0mPOST /api/v1/quotations [33m409[0m 2.431 ms - 225[0m
+[0mPOST /api/v1/quotations [33m409[0m 2.592 ms - 225[0m
   ✅ PASS: Quoting on AWARDED RFQ returns 409
-[0mPATCH /api/v1/quotations/2 [33m409[0m 3.976 ms - 225[0m
+[0mPATCH /api/v1/quotations/2 [33m409[0m 3.880 ms - 225[0m
   ✅ PASS: Editing an ACCEPTED quotation returns 409 QUOTATION_NOT_EDITABLE
-[0mPOST /api/v1/quotations/2/withdraw [33m409[0m 4.867 ms - 248[0m
+[0mPOST /api/v1/quotations/2/withdraw [33m409[0m 4.633 ms - 248[0m
   ✅ PASS: Withdrawing an ACCEPTED quotation returns 409 INVALID_STATE_TRANSITION
-[0mPATCH /api/v1/rfq/4/select-vendor [33m404[0m 5.580 ms - 220[0m
+[0mPATCH /api/v1/rfq/4/select-vendor [33m404[0m 5.298 ms - 220[0m
   ✅ PASS: Selecting quotation belonging to another RFQ returns 404/409
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ with Withdrawn Quotation" is open for bids in your service area.
@@ -376,33 +376,33 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ with Withdrawn Quotation" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 11.088 ms - 527[0m
+[0mPOST /api/v1/rfq [32m201[0m 11.610 ms - 527[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "RFQ with Withdrawn Quotation".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 10.911 ms - 369[0m
-[0mPOST /api/v1/quotations/5/withdraw [32m200[0m 3.698 ms - 305[0m
+[0mPOST /api/v1/quotations [32m201[0m 9.402 ms - 369[0m
+[0mPOST /api/v1/quotations/5/withdraw [32m200[0m 4.210 ms - 305[0m
   ✅ PASS: Vendor withdraws quotation successfully (PENDING -> WITHDRAWN)
-[0mPATCH /api/v1/rfq/5/select-vendor [33m409[0m 5.629 ms - 236[0m
+[0mPATCH /api/v1/rfq/5/select-vendor [33m409[0m 5.240 ms - 236[0m
   ✅ PASS: Selecting a WITHDRAWN quotation returns 409 INVALID_QUOTATION
 
 --- 5. Concurrency Checks with Real Database Counts ---
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Award RFQ" is open for bids in your service area.
@@ -411,53 +411,53 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Award RFQ" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 10.761 ms - 533[0m
+[0mPOST /api/v1/rfq [32m201[0m 9.673 ms - 533[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Concurrent Award RFQ".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 11.904 ms - 362[0m
+[0mPOST /api/v1/quotations [32m201[0m 9.142 ms - 362[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Beta Audio Visual" submitted a quotation for your RFQ "Concurrent Award RFQ".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 15.252 ms - 360[0m
-[0mPATCH /api/v1/rfq/6/select-vendor [33m409[0m 10.768 ms - 227[0m
+[0mPOST /api/v1/quotations [32m201[0m 19.908 ms - 360[0m
+[0mPATCH /api/v1/rfq/6/select-vendor [33m409[0m 9.928 ms - 227[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "Concurrent Award RFQ" was selected. Service order SO-D55A3BA4 is pending.
+│ Congratulations! Your quotation for "Concurrent Award RFQ" was selected. Service order SO-A2BECB93 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Not Selected
 ├─────────────────────────────────────────────────────────────────────────────
 │ Another quotation was selected for "Concurrent Award RFQ". Thank you for bidding.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/6/select-vendor [32m200[0m 18.550 ms - 783[0m
+[0mPATCH /api/v1/rfq/6/select-vendor [32m200[0m 19.689 ms - 783[0m
   ✅ PASS: Concurrency (a): exactly 1 select-vendor succeeded with 200 (got 1)
   ✅ PASS: Concurrency (a): exactly 1 select-vendor rejected with 409 (got 1)
   ✅ PASS: Concurrency (a): exactly 1 contract exists in DB for this RFQ (got 1)
@@ -465,7 +465,7 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Quotation RFQ" is open for bids in your service area.
@@ -474,31 +474,31 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Quotation RFQ" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 9.293 ms - 522[0m
-[0mPOST /api/v1/quotations [33m409[0m 9.041 ms - 236[0m
+[0mPOST /api/v1/rfq [32m201[0m 9.318 ms - 522[0m
+[0mPOST /api/v1/quotations [33m409[0m 9.336 ms - 236[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Concurrent Quotation RFQ".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 13.459 ms - 352[0m
+[0mPOST /api/v1/quotations [32m201[0m 14.182 ms - 352[0m
   ✅ PASS: Concurrency (b): exactly 1 quotation created with 201 (got 1)
   ✅ PASS: Concurrency (b): exactly 1 quotation rejected with 409 ALREADY_QUOTED (got 1)
   ✅ PASS: Concurrency (b): exactly 1 row exists in database for this vendor and RFQ (got 1)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Order Status Transition RFQ" is open for bids in your service area.
@@ -507,44 +507,44 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Concurrent Order Status Transition RFQ" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 8.846 ms - 545[0m
+[0mPOST /api/v1/rfq [32m201[0m 8.721 ms - 545[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Concurrent Order Status Transition RFQ".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 10.792 ms - 349[0m
+[0mPOST /api/v1/quotations [32m201[0m 11.650 ms - 349[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "Concurrent Order Status Transition RFQ" was selected. Service order SO-C068F016 is pending.
+│ Congratulations! Your quotation for "Concurrent Order Status Transition RFQ" was selected. Service order SO-2CB43213 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/8/select-vendor [32m200[0m 11.312 ms - 783[0m
-[0mPATCH /api/v1/service-orders/3/status [33m409[0m 6.255 ms - 228[0m
+[0mPATCH /api/v1/rfq/8/select-vendor [32m200[0m 11.668 ms - 783[0m
+[0mPATCH /api/v1/service-orders/3/status [33m409[0m 6.698 ms - 228[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-C068F016 ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-2CB43213 ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-C068F016 status changed to ACCEPTED by the VENDOR.
+│ Service order SO-2CB43213 status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/3/status [32m200[0m 11.479 ms - 373[0m
+[0mPATCH /api/v1/service-orders/3/status [32m200[0m 11.227 ms - 373[0m
   ✅ PASS: Concurrency (c): exactly 1 concurrent status update succeeded (got 1)
   ✅ PASS: Concurrency (c): exactly 1 concurrent status update rejected with 409 (got 1)
   ✅ PASS: Concurrency (c): final status in DB (ACCEPTED) matches winner (ACCEPTED)
@@ -553,7 +553,7 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "State Machine Tests RFQ" is open for bids in your service area.
@@ -562,84 +562,84 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "State Machine Tests RFQ" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 10.707 ms - 517[0m
+[0mPOST /api/v1/rfq [32m201[0m 9.054 ms - 517[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "State Machine Tests RFQ".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 10.192 ms - 364[0m
+[0mPOST /api/v1/quotations [32m201[0m 10.734 ms - 364[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "State Machine Tests RFQ" was selected. Service order SO-EF6F07F3 is pending.
+│ Congratulations! Your quotation for "State Machine Tests RFQ" was selected. Service order SO-A070A051 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/9/select-vendor [32m200[0m 10.246 ms - 770[0m
-[0mPATCH /api/v1/service-orders/4/status [33m403[0m 3.038 ms - 257[0m
+[0mPATCH /api/v1/rfq/9/select-vendor [32m200[0m 11.119 ms - 770[0m
+[0mPATCH /api/v1/service-orders/4/status [33m403[0m 3.082 ms - 257[0m
   ✅ PASS: Case 1: Organizer cannot ACCEPT order (403 FORBIDDEN)
-[0mPATCH /api/v1/service-orders/4/status [33m409[0m 3.467 ms - 245[0m
+[0mPATCH /api/v1/service-orders/4/status [33m409[0m 3.129 ms - 245[0m
   ✅ PASS: Case 2: Vendor cannot jump PENDING -> COMPLETED (409 INVALID_STATE_TRANSITION)
-[0mPATCH /api/v1/service-orders/4/status [33m409[0m 3.895 ms - 230[0m
+[0mPATCH /api/v1/service-orders/4/status [33m409[0m 3.499 ms - 230[0m
   ✅ PASS: Case 3: Transition to same status PENDING -> PENDING returns 409
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-EF6F07F3 ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-A070A051 ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-EF6F07F3 status changed to ACCEPTED by the VENDOR.
+│ Service order SO-A070A051 status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/4/status [32m200[0m 7.867 ms - 388[0m
-[0mPATCH /api/v1/service-orders/4/status [33m403[0m 2.596 ms - 261[0m
+[0mPATCH /api/v1/service-orders/4/status [32m200[0m 8.640 ms - 388[0m
+[0mPATCH /api/v1/service-orders/4/status [33m403[0m 2.729 ms - 261[0m
   ✅ PASS: Case 4: Organizer cannot start IN_PROGRESS (403 FORBIDDEN)
-[0mPATCH /api/v1/service-orders/4/status [33m403[0m 2.785 ms - 256[0m
+[0mPATCH /api/v1/service-orders/4/status [33m403[0m 3.265 ms - 256[0m
   ✅ PASS: Case 5: Vendor cannot cancel order once ACCEPTED (403 FORBIDDEN)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-EF6F07F3 IN_PROGRESS
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-A070A051 IN_PROGRESS
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-EF6F07F3 status changed to IN_PROGRESS by the VENDOR.
+│ Service order SO-A070A051 status changed to IN_PROGRESS by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/4/status [32m200[0m 7.438 ms - 391[0m
-[0mPATCH /api/v1/service-orders/4/status [33m409[0m 2.652 ms - 249[0m
+[0mPATCH /api/v1/service-orders/4/status [32m200[0m 8.168 ms - 391[0m
+[0mPATCH /api/v1/service-orders/4/status [33m409[0m 2.773 ms - 249[0m
   ✅ PASS: Case 6: Organizer cannot cancel order IN_PROGRESS (409 INVALID_STATE_TRANSITION)
-[0mPATCH /api/v1/service-orders/4/status [33m403[0m 2.614 ms - 262[0m
+[0mPATCH /api/v1/service-orders/4/status [33m403[0m 3.499 ms - 262[0m
   ✅ PASS: Case 7: Organizer cannot complete order (403 FORBIDDEN)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-EF6F07F3 COMPLETED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-A070A051 COMPLETED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-EF6F07F3 status changed to COMPLETED by the VENDOR.
+│ Service order SO-A070A051 status changed to COMPLETED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/4/status [32m200[0m 8.317 ms - 414[0m
-[0mPATCH /api/v1/service-orders/4/status [33m409[0m 2.765 ms - 249[0m
+[0mPATCH /api/v1/service-orders/4/status [32m200[0m 8.504 ms - 414[0m
+[0mPATCH /api/v1/service-orders/4/status [33m409[0m 2.693 ms - 249[0m
   ✅ PASS: Case 8: Cannot move backward from COMPLETED (409 INVALID_STATE_TRANSITION)
   ✅ PASS: Contract status is FULFILLED when order completed
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Order Cancellation Contract Status Test" is open for bids in your service area.
@@ -648,43 +648,43 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Order Cancellation Contract Status Test" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.323 ms - 548[0m
+[0mPOST /api/v1/rfq [32m201[0m 8.531 ms - 548[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Order Cancellation Contract Status Test".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 8.026 ms - 357[0m
+[0mPOST /api/v1/quotations [32m201[0m 10.725 ms - 357[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "Order Cancellation Contract Status Test" was selected. Service order SO-2F52F15D is pending.
+│ Congratulations! Your quotation for "Order Cancellation Contract Status Test" was selected. Service order SO-D99268F2 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/10/select-vendor [32m200[0m 8.564 ms - 793[0m
+[0mPATCH /api/v1/rfq/10/select-vendor [32m200[0m 8.856 ms - 793[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-2F52F15D CANCELLED
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-D99268F2 CANCELLED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-2F52F15D status changed to CANCELLED by the ORGANIZER.
+│ Service order SO-D99268F2 status changed to CANCELLED by the ORGANIZER.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/5/status [32m200[0m 8.475 ms - 384[0m
+[0mPATCH /api/v1/service-orders/5/status [32m200[0m 10.230 ms - 384[0m
   ✅ PASS: Organizer cancels PENDING order (Status 200)
   ✅ PASS: Contract status is CANCELLED when order cancelled
 
@@ -692,7 +692,7 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ for Expiry Sweeper Test" is open for bids in your service area.
@@ -701,23 +701,23 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ for Expiry Sweeper Test" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.833 ms - 535[0m
+[0mPOST /api/v1/rfq [32m201[0m 8.795 ms - 535[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "RFQ for Expiry Sweeper Test".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 9.544 ms - 363[0m
+[0mPOST /api/v1/quotations [32m201[0m 9.722 ms - 363[0m
   ✅ PASS: runRfqExpirySweep marked at least 1 RFQ as EXPIRED (got 1)
   ✅ PASS: runRfqExpirySweep marked at least 1 quotation as EXPIRED (got 1)
   ✅ PASS: RFQ status in DB is EXPIRED after sweep
@@ -725,62 +725,62 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: RFQ Quotation Deadline Expired
 ├─────────────────────────────────────────────────────────────────────────────
 │ The quotation deadline for your RFQ "RFQ for Expiry Sweeper Test" has passed.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [33m409[0m 3.031 ms - 225[0m
+[0mPOST /api/v1/quotations [33m409[0m 2.704 ms - 225[0m
   ✅ PASS: Quoting on EXPIRED RFQ returns 409
 
 --- 8. Marketplace Cascade on Event Cancellation ---
-[0mPOST /api/v1/events [32m201[0m 9.018 ms - 662[0m
-[0mPOST /api/v1/events/47/ticket-types [32m201[0m 8.114 ms - 231[0m
+[0mPOST /api/v1/events [32m201[0m 10.140 ms - 662[0m
+[0mPOST /api/v1/events/47/ticket-types [32m201[0m 8.665 ms - 231[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Event with Marketplace Work 1796388865117" (ID: 47) has been submitted for review.
+│ A new event "Event with Marketplace Work 1796389302887" (ID: 47) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388854556@test.com
+│ To:      second_admin_1796389294097@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Event with Marketplace Work 1796388865117" (ID: 47) has been submitted for review.
+│ A new event "Event with Marketplace Work 1796389302887" (ID: 47) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388857754_dyr9x@test.com
+│ To:      second_admin_1796389296692_vxs7y@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Event with Marketplace Work 1796388865117" (ID: 47) has been submitted for review.
+│ A new event "Event with Marketplace Work 1796389302887" (ID: 47) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/47/submit [32m200[0m 13.620 ms - 776[0m
+[0mPOST /api/v1/events/47/submit [32m200[0m 13.622 ms - 776[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: Event Approved
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Event with Marketplace Work 1796388865117" has been approved and is ready to publish!
+│ Your event "Event with Marketplace Work 1796389302887" has been approved and is ready to publish!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/47/review [32m200[0m 13.275 ms - 768[0m
-[0mPOST /api/v1/events/47/publish [32m200[0m 5.848 ms - 791[0m
-[0mPOST /api/v1/events [32m201[0m 5.153 ms - 653[0m
+[0mPOST /api/v1/admin/events/47/review [32m200[0m 14.874 ms - 768[0m
+[0mPOST /api/v1/events/47/publish [32m200[0m 7.269 ms - 791[0m
+[0mPOST /api/v1/events [32m201[0m 6.214 ms - 653[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 1 - OPEN with 2 quotes" is open for bids in your service area.
@@ -789,37 +789,37 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 1 - OPEN with 2 quotes" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.770 ms - 543[0m
+[0mPOST /api/v1/rfq [32m201[0m 10.468 ms - 543[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "RFQ 1 - OPEN with 2 quotes".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 8.164 ms - 358[0m
+[0mPOST /api/v1/quotations [32m201[0m 9.663 ms - 358[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Beta Audio Visual" submitted a quotation for your RFQ "RFQ 1 - OPEN with 2 quotes".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 8.095 ms - 356[0m
+[0mPOST /api/v1/quotations [32m201[0m 8.568 ms - 356[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 2 - Awarded PENDING order" is open for bids in your service area.
@@ -828,37 +828,37 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 2 - Awarded PENDING order" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 21.368 ms - 546[0m
+[0mPOST /api/v1/rfq [32m201[0m 9.036 ms - 546[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "RFQ 2 - Awarded PENDING order".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 9.332 ms - 357[0m
+[0mPOST /api/v1/quotations [32m201[0m 8.566 ms - 357[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "RFQ 2 - Awarded PENDING order" was selected. Service order SO-990A64B2 is pending.
+│ Congratulations! Your quotation for "RFQ 2 - Awarded PENDING order" was selected. Service order SO-CCF29869 is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/13/select-vendor [32m200[0m 9.275 ms - 785[0m
+[0mPATCH /api/v1/rfq/13/select-vendor [32m200[0m 10.108 ms - 785[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 3 - Awarded ACCEPTED order" is open for bids in your service area.
@@ -867,47 +867,47 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 3 - Awarded ACCEPTED order" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.600 ms - 547[0m
+[0mPOST /api/v1/rfq [32m201[0m 8.950 ms - 547[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Beta Audio Visual" submitted a quotation for your RFQ "RFQ 3 - Awarded ACCEPTED order".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 14.010 ms - 355[0m
+[0mPOST /api/v1/quotations [32m201[0m 8.291 ms - 355[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "RFQ 3 - Awarded ACCEPTED order" was selected. Service order SO-1A85F53B is pending.
+│ Congratulations! Your quotation for "RFQ 3 - Awarded ACCEPTED order" was selected. Service order SO-364DA13E is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/14/select-vendor [32m200[0m 8.916 ms - 786[0m
+[0mPATCH /api/v1/rfq/14/select-vendor [32m200[0m 16.788 ms - 786[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-1A85F53B ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-364DA13E ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-1A85F53B status changed to ACCEPTED by the VENDOR.
+│ Service order SO-364DA13E status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/7/status [32m200[0m 7.630 ms - 380[0m
+[0mPATCH /api/v1/service-orders/7/status [32m200[0m 9.117 ms - 380[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 4 - Awarded IN_PROGRESS order" is open for bids in your service area.
@@ -916,57 +916,57 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 4 - Awarded IN_PROGRESS order" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.786 ms - 550[0m
+[0mPOST /api/v1/rfq [32m201[0m 7.684 ms - 550[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "RFQ 4 - Awarded IN_PROGRESS order".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 8.062 ms - 357[0m
+[0mPOST /api/v1/quotations [32m201[0m 9.522 ms - 357[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "RFQ 4 - Awarded IN_PROGRESS order" was selected. Service order SO-B8CAB613 is pending.
+│ Congratulations! Your quotation for "RFQ 4 - Awarded IN_PROGRESS order" was selected. Service order SO-895C934C is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/15/select-vendor [32m200[0m 8.829 ms - 789[0m
+[0mPATCH /api/v1/rfq/15/select-vendor [32m200[0m 10.827 ms - 789[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-B8CAB613 ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-895C934C ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-B8CAB613 status changed to ACCEPTED by the VENDOR.
+│ Service order SO-895C934C status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/8/status [32m200[0m 7.707 ms - 380[0m
+[0mPATCH /api/v1/service-orders/8/status [32m200[0m 7.457 ms - 380[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-B8CAB613 IN_PROGRESS
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-895C934C IN_PROGRESS
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-B8CAB613 status changed to IN_PROGRESS by the VENDOR.
+│ Service order SO-895C934C status changed to IN_PROGRESS by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/8/status [32m200[0m 8.777 ms - 383[0m
+[0mPATCH /api/v1/service-orders/8/status [32m200[0m 8.349 ms - 383[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 5 - Awarded COMPLETED order" is open for bids in your service area.
@@ -975,67 +975,67 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "RFQ 5 - Awarded COMPLETED order" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 7.471 ms - 548[0m
+[0mPOST /api/v1/rfq [32m201[0m 6.930 ms - 548[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Beta Audio Visual" submitted a quotation for your RFQ "RFQ 5 - Awarded COMPLETED order".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 10.252 ms - 355[0m
+[0mPOST /api/v1/quotations [32m201[0m 8.157 ms - 355[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: Quotation Accepted & Order Created
 ├─────────────────────────────────────────────────────────────────────────────
-│ Congratulations! Your quotation for "RFQ 5 - Awarded COMPLETED order" was selected. Service order SO-463EEFB8 is pending.
+│ Congratulations! Your quotation for "RFQ 5 - Awarded COMPLETED order" was selected. Service order SO-D1ABABCB is pending.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/rfq/16/select-vendor [32m200[0m 9.499 ms - 787[0m
+[0mPATCH /api/v1/rfq/16/select-vendor [32m200[0m 8.673 ms - 787[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-463EEFB8 ACCEPTED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-D1ABABCB ACCEPTED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-463EEFB8 status changed to ACCEPTED by the VENDOR.
+│ Service order SO-D1ABABCB status changed to ACCEPTED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/9/status [32m200[0m 7.925 ms - 380[0m
+[0mPATCH /api/v1/service-orders/9/status [32m200[0m 8.383 ms - 380[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-463EEFB8 IN_PROGRESS
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-D1ABABCB IN_PROGRESS
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-463EEFB8 status changed to IN_PROGRESS by the VENDOR.
+│ Service order SO-D1ABABCB status changed to IN_PROGRESS by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/9/status [32m200[0m 8.023 ms - 383[0m
+[0mPATCH /api/v1/service-orders/9/status [32m200[0m 6.948 ms - 383[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
-│ Subject: Service Order SO-463EEFB8 COMPLETED
+│ To:      org1_mkt_1796389301115_ljdau@test.com
+│ Subject: Service Order SO-D1ABABCB COMPLETED
 ├─────────────────────────────────────────────────────────────────────────────
-│ Service order SO-463EEFB8 status changed to COMPLETED by the VENDOR.
+│ Service order SO-D1ABABCB status changed to COMPLETED by the VENDOR.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/service-orders/9/status [32m200[0m 8.381 ms - 406[0m
+[0mPATCH /api/v1/service-orders/9/status [32m200[0m 8.694 ms - 406[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Control RFQ on Unaffected Event" is open for bids in your service area.
@@ -1044,42 +1044,42 @@ Testing against: http://localhost:45411/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: New RFQ Matching Your Services
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new request for quote "Control RFQ on Unaffected Event" is open for bids in your service area.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/rfq [32m201[0m 8.345 ms - 545[0m
+[0mPOST /api/v1/rfq [32m201[0m 7.574 ms - 545[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_mkt_1796388863214_ootwa@test.com
+│ To:      org1_mkt_1796389301115_ljdau@test.com
 │ Subject: New Quotation Received
 ├─────────────────────────────────────────────────────────────────────────────
 │ Vendor "Alpha Staging & AV" submitted a quotation for your RFQ "Control RFQ on Unaffected Event".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/quotations [32m201[0m 6.795 ms - 363[0m
+[0mPOST /api/v1/quotations [32m201[0m 7.024 ms - 363[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor1_mkt_1796388863214_ootwa@test.com
+│ To:      vendor1_mkt_1796389301115_ljdau@test.com
 │ Subject: Event Cancelled - Marketplace Work Affected
 ├─────────────────────────────────────────────────────────────────────────────
-│ The event "Event with Marketplace Work 1796388865117" has been cancelled and associated marketplace requests or orders have been updated. Reason: Cancelling event to verify marketplace cascade.
+│ The event "Event with Marketplace Work 1796389302887" has been cancelled and associated marketplace requests or orders have been updated. Reason: Cancelling event to verify marketplace cascade.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor2_mkt_1796388863214_ootwa@test.com
+│ To:      vendor2_mkt_1796389301115_ljdau@test.com
 │ Subject: Event Cancelled - Marketplace Work Affected
 ├─────────────────────────────────────────────────────────────────────────────
-│ The event "Event with Marketplace Work 1796388865117" has been cancelled and associated marketplace requests or orders have been updated. Reason: Cancelling event to verify marketplace cascade.
+│ The event "Event with Marketplace Work 1796389302887" has been cancelled and associated marketplace requests or orders have been updated. Reason: Cancelling event to verify marketplace cascade.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/47/cancel [32m200[0m 28.787 ms - 1345[0m
+[0mPOST /api/v1/events/47/cancel [32m200[0m 29.316 ms - 1345[0m
   ✅ PASS: POST /events/:id/cancel returns 200
   ✅ PASS: cascadeSummary.rfqsClosed === 1 (got 1)
   ✅ PASS: cascadeSummary.quotationsRejected === 2 (got 2)

@@ -5,34 +5,34 @@
 ==================================================
 SmartEvent - Notifications Verification Suite
 ==================================================
-Target API URL: http://localhost:39083/api/v1
-Target Socket URL: http://localhost:39083
-[0mPOST /api/v1/auth/login [32m200[0m 190.159 ms - 404[0m
-[0mPOST /api/v1/auth/register [32m201[0m 67.374 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.589 ms - 447[0m
-[0mPOST /api/v1/auth/register [32m201[0m 63.120 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 62.011 ms - 449[0m
-[0mPOST /api/v1/auth/register [32m201[0m 64.519 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 62.520 ms - 449[0m
-[0mPOST /api/v1/auth/register [32m201[0m 65.469 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 59.313 ms - 442[0m
+Target API URL: http://localhost:35683/api/v1
+Target Socket URL: http://localhost:35683
+[0mPOST /api/v1/auth/login [32m200[0m 225.505 ms - 404[0m
+[0mPOST /api/v1/auth/register [32m201[0m 80.242 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 63.746 ms - 447[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.302 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.426 ms - 449[0m
+[0mPOST /api/v1/auth/register [32m201[0m 65.078 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.279 ms - 449[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.274 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.507 ms - 442[0m
 
 --- 1. Notification Preferences & Defaults ---
-[0mGET /api/v1/users/me/notification-preferences [33m401[0m 1.381 ms - 214[0m
+[0mGET /api/v1/users/me/notification-preferences [33m401[0m 1.256 ms - 214[0m
   ✅ PASS: Anonymous GET /users/me/notification-preferences returns 401
-[0mGET /api/v1/users/me/notification-preferences [32m200[0m 7.931 ms - 123[0m
+[0mGET /api/v1/users/me/notification-preferences [32m200[0m 7.455 ms - 123[0m
   ✅ PASS: GET /users/me/notification-preferences returns 200
   ✅ PASS: Default emailEnabled is true
   ✅ PASS: Default smsEnabled is false
   ✅ PASS: Default bookingUpdates is true
   ✅ PASS: Default marketingAlerts is false
-[0mPATCH /api/v1/users/me/notification-preferences [33m400[0m 4.337 ms - 212[0m
+[0mPATCH /api/v1/users/me/notification-preferences [33m400[0m 4.303 ms - 212[0m
   ✅ PASS: PATCH preferences with unknown extra property rejected with 400
-[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.198 ms - 123[0m
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.055 ms - 123[0m
   ✅ PASS: PATCH /users/me/notification-preferences returns 200
   ✅ PASS: marketingAlerts updated to true
   ✅ PASS: emailEnabled updated to false
-[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.155 ms - 123[0m
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.827 ms - 123[0m
 
 --- 2. Realtime Push via Socket.IO ---
   ✅ PASS: Socket connected and authenticated for attendee
@@ -42,103 +42,103 @@ Target Socket URL: http://localhost:39083
   ✅ PASS: Another user does not receive the notification on their socket connection
 
 --- 3. Read Flow & Notification Management ---
-[0mGET /api/v1/notifications [33m401[0m 0.482 ms - 214[0m
+[0mGET /api/v1/notifications [33m401[0m 0.449 ms - 214[0m
   ✅ PASS: Anonymous GET /notifications returns 401
-[0mGET /api/v1/notifications?page=1&limit=10 [32m200[0m 10.811 ms - 306[0m
+[0mGET /api/v1/notifications?page=1&limit=10 [32m200[0m 11.391 ms - 306[0m
   ✅ PASS: GET /notifications returns 200
   ✅ PASS: Notifications returned as array
   ✅ PASS: Meta total count is >= 1
-[0mGET /api/v1/notifications/unread-count [32m200[0m 4.414 ms - 54[0m
+[0mGET /api/v1/notifications/unread-count [32m200[0m 3.324 ms - 54[0m
   ✅ PASS: GET /notifications/unread-count returns 200
   ✅ PASS: Unread count reflects unread notifications
-[0mPATCH /api/v1/notifications/178/read [32m200[0m 12.390 ms - 271[0m
+[0mPATCH /api/v1/notifications/178/read [32m200[0m 11.919 ms - 271[0m
   ✅ PASS: PATCH /notifications/:id/read returns 200
   ✅ PASS: Notification isRead is true
   ✅ PASS: Notification readAt is populated
-[0mPATCH /api/v1/notifications/178/read [32m200[0m 2.737 ms - 271[0m
+[0mPATCH /api/v1/notifications/178/read [32m200[0m 2.647 ms - 271[0m
   ✅ PASS: Marking already read notification is idempotent (returns 200)
-[0mPATCH /api/v1/notifications/178/read [33m404[0m 2.288 ms - 208[0m
+[0mPATCH /api/v1/notifications/178/read [33m404[0m 2.219 ms - 208[0m
   ✅ PASS: Another user accessing notification gets 404
-[0mDELETE /api/v1/notifications/178 [33m404[0m 2.133 ms - 208[0m
+[0mDELETE /api/v1/notifications/178 [33m404[0m 2.156 ms - 208[0m
   ✅ PASS: Another user deleting notification gets 404
-[0mPOST /api/v1/notifications/read-all [32m200[0m 5.552 ms - 55[0m
+[0mPOST /api/v1/notifications/read-all [32m200[0m 5.242 ms - 55[0m
   ✅ PASS: POST /notifications/read-all returns 200
   ✅ PASS: updatedCount >= 1
-[0mGET /api/v1/notifications/unread-count [32m200[0m 1.992 ms - 54[0m
+[0mGET /api/v1/notifications/unread-count [32m200[0m 1.999 ms - 54[0m
   ✅ PASS: Unread count is 0 after mark-all-read
-[0mDELETE /api/v1/notifications/178 [32m200[0m 5.166 ms - 53[0m
+[0mDELETE /api/v1/notifications/178 [32m200[0m 5.413 ms - 53[0m
   ✅ PASS: DELETE /notifications/:id returns 200
   ✅ PASS: Notification is deleted from database
 
 --- 4. Hook Verifications with Exact Row Counts ---
-[0mPOST /api/v1/events [32m201[0m 14.277 ms - 660[0m
-[0mPOST /api/v1/events/49/ticket-types [32m201[0m 10.387 ms - 227[0m
-[0mPOST /api/v1/events/49/submit [32m200[0m 23.108 ms - 770[0m
+[0mPOST /api/v1/events [32m201[0m 15.098 ms - 660[0m
+[0mPOST /api/v1/events/49/ticket-types [32m201[0m 10.399 ms - 227[0m
+[0mPOST /api/v1/events/49/submit [32m200[0m 23.598 ms - 770[0m
   ✅ PASS: Hook 4 (Submit): Admin received exact 1 EVENT_SUBMITTED notification (before=7, after=8)
-[0mPOST /api/v1/admin/events/49/review [32m200[0m 16.268 ms - 762[0m
+[0mPOST /api/v1/admin/events/49/review [32m200[0m 16.609 ms - 762[0m
   ✅ PASS: Hook 4 (Review): Organizer received exact 1 EVENT_APPROVED notification (before=0, after=1)
-[0mPOST /api/v1/events/49/publish [32m200[0m 6.628 ms - 785[0m
-[0mPOST /api/v1/bookings [32m201[0m 22.827 ms - 483[0m
-[0mPOST /api/v1/bookings/29/pay [32m200[0m 24.345 ms - 815[0m
+[0mPOST /api/v1/events/49/publish [32m200[0m 7.547 ms - 785[0m
+[0mPOST /api/v1/bookings [32m201[0m 22.624 ms - 483[0m
+[0mPOST /api/v1/bookings/29/pay [32m200[0m 27.662 ms - 815[0m
   ✅ PASS: Booking payment succeeded
   ✅ PASS: Hook 1 (Booking Confirmed): Attendee received exact 1 BOOKING_CONFIRMED row (before=0, after=1)
   ✅ PASS: Hook 1: Email dispatched to attendee for confirmed booking
-[0mGET /api/v1/tickets/me [32m200[0m 4.427 ms - 289[0m
-[0mGET /api/v1/tickets/68/qr [32m200[0m 32.256 ms - 5991[0m
-[0mPOST /api/v1/checkins/verify [32m200[0m 18.927 ms - 209[0m
+[0mGET /api/v1/tickets/me [32m200[0m 4.476 ms - 289[0m
+[0mGET /api/v1/tickets/68/qr [32m200[0m 33.301 ms - 6015[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 19.875 ms - 209[0m
   ✅ PASS: Ticket check-in scan succeeded
   ✅ PASS: Hook 7 (Check-in Successful): Attendee received exact 1 CHECKIN_SUCCESSFUL notification (before=0, after=1)
   ✅ PASS: Hook 5 (KYC Submit): Admin received exact 1 KYC_SUBMITTED notification
   ✅ PASS: Hook 5 (KYC Review): Vendor received exact 1 KYC_REVIEWED notification
-[0mPOST /api/v1/rfq [32m201[0m 12.957 ms - 537[0m
+[0mPOST /api/v1/rfq [32m201[0m 14.812 ms - 537[0m
   ✅ PASS: Hook 6 (RFQ Created): Verified vendor offering service received exact 1 RFQ_CREATED notification
-[0mPOST /api/v1/quotations [32m201[0m 13.617 ms - 411[0m
+[0mPOST /api/v1/quotations [32m201[0m 15.144 ms - 411[0m
   ✅ PASS: Hook 6 (Quotation Submitted): Organizer received exact 1 QUOTATION_SUBMITTED notification
-[0mPATCH /api/v1/rfq/18/select-vendor [32m200[0m 15.434 ms - 820[0m
+[0mPATCH /api/v1/rfq/18/select-vendor [32m200[0m 16.913 ms - 820[0m
   ✅ PASS: Hook 6 (Contract Awarded): Winning vendor received exact 1 CONTRACT_AWARDED notification
-[0mPATCH /api/v1/service-orders/10/status [32m200[0m 12.642 ms - 420[0m
+[0mPATCH /api/v1/service-orders/10/status [32m200[0m 12.678 ms - 420[0m
   ✅ PASS: Hook 6 (Order Status Changed): Organizer received exact 1 ORDER_STATUS_CHANGED notification when vendor accepted
   ✅ PASS: Actor is never notified of their own action
-[0mPOST /api/v1/events/49/cancel [32m200[0m 31.850 ms - 1317[0m
+[0mPOST /api/v1/events/49/cancel [32m200[0m 35.527 ms - 1317[0m
   ✅ PASS: Hook 2 (Event Cancelled): Attendee received exact 1 EVENT_CANCELLED notification
   ✅ PASS: Hook 2 (Event Cancelled): Affected vendor received exact 1 EVENT_CANCELLED notification
 
 --- 5. Preferences Suppression & Delivery Rules ---
-[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.055 ms - 124[0m
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 5.706 ms - 124[0m
   ✅ PASS: bookingUpdates=false suppresses BOOKING in-app notification creation
   ✅ PASS: bookingUpdates=false suppresses booking notifications but not others
-[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 4.510 ms - 124[0m
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 4.797 ms - 124[0m
   ✅ PASS: emailEnabled=false still creates in-app notification row
   ✅ PASS: emailEnabled=false prevents sending email
-[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 4.424 ms - 123[0m
-[0mPOST /api/v1/auth/register [32m201[0m 54.026 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 51.876 ms - 447[0m
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 4.464 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 60.680 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 63.309 ms - 447[0m
   ✅ PASS: Suspended user is never notified (0 rows created)
 
 --- 6. Failure Isolation ---
-[0mPOST /api/v1/events [32m201[0m 21.387 ms - 645[0m
-[0mPOST /api/v1/events/50/ticket-types [32m201[0m 11.615 ms - 228[0m
-[0mPOST /api/v1/events/50/submit [32m200[0m 19.661 ms - 756[0m
-[0mPOST /api/v1/admin/events/50/review [32m200[0m 12.413 ms - 748[0m
-[0mPOST /api/v1/events/50/publish [32m200[0m 5.352 ms - 771[0m
-[0mPOST /api/v1/bookings [32m201[0m 6.784 ms - 476[0m
-[0mPOST /api/v1/bookings/30/pay [32m200[0m 19.523 ms - 808[0m
+[0mPOST /api/v1/events [32m201[0m 9.645 ms - 645[0m
+[0mPOST /api/v1/events/50/ticket-types [32m201[0m 6.414 ms - 228[0m
+[0mPOST /api/v1/events/50/submit [32m200[0m 18.223 ms - 756[0m
+[0mPOST /api/v1/admin/events/50/review [32m200[0m 13.519 ms - 748[0m
+[0mPOST /api/v1/events/50/publish [32m200[0m 6.895 ms - 771[0m
+[0mPOST /api/v1/bookings [32m201[0m 6.768 ms - 476[0m
+[0mPOST /api/v1/bookings/30/pay [32m200[0m 24.006 ms - 808[0m
   ✅ PASS: Payment succeeds with 200 even when email delivery throws an error (failure isolation)
-[0mPOST /api/v1/events/50/cancel [32m200[0m 16.239 ms - 1299[0m
+[0mPOST /api/v1/events/50/cancel [32m200[0m 18.615 ms - 1299[0m
   ✅ PASS: Event cancellation succeeds with 200 even when mailer throws an error (failure isolation)
-[0mPOST /api/v1/auth/register [32m201[0m 52.181 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 51.628 ms - 438[0m
-[0mPATCH /api/v1/admin/companies/33/kyc [32m200[0m 10.008 ms - 178[0m
+[0mPOST /api/v1/auth/register [32m201[0m 61.007 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.961 ms - 438[0m
+[0mPATCH /api/v1/admin/companies/33/kyc [32m200[0m 10.296 ms - 178[0m
   ✅ PASS: KYC review succeeds with 200 even when mailer throws an error (failure isolation)
 
 --- 7. Waiting List Seat Release & Concurrency ---
-[0mPOST /api/v1/events [32m201[0m 6.012 ms - 657[0m
-[0mPOST /api/v1/auth/register [32m201[0m 61.761 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 61.356 ms - 433[0m
-[0mPOST /api/v1/auth/register [32m201[0m 63.669 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 61.930 ms - 433[0m
-[0mPOST /api/v1/auth/register [32m201[0m 61.803 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 62.539 ms - 433[0m
+[0mPOST /api/v1/events [32m201[0m 6.840 ms - 657[0m
+[0mPOST /api/v1/auth/register [32m201[0m 60.571 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.105 ms - 433[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.258 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.934 ms - 433[0m
+[0mPOST /api/v1/auth/register [32m201[0m 63.112 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.250 ms - 433[0m
   ✅ PASS: onSeatsReleased(2) returns 2 actually notified
   ✅ PASS: First FIFO entry (w1) status is NOTIFIED in DB
   ✅ PASS: Second FIFO entry (w2) status is NOTIFIED in DB
@@ -148,47 +148,47 @@ Target Socket URL: http://localhost:39083
   ✅ PASS: Third entry (w3) status is now NOTIFIED in DB
   ✅ PASS: A second release when no WAITING entries remain returns 0
   ✅ PASS: A second release does not re-notify already notified entries
-[0mPOST /api/v1/auth/register [32m201[0m 60.423 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 59.519 ms - 435[0m
-[0mPOST /api/v1/auth/register [32m201[0m 61.406 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.507 ms - 435[0m
-[0mPOST /api/v1/events [32m201[0m 5.895 ms - 639[0m
+[0mPOST /api/v1/auth/register [32m201[0m 60.183 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 56.020 ms - 435[0m
+[0mPOST /api/v1/auth/register [32m201[0m 61.446 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.855 ms - 435[0m
+[0mPOST /api/v1/events [32m201[0m 5.923 ms - 639[0m
   ✅ PASS: Two simultaneous seat releases notified exactly 2 total entries without collisions (A=1, B=1)
   ✅ PASS: Concurrent attendee c1 received exactly 1 notification (never duplicate)
   ✅ PASS: Concurrent attendee c2 received exactly 1 notification (never duplicate)
 
 --- 8. Admin Broadcast Notifications ---
-[0mPOST /api/v1/admin/notifications/broadcast [33m401[0m 0.491 ms - 214[0m
+[0mPOST /api/v1/admin/notifications/broadcast [33m401[0m 0.422 ms - 214[0m
   ✅ PASS: Anonymous POST /admin/notifications/broadcast returns 401
-[0mPOST /api/v1/admin/notifications/broadcast [33m403[0m 2.168 ms - 220[0m
+[0mPOST /api/v1/admin/notifications/broadcast [33m403[0m 1.369 ms - 220[0m
   ✅ PASS: Non-admin POST /admin/notifications/broadcast returns 403
-[0mPOST /api/v1/auth/register [32m201[0m 57.715 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 59.440 ms - 443[0m
-[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 10.145 ms - 54[0m
+[0mPOST /api/v1/auth/register [32m201[0m 54.171 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 51.784 ms - 443[0m
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 8.596 ms - 54[0m
   ✅ PASS: Broadcast to ATTENDEES returns 200
   ✅ PASS: Broadcast ATTENDEES exact count matches DB (16 == 16)
   ✅ PASS: Realtime SYSTEM_BROADCAST delivered to connected recipient with HTML stripped
   ✅ PASS: Suspended user received 0 broadcast notifications
-[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 8.357 ms - 53[0m
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 6.580 ms - 53[0m
   ✅ PASS: Broadcast ORGANIZERS exact count matches DB (9 == 9)
-[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 6.699 ms - 53[0m
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 6.375 ms - 53[0m
   ✅ PASS: Broadcast VENDORS exact count matches DB (9 == 9)
-[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 12.755 ms - 54[0m
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 13.669 ms - 54[0m
   ✅ PASS: Broadcast ALL with throwing mailer returns 200 and exact DB count (36 == 36)
   ✅ PASS: Broadcast sender (admin) receives 0 broadcast notifications
-[0mPOST /api/v1/admin/notifications/broadcast [33m400[0m 2.307 ms - 270[0m
+[0mPOST /api/v1/admin/notifications/broadcast [33m400[0m 1.465 ms - 270[0m
   ✅ PASS: Invalid broadcast audience returns 400
-[0mPOST /api/v1/admin/notifications/broadcast [33m429[0m 1.379 ms - 257[0m
+[0mPOST /api/v1/admin/notifications/broadcast [33m429[0m 1.537 ms - 257[0m
   ✅ PASS: 6th broadcast within 1 hour returns 429 RATE_LIMIT_EXCEEDED
 
 --- 9. Stable Pagination Tiebreaker (GET /notifications) ---
-[0mPOST /api/v1/auth/register [32m201[0m 59.284 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.227 ms - 419[0m
-[0mGET /api/v1/notifications?limit=10&page=1 [32m200[0m 3.022 ms - 2133[0m
+[0mPOST /api/v1/auth/register [32m201[0m 54.640 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.560 ms - 419[0m
+[0mGET /api/v1/notifications?limit=10&page=1 [32m200[0m 2.636 ms - 2133[0m
   ✅ PASS: GET /notifications tiebreaker page 1 returns 200
-[0mGET /api/v1/notifications?limit=10&page=2 [32m200[0m 3.043 ms - 2125[0m
+[0mGET /api/v1/notifications?limit=10&page=2 [32m200[0m 2.733 ms - 2125[0m
   ✅ PASS: GET /notifications tiebreaker page 2 returns 200
-[0mGET /api/v1/notifications?limit=10&page=3 [32m200[0m 2.624 ms - 1103[0m
+[0mGET /api/v1/notifications?limit=10&page=3 [32m200[0m 2.421 ms - 1103[0m
   ✅ PASS: GET /notifications tiebreaker page 3 returns 200
   ✅ PASS: GET /notifications with 25 identical createdAt rows paginates 25 unique IDs with no duplicates or gaps (got 25, unique=25)
 

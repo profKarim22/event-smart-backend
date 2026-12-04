@@ -18,8 +18,8 @@
 | `verify:ai` | `verify-ai.txt` | 117 | 0 | 0 |
 | `verify:security` | `verify-security.txt` | 79 | 0 | 0 |
 | `verify:docs` | `verify-docs.txt` | 8 | 0 | 0 |
-| `verify:disputes` | `verify-disputes.txt` | 11 | 0 | 0 |
-| **GRAND TOTAL** | *(sum check)* | **855** | **0** | — |
+| `verify:disputes` | `verify-disputes.txt` | 18 | 0 | 0 |
+| **GRAND TOTAL** | *(sum check)* | **862** | **0** | — |
 
 ## Key Concurrency, Security & Latency Lines
 
@@ -30,18 +30,18 @@
 ### Double Pay Protection (`verify-bookings.txt`)
 - `L138: --- 6. Double Pay Idempotency & Concurrency ---`
 - `L154: ✅ PASS: Double pay concurrency: exactly 2 tickets created (2) and exactly 1 SUCCESS payment (1)`
-- `L179: [0mPOST /api/v1/bookings/8/pay [33m409[0m 3.471 ms - 226[0m`
+- `L179: [0mPOST /api/v1/bookings/8/pay [33m409[0m 3.866 ms - 226[0m`
 - `L180: ✅ PASS: Paying expired booking rejected with 409 BOOKING_EXPIRED (Status 409)`
-- `L187: [0mPOST /api/v1/bookings/5/cancel [33m409[0m 2.664 ms - 215[0m`
+- `L187: [0mPOST /api/v1/bookings/5/cancel [33m409[0m 3.546 ms - 215[0m`
 - `L188: ✅ PASS: Cancelling twice rejected with 409 (Status 409)`
 
 ### Check-in Replay (10 simultaneous scans) & p95 (`verify-checkin.txt`)
 - `L108: --- 5. Concurrency Benchmark: 10 Simultaneous Scans of Same Token ---`
 - `L109: Firing 10 simultaneous POST /checkins/verify requests on ticket 2...`
-- `L760: - P95:  18.03 ms`
-- `L762: ✅ PASS: 50 distinct successful check-ins executed: P95 is 18.03 ms (target < 1000 ms, PASS)`
-- `L816: - P95:  8.40 ms`
-- `L818: ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 8.40 ms (target < 1000 ms, PASS)`
+- `L760: - P95:  32.16 ms`
+- `L762: ✅ PASS: 50 distinct successful check-ins executed: P95 is 32.16 ms (target < 1000 ms, PASS)`
+- `L816: - P95:  5.38 ms`
+- `L818: ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 5.38 ms (target < 1000 ms, PASS)`
 
 ### Favorites Concurrency (10 simultaneous adds) (`verify-engagement.txt`)
 - `L767: ✅ PASS: All 10 simultaneous favorite POSTs returned 200 (no 500s)`
@@ -53,12 +53,12 @@
 - `L294: ✅ PASS: 20 simultaneous public GETs incremented views to exactly 20 (got 20)`
 
 ### Duplicate Review Protection (`verify-engagement.txt`)
-- `L399: [0mPOST /api/v1/events/53/reviews [33m409[0m 3.089 ms - 216[0m`
+- `L160: │ To:      second_admin_1796389294097@test.com`
+- `L201: │ To:      second_admin_1796389294097@test.com`
+- `L309: [0mPOST /api/v1/bookings/34/pay [32m200[0m 16.409 ms - 811[0m`
+- `L399: [0mPOST /api/v1/events/53/reviews [33m409[0m 3.382 ms - 216[0m`
 - `L400: ✅ PASS: Second review of same event returns 409 ALREADY_REVIEWED`
-- `L401: [0mPOST /api/v1/events/53/reviews [33m409[0m 31.076 ms - 216[0m`
-- `L412: ✅ PASS: Two simultaneous review POSTs yield exactly one 201 and one 409`
-- `L469: [0mPOST /api/v1/companies/47/reviews [33m409[0m 4.019 ms - 224[0m`
-- `L470: ✅ PASS: Duplicate review on same service order returns 409`
+- `L401: [0mPOST /api/v1/events/53/reviews [33m409[0m 33.370 ms - 216[0m`
 
 ### RFQ Award Race (`verify-marketplace.txt`)
 - *(no matching lines)*

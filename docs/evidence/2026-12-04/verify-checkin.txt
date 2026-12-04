@@ -4,14 +4,14 @@
 
 🚀 Starting SmartEvent QR Check-in & Real-Time Attendance Verification Suite...
 
-📡 Testing against: http://localhost:44679/api/v1
-🔌 Socket.IO endpoint: http://localhost:44679/realtime
+📡 Testing against: http://localhost:37037/api/v1
+🔌 Socket.IO endpoint: http://localhost:37037/realtime
 
 --- 1. Test Users Setup ---
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_chk_1796388850233@test.com
+│ To:      org1_chk_1796389290310@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Alice Organizer,
@@ -19,17 +19,17 @@
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: fd9a748ae525d17697dee55310ac854e6d75b54f61d19eb271c901e6434c1f12
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=fd9a748ae525d17697dee55310ac854e6d75b54f61d19eb271c901e6434c1f12
+│ Token: 2d2bff30c1b25dcea1bc85e8335fbf516e55c84013e77520d0f26f8b528e8321
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=2d2bff30c1b25dcea1bc85e8335fbf516e55c84013e77520d0f26f8b528e8321
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 183.860 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 217.004 ms - 123[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org2_chk_1796388850233@test.com
+│ To:      org2_chk_1796389290310@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Bob Other Organizer,
@@ -37,17 +37,17 @@
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: a08d77c5cf304f9be095d70edf4cbf4382845e123c84ad5f328f5684667701c9
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a08d77c5cf304f9be095d70edf4cbf4382845e123c84ad5f328f5684667701c9
+│ Token: dca53001c8cb54ec6ca5832bbab51819f7163a8c53058f1c0f7d78ecc8877378
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=dca53001c8cb54ec6ca5832bbab51819f7163a8c53058f1c0f7d78ecc8877378
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 60.283 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 72.190 ms - 123[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Charlie Attendee,
@@ -55,31 +55,31 @@
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 54213a5a7bb34cda69de38b7f9df7bcc02e2430833136127d797f9f3ef836ae0
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=54213a5a7bb34cda69de38b7f9df7bcc02e2430833136127d797f9f3ef836ae0
+│ Token: f8ff5d747bafd439d278a613f7ccb2cb464dbdbdb899874f3646fb85679c7532
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f8ff5d747bafd439d278a613f7ccb2cb464dbdbdb899874f3646fb85679c7532
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 57.534 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 60.206 ms - 419[0m
-[0mPOST /api/v1/auth/login [32m200[0m 52.336 ms - 423[0m
-[0mPOST /api/v1/auth/login [32m200[0m 54.261 ms - 419[0m
-[0mPOST /api/v1/auth/login [32m200[0m 52.300 ms - 404[0m
+[0mPOST /api/v1/auth/register [32m201[0m 65.831 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 69.382 ms - 419[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.871 ms - 423[0m
+[0mPOST /api/v1/auth/login [32m200[0m 61.435 ms - 419[0m
+[0mPOST /api/v1/auth/login [32m200[0m 63.092 ms - 404[0m
   ✅ PASS: Organizer 1, Organizer 2, Attendee, and Admin authenticated
 
 --- 2. Setup Event & Confirmed Tickets ---
-[0mPOST /api/v1/bookings [32m201[0m 26.786 ms - 469[0m
+[0mPOST /api/v1/bookings [32m201[0m 28.345 ms - 469[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #14 for "Tech Summit Active 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/14/pay [32m200[0m 40.042 ms - 953[0m
+[0mPOST /api/v1/bookings/14/pay [32m200[0m 43.047 ms - 953[0m
   ✅ PASS: Booking confirmed with 3 tickets
   ✅ PASS: Found 3 confirmed tickets with QR tokens in DB
 
@@ -87,762 +87,762 @@
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-657F5A01 for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-15CEA778 for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 21.995 ms - 193[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 25.581 ms - 193[0m
   ✅ PASS: Happy path check-in successful (attendee: Charlie Attendee, count: 1)
   ✅ PASS: Ticket status marked as USED in database
-[0mGET /api/v1/organizer/events/38/attendance [32m200[0m 3.926 ms - 88[0m
+[0mGET /api/v1/organizer/events/38/attendance [32m200[0m 4.735 ms - 88[0m
   ✅ PASS: GET /organizer/events/:id/attendance accurate (checkedIn: 1, sold: 3)
-[0mGET /api/v1/organizer/events/38/checkins [32m200[0m 6.158 ms - 392[0m
+[0mGET /api/v1/organizer/events/38/checkins [32m200[0m 6.882 ms - 392[0m
   ✅ PASS: GET /organizer/events/:id/checkins lists latest check-in record
 
 --- 4. Replay Protection: Re-scanning Already Used Ticket ---
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.451 ms - 308[0m
-  ✅ PASS: Replay scan rejected with 400 ALREADY_USED and includes firstCheckedInAt (2026-12-04T12:54:10.901Z)
+[0mPOST /api/v1/checkins/verify [33m400[0m 5.965 ms - 308[0m
+  ✅ PASS: Replay scan rejected with 400 ALREADY_USED and includes firstCheckedInAt (2026-12-04T13:01:31.088Z)
 
 --- 5. Concurrency Benchmark: 10 Simultaneous Scans of Same Token ---
    Firing 10 simultaneous POST /checkins/verify requests on ticket 2...
-[0mPOST /api/v1/checkins/verify [33m400[0m 21.117 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 42.211 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 19.120 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 42.800 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 42.779 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 42.282 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 40.544 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 34.903 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 49.223 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 28.360 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 51.419 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 25.385 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 52.288 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 50.750 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 50.295 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 48.124 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 45.765 ms - 308[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-AC42CE1D for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-739D63D7 for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 54.031 ms - 193[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 40.032 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 68.197 ms - 193[0m
    Concurrent scan results: 1 Success, 9 ALREADY_USED
   ✅ PASS: Exactly 1 scan succeeded (got 1)
   ✅ PASS: Exactly 9 scans received ALREADY_USED (got 9)
   ✅ PASS: Exactly 1 row created in checkins table in database (got 1)
 
 --- 6. Forged QR Token Detection ---
-[0mPOST /api/v1/checkins/verify [33m400[0m 1.462 ms - 235[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 1.604 ms - 235[0m
   ✅ PASS: Token signed with wrong secret rejected with 400 FORGED
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.613 ms - 240[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 3.556 ms - 240[0m
   ✅ PASS: Token not matching stored qr_tickets row rejected with 400 FORGED
 
 --- 7. Status Checks: CANCELLED, NOT_OPEN_YET, EXPIRED ---
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.416 ms - 235[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 3.781 ms - 235[0m
   ✅ PASS: Cancelled ticket rejected with 400 CANCELLED
-[0mPOST /api/v1/bookings [32m201[0m 9.011 ms - 464[0m
+[0mPOST /api/v1/bookings [32m201[0m 9.991 ms - 464[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #15 for "Future Expo 2027" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/15/pay [32m200[0m 15.656 ms - 796[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.667 ms - 282[0m
+[0mPOST /api/v1/bookings/15/pay [32m200[0m 16.636 ms - 796[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 3.428 ms - 282[0m
   ✅ PASS: Ticket of event starting in 24h rejected with 400 NOT_OPEN_YET
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.475 ms - 247[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 3.772 ms - 247[0m
   ✅ PASS: Ticket of completed event rejected with 400 EXPIRED
 
 --- 8. Access & Authorization Checks ---
-[0mPOST /api/v1/bookings [32m201[0m 9.050 ms - 466[0m
+[0mPOST /api/v1/bookings [32m201[0m 9.782 ms - 466[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #16 for "Auth Testing Event" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/16/pay [32m200[0m 17.693 ms - 875[0m
-[0mPOST /api/v1/checkins/verify [33m401[0m 0.343 ms - 214[0m
+[0mPOST /api/v1/bookings/16/pay [32m200[0m 19.665 ms - 875[0m
+[0mPOST /api/v1/checkins/verify [33m401[0m 0.591 ms - 214[0m
   ✅ PASS: Anonymous verify rejected with 401 (Status 401)
-[0mPOST /api/v1/checkins/verify [33m403[0m 1.322 ms - 217[0m
+[0mPOST /api/v1/checkins/verify [33m403[0m 1.428 ms - 217[0m
   ✅ PASS: Attendee cannot verify check-in (Status 403)
-[0mPOST /api/v1/checkins/verify [33m403[0m 3.319 ms - 272[0m
+[0mPOST /api/v1/checkins/verify [33m403[0m 3.290 ms - 272[0m
   ✅ PASS: Organizer who does not own event rejected with 403 NOT_YOUR_EVENT
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-572FD46E for "Auth Testing Event" was checked in successfully. Enjoy the event!
+│ Ticket SE-4DD90EC8 for "Auth Testing Event" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 16.306 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 16.628 ms - 195[0m
   ✅ PASS: Admin check-in succeeded
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-C0CD33FA for "Auth Testing Event" was checked in successfully. Enjoy the event!
+│ Ticket SE-F1E62DF5 for "Auth Testing Event" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 13.085 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 15.055 ms - 195[0m
   ✅ PASS: Owner organizer check-in succeeded
 
 --- 9. Performance Benchmark: 50 Distinct Successful Check-ins & 50 Replays (NFR-04) ---
-[0mPOST /api/v1/bookings [32m201[0m 8.354 ms - 475[0m
+[0mPOST /api/v1/bookings [32m201[0m 9.380 ms - 475[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #17 for "Benchmark Timing Event 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/17/pay [32m200[0m 35.228 ms - 1492[0m
-[0mPOST /api/v1/bookings [32m201[0m 7.556 ms - 475[0m
+[0mPOST /api/v1/bookings/17/pay [32m200[0m 45.637 ms - 1492[0m
+[0mPOST /api/v1/bookings [32m201[0m 9.723 ms - 475[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #18 for "Benchmark Timing Event 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/18/pay [32m200[0m 27.022 ms - 1492[0m
-[0mPOST /api/v1/bookings [32m201[0m 6.758 ms - 475[0m
+[0mPOST /api/v1/bookings/18/pay [32m200[0m 34.859 ms - 1492[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.728 ms - 475[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #19 for "Benchmark Timing Event 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/19/pay [32m200[0m 26.181 ms - 1492[0m
-[0mPOST /api/v1/bookings [32m201[0m 6.973 ms - 475[0m
+[0mPOST /api/v1/bookings/19/pay [32m200[0m 42.868 ms - 1492[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.186 ms - 475[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #20 for "Benchmark Timing Event 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/20/pay [32m200[0m 29.504 ms - 1492[0m
-[0mPOST /api/v1/bookings [32m201[0m 7.406 ms - 475[0m
+[0mPOST /api/v1/bookings/20/pay [32m200[0m 44.580 ms - 1492[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.190 ms - 475[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #21 for "Benchmark Timing Event 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/21/pay [32m200[0m 26.991 ms - 1492[0m
+[0mPOST /api/v1/bookings/21/pay [32m200[0m 33.522 ms - 1492[0m
   ✅ PASS: Prepared 50 distinct confirmed tickets for benchmarking
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-0BAAB0F3 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-753FAB65 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.591 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 21.880 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-1F3429A0 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-405D6D1B for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.655 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.531 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-D46D4476 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-C24146B7 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.811 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.899 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B23CDEF1 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-293968AE for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.692 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.918 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-06000B2E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-4F171241 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.391 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.819 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-24AD4A82 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-3BA46029 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.501 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.049 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-07AE179E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-C6B5F04A for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 12.667 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.476 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-05388295 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-3EF8E03F for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.636 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 14.080 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-F88FB520 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-A4CF4446 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 26.145 ms - 195[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 34.756 ms - 195[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-47F66F6F for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-E287BCD6 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 12.689 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 29.976 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-625A3871 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-55504569 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.977 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 20.486 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-D17006D0 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-05583B28 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.493 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 30.908 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B19546BB for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-E8255EC0 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.928 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 30.108 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-61928B63 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-955FA93D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 16.996 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 19.819 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-691D2C38 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-65DD2C85 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.167 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 25.635 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-94F3385A for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-068C90D7 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.750 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 19.480 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-9096303E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-6DDDEFA7 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.797 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 20.177 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-F08AAFEB for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-1A091132 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.080 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 14.332 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B777F60C for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-0D956A70 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.207 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 20.634 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-521FEAC2 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-80D0E90F for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.651 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 15.114 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-BFBCA81B for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-59AABF28 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.045 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.191 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-DAD77F81 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-48159949 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.989 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.860 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-AD3BA9B6 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-85DFD77D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.497 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.242 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B8EA6E2A for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-29F1AD0D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.233 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.185 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-536A7FC5 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-4C4468B6 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.638 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.939 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B423FAC2 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-5C575610 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.727 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.157 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-8E459F20 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-7049A46E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.618 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.371 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-76020B2E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-36C5B09D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.756 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.732 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-8445CBFE for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-A9189FCF for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.117 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 13.111 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-18693B1C for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-012A5890 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.458 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.408 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B112DC9A for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-1F7E6A7B for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.496 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.636 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-0C56F194 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-DF0436FB for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.351 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.662 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-49353C69 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-051E88F2 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.898 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.157 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-2551804A for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-9F7FCB25 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 11.872 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.062 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-3AA042A8 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-3CB526B8 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.475 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.775 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-E67D176C for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-5B52F34B for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.449 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.955 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-791987B8 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-76D87FE1 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.372 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.144 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-1364B7DB for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-1B14B1BE for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.682 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.802 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-5F7B156D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-80200DBF for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.430 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.339 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-F3476C28 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-9BA5BA72 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.339 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.858 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-83AE41D2 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-52A82E17 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 12.201 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.669 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-E82C3468 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-15A3E992 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.923 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.201 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-FDCB738D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-4C04A848 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.460 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.544 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-2672B1B6 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-3F4CAE01 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 10.458 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 9.896 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-08FB1995 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-E4CB5E7B for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 13.433 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.123 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-16C8EEED for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-9A342E75 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 27.608 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 9.840 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-899AEBD3 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-626CFB7F for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 12.204 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.297 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-B3FAA75E for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-BE83FD52 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 12.121 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.345 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-990DB86D for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-F528E415 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 14.014 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 10.348 ms - 196[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-29460FB1 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-F79EE6F1 for "Benchmark Timing Event 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 14.185 ms - 196[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 12.221 ms - 196[0m
    50 Distinct Successful Check-ins Timing:
-   - Min:  11.06 ms
-   - Avg:  13.00 ms
-   - P95:  18.03 ms
-   - Max:  28.73 ms
-  ✅ PASS: 50 distinct successful check-ins executed: P95 is 18.03 ms (target < 1000 ms, PASS)
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.836 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.040 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.966 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.338 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.991 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.566 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.708 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.274 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.631 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.149 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.084 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.006 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.380 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.038 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.263 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 11.991 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 7.145 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.343 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.518 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.284 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.613 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.297 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.826 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.991 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.046 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.126 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.907 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.916 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.858 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.856 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.976 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.250 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.142 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.251 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.752 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.900 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.078 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.757 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 7.017 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 4.605 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.357 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.958 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.449 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.757 ms - 308[0m
+   - Min:  10.65 ms
+   - Avg:  16.03 ms
+   - P95:  32.16 ms
+   - Max:  36.57 ms
+  ✅ PASS: 50 distinct successful check-ins executed: P95 is 32.16 ms (target < 1000 ms, PASS)
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.952 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 6.235 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.675 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.635 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.718 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.741 ms - 308[0m
 [0mPOST /api/v1/checkins/verify [33m400[0m 2.825 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.815 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.666 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.166 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 2.827 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 3.864 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.701 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.619 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.585 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.674 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.542 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.634 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.580 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.519 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.638 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.734 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.481 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.608 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.513 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.595 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.757 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.644 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.531 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.525 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.765 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.675 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.579 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.579 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.496 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.477 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.793 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.924 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.645 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.575 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.500 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.682 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.839 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.824 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.774 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 3.406 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 7.129 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 4.520 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.597 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.701 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.883 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.480 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.532 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.611 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 2.643 ms - 308[0m
    50 Replay Check-ins Timing:
-   - Min:  3.54 ms
-   - Avg:  4.76 ms
-   - P95:  8.40 ms
-   - Max:  13.53 ms
-  ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 8.40 ms (target < 1000 ms, PASS)
+   - Min:  3.19 ms
+   - Avg:  3.64 ms
+   - P95:  5.38 ms
+   - Max:  8.14 ms
+  ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 5.38 ms (target < 1000 ms, PASS)
 
 --- 10. Real-time Attendance Updates with Socket.IO ---
   ✅ PASS: Connection without token rejected (Authentication token required)
   ✅ PASS: Attendee cannot join event room (forbidden)
   ✅ PASS: Different organizer cannot join event room (forbidden)
   ✅ PASS: Owner organizer successfully joined event room
-[0mPOST /api/v1/bookings [32m201[0m 19.932 ms - 469[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.125 ms - 469[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
 │ Your booking #22 for "Tech Summit Active 2026" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/22/pay [32m200[0m 16.487 ms - 802[0m
+[0mPOST /api/v1/bookings/22/pay [32m200[0m 15.957 ms - 802[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att_chk_1796388850233@test.com
+│ To:      att_chk_1796389290310@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-52121238 for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
+│ Ticket SE-19710852 for "Tech Summit Active 2026" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 21.196 ms - 193[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 11.165 ms - 193[0m
   ✅ PASS: Ticket checked in over HTTP
   ✅ PASS: attendance_update arrived in real time via Socket.IO within 2s (checkedInCount: 3, capacity: 100)
 

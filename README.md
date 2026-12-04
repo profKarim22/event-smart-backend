@@ -83,7 +83,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
    npm run verify:security
    npm run verify:docs
    ```
-   To run all 15 verification suites (**855 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
+   To run all 15 verification suites (**862 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
    ```bash
    npm run verify:all
    ```

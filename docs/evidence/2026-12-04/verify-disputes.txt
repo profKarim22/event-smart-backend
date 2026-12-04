@@ -2,19 +2,23 @@
 > smartevent-backend@1.0.0 verify:disputes
 > tsx scripts/run-test.ts scripts/verify-disputes.ts
 
-[0mPOST /api/v1/auth/login [32m200[0m 92.721 ms - 417[0m
-[0mPOST /api/v1/auth/login [32m200[0m 62.348 ms - 422[0m
-[0mPOST /api/v1/auth/login [32m200[0m 60.258 ms - 420[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.267 ms - 430[0m
-[0mPOST /api/v1/auth/login [32m200[0m 60.310 ms - 421[0m
-[0mPOST /api/v1/disputes [33m400[0m 9.456 ms - 354[0m
-PASS: POST /disputes rejects missing target (400)
-[0mPOST /api/v1/disputes [33m403[0m 4.961 ms - 208[0m
-PASS: POST /disputes rejects non-party outsider (403)
+[0mPOST /api/v1/auth/login [32m200[0m 93.088 ms - 417[0m
+[0mPOST /api/v1/auth/login [32m200[0m 55.860 ms - 422[0m
+[0mPOST /api/v1/auth/login [32m200[0m 54.447 ms - 420[0m
+[0mPOST /api/v1/auth/login [32m200[0m 54.240 ms - 430[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.555 ms - 421[0m
+[0mPOST /api/v1/disputes [33m400[0m 7.879 ms - 352[0m
+[0mPOST /api/v1/disputes [33m400[0m 2.363 ms - 352[0m
+PASS: POST /disputes rejects missing target and dual target (400)
+[0mPOST /api/v1/disputes [33m404[0m 3.540 ms - 198[0m
+[0mPOST /api/v1/disputes [33m404[0m 4.383 ms - 202[0m
+PASS: POST /disputes rejects someone else's booking and service order with 404
+[0mPOST /api/v1/disputes [33m400[0m 1.910 ms - 225[0m
+PASS: POST /disputes validates length and strips HTML tags
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.org.1796388911514@test.local
+│ To:      dispute.org.1796389348888@test.local
 │ Subject: Dispute #1 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#1) was opened: "Double charge on booking".
@@ -32,7 +36,7 @@ PASS: POST /disputes rejects non-party outsider (403)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388854556@test.com
+│ To:      second_admin_1796389294097@test.com
 │ Subject: Dispute #1 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#1) was opened: "Double charge on booking".
@@ -41,7 +45,7 @@ PASS: POST /disputes rejects non-party outsider (403)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388857754_dyr9x@test.com
+│ To:      second_admin_1796389296692_vxs7y@test.com
 │ Subject: Dispute #1 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#1) was opened: "Double charge on booking".
@@ -50,25 +54,28 @@ PASS: POST /disputes rejects non-party outsider (403)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.admin.1796388911514@test.local
+│ To:      dispute.admin.1796389348888@test.local
 │ Subject: Dispute #1 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#1) was opened: "Double charge on booking".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/disputes [32m201[0m 33.919 ms - 386[0m
+[0mPOST /api/v1/disputes [32m201[0m 37.120 ms - 386[0m
 PASS: POST /disputes opens booking dispute (201)
-[0mPOST /api/v1/disputes [33m409[0m 3.214 ms - 227[0m
+[0mPOST /api/v1/disputes [33m409[0m 3.450 ms - 227[0m
 PASS: POST /disputes rejects duplicate active dispute (409)
-[0mGET /api/v1/disputes [32m200[0m 10.258 ms - 457[0m
+[0mGET /api/v1/disputes [32m200[0m 4.975 ms - 457[0m
 PASS: GET /disputes lists reporter disputes
-[0mGET /api/v1/disputes/1 [33m403[0m 7.316 ms - 211[0m
-[0mGET /api/v1/disputes/1 [32m200[0m 7.334 ms - 641[0m
-PASS: GET /disputes/:id blocks non-party (403) and allows counterparty organizer (200)
+[0mGET /api/v1/disputes/1 [33m401[0m 0.231 ms - 214[0m
+[0mGET /api/v1/disputes/1 [33m403[0m 5.194 ms - 211[0m
+[0mGET /api/v1/disputes/1 [32m200[0m 3.582 ms - 641[0m
+[0mGET /api/v1/disputes/1 [32m200[0m 5.433 ms - 641[0m
+[0mGET /api/v1/disputes/1 [32m200[0m 5.743 ms - 641[0m
+PASS: GET /disputes/:id visibility matrix (anonymous 401, outsider 403, reporter 200, other party 200, admin 200)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.vendor.1796388911514@test.local
+│ To:      dispute.vendor.1796389348888@test.local
 │ Subject: Dispute #2 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#2) was opened: "Incomplete equipment delivery".
@@ -86,7 +93,7 @@ PASS: GET /disputes/:id blocks non-party (403) and allows counterparty organizer
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388854556@test.com
+│ To:      second_admin_1796389294097@test.com
 │ Subject: Dispute #2 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#2) was opened: "Incomplete equipment delivery".
@@ -95,7 +102,7 @@ PASS: GET /disputes/:id blocks non-party (403) and allows counterparty organizer
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388857754_dyr9x@test.com
+│ To:      second_admin_1796389296692_vxs7y@test.com
 │ Subject: Dispute #2 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#2) was opened: "Incomplete equipment delivery".
@@ -104,21 +111,21 @@ PASS: GET /disputes/:id blocks non-party (403) and allows counterparty organizer
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.admin.1796388911514@test.local
+│ To:      dispute.admin.1796389348888@test.local
 │ Subject: Dispute #2 Opened
 ├─────────────────────────────────────────────────────────────────────────────
 │ A new dispute (#2) was opened: "Incomplete equipment delivery".
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/disputes [32m201[0m 32.839 ms - 388[0m
+[0mPOST /api/v1/disputes [32m201[0m 28.049 ms - 388[0m
 PASS: POST /disputes on service order transitions linked Contract to DISPUTED
-[0mGET /api/v1/admin/disputes [33m403[0m 1.358 ms - 222[0m
-[0mGET /api/v1/admin/disputes [32m200[0m 5.309 ms - 987[0m
+[0mGET /api/v1/admin/disputes [33m403[0m 1.246 ms - 222[0m
+[0mGET /api/v1/admin/disputes [32m200[0m 3.017 ms - 987[0m
 PASS: GET /admin/disputes requires ADMIN (403 for attendee, 200 for admin)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.att.1796388911514@test.local
+│ To:      dispute.att.1796389348888@test.local
 │ Subject: Dispute #1 UNDER_REVIEW
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #1 is now UNDER_REVIEW. Notes: Investigating payment logs
@@ -127,17 +134,17 @@ PASS: GET /admin/disputes requires ADMIN (403 for attendee, 200 for admin)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.org.1796388911514@test.local
+│ To:      dispute.org.1796389348888@test.local
 │ Subject: Dispute #1 UNDER_REVIEW
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #1 is now UNDER_REVIEW. Notes: Investigating payment logs
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 18.222 ms - 418[0m
+[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 14.385 ms - 418[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.att.1796388911514@test.local
+│ To:      dispute.att.1796389348888@test.local
 │ Subject: Dispute #1 RESOLVED
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #1 is now RESOLVED. Notes: Refund issued to attendee
@@ -146,19 +153,19 @@ PASS: GET /admin/disputes requires ADMIN (403 for attendee, 200 for admin)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.org.1796388911514@test.local
+│ To:      dispute.org.1796389348888@test.local
 │ Subject: Dispute #1 RESOLVED
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #1 is now RESOLVED. Notes: Refund issued to attendee
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 12.839 ms - 433[0m
-[0mPATCH /api/v1/admin/disputes/1 [33m409[0m 3.130 ms - 242[0m
+[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 12.222 ms - 433[0m
+[0mPATCH /api/v1/admin/disputes/1 [33m409[0m 2.838 ms - 242[0m
 PASS: PATCH /admin/disputes/:id transitions OPEN -> UNDER_REVIEW -> RESOLVED and blocks post-terminal
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.org.1796388911514@test.local
+│ To:      dispute.org.1796389348888@test.local
 │ Subject: Dispute #2 DISMISSED
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #2 is now DISMISSED. Notes: Equipment delivered within grace window
@@ -167,14 +174,590 @@ PASS: PATCH /admin/disputes/:id transitions OPEN -> UNDER_REVIEW -> RESOLVED and
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.vendor.1796388911514@test.local
+│ To:      dispute.vendor.1796389348888@test.local
 │ Subject: Dispute #2 DISMISSED
 ├─────────────────────────────────────────────────────────────────────────────
 │ Dispute #2 is now DISMISSED. Notes: Equipment delivered within grace window
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPATCH /api/v1/admin/disputes/2 [32m200[0m 12.687 ms - 450[0m
+[0mPATCH /api/v1/admin/disputes/2 [32m200[0m 11.170 ms - 450[0m
 PASS: PATCH /admin/disputes/:id DISMISSED restores DISPUTED contract to ACTIVE
-PASS: Dispute notifications delivered to reporter and counterparty
+PASS: Dispute notifications delivered to reporter and counterparty, never to actor
 
-Verification Complete: 11 Passed, 0 Failed
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #3 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#3) was opened: "alert(1)HTML Reason".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #3 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#3) was opened: "alert(1)HTML Reason".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #3 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#3) was opened: "alert(1)HTML Reason".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #3 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#3) was opened: "alert(1)HTML Reason".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #3 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#3) was opened: "alert(1)HTML Reason".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 20.004 ms - 355[0m
+[0mPATCH /api/v1/admin/disputes/3 [33m400[0m 1.297 ms - 366[0m
+[0mPATCH /api/v1/admin/disputes/3 [33m400[0m 1.184 ms - 366[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #3 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #3 is now RESOLVED. Notes: Cleaned note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #3 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #3 is now RESOLVED. Notes: Cleaned note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/3 [32m200[0m 10.441 ms - 389[0m
+PASS: PATCH /admin/disputes/:id requires resolutionNotes when closing (400)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #4 UNDER_REVIEW
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #4 is now UNDER_REVIEW. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #4 UNDER_REVIEW
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #4 is now UNDER_REVIEW. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/4 [32m200[0m 10.555 ms - 397[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #5 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #5 is now RESOLVED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #5 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #5 is now RESOLVED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/5 [32m200[0m 11.094 ms - 409[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #6 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #6 is now DISMISSED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #6 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #6 is now DISMISSED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/6 [32m200[0m 11.086 ms - 411[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #7 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #7 is now RESOLVED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #7 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #7 is now RESOLVED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/7 [32m200[0m 25.506 ms - 417[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #8 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #8 is now DISMISSED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #8 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #8 is now DISMISSED. Notes: Transition table note
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/8 [32m200[0m 12.389 ms - 419[0m
+[0mPATCH /api/v1/admin/disputes/9 [33m409[0m 3.677 ms - 249[0m
+[0mPATCH /api/v1/admin/disputes/10 [33m409[0m 3.051 ms - 245[0m
+[0mPATCH /api/v1/admin/disputes/11 [33m409[0m 3.038 ms - 241[0m
+[0mPATCH /api/v1/admin/disputes/12 [33m409[0m 3.055 ms - 242[0m
+[0mPATCH /api/v1/admin/disputes/13 [33m409[0m 3.108 ms - 246[0m
+[0mPATCH /api/v1/admin/disputes/14 [33m409[0m 3.882 ms - 242[0m
+[0mPATCH /api/v1/admin/disputes/15 [33m409[0m 2.963 ms - 243[0m
+PASS: Full dispute transition map (every legal and illegal move)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #16 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#16) was opened: "Late invoice query".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #16 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#16) was opened: "Late invoice query".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #16 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#16) was opened: "Late invoice query".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #16 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#16) was opened: "Late invoice query".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #16 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#16) was opened: "Late invoice query".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 25.375 ms - 375[0m
+PASS: Contract becomes DISPUTED only when ACTIVE (FULFILLED stays FULFILLED)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #17 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#17) was opened: "Concurrent admin race".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #17 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#17) was opened: "Concurrent admin race".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #17 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#17) was opened: "Concurrent admin race".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #17 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#17) was opened: "Concurrent admin race".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #17 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#17) was opened: "Concurrent admin race".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 22.116 ms - 387[0m
+[0mPATCH /api/v1/admin/disputes/17 [33m409[0m 5.784 ms - 230[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796389348888@test.local
+│ Subject: Dispute #17 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #17 is now RESOLVED. Notes: Admin 1 resolved
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #17 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #17 is now RESOLVED. Notes: Admin 1 resolved
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/17 [32m200[0m 14.369 ms - 425[0m
+   Simultaneous admin transitions: winners(200)=1, losers(409)=1
+PASS: Two simultaneous admin transitions leave exactly 1 winner (200) and 1 loser (409)
+[0mPOST /api/v1/disputes [32m201[0m 32.584 ms - 380[0m
+[0mPATCH /api/v1/admin/disputes/18 [32m200[0m 12.875 ms - 433[0m
+PASS: Failing mailer does not fail POST /disputes (201) or PATCH /admin/disputes/:id (200)
+[0mPOST /api/v1/auth/login [32m200[0m 57.124 ms - 424[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #19 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#19) was opened: "Open dispute #1".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #19 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#19) was opened: "Open dispute #1".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #19 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#19) was opened: "Open dispute #1".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #19 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#19) was opened: "Open dispute #1".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #19 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#19) was opened: "Open dispute #1".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 21.033 ms - 358[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #20 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#20) was opened: "Open dispute #2".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #20 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#20) was opened: "Open dispute #2".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #20 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#20) was opened: "Open dispute #2".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #20 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#20) was opened: "Open dispute #2".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #20 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#20) was opened: "Open dispute #2".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 23.057 ms - 358[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #21 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#21) was opened: "Open dispute #3".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #21 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#21) was opened: "Open dispute #3".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #21 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#21) was opened: "Open dispute #3".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #21 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#21) was opened: "Open dispute #3".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #21 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#21) was opened: "Open dispute #3".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 21.554 ms - 358[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #22 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#22) was opened: "Open dispute #4".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #22 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#22) was opened: "Open dispute #4".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #22 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#22) was opened: "Open dispute #4".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #22 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#22) was opened: "Open dispute #4".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #22 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#22) was opened: "Open dispute #4".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 19.784 ms - 358[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796389348888@test.local
+│ Subject: Dispute #23 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#23) was opened: "Open dispute #5".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #23 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#23) was opened: "Open dispute #5".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389294097@test.com
+│ Subject: Dispute #23 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#23) was opened: "Open dispute #5".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796389296692_vxs7y@test.com
+│ Subject: Dispute #23 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#23) was opened: "Open dispute #5".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796389348888@test.local
+│ Subject: Dispute #23 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#23) was opened: "Open dispute #5".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 20.892 ms - 358[0m
+[0mPOST /api/v1/disputes [33m409[0m 2.538 ms - 237[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.097 ms - 418[0m
+[0mPOST /api/v1/disputes [33m400[0m 1.850 ms - 543[0m
+[0mPOST /api/v1/disputes [33m400[0m 1.557 ms - 543[0m
+[0mPOST /api/v1/disputes [33m400[0m 1.429 ms - 543[0m
+[0mPOST /api/v1/disputes [33m429[0m 1.327 ms - 244[0m
+PASS: Limit of 5 OPEN disputes per user (6th returns 409) and POST /disputes rate limit (429)
+
+Verification Complete: 18 Passed, 0 Failed
+[Notifications] Email send error for user 77: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:158:7)
+    at async postDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:43:19)
+[Notifications] Email send error for user 1: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:167:7)
+    at async postDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:43:19)
+[Notifications] Email send error for user 16: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:167:7)
+    at async postDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:43:19)
+[Notifications] Email send error for user 18: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:167:7)
+    at async postDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:43:19)
+[Notifications] Email send error for user 76: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async createDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:167:7)
+    at async postDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:43:19)
+[Notifications] Email send error for user 78: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async adminResolveDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:395:7)
+    at async patchAdminDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:68:19)
+[Notifications] Email send error for user 77: Error: Simulated mailer outage in dispute test
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-disputes.ts:546:17)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async adminResolveDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.service.ts:395:7)
+    at async patchAdminDispute (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/disputes/disputes.controller.ts:68:19)

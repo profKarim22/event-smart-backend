@@ -4,14 +4,14 @@
 
 ==================================================
 MariaDB Specific Compatibility Verification Suite
-Testing against: http://localhost:38835/api/v1
+Testing against: http://localhost:35291/api/v1
 ==================================================
 
 >>> CHECK 1: JSON Columns (Customer preferencesJson & Vendor service_areas_json)
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796388860271_aqvnl@test.com
+│ To:      cust_json_1796389298608_gc5ek@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Customer Json Test,
@@ -19,23 +19,23 @@ Testing against: http://localhost:38835/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 055c39681e0567f8cd78faa09e4f7105b5e0f9925803f98ca6555e5bec77365d
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=055c39681e0567f8cd78faa09e4f7105b5e0f9925803f98ca6555e5bec77365d
+│ Token: e39754eb45f54afc9eb12d359a15eb449f116a64fc7505482981d0026bebf20e
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e39754eb45f54afc9eb12d359a15eb449f116a64fc7505482981d0026bebf20e
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 246.142 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 84.209 ms - 429[0m
-[0mPATCH /api/v1/users/me [32m200[0m 16.032 ms - 539[0m
-[0mGET /api/v1/users/me [32m200[0m 4.504 ms - 539[0m
+[0mPOST /api/v1/auth/register [32m201[0m 224.874 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 79.357 ms - 429[0m
+[0mPATCH /api/v1/users/me [32m200[0m 16.046 ms - 539[0m
+[0mGET /api/v1/users/me [32m200[0m 4.205 ms - 539[0m
 Customer preferencesJson Raw Returned: {"theme":"dark","categories":["music","tech"]}
 Type of preferencesJson: object
 Is real object (not string): true
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      vendor_json_1796388860271_aqvnl@test.com
+│ To:      vendor_json_1796389298608_gc5ek@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Json Test,
@@ -43,16 +43,16 @@ Is real object (not string): true
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 7cb2808fab7a24ae07f5e6952f21d8497dfc9718ca7545938e33c6d41b445ff3
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=7cb2808fab7a24ae07f5e6952f21d8497dfc9718ca7545938e33c6d41b445ff3
+│ Token: 213bffdfa75ae6432598a0f0aa37275b1ab585299e3ca4ecbde2e963451d32e5
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=213bffdfa75ae6432598a0f0aa37275b1ab585299e3ca4ecbde2e963451d32e5
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 65.661 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 66.172 ms - 424[0m
-[0mPATCH /api/v1/users/me [32m200[0m 10.785 ms - 967[0m
-[0mGET /api/v1/users/me [32m200[0m 4.646 ms - 967[0m
+[0mPOST /api/v1/auth/register [32m201[0m 65.206 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.587 ms - 424[0m
+[0mPATCH /api/v1/users/me [32m200[0m 9.459 ms - 967[0m
+[0mGET /api/v1/users/me [32m200[0m 3.012 ms - 967[0m
 Vendor serviceAreasJson Raw Returned: ["Cairo","Giza","Alexandria"]
 Is real Array object (not string): true
 ✅ JSON Columns Status: OK
@@ -61,7 +61,7 @@ Is real Array object (not string): true
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796388860271_aqvnl@test.com
+│ To:      org_dec_1796389298608_gc5ek@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Org Decimal Test,
@@ -69,57 +69,57 @@ Is real Array object (not string): true
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 32816c3acef32d21c5c5e5b0899443ba8cca60900300dfef4d5852209ebb25f7
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=32816c3acef32d21c5c5e5b0899443ba8cca60900300dfef4d5852209ebb25f7
+│ Token: 9486842db8240c3121d6c80b725a02f4172099f9a98219c187682500953314a0
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9486842db8240c3121d6c80b725a02f4172099f9a98219c187682500953314a0
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 71.564 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 66.645 ms - 427[0m
-[0mPOST /api/v1/events [32m201[0m 23.912 ms - 647[0m
-[0mPOST /api/v1/events/42/ticket-types [32m201[0m 16.961 ms - 240[0m
+[0mPOST /api/v1/auth/register [32m201[0m 66.568 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.990 ms - 427[0m
+[0mPOST /api/v1/events [32m201[0m 19.408 ms - 647[0m
+[0mPOST /api/v1/events/42/ticket-types [32m201[0m 17.007 ms - 240[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796388860271_aqvnl" (ID: 42) has been submitted for review.
+│ A new event "Decimal Precision Event 1796389298608_gc5ek" (ID: 42) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388854556@test.com
+│ To:      second_admin_1796389294097@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796388860271_aqvnl" (ID: 42) has been submitted for review.
+│ A new event "Decimal Precision Event 1796389298608_gc5ek" (ID: 42) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388857754_dyr9x@test.com
+│ To:      second_admin_1796389296692_vxs7y@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Decimal Precision Event 1796388860271_aqvnl" (ID: 42) has been submitted for review.
+│ A new event "Decimal Precision Event 1796389298608_gc5ek" (ID: 42) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/42/submit [32m200[0m 28.803 ms - 770[0m
-[0mPOST /api/v1/auth/login [32m200[0m 60.869 ms - 404[0m
+[0mPOST /api/v1/events/42/submit [32m200[0m 28.644 ms - 770[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.080 ms - 404[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796388860271_aqvnl@test.com
+│ To:      org_dec_1796389298608_gc5ek@test.com
 │ Subject: Event Approved
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Decimal Precision Event 1796388860271_aqvnl" has been approved and is ready to publish!
+│ Your event "Decimal Precision Event 1796389298608_gc5ek" has been approved and is ready to publish!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/42/review [32m200[0m 22.226 ms - 762[0m
-[0mPOST /api/v1/events/42/publish [32m200[0m 10.152 ms - 785[0m
-[0mPOST /api/v1/bookings [32m201[0m 27.158 ms - 503[0m
+[0mPOST /api/v1/admin/events/42/review [32m200[0m 19.658 ms - 762[0m
+[0mPOST /api/v1/events/42/publish [32m200[0m 8.702 ms - 785[0m
+[0mPOST /api/v1/bookings [32m201[0m 22.436 ms - 503[0m
 Ticket Type Price in API response: 100.5
 Ticket Type Price in Database: 100.5
 Booking Total in API response: 201
@@ -127,8 +127,8 @@ Booking Total in Database: 201
 ✅ Decimal Precision Status: OK
 
 >>> CHECK 3: Dates (Explicit UTC ISO string round-trip without timezone drift)
-[0mPOST /api/v1/events [32m201[0m 8.484 ms - 630[0m
-[0mGET /api/v1/events/43 [32m200[0m 7.571 ms - 668[0m
+[0mPOST /api/v1/events [32m201[0m 6.381 ms - 630[0m
+[0mGET /api/v1/events/43 [32m200[0m 4.702 ms - 668[0m
 Input StartAt UTC:    2027-03-04T14:30:00.000Z
 Returned StartAt UTC: 2027-03-04T14:30:00.000Z
 Input EndAt UTC:      2027-03-04T20:45:00.000Z
@@ -136,68 +136,68 @@ Returned EndAt UTC:   2027-03-04T20:45:00.000Z
 ✅ Dates Round-trip Status: OK
 
 >>> CHECK 4: Concurrency (20 concurrent bookings for 5 seats & 10 concurrent scans)
-[0mPOST /api/v1/events [32m201[0m 7.988 ms - 627[0m
-[0mPOST /api/v1/events/44/ticket-types [32m201[0m 7.814 ms - 226[0m
+[0mPOST /api/v1/events [32m201[0m 6.744 ms - 627[0m
+[0mPOST /api/v1/events/44/ticket-types [32m201[0m 5.592 ms - 226[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796388860271_aqvnl" (ID: 44) has been submitted for review.
+│ A new event "Concurrency Event 1796389298608_gc5ek" (ID: 44) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388854556@test.com
+│ To:      second_admin_1796389294097@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796388860271_aqvnl" (ID: 44) has been submitted for review.
+│ A new event "Concurrency Event 1796389298608_gc5ek" (ID: 44) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796388857754_dyr9x@test.com
+│ To:      second_admin_1796389296692_vxs7y@test.com
 │ Subject: New Event Pending Approval
 ├─────────────────────────────────────────────────────────────────────────────
-│ A new event "Concurrency Event 1796388860271_aqvnl" (ID: 44) has been submitted for review.
+│ A new event "Concurrency Event 1796389298608_gc5ek" (ID: 44) has been submitted for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/events/44/submit [32m200[0m 14.322 ms - 736[0m
+[0mPOST /api/v1/events/44/submit [32m200[0m 11.658 ms - 736[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org_dec_1796388860271_aqvnl@test.com
+│ To:      org_dec_1796389298608_gc5ek@test.com
 │ Subject: Event Approved
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your event "Concurrency Event 1796388860271_aqvnl" has been approved and is ready to publish!
+│ Your event "Concurrency Event 1796389298608_gc5ek" has been approved and is ready to publish!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/admin/events/44/review [32m200[0m 13.311 ms - 728[0m
-[0mPOST /api/v1/events/44/publish [32m200[0m 7.046 ms - 751[0m
+[0mPOST /api/v1/admin/events/44/review [32m200[0m 9.118 ms - 728[0m
+[0mPOST /api/v1/events/44/publish [32m200[0m 5.461 ms - 751[0m
 Firing 20 simultaneous booking requests using attendee token...
-[0mPOST /api/v1/bookings [32m201[0m 50.355 ms - 484[0m
-[0mPOST /api/v1/bookings [32m201[0m 71.080 ms - 484[0m
-[0mPOST /api/v1/bookings [32m201[0m 81.544 ms - 484[0m
-[0mPOST /api/v1/bookings [32m201[0m 87.401 ms - 484[0m
-[0mPOST /api/v1/bookings [33m409[0m 87.540 ms - 256[0m
-[0mPOST /api/v1/bookings [32m201[0m 90.878 ms - 484[0m
-[0mPOST /api/v1/bookings [33m409[0m 86.790 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 84.825 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 81.868 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 77.213 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 73.492 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 69.625 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 66.332 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 59.274 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 64.335 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 56.374 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 52.614 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 49.944 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 47.035 ms - 256[0m
-[0mPOST /api/v1/bookings [33m409[0m 44.614 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 44.187 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 64.482 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 76.219 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 79.247 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 80.978 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 83.414 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 80.475 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 79.051 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 76.437 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 71.652 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 68.917 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 66.252 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 63.455 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 59.581 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 56.801 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 53.805 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 50.802 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 46.678 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 43.731 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 41.487 ms - 256[0m
 Concurrent Booking Results: 5 Succeeded (201), 15 Sold Out (409)
 Database availableQuantity: 0
 
@@ -205,35 +205,35 @@ Preparing 1 ticket for 10 concurrent scans...
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796388860271_aqvnl@test.com
+│ To:      cust_json_1796389298608_gc5ek@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #24 for "Concurrency Event 1796388860271_aqvnl" has been confirmed!
+│ Your booking #24 for "Concurrency Event 1796389298608_gc5ek" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/24/pay [32m200[0m 30.299 ms - 816[0m
-[0mGET /api/v1/tickets/me [32m200[0m 7.500 ms - 290[0m
-[0mGET /api/v1/tickets/67/qr [32m200[0m 51.680 ms - 5819[0m
+[0mPOST /api/v1/bookings/24/pay [32m200[0m 24.917 ms - 816[0m
+[0mGET /api/v1/tickets/me [32m200[0m 5.469 ms - 290[0m
+[0mGET /api/v1/tickets/67/qr [32m200[0m 34.106 ms - 5955[0m
 Firing 10 simultaneous check-in scan requests...
-[0mPOST /api/v1/checkins/verify [33m400[0m 50.169 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 51.869 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 52.966 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 54.193 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 61.399 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 62.337 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 58.276 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 47.387 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 48.890 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 49.919 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 51.833 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 59.390 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 60.167 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 56.713 ms - 308[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      cust_json_1796388860271_aqvnl@test.com
+│ To:      cust_json_1796389298608_gc5ek@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-058CAF42 for "Concurrency Event 1796388860271_aqvnl" was checked in successfully. Enjoy the event!
+│ Ticket SE-5DC91AC0 for "Concurrency Event 1796389298608_gc5ek" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 64.422 ms - 199[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 60.527 ms - 308[0m
-[0mPOST /api/v1/checkins/verify [33m400[0m 64.471 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 61.304 ms - 199[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 57.683 ms - 308[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 62.101 ms - 308[0m
 Concurrent Scan Results: 1 Succeeded (200), 9 Already Used (400)
 Database checkins row count: 1
 ✅ Concurrency Status: OK
