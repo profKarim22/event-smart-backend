@@ -47,6 +47,8 @@ async function request(path: string, options: RequestInit = {}) {
   return { status: res.status, body: json };
 }
 
+let io: ReturnType<typeof initSocketServer> | null = null;
+
 async function ensureServerRunning() {
   if (process.env.TEST_API_URL) {
     baseUrl = process.env.TEST_API_URL;
@@ -56,7 +58,7 @@ async function ensureServerRunning() {
 
   await new Promise<void>((resolve) => {
     server = app.listen(0, () => {
-      initSocketServer(server!);
+      io = initSocketServer(server!);
       const addr = server?.address();
       if (addr && typeof addr === "object") {
         baseUrl = `http://localhost:${addr.port}/api/v1`;
@@ -1260,11 +1262,17 @@ async function run() {
   console.log(`Verification Complete: ${passCount} Passed, ${failCount} Failed`);
   console.log("==================================================");
 
+  if (io) {
+    io.close();
+  }
   if (server) {
-    server.close();
+    server.closeAllConnections?.();
+    await new Promise<void>((resolve) => server!.close(() => resolve()));
   }
   await prisma.$disconnect();
-  process.exit(failCount > 0 ? 1 : 0);
+  await new Promise<void>((resolve) => process.stdout.write("", () => resolve()));
+  await new Promise<void>((resolve) => process.stderr.write("", () => resolve()));
+  process.exitCode = failCount > 0 ? 1 : 0;
 }
 
 run().catch(async (err) => {
