@@ -193,7 +193,7 @@ See [docs/demo-script.md](docs/demo-script.md) (Arabic defense walkthrough) and 
 - JSON bodies are capped at `100kb` (`413 PAYLOAD_TOO_LARGE`).
 - Every response includes `X-Request-Id`; production `500` errors omit stack traces and database details.
 - Auth endpoints and KYC document download streams emit `Cache-Control: no-store`.
-- **Dependency Audit (`2026-12-02`)**: `npm run audit:prod` (`npm audit --omit=dev`) reports **0 critical** and **3 high** advisories, all inside `effect <=3.22.0` (`prisma -> @prisma/config -> effect`, used only by the Prisma CLI at build/migrate/seed time, not at runtime). Socket.IO server (`socket.io@4.8.4`) uses patched `ws@8.23.1` and `engine.io@6.6.13` with `maxHttpBufferSize: 16 KB`.
+- **Dependency Audit (`2026-12-02`)**: `npm run audit:prod` (`npm audit --omit=dev`) reports **0 critical** and **3 high** advisories, all inside `effect <=3.22.0` (`prisma -> @prisma/config -> effect`, used only by the Prisma CLI at build/migrate/seed time, not at runtime). Verified on the compiled ESM server (`node --import <hook-register> dist/server.js` via `node:module` `register()` `resolve` hook logging any specifier containing `"effect"` across `/health`, `/auth/login`, `/events`, and `/ai/chat` — zero `effect` specifiers resolved). Socket.IO server (`socket.io@4.8.4`) uses patched `ws@8.23.1` and `engine.io@6.6.13` with `maxHttpBufferSize: 16 KB`.
 
 ---
 

@@ -101,7 +101,7 @@
 4. تخزين وثائق الـ KYC على القرص المحلي (`storage/kyc/`) قابل للاستبدال بـ S3/Object Storage.
 5. الـ Rate Limiters والـ Circuit Breaker والـ Sweeper و Socket.IO تعمل في ذاكرة عملية واحدة (Single-instance) وتحتاج Redis عند التوسع الأفقي.
 6. الميزات المؤجلة المطابقة لقسم Gaps في `docs/traceability.md`: تصدير PDF لحجوزات المنظم (`O10` يدعم JSON و UTF-8 BOM CSV فقط)، تحميل فاتورة PDF (`A11`)، إرفاق PDF لعرض السعر (`V10`)، رفع صورة البروفايل/الشعار (`A14` / `V05`)، وسجل تدقيق المستخدم (`AD03`). تم تنفيذ النزاعات (`AD09` / `US-S05`) في `/disputes` و `/admin/disputes`.
-7. ملاحظة فحص الاعتماديات (`2026-12-02`): `npm audit --omit=dev` لا يسجل أي ثغرات `critical` وتبقى فقط `3 high` في `effect <=3.22.0` (`prisma` CLI وقت التطوير/البناء وليس وقت التشغيل)، مع تقييد `maxHttpBufferSize = 16 KB` في `Socket.IO`.
+7. ملاحظة فحص الاعتماديات (`2026-12-02`): `npm audit --omit=dev` لا يسجل أي ثغرات `critical` وتبقى فقط `3 high` في `effect <=3.22.0` (`prisma` CLI وقت التطوير/البناء وليس وقت التشغيل؛ تم التحقق على السيرفر المبني `node dist/server.js` عبر خطاف ESM `module.register` مع `--import` خلال طلبات `/health` و `/auth/login` و `/events` و `/ai/chat` دون تحميل أي وحدة `effect`)، مع تقييد `maxHttpBufferSize = 16 KB` في `Socket.IO`.
 
 ---
 
