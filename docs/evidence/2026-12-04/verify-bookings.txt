@@ -1,0 +1,1453 @@
+
+> smartevent-backend@1.0.0 verify:bookings
+> tsx scripts/verify-bookings.ts
+
+🚀 Starting SmartEvent Bookings, Payments & Tickets Verification Suite...
+
+📡 Testing against: http://localhost:36511/api/v1
+
+--- 1. Authentication & Test Users Setup ---
+[0mPOST /api/v1/auth/login [32m200[0m 233.460 ms - 404[0m
+  ✅ PASS: Admin logged in
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796386687812@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Booking Organizer,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 8765dcfbe44dde6e9d8b65ca8244ed6d69388184598f94bd78c2a28c5f8cfc2f
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8765dcfbe44dde6e9d8b65ca8244ed6d69388184598f94bd78c2a28c5f8cfc2f
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 78.498 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796386687812@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Alice Attendee,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: ea8ea8514a58570efec24aaa82305ad0d76b1e892b94db8481b5d99d3d79a986
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ea8ea8514a58570efec24aaa82305ad0d76b1e892b94db8481b5d99d3d79a986
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 71.725 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_bk_1796386687812@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Bob Attendee,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 7267282e9c7e572913a40940fd74ce9da74e5da61252910a36effb84f9e7f098
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=7267282e9c7e572913a40940fd74ce9da74e5da61252910a36effb84f9e7f098
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 78.718 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 79.574 ms - 426[0m
+[0mPOST /api/v1/auth/login [32m200[0m 75.809 ms - 422[0m
+[0mPOST /api/v1/auth/login [32m200[0m 74.147 ms - 420[0m
+  ✅ PASS: Organizer and Attendees logged in
+
+--- 2. Setup Published Event & Ticket Types ---
+[0mPOST /api/v1/events [32m201[0m 25.657 ms - 831[0m
+[0mPOST /api/v1/events/1185/ticket-types [32m201[0m 16.641 ms - 233[0m
+[0mPOST /api/v1/events/1185/ticket-types [32m201[0m 7.245 ms - 235[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 1185) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1185/submit [32m200[0m 41.995 ms - 1051[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796386687812@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cairo Concert & Fest 2026" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1185/review [32m200[0m 20.872 ms - 1043[0m
+[0mPOST /api/v1/events/1185/publish [32m200[0m 8.681 ms - 1066[0m
+  ✅ PASS: Event published with ticket types
+
+--- 3. Validation & Access Checks ---
+[0mPOST /api/v1/bookings [33m401[0m 1.054 ms - 214[0m
+  ✅ PASS: Anonymous booking returns 401 (Status 401)
+[0mPOST /api/v1/bookings [33m403[0m 2.103 ms - 217[0m
+  ✅ PASS: Organizer cannot book tickets (Status 403)
+[0mPOST /api/v1/bookings [33m400[0m 11.217 ms - 231[0m
+  ✅ PASS: Ticket not belonging to event returns 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 2.382 ms - 225[0m
+  ✅ PASS: Quantity 0 rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 2.973 ms - 241[0m
+  ✅ PASS: Duplicate ticketTypeId in items rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 1.476 ms - 248[0m
+  ✅ PASS: Quantity > 10 rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 5.892 ms - 239[0m
+  ✅ PASS: Booking an unpublished event is rejected with 400 EVENT_NOT_BOOKABLE (Status 400)
+[0mPOST /api/v1/bookings [32m201[0m 18.698 ms - 487[0m
+  ✅ PASS: Client fake total_amount ignored; server computed totalAmount: 300
+
+--- 4. Happy Path: Payment & QR Ticket Verification ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796386687812@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1501 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1501/pay [32m200[0m 35.017 ms - 906[0m
+  ✅ PASS: Booking paid and confirmed via mock gateway
+  ✅ PASS: Exactly 2 tickets created for 2 units booked
+[0mGET /api/v1/tickets/me [32m200[0m 4.992 ms - 485[0m
+  ✅ PASS: Tickets appear in GET /tickets/me with event title and start date
+[0mGET /api/v1/tickets/2646/qr [32m200[0m 44.983 ms - 5901[0m
+  ✅ PASS: GET /tickets/:id/qr returns signed token and on-demand PNG data URL
+  ✅ PASS: QR token verified with verifyQrToken payload matching database
+
+--- 5. Forged QR Token Detection ---
+  ✅ PASS: Forged QR token correctly rejected by verifyQrToken
+
+--- 6. Double Pay Idempotency & Concurrency ---
+[0mPOST /api/v1/bookings/1501/pay [32m200[0m 4.967 ms - 924[0m
+  ✅ PASS: Repeat pay on confirmed booking is idempotent
+[0mPOST /api/v1/bookings [32m201[0m 8.310 ms - 487[0m
+[0mPOST /api/v1/bookings/1502/pay [32m200[0m 19.642 ms - 924[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796386687812@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1502 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1502/pay [32m200[0m 27.985 ms - 906[0m
+  ✅ PASS: Both simultaneous pay requests succeed cleanly
+  ✅ PASS: Double pay concurrency: exactly 2 tickets created (2) and exactly 1 SUCCESS payment (1)
+
+--- 7. Payment Simulation Failure & Retry ---
+[0mPOST /api/v1/bookings [32m201[0m 11.457 ms - 490[0m
+[0mPOST /api/v1/bookings/1503/pay [32m200[0m 6.783 ms - 667[0m
+  ✅ PASS: Simulated payment failure recorded
+[0mGET /api/v1/bookings/1503 [32m200[0m 6.217 ms - 655[0m
+  ✅ PASS: Booking remains PENDING after failed payment
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796386687812@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1503 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1503/pay [32m200[0m 19.489 ms - 968[0m
+  ✅ PASS: Retry payment succeeds and confirms booking
+
+--- 8. Booking Hold & Expiry Sweeper ---
+[0mPOST /api/v1/bookings [32m201[0m 10.582 ms - 487[0m
+  ✅ PASS: Stock decremented on booking reservation
+  ✅ PASS: Sweeper expired 1 booking(s)
+  ✅ PASS: Stock restored back to initial (196) after expiry sweep
+[0mPOST /api/v1/bookings/1504/pay [33m409[0m 4.149 ms - 226[0m
+  ✅ PASS: Paying expired booking rejected with 409 BOOKING_EXPIRED (Status 409)
+
+--- 9. Cancellation & Refund Rules ---
+[0mPOST /api/v1/bookings/1501/cancel [32m200[0m 16.899 ms - 97[0m
+  ✅ PASS: Confirmed booking cancelled
+  ✅ PASS: Stock restored after cancellation (+2 restored, now: 198)
+  ✅ PASS: Payment status marked as REFUNDED
+[0mPOST /api/v1/bookings/1501/cancel [33m409[0m 2.857 ms - 215[0m
+  ✅ PASS: Cancelling twice rejected with 409 (Status 409)
+  ✅ PASS: Stock was not restored twice on repeat cancel
+[0mPOST /api/v1/bookings/1503/cancel [33m409[0m 4.486 ms - 238[0m
+  ✅ PASS: Non-cancellable ticket cancellation rejected with 409 CANCELLATION_NOT_ALLOWED (Status 409)
+
+--- 10. Customer Access Isolation (404 on Others' Resources) ---
+[0mGET /api/v1/bookings/1502 [33m404[0m 3.450 ms - 198[0m
+  ✅ PASS: Attendee 2 cannot view Attendee 1's booking (Status 404)
+[0mGET /api/v1/tickets/2646/qr [33m404[0m 2.418 ms - 196[0m
+  ✅ PASS: Attendee 2 cannot view Attendee 1's ticket QR (Status 404)
+[0mGET /api/v1/bookings?status=CONFIRMED&page=1&limit=10 [32m200[0m 7.194 ms - 1283[0m
+  ✅ PASS: GET /bookings lists only my bookings with status filter and pagination
+
+--- 11. Concurrency Benchmark: 20 Simultaneous Bookings for 5 Seats ---
+[0mPOST /api/v1/events [32m201[0m 7.069 ms - 837[0m
+[0mPOST /api/v1/events/1187/ticket-types [32m201[0m 8.940 ms - 236[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 1187) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1187/submit [32m200[0m 26.018 ms - 954[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796386687812@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Concurrency Benchmark Summit" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1187/review [32m200[0m 11.013 ms - 946[0m
+[0mPOST /api/v1/events/1187/publish [32m200[0m 8.090 ms - 969[0m
+   Firing 20 simultaneous POST /bookings requests for quantity: 1...
+[0mPOST /api/v1/bookings [32m201[0m 48.198 ms - 497[0m
+[0mPOST /api/v1/bookings [32m201[0m 74.433 ms - 497[0m
+[0mPOST /api/v1/bookings [32m201[0m 81.542 ms - 497[0m
+[0mPOST /api/v1/bookings [32m201[0m 83.916 ms - 497[0m
+[0mPOST /api/v1/bookings [33m409[0m 83.928 ms - 261[0m
+[0mPOST /api/v1/bookings [32m201[0m 87.656 ms - 497[0m
+[0mPOST /api/v1/bookings [33m409[0m 83.305 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 81.387 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 78.762 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 74.687 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 72.009 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 69.217 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 66.289 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 61.601 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 57.962 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 54.696 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 52.550 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 48.426 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 45.671 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 43.488 ms - 261[0m
+   Results: 5 Success (201), 15 Sold Out (409)
+  ✅ PASS: Exactly 5 bookings succeeded out of 20 concurrent requests (got 5)
+  ✅ PASS: Exactly 15 bookings received 409 SOLD_OUT (got 15)
+  ✅ PASS: Database availableQuantity ended at exactly 0 (got 0)
+
+--- 12. Waiting List Workflow ---
+[0mPOST /api/v1/events/1185/waiting-list [33m409[0m 4.596 ms - 258[0m
+  ✅ PASS: Joining waiting list refused while tickets remain (Status 409 - TICKETS_STILL_AVAILABLE)
+[0mPOST /api/v1/events/1185/waiting-list [32m201[0m 9.718 ms - 144[0m
+  ✅ PASS: Successfully joined waiting list when event is sold out
+[0mPOST /api/v1/events/1185/waiting-list [33m409[0m 3.702 ms - 237[0m
+  ✅ PASS: Duplicate waiting list join rejected with 409 ALREADY_ON_WAITING_LIST (Status 409)
+[0mDELETE /api/v1/events/1185/waiting-list [32m200[0m 6.452 ms - 50[0m
+  ✅ PASS: Successfully left waiting list
+[0mDELETE /api/v1/events/1185/ticket-types/1013 [33m409[0m 3.327 ms - 226[0m
+  ✅ PASS: Deleting ticket type with existing bookings rejected with 409 TICKET_ALREADY_SOLD (Status 409)
+
+==================================================
+Verification Complete: 44 Passed, 0 Failed
+==================================================

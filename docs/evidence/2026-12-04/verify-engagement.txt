@@ -1,0 +1,3704 @@
+
+> smartevent-backend@1.0.0 verify:engagement
+> tsx scripts/verify-engagement.ts
+
+==================================================
+SmartEvent - Reviews & Favorites Verification Suite
+==================================================
+Testing against: http://localhost:42287/api/v1
+
+[0mPOST /api/v1/auth/login [32m200[0m 251.581 ms - 404[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello org1_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: d0e5fa7ce143a028c95c2a0985e94395c080372d1d5b508074d6d7999917a569
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d0e5fa7ce143a028c95c2a0985e94395c080372d1d5b508074d6d7999917a569
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 83.842 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 64.645 ms - 444[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org2_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello org2_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 650721f2847428c8994cb42527bf6af86186f88fdd99af2e4191fa141d45075d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=650721f2847428c8994cb42527bf6af86186f88fdd99af2e4191fa141d45075d
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 75.538 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 73.170 ms - 444[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Sarah Miller,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 31c926d695338d9e5f7864917e0bb8dea978532b5d9e42bd692728e22c851464
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=31c926d695338d9e5f7864917e0bb8dea978532b5d9e42bd692728e22c851464
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 73.261 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 70.186 ms - 431[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att2_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: f51777182cb3469482728f1ed4f4f355d16b1d79c1e8c4b1f95a9d3f9cab68dc
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f51777182cb3469482728f1ed4f4f355d16b1d79c1e8c4b1f95a9d3f9cab68dc
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 74.862 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.014 ms - 442[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att3_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att3_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 8a3efa10b3d2e5c87167b07c102b0c14a1dae4f1cbc6682cafc7420ea65409a4
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8a3efa10b3d2e5c87167b07c102b0c14a1dae4f1cbc6682cafc7420ea65409a4
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 82.605 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.069 ms - 442[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello ven1_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 5c67e9388009d40a3462a47858fa7478d89c68b3bf7c8f6bc92e17a9b20b527f
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=5c67e9388009d40a3462a47858fa7478d89c68b3bf7c8f6bc92e17a9b20b527f
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 71.762 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.393 ms - 437[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_unverified_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello ven_unverified_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 7964e59ac57044e57c9f41f6748fad2f6392513b91e160453f2e5b7d904245b2
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=7964e59ac57044e57c9f41f6748fad2f6392513b91e160453f2e5b7d904245b2
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 74.043 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 69.873 ms - 457[0m
+
+--- 1. Event Reviews Eligibility Matrix ---
+[0mPOST /api/v1/events [32m201[0m 24.191 ms - 624[0m
+[0mPOST /api/v1/events/1203/ticket-types [32m201[0m 18.668 ms - 233[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386694425@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386697783_j6xow@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796386721660" (ID: 1203) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1203/submit [32m200[0m 51.054 ms - 738[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796386721660" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1203/review [32m200[0m 21.289 ms - 730[0m
+[0mPOST /api/v1/events/1203/publish [32m200[0m 10.472 ms - 753[0m
+[0mPOST /api/v1/events [32m201[0m 8.477 ms - 628[0m
+[0mPOST /api/v1/events/1204/ticket-types [32m201[0m 5.871 ms - 233[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386694425@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386697783_j6xow@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796386721660" (ID: 1204) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1204/submit [32m200[0m 29.751 ms - 742[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Active Published Summit 1796386721660" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1204/review [32m200[0m 11.915 ms - 734[0m
+[0mPOST /api/v1/events/1204/publish [32m200[0m 6.313 ms - 757[0m
+[0mPOST /api/v1/bookings [32m201[0m 28.601 ms - 491[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1527 for "Completed Tech Fest 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1527/pay [32m200[0m 34.342 ms - 829[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.632 ms - 491[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1528 for "Completed Tech Fest 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1528/pay [32m200[0m 19.372 ms - 829[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_cancelled_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_cancelled_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 1f841e571c5e4853f20e12b3058d0c42b4054c5557229e9ae6c435edc78cd179
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=1f841e571c5e4853f20e12b3058d0c42b4054c5557229e9ae6c435edc78cd179
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 73.646 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 70.626 ms - 460[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.396 ms - 491[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_cancelled_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1529 for "Completed Tech Fest 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1529/pay [32m200[0m 22.246 ms - 829[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_conc_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_conc_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 25ae9dbfec70daadcbea549150210e63d7f283d838a94e0a56578cf25f3b94e8
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=25ae9dbfec70daadcbea549150210e63d7f283d838a94e0a56578cf25f3b94e8
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 70.973 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 74.798 ms - 450[0m
+[0mPOST /api/v1/bookings [32m201[0m 13.294 ms - 491[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_conc_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1530 for "Completed Tech Fest 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1530/pay [32m200[0m 23.828 ms - 829[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_mailer_fail_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_mailer_fail_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 9bcafeda9455c342f6ef50838f89ff429bf666823e4e9ff0833089085f0a0327
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9bcafeda9455c342f6ef50838f89ff429bf666823e4e9ff0833089085f0a0327
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 77.316 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 76.253 ms - 464[0m
+[0mPOST /api/v1/bookings [32m201[0m 11.028 ms - 491[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_mailer_fail_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1531 for "Completed Tech Fest 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1531/pay [32m200[0m 24.694 ms - 829[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.544 ms - 495[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att3_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1532 for "Active Published Summit 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1532/pay [32m200[0m 24.790 ms - 833[0m
+[0mPOST /api/v1/events/1203/reviews [33m401[0m 1.477 ms - 214[0m
+  ✅ PASS: Anonymous review POST returns 401
+[0mPOST /api/v1/events/1203/reviews [33m403[0m 6.570 ms - 269[0m
+  ✅ PASS: Attendee without USED ticket gets 403 with reason NO_CHECKIN
+[0mPOST /api/v1/events/1204/reviews [33m403[0m 2.257 ms - 236[0m
+  ✅ PASS: Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED
+[0mPOST /api/v1/events/1203/reviews [33m403[0m 2.633 ms - 269[0m
+  ✅ PASS: Attendee with cancelled ticket gets 403
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_stranger_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_stranger_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 17eccd594139beefd6f52b1091ba6ae3ba2f87287d6a2eab7dc52dfb287dbb7b
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=17eccd594139beefd6f52b1091ba6ae3ba2f87287d6a2eab7dc52dfb287dbb7b
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 71.606 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 77.588 ms - 458[0m
+[0mPOST /api/v1/events/1203/reviews [33m403[0m 3.883 ms - 269[0m
+  ✅ PASS: Attendee who never booked gets 403
+[0mPOST /api/v1/events/1203/reviews [33m400[0m 3.513 ms - 225[0m
+  ✅ PASS: Rating out of range (>5) returns 400
+[0mPOST /api/v1/events/1203/reviews [33m400[0m 3.595 ms - 226[0m
+  ✅ PASS: Comment exceeding 2000 chars returns 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796386721660" received a new 5-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1203/reviews [32m201[0m 16.806 ms - 342[0m
+  ✅ PASS: Eligible attendee review POST returns 201
+  ✅ PASS: Author display name formatted properly
+  ✅ PASS: Author email is never leaked
+  ✅ PASS: Author phone is never leaked
+  ✅ PASS: Organizer received EVENT_REVIEW_SUBMITTED notification
+[0mPOST /api/v1/events/1203/reviews [33m409[0m 4.693 ms - 216[0m
+  ✅ PASS: Second review of same event returns 409 ALREADY_REVIEWED
+[0mPOST /api/v1/events/1203/reviews [33m409[0m 41.552 ms - 216[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796386721660" received a new 4-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1203/reviews [32m201[0m 50.285 ms - 346[0m
+  ✅ PASS: Two simultaneous review POSTs yield exactly one 201 and one 409
+  ✅ PASS: Exactly one review row persisted in database
+[0mPOST /api/v1/events/1203/reviews [32m201[0m 14.548 ms - 380[0m
+  ✅ PASS: Review creation succeeds with 201 even when mailer throws an error (failure isolation)
+  ✅ PASS: Review row remains committed in database despite mailer throwing
+
+--- 2. Vendor Reviews & Rules ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793820937905_1793820937905@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793820991039_1793820991039@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793821071999_1793821071999@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793821091309_1793821091309@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821249618_1793821249618@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821276683_1793821276683@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821308654_1793821308654@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821364974_1793821364974@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821384158_1793821384158@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821415110_1793821415110@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821455654_1793821455654@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821499783_1793821499783@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793821819159_1793821819159@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821823743_1793821823743@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793821992600_1793821992600@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793821996999_1793821996999@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793822219203_1793822219203@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793822223460_1793822223460@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793822256465_1793822256465@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793822269782_1793822269782@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793966053667_1793966053667@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793966058060_1793966058060@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793966083785_1793966083785@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793966087858_1793966087858@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793967072930_1793967072930@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793967077533_1793967077533@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793970421240_1793970421240@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793970425460_1793970425460@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1793970785653_1793970785653@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1793970790132_1793970790132@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1794660047415_1794660047415@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1794660051657_1794660051657@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1794660078761_1794660078761@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1794660091268_1794660091268@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1794661349091_1794661349091@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1794665363532_1794665363532@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1794665367937_1794665367937@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1795176479178_1795176479178@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1795176485419_1795176485419@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1795176523527_1795176523527@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1795176537087_1795176537087@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796217143039_1796217143039@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796217148870_1796217148870@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796217403713_1796217403713@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796217409384_1796217409384@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796219013447_1796219013447@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796219021423_1796219021423@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796219217451_1796219217451@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796219222305_1796219222305@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796219919396_1796219919396@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796219923882_1796219923882@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796221267639_1796221267639@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796221323999_1796221323999@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796221548104_1796221548104@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796221553023_1796221553023@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796384679063_1796384679063@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796384684186_1796384684186@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796384735585_1796384735585@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796384739482_1796384739482@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796386645716_1796386645716@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_ver_1796386651737_1796386651737@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796386721660_1796386721660@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796386721660" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/rfq [32m201[0m 35.051 ms - 496[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Quotation Received
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Elite Stage & Sound" submitted a quotation for your RFQ "Stage Sound RFQ 1796386721660".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/quotations [32m201[0m 38.299 ms - 380[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796386721660_1796386721660@test.com
+│ Subject: Quotation Accepted & Order Created
+├─────────────────────────────────────────────────────────────────────────────
+│ Congratulations! Your quotation for "Stage Sound RFQ 1796386721660" was selected. Service order SO-5AE5E030 is pending.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/rfq/682/select-vendor [32m200[0m 25.581 ms - 767[0m
+[0mPOST /api/v1/companies/2228/reviews [33m403[0m 10.254 ms - 227[0m
+  ✅ PASS: Reviewing non-COMPLETED order returns 403
+[0mPOST /api/v1/companies/2228/reviews [33m403[0m 6.531 ms - 227[0m
+  ✅ PASS: Order of another organizer returns 403
+[0mPOST /api/v1/companies/2229/reviews [33m403[0m 4.915 ms - 227[0m
+  ✅ PASS: Wrong company ID returns 403
+[0mPOST /api/v1/companies/2228/reviews [33m400[0m 2.046 ms - 302[0m
+  ✅ PASS: Missing required sub-scores for vendor review returns 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796386721660_1796386721660@test.com
+│ Subject: New Vendor Review
+├─────────────────────────────────────────────────────────────────────────────
+│ You received a new 5-star review for order #SO-5AE5E030.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/companies/2228/reviews [32m201[0m 14.937 ms - 340[0m
+  ✅ PASS: Valid vendor review returns 201
+  ✅ PASS: Vendor received VENDOR_REVIEW_SUBMITTED notification
+[0mPOST /api/v1/companies/2228/reviews [33m409[0m 6.301 ms - 224[0m
+  ✅ PASS: Duplicate review on same service order returns 409
+
+--- 3. Edit & Delete Reviews + Authorization Rules ---
+[0mPATCH /api/v1/reviews/204 [33m404[0m 3.812 ms - 196[0m
+  ✅ PASS: Non-author editing review gets 404
+[0mPATCH /api/v1/reviews/204 [32m200[0m 11.098 ms - 328[0m
+  ✅ PASS: Author editing own review returns 200
+  ✅ PASS: Updated ratingOverall is 4
+[0mDELETE /api/v1/reviews/204 [33m404[0m 3.234 ms - 196[0m
+  ✅ PASS: Non-author deleting review gets 404
+[0mDELETE /api/v1/admin/reviews/204 [32m200[0m 7.970 ms - 53[0m
+  ✅ PASS: Admin deleting review via /admin/reviews/:id returns 200
+  ✅ PASS: Review is deleted from DB
+
+--- 4. Rating Aggregates & Public Listing ---
+[0mPOST /api/v1/events [32m201[0m 7.801 ms - 622[0m
+[0mPOST /api/v1/events/1205/ticket-types [32m201[0m 8.031 ms - 233[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386694425@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386697783_j6xow@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796386721660" (ID: 1205) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1205/submit [32m200[0m 32.366 ms - 736[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796386721660" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1205/review [32m200[0m 9.925 ms - 728[0m
+[0mPOST /api/v1/events/1205/publish [32m200[0m 6.261 ms - 751[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r1_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r1_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 35153d9011628b003aad2fa323a11228f566ecaea66c546fae3caeda8136cbde
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=35153d9011628b003aad2fa323a11228f566ecaea66c546fae3caeda8136cbde
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 73.324 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 84.312 ms - 438[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r2_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r2_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 3eafd1c36740fbb9732953da7ff683b7d15d3afd6090739fcec4d678622a52e7
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=3eafd1c36740fbb9732953da7ff683b7d15d3afd6090739fcec4d678622a52e7
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 67.453 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 67.513 ms - 438[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r3_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r3_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: d418f8332e8d0c327a1e53d2100e7ba13ed8d42d24c9566a7f8ca482a37736d8
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d418f8332e8d0c327a1e53d2100e7ba13ed8d42d24c9566a7f8ca482a37736d8
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 72.009 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.567 ms - 438[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.835 ms - 489[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r1_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1533 for "Ratings Agg Event 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1533/pay [32m200[0m 36.411 ms - 827[0m
+[0mPOST /api/v1/bookings [32m201[0m 17.185 ms - 489[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r2_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1534 for "Ratings Agg Event 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1534/pay [32m200[0m 29.979 ms - 827[0m
+[0mPOST /api/v1/bookings [32m201[0m 19.622 ms - 489[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r3_1796386721660_1796386721660@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #1535 for "Ratings Agg Event 1796386721660" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/1535/pay [32m200[0m 31.160 ms - 827[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796386721660" received a new 5-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1205/reviews [32m201[0m 10.811 ms - 328[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796386721660" received a new 4-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1205/reviews [32m201[0m 13.327 ms - 328[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796386721660" received a new 3-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1205/reviews [32m201[0m 11.261 ms - 328[0m
+[0mGET /api/v1/events/1205 [32m200[0m 3.777 ms - 785[0m
+  ✅ PASS: GET /events/:id returns 200
+  ✅ PASS: Event ratingAverage === 4.0 (got 4)
+  ✅ PASS: Event reviewsCount === 3 (got 3)
+[0mGET /api/v1/events/1205/reviews?page=1&limit=10 [32m200[0m 7.661 ms - 953[0m
+  ✅ PASS: GET /events/:id/reviews returns 200
+  ✅ PASS: Public listing returns 3 reviews
+  ✅ PASS: Newest review is first
+  ✅ PASS: Author display name formatted
+  ✅ PASS: No email in public reviews
+[0mGET /api/v1/companies/2229/reviews [33m404[0m 1.500 ms - 198[0m
+  ✅ PASS: Public reviews of unverified company return 404
+[0mGET /api/v1/companies/2228 [32m200[0m 4.432 ms - 379[0m
+  ✅ PASS: GET /companies/:id returns 200
+  ✅ PASS: Company reviewsCount is present
+[0mGET /api/v1/vendor/reviews [32m200[0m 6.285 ms - 381[0m
+  ✅ PASS: GET /vendor/reviews returns 200
+  ✅ PASS: Vendor feed returns reviews
+
+--- 5. Favorites Functionality & Concurrency ---
+[0mPOST /api/v1/events/1205/favorite [33m403[0m 1.508 ms - 217[0m
+  ✅ PASS: Organizer gets 403 on favorites
+[0mPOST /api/v1/events/1205/favorite [33m403[0m 1.460 ms - 217[0m
+  ✅ PASS: Vendor gets 403 on favorites
+[0mPOST /api/v1/events/1205/favorite [33m403[0m 1.480 ms - 208[0m
+  ✅ PASS: Admin gets 403 on favorites
+[0mPOST /api/v1/events [32m201[0m 11.396 ms - 616[0m
+[0mPOST /api/v1/events/1206/ticket-types [32m201[0m 6.629 ms - 233[0m
+[0mPOST /api/v1/events/1206/favorite [33m404[0m 2.835 ms - 194[0m
+  ✅ PASS: Draft event returns 404 on favorite
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 6.005 ms - 71[0m
+  ✅ PASS: POST /events/:id/favorite returns 200
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 6.593 ms - 71[0m
+  ✅ PASS: POST /events/:id/favorite again is idempotent (200)
+[0mGET /api/v1/events/1205 [32m200[0m 5.641 ms - 803[0m
+  ✅ PASS: GET /events/:id has isFavorite: true for attendee
+[0mGET /api/v1/events/1205 [32m200[0m 3.094 ms - 785[0m
+  ✅ PASS: GET /events/:id omits isFavorite for anonymous
+[0mGET /api/v1/favorites [32m200[0m 6.550 ms - 310[0m
+  ✅ PASS: GET /favorites returns 200
+  ✅ PASS: Favorites list contains items
+  ✅ PASS: minTicketPrice returned properly
+[0mPOST /api/v1/events [32m201[0m 6.432 ms - 626[0m
+[0mPOST /api/v1/events/1207/ticket-types [32m201[0m 9.019 ms - 233[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793148527268@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149389493_lt4wy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149412184@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793149438715@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150888388@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150898228_m5jiq@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150962993@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793150965988_avddy@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186106460@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186124796@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793186127567_evk00@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187477038@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187479785_z5l3s@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187492587@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793187494718_86hz3@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188256467@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793188259479_ubcx7@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190339237@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793190342142_j4cir@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815412092@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793815414515_qce0c@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818934516@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793818937919_hfktd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819292928@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793819295679_a0qc8@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821790087@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821793514_5uu1u@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821971552@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793821974428_m3cjl@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822199333@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793822202238_2mzhh@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966031764@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793966034679_hcf4q@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967050925@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793967053898_zf1sz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970399826@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970402421_2giqa@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970763946@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1793970766601_hncz9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660027845@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794660030237_rvq2v@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665341257@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1794665343919_febpd@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176452344@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1795176455972_k3g55@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217112336@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217115507_i96z4@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217380114@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796217383178_lyij9@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218971855@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796218977474_ohj02@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219192983@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219195724_0pol0@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219895697@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796219898150_1zht5@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221517613@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796221520831_3mppx@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384654851@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384657809_0i341@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384714693@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796384717250_zbp2y@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386393509@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386422934@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796386442408@test.local
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386618824@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386621268_gu4lz@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386694425@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796386697783_j6xow@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796386721660" (ID: 1207) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/1207/submit [32m200[0m 26.346 ms - 740[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796386721660_1796386721660@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cancel Favorite Event 1796386721660" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/1207/review [32m200[0m 11.259 ms - 732[0m
+[0mPOST /api/v1/events/1207/publish [32m200[0m 7.254 ms - 755[0m
+[0mPOST /api/v1/events/1207/favorite [32m200[0m 4.196 ms - 71[0m
+[0mPOST /api/v1/events/1207/cancel [32m200[0m 24.022 ms - 1283[0m
+[0mGET /api/v1/favorites [32m200[0m 3.248 ms - 547[0m
+  ✅ PASS: Cancelled event stays listed in favorites
+  ✅ PASS: Cancelled event shows CANCELLED status
+[0mDELETE /api/v1/events/1205/favorite [32m200[0m 3.030 ms - 72[0m
+  ✅ PASS: DELETE /events/:id/favorite returns 200
+[0mDELETE /api/v1/events/1205/favorite [32m200[0m 1.631 ms - 72[0m
+  ✅ PASS: DELETE /events/:id/favorite again is idempotent (200)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      fav_concurrency_1796386721660_1796386721660@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello fav_concurrency_1796386721660 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: aaeeb4637fb661efe32fe3ce57788bfc0fbe87b6d88e055a53239200397f9c09
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=aaeeb4637fb661efe32fe3ce57788bfc0fbe87b6d88e055a53239200397f9c09
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 75.973 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 76.216 ms - 464[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 18.551 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 21.846 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 24.157 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 26.201 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 26.122 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 21.243 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 24.740 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 17.681 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 20.829 ms - 71[0m
+[0mPOST /api/v1/events/1205/favorite [32m200[0m 13.898 ms - 71[0m
+  ✅ PASS: All 10 simultaneous favorite POSTs returned 200 (no 500s)
+  ✅ PASS: Exactly 1 favorite row in DB after 10 simultaneous POSTs (got 1)
+
+==================================================
+Verification Complete: 60 Passed, 0 Failed
+==================================================
+[Notifications] Email send error for user 2223: Error: Simulated SMTP transport crash during review notification
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-engagement.ts:401:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:86:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ReviewsService.createEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.service.ts:134:7)
+    at async postEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.controller.ts:18:20)
