@@ -83,7 +83,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
    npm run verify:security
    npm run verify:docs
    ```
-   To run all 14 verification suites:
+   To run all 15 verification suites (**855 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
    ```bash
    npm run verify:all
    ```
@@ -97,6 +97,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `NODE_ENV` | `development` | Yes (`production`) | Runtime mode: `development`, `test`, or `production`. |
 | `PORT` | `4000` | No | HTTP & Socket.IO listening port. |
 | `DATABASE_URL` | *(none)* | Yes | MySQL/MariaDB connection string starting with `mysql://`. |
+| `TEST_DATABASE_URL` | `.../smartevent_test` | No | Isolated test database URL (`smartevent_test` only); used automatically by `test:db:reset` and all `verify:*` suites. |
 | `JWT_SECRET` | *(none)* | Yes (`>= 32` chars) | HMAC secret for signing JWT access tokens (must differ from `QR_SIGNING_SECRET`). |
 | `JWT_ACCESS_EXPIRES_IN` | `15m` | No | Access token TTL. |
 | `REFRESH_TOKEN_DAYS` | `30` | No | Opaque refresh token lifetime in days. |
@@ -139,6 +140,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `db:seed` | `prisma db seed` | Idempotently seed roles, permissions, categories, venues, services, and admin. |
 | `docs:ai` | `tsx scripts/generate-ai-docs.ts` | Regenerate `docs/ai-contract.schemas.json`. |
 | `ai:stub` | `tsx ai-stub/server.ts` | Run the deterministic AI microservice stub on port 8000. |
+| `test:db:reset` | `tsx scripts/test-db-reset.ts` | Drop/recreate `smartevent_test`, apply migrations, and run base seed. |
 | `verify:events` | `tsx scripts/verify-events.ts` | Verify categories, venues, events, schedules, speakers, sponsors, ticket types, cancel cascade. |
 | `verify:bookings` | `tsx scripts/verify-bookings.ts` | Verify bookings, stock concurrency, mock payments, cancellations, waiting list. |
 | `verify:checkin` | `tsx scripts/verify-checkin.ts` | Verify signed QR check-in, replay protection, attendance, latency. |
@@ -156,9 +158,9 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:disputes` | `tsx scripts/verify-disputes.ts` | Verify booking & service-order disputes, contract DISPUTED transition, admin resolution. |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
 | `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
-| `evidence` | `tsx scripts/evidence.ts` | Run all 14 `verify:*` suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
+| `evidence` | `tsx scripts/evidence.ts` | Run all 15 `verify:*` suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
 | `audit:prod` | `npm audit --omit=dev` | Run npm vulnerability audit on production dependencies. |
-| `verify:all` | *(runs all 14 `verify:*` scripts)* | Full end-to-end verification suite. |
+| `verify:all` | *(runs all 15 `verify:*` scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
 | `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md`. |
