@@ -39,7 +39,14 @@
     "perf:seed": "tsx scripts/perf/seed-perf.ts",
     "perf:measure": "tsx scripts/perf/measure.ts",
     "audit:prod": "npm audit --omit=dev",
-    "demo:reset": "tsx scripts/demo/reset.ts"
+    "demo:reset": "tsx scripts/demo/reset.ts",
+    "demo:server": "tsx scripts/demo/server.ts",
+    "demo:check": "tsx scripts/demo/check.ts",
+    "demo:concurrency": "tsx scripts/demo/concurrency.ts",
+    "demo:checkin": "tsx scripts/demo/checkin.ts",
+    "demo:listen": "tsx scripts/demo/listen.ts",
+    "demo:ai": "tsx scripts/demo/ai.ts",
+    "demo:market": "tsx scripts/demo/market.ts"
   },
   "keywords": [],
   "author": "",

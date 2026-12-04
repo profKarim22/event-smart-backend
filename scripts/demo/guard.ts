@@ -94,3 +94,73 @@ export async function apiFetch(
   return { status: res.status, body };
 }
 
+export async function loginDemoUser(
+  baseUrl: string,
+  email: string,
+  password: string
+): Promise<{ accessToken: string; user: { id: number; email: string; role: string } }> {
+  const res = await apiFetch(baseUrl, "/auth/login", {
+    method: "POST",
+    body: JSON.stringify({ email, password }),
+  });
+  if (res.status !== 200 || !res.body?.data?.accessToken) {
+    throw new Error(`Login failed for ${email}: ${res.status} ${JSON.stringify(res.body)}`);
+  }
+  return res.body.data;
+}
+
+export interface DemoServerHandle {
+  origin: string;
+  baseUrl: string;
+  external: boolean;
+  close: () => Promise<void>;
+}
+
+/**
+ * Reuse an already-running demo:server on http://localhost:4000 if healthy,
+ * or boot an ephemeral in-process API + Socket.IO server against smartevent_demo.
+ */
+export async function ensureDemoServer(port = 4000): Promise<DemoServerHandle> {
+  const targetOrigin = process.env.DEMO_API_ORIGIN || `http://localhost:${port}`;
+  try {
+    const res = await fetch(`${targetOrigin}/api/v1/health`);
+    if (res.ok) {
+      return {
+        origin: targetOrigin,
+        baseUrl: `${targetOrigin}/api/v1`,
+        external: true,
+        close: async () => {},
+      };
+    }
+  } catch {
+    // Not running externally — start ephemeral in-process server
+  }
+
+  process.env.AUTH_RATE_LIMIT_MAX = process.env.AUTH_RATE_LIMIT_MAX || "500";
+  process.env.PAYMENT_RATE_LIMIT_MAX = process.env.PAYMENT_RATE_LIMIT_MAX || "500";
+
+  const { app } = await import("../../src/app.js");
+  const { initSocketServer } = await import("../../src/realtime/socket.js");
+  const { prisma } = await import("../../src/lib/prisma.js");
+
+  const server = await new Promise<import("node:http").Server>((resolve) => {
+    const s = app.listen(0, () => resolve(s));
+  });
+  const io = initSocketServer(server);
+  const addr = server.address();
+  const actualPort = typeof addr === "object" && addr ? addr.port : port;
+  const origin = `http://localhost:${actualPort}`;
+
+  return {
+    origin,
+    baseUrl: `${origin}/api/v1`,
+    external: false,
+    close: async () => {
+      await new Promise<void>((resolve) => io.close(() => resolve()));
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+      await prisma.$disconnect();
+    },
+  };
+}
+
+
