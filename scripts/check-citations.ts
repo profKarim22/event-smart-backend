@@ -88,7 +88,7 @@ for (const docRel of docsToScan) {
   }
 }
 
-// Check latest SUMMARY.md sum check
+// Check latest SUMMARY.md sum check & quoted totals in docs
 const evidenceDir = path.resolve(root, "docs", "evidence");
 if (fs.existsSync(evidenceDir)) {
   const dates = fs
@@ -105,11 +105,13 @@ if (fs.existsSync(evidenceDir)) {
       const summaryLines = fs.readFileSync(summaryPath, "utf-8").split(/\r?\n/);
       let sumPass = 0;
       let sumFail = 0;
+      let suiteCount = 0;
       let grandPass: number | null = null;
       let grandFail: number | null = null;
       for (const l of summaryLines) {
         const rowMatch = l.match(/^\|\s*`verify:[^`]+`\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/);
         if (rowMatch) {
+          suiteCount++;
           sumPass += Number(rowMatch[1]);
           sumFail += Number(rowMatch[2]);
         }
@@ -125,7 +127,37 @@ if (fs.existsSync(evidenceDir)) {
         );
         failures++;
       } else {
-        console.log(`✅ SUMMARY.md sum check OK: PASS=${sumPass}, FAIL=${sumFail}`);
+        console.log(`✅ SUMMARY.md sum check OK: PASS=${sumPass}, FAIL=${sumFail} (${suiteCount} suites)`);
+      }
+
+      // Verify any quoted grand totals or suite counts in docs match latest SUMMARY.md
+      const docsWithTotals = [...docsToScan, "docs/traceability.md"];
+      for (const docRel of docsWithTotals) {
+        const fullDoc = path.resolve(root, docRel);
+        if (!fs.existsSync(fullDoc)) continue;
+        const lines = fs.readFileSync(fullDoc, "utf-8").split(/\r?\n/);
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          for (const m of line.matchAll(/(?:all\s+(\d+)\s+(?:verification\s+suites|`?verify:\*`?)|\*\*(\d+)\*\*\s+سكريبتاً)/gi)) {
+            const quotedSuites = Number(m[1] ?? m[2]);
+            if (quotedSuites !== suiteCount) {
+              console.error(
+                `❌ ${docRel}:L${i + 1}: Quoted suite count ${quotedSuites} differs from latest SUMMARY.md (${suiteCount} suites)`
+              );
+              failures++;
+            }
+          }
+          for (const m of line.matchAll(/(?:Grand Total:\s*PASS=(\d+),\s*FAIL=(\d+)|\*\*(\d+)\s+PASS,\s*(\d+)\s+FAIL\*\*)/gi)) {
+            const qp = Number(m[1] ?? m[3]);
+            const qf = Number(m[2] ?? m[4]);
+            if (grandPass !== null && (qp !== grandPass || qf !== grandFail)) {
+              console.error(
+                `❌ ${docRel}:L${i + 1}: Quoted total (${qp} PASS, ${qf} FAIL) differs from latest SUMMARY.md (${grandPass} PASS, ${grandFail} FAIL)`
+              );
+              failures++;
+            }
+          }
+        }
       }
     }
   }

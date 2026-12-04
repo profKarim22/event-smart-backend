@@ -1,18 +1,18 @@
 
 > smartevent-backend@1.0.0 verify:ai
-> tsx scripts/verify-ai.ts
+> tsx scripts/run-test.ts scripts/verify-ai.ts
 
 ==================================================
 SmartEvent - AI Integration Verification Suite
 ==================================================
-AI Stub listening at: http://localhost:46653/internal/v1
-Backend server listening at: http://localhost:33841/api/v1
+AI Stub listening at: http://localhost:45459/internal/v1
+Backend server listening at: http://localhost:36613/api/v1
 
-[0mPOST /api/v1/auth/login [32m200[0m 214.685 ms - 404[0m
+[0mPOST /api/v1/auth/login [32m200[0m 195.116 ms - 404[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att1_1796386731049_1796386731049@test.com
+│ To:      att1_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Alice Attendee,
@@ -20,18 +20,18 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 67de2341b4d5830ca0f468552e9cb4f7c8b6e543b098bd9ab8be76be852b1689
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=67de2341b4d5830ca0f468552e9cb4f7c8b6e543b098bd9ab8be76be852b1689
+│ Token: 361bb91e71ee9b3fec53cb6015262a84fc41add40657269c7d268db131c936d1
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=361bb91e71ee9b3fec53cb6015262a84fc41add40657269c7d268db131c936d1
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 87.713 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 67.691 ms - 433[0m
+[0mPOST /api/v1/auth/register [32m201[0m 80.810 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.337 ms - 428[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      att2_1796386731049_1796386731049@test.com
+│ To:      att2_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Bob Attendee,
@@ -39,18 +39,18 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: cf943b242db8cf2e2c310a5d59b5b604ae65acab692cb88aa04da447dda6724e
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=cf943b242db8cf2e2c310a5d59b5b604ae65acab692cb88aa04da447dda6724e
+│ Token: bcf0be206ba0ff7f559586e565635143e9f62eb52ba7fd4542a0d66ff1a0e16d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=bcf0be206ba0ff7f559586e565635143e9f62eb52ba7fd4542a0d66ff1a0e16d
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 62.267 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 59.591 ms - 431[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.374 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 61.350 ms - 426[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org1_1796386731049_1796386731049@test.com
+│ To:      org1_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Organizer One,
@@ -58,18 +58,18 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: c74528de8122574f3bc8ae55e6aba853d92e593b95c5262da83f3d3b04da832d
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c74528de8122574f3bc8ae55e6aba853d92e593b95c5262da83f3d3b04da832d
+│ Token: aa2469060124febcac87aa7c4c7992643571aeade9ebaa8f5baa79a792deb7e8
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=aa2469060124febcac87aa7c4c7992643571aeade9ebaa8f5baa79a792deb7e8
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 77.293 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 73.159 ms - 434[0m
+[0mPOST /api/v1/auth/register [32m201[0m 67.077 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.225 ms - 429[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven1_1796386731049_1796386731049@test.com
+│ To:      ven1_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Company One,
@@ -77,18 +77,18 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: a9b8d93844339f9ecbb7ed9e1d6999797ad7fb078f443ab4ce27a228dfec9237
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a9b8d93844339f9ecbb7ed9e1d6999797ad7fb078f443ab4ce27a228dfec9237
+│ Token: 82397aa9d5da0fca70e0508aa7bd92e158d125896e7079f19de035e27f136a46
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=82397aa9d5da0fca70e0508aa7bd92e158d125896e7079f19de035e27f136a46
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 66.018 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 61.431 ms - 432[0m
+[0mPOST /api/v1/auth/register [32m201[0m 63.123 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 63.253 ms - 427[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      ven2_1796386731049_1796386731049@test.com
+│ To:      ven2_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Vendor Company Two,
@@ -96,14 +96,14 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 33383187ea14427a8c79bd547af802ec5a7f9522d3327ed5087a666c04fd77b4
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=33383187ea14427a8c79bd547af802ec5a7f9522d3327ed5087a666c04fd77b4
+│ Token: c83a460959ff03a5bafda258678e103fe8b6b05cc1b1e515c33cb42c25e19b7d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c83a460959ff03a5bafda258678e103fe8b6b05cc1b1e515c33cb42c25e19b7d
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 60.274 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 63.429 ms - 432[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.777 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.878 ms - 427[0m
 
 --- Section 1: AI Contract & Schema Freshness ---
   ✅ PASS: docs/ai-contract.schemas.json exists
@@ -123,39 +123,39 @@ Backend server listening at: http://localhost:33841/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      rl_att_1796386731049_1796386731049@test.com
+│ To:      rl_att_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello rl_att_1796386731049 User,
+│ Hello rl_att_1796388893656 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b34fd24a7b5b85442683feecd42042c7f28f9072be8ea2fc9e8f28fcc2160f86
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b34fd24a7b5b85442683feecd42042c7f28f9072be8ea2fc9e8f28fcc2160f86
+│ Token: dc658c869e14296e9f777efd5bc359dab12abca2d32a5131d1c043732978e29d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=dc658c869e14296e9f777efd5bc359dab12abca2d32a5131d1c043732978e29d
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 61.430 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.685 ms - 446[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 39.659 ms - 201[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 19.800 ms - 201[0m
-[0mPOST /api/v1/ai/chat [33m429[0m 2.232 ms - 232[0m
+[0mPOST /api/v1/auth/register [32m201[0m 63.812 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 61.127 ms - 441[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 37.168 ms - 201[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 20.884 ms - 201[0m
+[0mPOST /api/v1/ai/chat [33m429[0m 1.804 ms - 232[0m
   ✅ PASS: First chat request returns 200
   ✅ PASS: Second chat request returns 200
   ✅ PASS: Third chat request exceeds limit and returns 429 RATE_LIMIT_EXCEEDED
-[0mGET /api/v1/events?q=tech [32m200[0m 12.507 ms - 15148[0m
-[0mGET /api/v1/events?q=tech [32m200[0m 7.198 ms - 15148[0m
-[0mGET /api/v1/events?q=tech [33m429[0m 0.304 ms - 234[0m
+[0mGET /api/v1/events?q=tech [32m200[0m 8.731 ms - 1542[0m
+[0mGET /api/v1/events?q=tech [32m200[0m 4.165 ms - 1542[0m
+[0mGET /api/v1/events?q=tech [33m429[0m 0.311 ms - 234[0m
   ✅ PASS: First search query returns 200
   ✅ PASS: Second search query returns 200
   ✅ PASS: Third search query returns 429 RATE_LIMIT_EXCEEDED
-[0mGET /api/v1/events [32m200[0m 6.181 ms - 14155[0m
+[0mGET /api/v1/events [32m200[0m 4.802 ms - 8328[0m
   ✅ PASS: Events discovery without query param bypasses search rate limiter
 
 --- Section 3: Natural Language Event Discovery (Chat) ---
-[0mPOST /api/v1/ai/chat [32m200[0m 20.158 ms - 2229[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 18.729 ms - 1059[0m
   ✅ PASS: English chat returns 200
   ✅ PASS: Response source is AI
   ✅ PASS: Degraded is false
@@ -163,55 +163,55 @@ Backend server listening at: http://localhost:33841/api/v1
   ✅ PASS: Slot city extracted as Cairo
   ✅ PASS: Matching events array returned
   ✅ PASS: Found at least 1 matching event
-[0mPOST /api/v1/ai/chat [32m200[0m 18.250 ms - 2282[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 18.312 ms - 1112[0m
   ✅ PASS: Arabic chat returns 200
   ✅ PASS: Arabic response source is AI
-[0mPOST /api/v1/ai/chat [32m200[0m 16.657 ms - 2229[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 16.218 ms - 1059[0m
   ✅ PASS: Multi-turn request with sessionId returns 200
   ✅ PASS: Same sessionId preserved across turns
   ✅ PASS: Conversation persisted in ai_conversations table
   ✅ PASS: 4 messages stored in ai_messages table (2 user, 2 assistant)
-[0mPOST /api/v1/ai/chat [33m404[0m 2.650 ms - 195[0m
+[0mPOST /api/v1/ai/chat [33m404[0m 2.579 ms - 195[0m
   ✅ PASS: Accessing another customer's sessionId returns 404 NOT_FOUND
-[0mPOST /api/v1/ai/chat [33m400[0m 2.706 ms - 212[0m
+[0mPOST /api/v1/ai/chat [33m400[0m 1.931 ms - 212[0m
   ✅ PASS: Empty message returns 400 Bad Request
-[0mPOST /api/v1/ai/chat [33m400[0m 2.630 ms - 221[0m
+[0mPOST /api/v1/ai/chat [33m400[0m 1.388 ms - 221[0m
   ✅ PASS: Invalid sessionId format returns 400
-[0mPOST /api/v1/ai/chat [33m403[0m 3.558 ms - 217[0m
+[0mPOST /api/v1/ai/chat [33m403[0m 3.541 ms - 217[0m
   ✅ PASS: Non-attendee accessing /ai/chat returns 403 Forbidden
 
 --- Section 4: Conversation Management ---
-[0mGET /api/v1/ai/conversations?page=1&limit=10 [32m200[0m 4.571 ms - 443[0m
+[0mGET /api/v1/ai/conversations?page=1&limit=10 [32m200[0m 5.356 ms - 439[0m
   ✅ PASS: GET /ai/conversations returns 200
   ✅ PASS: Conversations items is an array
   ✅ PASS: At least 1 conversation listed
-[0mGET /api/v1/ai/conversations/c124d161-ca0b-4fa5-a545-ce1750191376 [32m200[0m 4.593 ms - 893[0m
+[0mGET /api/v1/ai/conversations/6b15d291-0145-4800-b1a7-0e5e1417f995 [32m200[0m 3.121 ms - 884[0m
   ✅ PASS: GET /ai/conversations/:id returns 200
   ✅ PASS: Conversation messages returned in order
-[0mGET /api/v1/ai/conversations/c124d161-ca0b-4fa5-a545-ce1750191376 [33m404[0m 2.282 ms - 195[0m
+[0mGET /api/v1/ai/conversations/6b15d291-0145-4800-b1a7-0e5e1417f995 [33m404[0m 2.107 ms - 195[0m
   ✅ PASS: Another user GET /ai/conversations/:id returns 404
-[0mPOST /api/v1/ai/conversations/c124d161-ca0b-4fa5-a545-ce1750191376/close [32m200[0m 5.301 ms - 155[0m
+[0mPOST /api/v1/ai/conversations/6b15d291-0145-4800-b1a7-0e5e1417f995/close [32m200[0m 6.209 ms - 153[0m
   ✅ PASS: POST /ai/conversations/:id/close returns 200
   ✅ PASS: Status updated to CLOSED
-[0mDELETE /api/v1/ai/conversations/c124d161-ca0b-4fa5-a545-ce1750191376 [32m200[0m 7.274 ms - 53[0m
+[0mDELETE /api/v1/ai/conversations/6b15d291-0145-4800-b1a7-0e5e1417f995 [32m200[0m 4.942 ms - 53[0m
   ✅ PASS: DELETE /ai/conversations/:id returns 200
   ✅ PASS: Conversation deleted from database
   ✅ PASS: Messages cascade-deleted from database
 
 --- Section 5: Personalized Recommendations ---
-[0mGET /api/v1/ai/recommendations?limit=10 [32m200[0m 39.684 ms - 4727[0m
+[0mGET /api/v1/ai/recommendations?limit=10 [32m200[0m 26.736 ms - 3240[0m
   ✅ PASS: Cold start recommendations return 200
   ✅ PASS: Source is HYBRID_V1
   ✅ PASS: Recommendations events array returned
   ✅ PASS: AI stub called for fresh recommendations
-[0mGET /api/v1/ai/recommendations?limit=10 [32m200[0m 5.622 ms - 4727[0m
+[0mGET /api/v1/ai/recommendations?limit=10 [32m200[0m 4.057 ms - 3240[0m
   ✅ PASS: Cached recommendations return 200
   ✅ PASS: 10-minute cache prevents hitting AI stub on repeated request (stub call count unchanged)
-[0mGET /api/v1/ai/recommendations [33m403[0m 1.336 ms - 217[0m
+[0mGET /api/v1/ai/recommendations [33m403[0m 1.230 ms - 217[0m
   ✅ PASS: Non-attendee accessing /ai/recommendations returns 403
 
 --- Section 6: Logistics Planner ---
-[0mPOST /api/v1/ai/logistics/suggest [32m200[0m 9.031 ms - 3585[0m
+[0mPOST /api/v1/ai/logistics/suggest [32m200[0m 10.544 ms - 3585[0m
   ✅ PASS: Logistics planner returns 200 for event owner
   ✅ PASS: Logistics source is AI
   ✅ PASS: Suggestions array returned
@@ -220,28 +220,28 @@ Backend server listening at: http://localhost:33841/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      org2_1796386731049_1796386731049@test.com
+│ To:      org2_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
-│ Hello org2_1796386731049 User,
+│ Hello org2_1796388893656 User,
 │ 
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: ed18e2263b2f1e6b5368c407f5efe58666136d9039b308662cfa080dec2c41ac
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ed18e2263b2f1e6b5368c407f5efe58666136d9039b308662cfa080dec2c41ac
+│ Token: b144d706b076e53a153f39b16a214682235bee37807d7c9b9aa8826652d7e010
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b144d706b076e53a153f39b16a214682235bee37807d7c9b9aa8826652d7e010
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 57.455 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 56.520 ms - 444[0m
-[0mPOST /api/v1/ai/logistics/suggest [33m404[0m 3.637 ms - 188[0m
+[0mPOST /api/v1/auth/register [32m201[0m 62.174 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.438 ms - 439[0m
+[0mPOST /api/v1/ai/logistics/suggest [33m404[0m 3.209 ms - 188[0m
   ✅ PASS: Logistics planner returns 404 for non-owned event
   ✅ PASS: Golden Rule: Zero RFQ or business rows created by logistics planner
 
 --- Section 7: RFQ Vendor Matching ---
-[0mGET /api/v1/rfq/685/vendor-matches [32m200[0m 39.988 ms - 5835[0m
+[0mGET /api/v1/rfq/22/vendor-matches [32m200[0m 12.857 ms - 313[0m
   ✅ PASS: GET /rfq/:id/vendor-matches returns 200
   ✅ PASS: Vendor matches source is AI
   ✅ PASS: Matches array returned
@@ -249,51 +249,51 @@ Backend server listening at: http://localhost:33841/api/v1
   ✅ PASS: Match score clamped to 0..100
   ✅ PASS: Match breakdown object present
   ✅ PASS: Unverified vendor is excluded from candidate set
-[0mGET /api/v1/rfq/685/vendor-matches [33m404[0m 2.997 ms - 186[0m
+[0mGET /api/v1/rfq/22/vendor-matches [33m404[0m 3.266 ms - 186[0m
   ✅ PASS: Non-owner GET /rfq/:id/vendor-matches returns 404
-[0mGET /api/v1/rfq/685/vendor-matches [33m409[0m 2.870 ms - 210[0m
+[0mGET /api/v1/rfq/22/vendor-matches [33m409[0m 3.179 ms - 210[0m
   ✅ PASS: Non-OPEN RFQ returns 409 Conflict
 
 --- Section 8: Fallback & Resilience ---
-[0mPOST /api/v1/ai/chat [32m200[0m 3026.026 ms - 2280[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 3037.568 ms - 955[0m
   ✅ PASS: Timeout injection returns 200 (fallback)
   ✅ PASS: Source is FALLBACK on timeout
   ✅ PASS: Degraded flag is true on fallback
-[0mPOST /api/v1/ai/chat [32m200[0m 19.511 ms - 2280[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 19.968 ms - 955[0m
   ✅ PASS: 500 injection returns 200 (fallback)
   ✅ PASS: Source is FALLBACK on 500
-[0mPOST /api/v1/ai/chat [32m200[0m 25.810 ms - 2280[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 18.855 ms - 955[0m
   ✅ PASS: Invalid JSON injection returns 200 (fallback)
   ✅ PASS: Source is FALLBACK on invalid JSON
-[0mPOST /api/v1/ai/chat [32m200[0m 23.925 ms - 2280[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 16.912 ms - 955[0m
   ✅ PASS: Bad schema injection returns 200 (fallback)
   ✅ PASS: Source is FALLBACK on bad schema
-[0mPOST /api/v1/ai/chat [32m200[0m 16.841 ms - 2208[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 17.296 ms - 1946[0m
   ✅ PASS: x-stub-mode header is ignored when AI_STUB_MODE_PASSTHROUGH is not 'true'
   ✅ PASS: x-stub-mode header was not forwarded to stub when AI_STUB_MODE_PASSTHROUGH is false
-[0mPOST /api/v1/ai/chat [32m200[0m 17.106 ms - 2208[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 15.503 ms - 1946[0m
   ✅ PASS: x-stub-mode header is ignored when NODE_ENV is 'production'
   ✅ PASS: x-stub-mode header was not forwarded to stub when NODE_ENV is production
 
 --- Section 9: Circuit Breaker State Machine & Health Metrics ---
   ✅ PASS: Initial circuit breaker state is CLOSED
-[0mPOST /api/v1/ai/chat [32m200[0m 16.969 ms - 206[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 15.293 ms - 206[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 14.322 ms - 206[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 14.168 ms - 206[0m
-[0mPOST /api/v1/ai/chat [32m200[0m 14.183 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 16.067 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 13.982 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 15.630 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 20.603 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 21.868 ms - 206[0m
   ✅ PASS: Circuit breaker transitions to OPEN after 5 failures
-[0mPOST /api/v1/ai/chat [32m200[0m 13.747 ms - 206[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 13.031 ms - 206[0m
   ✅ PASS: Call during OPEN breaker returns 200 fallback
   ✅ PASS: Source is FALLBACK
   ✅ PASS: Call fails fast (15ms < 100ms)
   ✅ PASS: No network request made to stub while breaker is OPEN
   ✅ PASS: Breaker transitions to HALF_OPEN after cooldown
-[0mPOST /api/v1/ai/chat [32m200[0m 19.498 ms - 2208[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 46.709 ms - 1946[0m
   ✅ PASS: Probe request returns 200
   ✅ PASS: Probe request handled by AI
   ✅ PASS: Successful probe transitions breaker back to CLOSED
-[0mGET /api/v1/admin/analytics [32m200[0m 13.979 ms - 2916[0m
+[0mGET /api/v1/admin/analytics [32m200[0m 16.871 ms - 2830[0m
   ✅ PASS: GET /admin/analytics returns 200
   ✅ PASS: health.ai block present in admin analytics
   ✅ PASS: health.ai reports accurate breakerState
@@ -305,7 +305,7 @@ Backend server listening at: http://localhost:33841/api/v1
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      resil_1796386731049_1796386731049@test.com
+│ To:      resil_1796388893656_1796388893656@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Resilient Attendee,
@@ -313,44 +313,44 @@ Backend server listening at: http://localhost:33841/api/v1
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: f70fa6242b850ccc241225582ed7de2d14e763683f53d42b122eeec04a5dcfce
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f70fa6242b850ccc241225582ed7de2d14e763683f53d42b122eeec04a5dcfce
+│ Token: 4aeb492ede8584b1c6b77482afefd054571b9f034c36d50d994a44562ee8834c
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=4aeb492ede8584b1c6b77482afefd054571b9f034c36d50d994a44562ee8834c
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 59.727 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 62.303 ms - 438[0m
+[0mPOST /api/v1/auth/register [32m201[0m 63.746 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.804 ms - 433[0m
   ✅ PASS: Ticket type found for event
-[0mPOST /api/v1/bookings [32m201[0m 16.474 ms - 489[0m
+[0mPOST /api/v1/bookings [32m201[0m 15.799 ms - 477[0m
   ✅ PASS: Booking creation succeeds with AI service down
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      resil_1796386731049_1796386731049@test.com
+│ To:      resil_1796388893656_1796388893656@test.com
 │ Subject: Booking Confirmed
 ├─────────────────────────────────────────────────────────────────────────────
-│ Your booking #1543 for "AI Tech Expo 1796386731049" has been confirmed!
+│ Your booking #47 for "AI Tech Expo 1796388893656" has been confirmed!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/bookings/1543/pay [32m200[0m 28.459 ms - 828[0m
+[0mPOST /api/v1/bookings/47/pay [32m200[0m 26.861 ms - 810[0m
   ✅ PASS: Booking payment succeeds with AI service down
-[0mGET /api/v1/tickets/me [32m200[0m 4.893 ms - 283[0m
+[0mGET /api/v1/tickets/me [32m200[0m 4.047 ms - 279[0m
   ✅ PASS: QR ticket generated upon payment
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      resil_1796386731049_1796386731049@test.com
+│ To:      resil_1796388893656_1796388893656@test.com
 │ Subject: Check-in Successful
 ├─────────────────────────────────────────────────────────────────────────────
-│ Ticket SE-DB8ACA1F for "AI Tech Expo 1796386731049" was checked in successfully. Enjoy the event!
+│ Ticket SE-F98EAF81 for "AI Tech Expo 1796388893656" was checked in successfully. Enjoy the event!
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/checkins/verify [32m200[0m 21.142 ms - 202[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 16.237 ms - 200[0m
   ✅ PASS: QR Check-in verification succeeds with AI service down
 
 --- Section 11: Privacy & Security ---
-[0mPOST /api/v1/ai/chat [32m200[0m 16.823 ms - 2202[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 13.771 ms - 1032[0m
   ✅ PASS: X-Internal-Key header is present on outgoing request to AI stub
   ✅ PASS: Captured request body contains no user email
   ✅ PASS: Captured request body contains no passwords
@@ -359,9 +359,9 @@ Backend server listening at: http://localhost:33841/api/v1
   ✅ PASS: X-Internal-Key never leaks into client HTTP responses
 
 --- Section 12: Golden Rule Verification ---
-[0mPOST /api/v1/ai/chat [32m200[0m 17.093 ms - 206[0m
-[0mPOST /api/v1/ai/logistics/suggest [32m200[0m 5.855 ms - 3591[0m
-[0mGET /api/v1/rfq/685/vendor-matches [32m200[0m 28.733 ms - 5841[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 12.681 ms - 206[0m
+[0mPOST /api/v1/ai/logistics/suggest [32m200[0m 5.199 ms - 3591[0m
+[0mGET /api/v1/rfq/22/vendor-matches [32m200[0m 6.617 ms - 319[0m
   ✅ PASS: Golden Rule: events count unchanged by hostile AI output
   ✅ PASS: Golden Rule: bookings count unchanged by hostile AI output
   ✅ PASS: Golden Rule: tickets count unchanged by hostile AI output

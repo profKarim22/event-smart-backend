@@ -1,6 +1,6 @@
 
 > smartevent-backend@1.0.0 verify:security
-> tsx scripts/verify-security.ts
+> tsx scripts/run-test.ts scripts/verify-security.ts
 
 ==================================================
 SmartEvent - Security & Configuration Verification Suite
@@ -33,24 +33,24 @@ SmartEvent - Security & Configuration Verification Suite
 --- 2. CORS Allowlist & Preflight ---
   ✅ PASS: Allowed origin receives matching Access-Control-Allow-Origin on preflight
   ✅ PASS: Allowed origin receives Access-Control-Allow-Credentials: true
-[0mGET /api/v1/health [32m200[0m 2.168 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 1.633 ms - 52[0m
   ✅ PASS: Allowed origin receives matching Access-Control-Allow-Origin on GET
   ✅ PASS: Access-Control-Allow-Origin is never wildcard '*'
-[0mGET /api/v1/health [32m200[0m 0.392 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.383 ms - 52[0m
   ✅ PASS: Disallowed origin receives no Access-Control-Allow-Origin header
-[0mGET /api/v1/health [32m200[0m 0.204 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.180 ms - 52[0m
   ✅ PASS: Request without Origin header succeeds and emits no Access-Control-Allow-Origin header
   ✅ PASS: validateEnv rejects wildcard '*' in CORS_ORIGINS
 
 --- 3. 100 KB JSON Body Size Limit ---
-[0mPOST /api/v1/auth/register [33m413[0m 1.779 ms - 222[0m
+[0mPOST /api/v1/auth/register [33m413[0m 1.799 ms - 222[0m
   ✅ PASS: Request with JSON body > 100 KB returns HTTP 413
   ✅ PASS: 413 response uses unified error format with code PAYLOAD_TOO_LARGE
   ✅ PASS: 413 error response includes matching X-Request-Id header and body requestId
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      sec_normal_1796386744259@test.com
+│ To:      sec_normal_1796388906924@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Normal Payload User,
@@ -58,13 +58,13 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 9eab391d545ff032e0bdc5c741ebb2db5616b1a0c76a2fae5942523a3d9d637b
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9eab391d545ff032e0bdc5c741ebb2db5616b1a0c76a2fae5942523a3d9d637b
+│ Token: 0ac8837805f133cc8b8a5465785d01cc56980c7958023b9247ef4c8b1871ab93
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=0ac8837805f133cc8b8a5465785d01cc56980c7958023b9247ef4c8b1871ab93
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 206.645 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 192.192 ms - 123[0m
   ✅ PASS: Request with JSON body <= 100 KB succeeds (201)
 
 --- 4. Production Error Sanitization & X-Request-Id ---
@@ -74,14 +74,14 @@ SmartEvent - Security & Configuration Verification Suite
   ✅ PASS: Production 500 response includes X-Request-Id header and requestId in error body
   ✅ PASS: Development error handler includes diagnostic message for debugging
   ✅ PASS: Development error response also attaches X-Request-Id header and body requestId
-[0mGET /api/v1/health [32m200[0m 0.207 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.175 ms - 52[0m
   ✅ PASS: Every HTTP response includes X-Request-Id header
 
 --- 5. Log Hygiene Across Auth, KYC & AI Flows ---
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      logaudit_1796386744259@test.com
+│ To:      logaudit_1796388906924@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Log Audit User,
@@ -89,27 +89,27 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: c940d7cffb0496b1ffa913fda06dd5d6a78bdbec4202ddb187a5341b46d04b27
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c940d7cffb0496b1ffa913fda06dd5d6a78bdbec4202ddb187a5341b46d04b27
+│ Token: f0ec0a3c63ca8c402a3de1e103a3b683bee5c3670c98f553e5c62215f50935ea
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f0ec0a3c63ca8c402a3de1e103a3b683bee5c3670c98f553e5c62215f50935ea
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 70.705 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 67.862 ms - 123[0m
   ✅ PASS: Log audit user registered (201)
   ✅ PASS: POST /auth/register sets Cache-Control: no-store
-[0mPOST /api/v1/auth/verify-email [32m200[0m 14.186 ms - 99[0m
+[0mPOST /api/v1/auth/verify-email [32m200[0m 14.085 ms - 99[0m
   ✅ PASS: Log audit verify-email succeeded (200)
-[0mPOST /api/v1/auth/login [32m200[0m 73.648 ms - 423[0m
+[0mPOST /api/v1/auth/login [32m200[0m 67.996 ms - 418[0m
   ✅ PASS: Log audit login succeeded (200)
   ✅ PASS: POST /auth/login sets Cache-Control: no-store
-[0mPOST /api/v1/auth/refresh [32m200[0m 8.849 ms - 320[0m
+[0mPOST /api/v1/auth/refresh [32m200[0m 8.872 ms - 317[0m
   ✅ PASS: POST /auth/refresh succeeded (200)
   ✅ PASS: POST /auth/refresh sets Cache-Control: no-store
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      logaudit_1796386744259@test.com
+│ To:      logaudit_1796388906924@test.com
 │ Subject: SmartEvent - Password reset request
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Log Audit User,
@@ -117,23 +117,23 @@ SmartEvent - Security & Configuration Verification Suite
 │ You recently requested to reset your password for your SmartEvent account.
 │ Use the token below to set a new password:
 │ 
-│ Token: 02e603cabaef61125f5da71f450f9d068730d7a77a903fc980489ef426be0470
-│ Link:  http://localhost:4000/api/v1/auth/reset-password?token=02e603cabaef61125f5da71f450f9d068730d7a77a903fc980489ef426be0470
+│ Token: 1059f764f969e9609ca8b57d1e26a29d5cb7df088a4043345d4e745053a54f26
+│ Link:  http://localhost:4000/api/v1/auth/reset-password?token=1059f764f969e9609ca8b57d1e26a29d5cb7df088a4043345d4e745053a54f26
 │ 
 │ This reset link will expire in 1 hour.
 │ If you did not make this request, you can safely ignore this email.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/forgot-password [32m200[0m 4.777 ms - 132[0m
+[0mPOST /api/v1/auth/forgot-password [32m200[0m 5.036 ms - 132[0m
   ✅ PASS: Log audit forgot-password succeeded (200)
-[0mPOST /api/v1/auth/reset-password [32m200[0m 66.241 ms - 131[0m
+[0mPOST /api/v1/auth/reset-password [32m200[0m 69.857 ms - 131[0m
   ✅ PASS: Log audit reset-password succeeded (200)
   ✅ PASS: POST /auth/reset-password sets Cache-Control: no-store
-[0mPOST /api/v1/auth/login [32m200[0m 65.377 ms - 423[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.018 ms - 418[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      sec_vendor_1796386744259@test.com
+│ To:      sec_vendor_1796388906924@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Sec Vendor,
@@ -141,639 +141,45 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b8c9b29fd7f1ea7974c60f29914281641441eb21fd21ff4bee27a6b16a117844
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b8c9b29fd7f1ea7974c60f29914281641441eb21fd21ff4bee27a6b16a117844
+│ Token: ceb393c3c2c9be167bce03efa2a25dd4cac22da5baea51fff98cc0bc2de78013
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ceb393c3c2c9be167bce03efa2a25dd4cac22da5baea51fff98cc0bc2de78013
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 67.454 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 71.913 ms - 416[0m
-[0mPATCH /api/v1/users/me [32m200[0m 18.799 ms - 910[0m
+[0mPOST /api/v1/auth/register [32m201[0m 64.496 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 63.359 ms - 411[0m
+[0mPATCH /api/v1/users/me [32m200[0m 14.720 ms - 904[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796388906924" (User ID: 74) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793148527268@test.com
+│ To:      second_admin_1796388854556@test.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796388906924" (User ID: 74) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793149389493_lt4wy@test.com
+│ To:      second_admin_1796388857754_dyr9x@test.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796388906924" (User ID: 74) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793149412184@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793149438715@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793150888388@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793150898228_m5jiq@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793150962993@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793150965988_avddy@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793186106460@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793186124796@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793186127567_evk00@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793187477038@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793187479785_z5l3s@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793187492587@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793187494718_86hz3@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793188256467@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793188259479_ubcx7@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793190339237@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793190342142_j4cir@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793815412092@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793815414515_qce0c@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793818934516@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793818937919_hfktd@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793819292928@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793819295679_a0qc8@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793821790087@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793821793514_5uu1u@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793821971552@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793821974428_m3cjl@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793822199333@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793822202238_2mzhh@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793966031764@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793966034679_hcf4q@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793967050925@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793967053898_zf1sz@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793970399826@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793970402421_2giqa@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793970763946@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1793970766601_hncz9@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1794660027845@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1794660030237_rvq2v@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1794665341257@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1794665343919_febpd@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1795176452344@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1795176455972_k3g55@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796217112336@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796217115507_i96z4@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796217380114@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796217383178_lyij9@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796218971855@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796218977474_ohj02@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796219192983@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796219195724_0pol0@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796219895697@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796219898150_1zht5@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796221517613@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796221520831_3mppx@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796384654851@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796384657809_0i341@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796384714693@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796384717250_zbp2y@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.admin.1796386393509@test.local
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.admin.1796386422934@test.local
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      dispute.admin.1796386442408@test.local
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796386618824@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796386621268_gu4lz@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796386694425@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-
-┌─────────────────────────────────────────────────────────────────────────────
-│ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796386697783_j6xow@test.com
-│ Subject: New Vendor KYC Submission
-├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796386744259" (User ID: 2255) submitted KYC documents for review.
-└─────────────────────────────────────────────────────────────────────────────
-
-[0mPOST /api/v1/companies/kyc [32m200[0m 64.764 ms - 232[0m
+[0mPOST /api/v1/companies/kyc [32m200[0m 30.887 ms - 230[0m
   ✅ PASS: Vendor KYC upload succeeded (200)
-[0mPOST /api/v1/ai/chat [32m200[0m 37.079 ms - 2240[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 33.856 ms - 1070[0m
   ✅ PASS: AI chat request succeeded (200)
   ✅ PASS: Logs never contain user passwords
   ✅ PASS: Logs never contain submitted verification or reset request tokens
@@ -791,18 +197,18 @@ SmartEvent - Security & Configuration Verification Suite
   ✅ PASS: validateEnv parses TRUST_PROXY=2 as number 2
   ✅ PASS: GET /companies/kyc/documents/commercial-register returns 200
   ✅ PASS: KYC document download stream sets Cache-Control: no-store
-[0mGET /api/v1/companies/kyc/documents/commercial-register [32m200[0m 5.076 ms - -[0m
-[0mPOST /api/v1/auth/login [32m200[0m 53.293 ms - 404[0m
+[0mGET /api/v1/companies/kyc/documents/commercial-register [32m200[0m 3.248 ms - -[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.684 ms - 404[0m
   ✅ PASS: Admin KYC document stream sets Cache-Control: no-store
 
 --- 7. Authenticated Password Change (POST /users/me/password) ---
-[0mGET /api/v1/admin/companies/2255/documents/commercial-register [32m200[0m 5.564 ms - -[0m
-[0mPOST /api/v1/users/me/password [33m401[0m 0.751 ms - 214[0m
+[0mGET /api/v1/admin/companies/74/documents/commercial-register [32m200[0m 5.760 ms - -[0m
+[0mPOST /api/v1/users/me/password [33m401[0m 0.818 ms - 214[0m
   ✅ PASS: POST /users/me/password without token returns 401
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      pw_change_1796386744259@test.com
+│ To:      pw_change_1796388906924@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Password Change User,
@@ -810,33 +216,33 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: d4f3c6ad0da28222fb2265e5aa55e44b312d412e198ade38f3a8839f6d5f34e8
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d4f3c6ad0da28222fb2265e5aa55e44b312d412e198ade38f3a8839f6d5f34e8
+│ Token: 45dddcbd27656450bc8af3a0d2484c509b99ba58f4cda28a15b3c5d3e04320c9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=45dddcbd27656450bc8af3a0d2484c509b99ba58f4cda28a15b3c5d3e04320c9
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 57.227 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 54.310 ms - 430[0m
-[0mPOST /api/v1/users/me/password [33m401[0m 56.697 ms - 212[0m
+[0mPOST /api/v1/auth/register [32m201[0m 61.732 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 59.544 ms - 425[0m
+[0mPOST /api/v1/users/me/password [33m401[0m 60.276 ms - 212[0m
   ✅ PASS: Wrong currentPassword returns 401 INVALID_CREDENTIALS
-[0mPOST /api/v1/users/me/password [33m400[0m 2.560 ms - 292[0m
+[0mPOST /api/v1/users/me/password [33m400[0m 2.944 ms - 292[0m
   ✅ PASS: Weak newPassword returns 400
-[0mPOST /api/v1/users/me/password [33m400[0m 2.086 ms - 239[0m
+[0mPOST /api/v1/users/me/password [33m400[0m 2.703 ms - 239[0m
   ✅ PASS: Same newPassword as currentPassword returns 400
-[0mPOST /api/v1/users/me/password [32m200[0m 118.767 ms - 320[0m
+[0mPOST /api/v1/users/me/password [32m200[0m 130.283 ms - 317[0m
   ✅ PASS: POST /users/me/password succeeds and sets Cache-Control: no-store
   ✅ PASS: Password changed email sent once without including passwords
   ✅ PASS: Response and logs contain neither old nor new password
-[0mPOST /api/v1/auth/login [33m401[0m 51.765 ms - 208[0m
+[0mPOST /api/v1/auth/login [33m401[0m 58.039 ms - 208[0m
   ✅ PASS: Old password cannot log in after password change
-[0mPOST /api/v1/auth/login [32m200[0m 59.727 ms - 430[0m
+[0mPOST /api/v1/auth/login [32m200[0m 67.536 ms - 425[0m
   ✅ PASS: New password logs in successfully
-[0mPOST /api/v1/auth/refresh [32m200[0m 6.350 ms - 320[0m
+[0mPOST /api/v1/auth/refresh [32m200[0m 7.345 ms - 317[0m
   ✅ PASS: Returned refresh token from password change works
-[0mPOST /api/v1/auth/refresh [33m401[0m 3.315 ms - 274[0m
+[0mPOST /api/v1/auth/refresh [33m401[0m 3.611 ms - 274[0m
   ✅ PASS: Old refresh token rejected after password change
-[0mPOST /api/v1/users/me/password [33m429[0m 1.731 ms - 248[0m
+[0mPOST /api/v1/users/me/password [33m429[0m 1.631 ms - 248[0m
   ✅ PASS: POST /users/me/password enforces authRateLimiter (429 RATE_LIMIT_EXCEEDED)
 
 ==================================================
@@ -844,13 +250,13 @@ Verification Complete: 79 Passed, 0 Failed
 ==================================================
 [Error][requestId=req-test-id-12345] Error [PrismaClientKnownRequestError]: Invalid `prisma.user.findUnique()` invocation:
 SELECT `id`, `email`, `password_hash` FROM `users` WHERE `email` = 'secret@test.com'
-    at run (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:420:32)
+    at run (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:421:32)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
   code: 'P2021'
 }
 [Error][requestId=req-test-id-12345] Error [PrismaClientKnownRequestError]: Invalid `prisma.user.findUnique()` invocation:
 SELECT `id`, `email`, `password_hash` FROM `users` WHERE `email` = 'secret@test.com'
-    at run (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:420:32)
+    at run (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:421:32)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
   code: 'P2021'
 }

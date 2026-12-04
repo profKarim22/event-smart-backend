@@ -1,0 +1,180 @@
+
+> smartevent-backend@1.0.0 verify:disputes
+> tsx scripts/run-test.ts scripts/verify-disputes.ts
+
+[0mPOST /api/v1/auth/login [32m200[0m 92.721 ms - 417[0m
+[0mPOST /api/v1/auth/login [32m200[0m 62.348 ms - 422[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.258 ms - 420[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.267 ms - 430[0m
+[0mPOST /api/v1/auth/login [32m200[0m 60.310 ms - 421[0m
+[0mPOST /api/v1/disputes [33m400[0m 9.456 ms - 354[0m
+PASS: POST /disputes rejects missing target (400)
+[0mPOST /api/v1/disputes [33m403[0m 4.961 ms - 208[0m
+PASS: POST /disputes rejects non-party outsider (403)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796388911514@test.local
+│ Subject: Dispute #1 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#1) was opened: "Double charge on booking".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #1 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#1) was opened: "Double charge on booking".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796388854556@test.com
+│ Subject: Dispute #1 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#1) was opened: "Double charge on booking".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796388857754_dyr9x@test.com
+│ Subject: Dispute #1 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#1) was opened: "Double charge on booking".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796388911514@test.local
+│ Subject: Dispute #1 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#1) was opened: "Double charge on booking".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 33.919 ms - 386[0m
+PASS: POST /disputes opens booking dispute (201)
+[0mPOST /api/v1/disputes [33m409[0m 3.214 ms - 227[0m
+PASS: POST /disputes rejects duplicate active dispute (409)
+[0mGET /api/v1/disputes [32m200[0m 10.258 ms - 457[0m
+PASS: GET /disputes lists reporter disputes
+[0mGET /api/v1/disputes/1 [33m403[0m 7.316 ms - 211[0m
+[0mGET /api/v1/disputes/1 [32m200[0m 7.334 ms - 641[0m
+PASS: GET /disputes/:id blocks non-party (403) and allows counterparty organizer (200)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.vendor.1796388911514@test.local
+│ Subject: Dispute #2 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#2) was opened: "Incomplete equipment delivery".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: Dispute #2 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#2) was opened: "Incomplete equipment delivery".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796388854556@test.com
+│ Subject: Dispute #2 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#2) was opened: "Incomplete equipment delivery".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796388857754_dyr9x@test.com
+│ Subject: Dispute #2 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#2) was opened: "Incomplete equipment delivery".
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.admin.1796388911514@test.local
+│ Subject: Dispute #2 Opened
+├─────────────────────────────────────────────────────────────────────────────
+│ A new dispute (#2) was opened: "Incomplete equipment delivery".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/disputes [32m201[0m 32.839 ms - 388[0m
+PASS: POST /disputes on service order transitions linked Contract to DISPUTED
+[0mGET /api/v1/admin/disputes [33m403[0m 1.358 ms - 222[0m
+[0mGET /api/v1/admin/disputes [32m200[0m 5.309 ms - 987[0m
+PASS: GET /admin/disputes requires ADMIN (403 for attendee, 200 for admin)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796388911514@test.local
+│ Subject: Dispute #1 UNDER_REVIEW
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #1 is now UNDER_REVIEW. Notes: Investigating payment logs
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796388911514@test.local
+│ Subject: Dispute #1 UNDER_REVIEW
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #1 is now UNDER_REVIEW. Notes: Investigating payment logs
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 18.222 ms - 418[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.att.1796388911514@test.local
+│ Subject: Dispute #1 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #1 is now RESOLVED. Notes: Refund issued to attendee
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796388911514@test.local
+│ Subject: Dispute #1 RESOLVED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #1 is now RESOLVED. Notes: Refund issued to attendee
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/1 [32m200[0m 12.839 ms - 433[0m
+[0mPATCH /api/v1/admin/disputes/1 [33m409[0m 3.130 ms - 242[0m
+PASS: PATCH /admin/disputes/:id transitions OPEN -> UNDER_REVIEW -> RESOLVED and blocks post-terminal
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.org.1796388911514@test.local
+│ Subject: Dispute #2 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #2 is now DISMISSED. Notes: Equipment delivered within grace window
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      dispute.vendor.1796388911514@test.local
+│ Subject: Dispute #2 DISMISSED
+├─────────────────────────────────────────────────────────────────────────────
+│ Dispute #2 is now DISMISSED. Notes: Equipment delivered within grace window
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/admin/disputes/2 [32m200[0m 12.687 ms - 450[0m
+PASS: PATCH /admin/disputes/:id DISMISSED restores DISPUTED contract to ACTIVE
+PASS: Dispute notifications delivered to reporter and counterparty
+
+Verification Complete: 11 Passed, 0 Failed

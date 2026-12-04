@@ -2,23 +2,49 @@ import { execSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import dotenv from "dotenv";
+import { flushAndSetExitCode } from "./lib/exit.js";
 
-const SCRIPTS = [
-  "verify:events",
-  "verify:bookings",
-  "verify:checkin",
-  "verify:vendors",
-  "verify:admin",
-  "verify:compat",
-  "verify:marketplace",
-  "verify:notifications",
-  "verify:smoke",
-  "verify:engagement",
-  "verify:dashboards",
-  "verify:ai",
-  "verify:security",
-  "verify:docs",
-];
+function loadVerifySuitesFromPackageJson(): string[] {
+  const pkgPath = path.resolve(process.cwd(), "package.json");
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8")) as {
+    scripts?: Record<string, string>;
+  };
+  const scripts = pkg.scripts ?? {};
+  const verifyAll = scripts["verify:all"];
+  if (!verifyAll || typeof verifyAll !== "string") {
+    throw new Error("package.json is missing scripts['verify:all']");
+  }
+
+  const parts = verifyAll
+    .split("&&")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (parts.length === 0) {
+    throw new Error("package.json scripts['verify:all'] is empty");
+  }
+
+  const suites: string[] = [];
+  for (const part of parts) {
+    if (part === "npm run test:db:reset") {
+      continue;
+    }
+    const m = part.match(/^npm\s+run\s+(verify:[A-Za-z0-9_-]+)$/);
+    if (!m) {
+      throw new Error(
+        `Unexpected command in verify:all chain: '${part}'. Expected 'npm run verify:<name>'.`
+      );
+    }
+    const name = m[1];
+    if (!scripts[name]) {
+      throw new Error(`Script '${name}' referenced in verify:all does not exist in package.json`);
+    }
+    suites.push(name);
+  }
+  return suites;
+}
+
+const SCRIPTS = loadVerifySuitesFromPackageJson();
 
 function loadEnvSecrets(): Array<{ name: string; value: string }> {
   const envPath = path.resolve(process.cwd(), ".env");
@@ -76,7 +102,7 @@ function grepLines(text: string, pattern: RegExp): string[] {
     .map(({ line, num }) => `L${num}: ${line.trim()}`);
 }
 
-function main() {
+async function main() {
   const utcDate = new Date().toISOString().slice(0, 10);
   const outDir = path.resolve(process.cwd(), "docs", "evidence", utcDate);
   fs.mkdirSync(outDir, { recursive: true });
@@ -85,6 +111,17 @@ function main() {
   const counts: Array<{ script: string; pass: number; fail: number; exitCode: number }> = [];
   const rawOutputs = new Map<string, string>();
   const secretViolations: string[] = [];
+
+  console.log("▶ Running npm run test:db:reset...");
+  const resetRes = spawnSync("npm", ["run", "test:db:reset"], {
+    stdio: "inherit",
+    env: process.env,
+  });
+  if ((resetRes.status ?? 1) !== 0) {
+    console.error("❌ test:db:reset failed; aborting evidence run.");
+    await flushAndSetExitCode(1);
+    return;
+  }
 
   for (const script of SCRIPTS) {
     console.log(`▶ Running npm run ${script}...`);
@@ -118,7 +155,8 @@ function main() {
   if (secretViolations.length > 0) {
     console.error("\n❌ Refused to write evidence files containing secrets:");
     for (const v of secretViolations) console.error("  -", v);
-    process.exit(1);
+    await flushAndSetExitCode(1);
+    return;
   }
 
   const totalPass = counts.reduce((s, c) => s + c.pass, 0);
@@ -197,20 +235,19 @@ function main() {
     summaryLines.push("");
   }
 
-  const summaryContent = summaryLines.join("\n");
+  const summaryContent = summaryLines.join("\n") + "\n";
   const summaryFindings = scanForSecrets(summaryContent, envSecrets);
   if (summaryFindings.length > 0) {
     console.error("❌ Refused to write SUMMARY.md due to secret check:", summaryFindings);
-    process.exit(1);
+    await flushAndSetExitCode(1);
+    return;
   }
   fs.writeFileSync(path.join(outDir, "SUMMARY.md"), summaryContent, "utf-8");
 
   console.log(`\n✅ Evidence pack written to docs/evidence/${utcDate}/`);
   console.log(`Grand Total: PASS=${totalPass}, FAIL=${totalFail}`);
 
-  if (counts.some((c) => c.exitCode !== 0) || totalFail > 0) {
-    process.exit(1);
-  }
+  await flushAndSetExitCode(counts.some((c) => c.exitCode !== 0) || totalFail > 0 ? 1 : 0);
 }
 
 main();
