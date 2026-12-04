@@ -8,3 +8,6 @@ dist
 # Upload storage
 storage/
 
+# Demo output (generated QR PNGs, etc.)
+demo-out/
+
