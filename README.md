@@ -160,6 +160,16 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:all` | *(runs all 14 `verify:*` scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
+| `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md`. |
+| `demo:server` | `tsx scripts/demo/server.ts` | Start isolated demo API (4000) + AI stub (8000) + Swagger UI (`/api/docs`) on `smartevent_demo`. |
+| `demo:check` | `tsx scripts/demo/check.ts` | Verify `smartevent_demo` counts, health, and sample API queries. |
+| `demo:concurrency` | `tsx scripts/demo/concurrency.ts` | Live 20-thread atomic seat race on a 5-seat event (`5x 201`, `15x 409`). |
+| `demo:checkin` | `tsx scripts/demo/checkin.ts` | Live QR PNG generation, Socket.IO `attendance_update`, valid/replay/forged scans. |
+| `demo:listen` | `tsx scripts/demo/listen.ts` | Stream realtime Socket.IO `notification` events for a demo user. |
+| `demo:ai` | `tsx scripts/demo/ai.ts` | Live Arabic/English AI chat, circuit breaker opening, fallback, and recovery. |
+| `demo:market` | `tsx scripts/demo/market.ts` | Live B2B RFQ bidding, vendor matching, award, and service order lifecycle. |
+
+See [docs/demo-script.md](docs/demo-script.md) (Arabic defense walkthrough) and [docs/demo-accounts.md](docs/demo-accounts.md).
 
 ---
 
