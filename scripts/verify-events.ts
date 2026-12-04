@@ -224,11 +224,12 @@ async function run() {
 
   // 6. Create Event (DRAFT) & Test PATCH in DRAFT
   console.log("\n--- 6. Create Event (DRAFT) & Edit in DRAFT ---");
+  const eventUniqueToken = `EV${Date.now()}`;
   const createRes = await request("/events", {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({
-      title: "Cairo AI Conference 2026",
+      title: `Cairo AI Conference ${eventUniqueToken}`,
       description: "Leading AI summit in Egypt with workshops and international speakers.",
       format: "IN_PERSON",
       categoryId: catConference.id,
@@ -272,9 +273,9 @@ async function run() {
   const patchDraft = await request(`/events/${eventId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ title: "Cairo AI Conference 2026 - Updated Draft" }),
+    body: JSON.stringify({ title: `Cairo AI Conference ${eventUniqueToken} - Updated Draft` }),
   });
-  assert(patchDraft.status === 200 && patchDraft.body.data.title === "Cairo AI Conference 2026 - Updated Draft",
+  assert(patchDraft.status === 200 && patchDraft.body.data.title === `Cairo AI Conference ${eventUniqueToken} - Updated Draft`,
     "PATCH /events/:id allowed in DRAFT status");
 
   // 7. Isolation: Second Organizer cannot read or edit (404)
@@ -678,7 +679,7 @@ async function run() {
 
   // Price filters on GET /events
   // Our tickets: Free Pass (0), Standard (250). Range minPrice=100&maxPrice=300 should match.
-  const priceFilterMatch = await request("/events?minPrice=100&maxPrice=300");
+  const priceFilterMatch = await request(`/events?q=${eventUniqueToken}&minPrice=100&maxPrice=300`);
   assert(
     priceFilterMatch.status === 200 &&
     priceFilterMatch.body.data.some((e: any) => e.id === eventId) &&
@@ -686,7 +687,7 @@ async function run() {
     "GET /events?minPrice=100&maxPrice=300 returns matching events and minTicketPrice on each item"
   );
 
-  const priceFilterNoMatch = await request("/events?minPrice=2000");
+  const priceFilterNoMatch = await request(`/events?q=${eventUniqueToken}&minPrice=2000`);
   assert(
     priceFilterNoMatch.status === 200 &&
     !priceFilterNoMatch.body.data.some((e: any) => e.id === eventId),

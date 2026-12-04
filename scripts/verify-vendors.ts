@@ -297,7 +297,7 @@ async function run() {
 
   // 3. Admin Lists Pending Companies & Document Streaming Security
   console.log("\n--- 3. Admin Lists Pending & Document Streaming Access ---");
-  const listPending = await request("/admin/companies?status=PENDING", {
+  const listPending = await request("/admin/companies?status=PENDING&limit=50", {
     headers: { Authorization: `Bearer ${adminToken}` },
   });
   assert(listPending.status === 200, "Admin lists pending companies (Status 200)");
