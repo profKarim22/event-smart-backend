@@ -104,6 +104,8 @@ model User {
   notifications           Notification[]
   notificationPreference  NotificationPreference?
   reviews                 Review[]
+  reportedDisputes        Dispute[] @relation("DisputeReporter")
+  resolvedDisputes        Dispute[] @relation("DisputeResolver")
 
   @@index([roleId])
   @@index([status])
@@ -444,6 +446,7 @@ model Booking {
   items    BookingItem[]
   tickets  Ticket[]
   payments Payment[]
+  disputes Dispute[]
 
   @@index([customerId])
   @@index([customerId, createdAt])
@@ -695,6 +698,7 @@ model Contract {
 
   quotation     Quotation      @relation(fields: [quotationId], references: [id], onDelete: Restrict)
   serviceOrders ServiceOrder[]
+  disputes      Dispute[]
 
   @@map("contracts")
 }
@@ -710,6 +714,7 @@ model ServiceOrder {
 
   contract Contract @relation(fields: [contractId], references: [id], onDelete: Restrict)
   review   Review?
+  disputes Dispute[]
 
   @@index([contractId])
   @@index([status])
@@ -872,6 +877,46 @@ model AiRecommendation {
   @@index([customerId, createdAt])
   @@map("ai_recommendations")
 }
+
+// ---------------------------------------------------------------------------
+// Disputes & Admin Resolution (AD09 / US-S05)
+// ---------------------------------------------------------------------------
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  DISMISSED
+}
+
+model Dispute {
+  id              Int           @id @default(autoincrement())
+  reporterId      Int           @map("reporter_id")
+  bookingId       Int?          @map("booking_id")
+  serviceOrderId  Int?          @map("service_order_id")
+  contractId      Int?          @map("contract_id")
+  reason          String        @db.VarChar(255)
+  description     String        @db.Text
+  status          DisputeStatus @default(OPEN)
+  resolutionNotes String?       @map("resolution_notes") @db.Text
+  resolvedById    Int?          @map("resolved_by_id")
+  resolvedAt      DateTime?     @map("resolved_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  reporter     User          @relation("DisputeReporter", fields: [reporterId], references: [id], onDelete: Restrict)
+  resolver     User?         @relation("DisputeResolver", fields: [resolvedById], references: [id], onDelete: SetNull)
+  booking      Booking?      @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  serviceOrder ServiceOrder? @relation(fields: [serviceOrderId], references: [id], onDelete: Restrict)
+  contract     Contract?     @relation(fields: [contractId], references: [id], onDelete: Restrict)
+
+  @@index([reporterId, createdAt])
+  @@index([status, createdAt])
+  @@index([bookingId])
+  @@index([serviceOrderId])
+  @@map("disputes")
+}
+
 
 
 

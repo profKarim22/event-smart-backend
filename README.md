@@ -152,7 +152,8 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:dashboards` | `tsx scripts/verify-dashboards.ts` | Verify organizer, vendor, and admin analytics dashboards. |
 | `verify:ai` | `tsx scripts/verify-ai.ts` | Verify AI contract schemas, chat, recommendations, logistics, vendor matches, circuit breaker. |
 | `verify:security` | `tsx scripts/verify-security.ts` | Verify production env validation, CORS, 100 KB limit, log redaction, error sanitization. |
-| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 122-route Express parity, RBAC slugs, rate limits, auth. |
+| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 127-route Express parity, RBAC slugs, rate limits, auth. |
+| `verify:disputes` | `tsx scripts/verify-disputes.ts` | Verify booking & service-order disputes, contract DISPUTED transition, admin resolution. |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
 | `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
 | `evidence` | `tsx scripts/evidence.ts` | Run all 14 `verify:*` suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
@@ -216,5 +217,5 @@ Latest measurements and `EXPLAIN` plans are recorded in [docs/perf-results.md](d
 - **Event Views**: `event_analytics.views_count` increments per public `GET /events/:id` request and is not deduplicated per unique visitor/IP.
 - **AI Microservice**: Implemented via a deterministic TypeScript HTTP stub (`ai-stub/server.ts`) and in-process fallback rather than a live Python/LLM service.
 - **Single-Instance Assumptions**: Rate-limit counters, the AI circuit breaker, the 60-second booking expiry sweeper, and Socket.IO rooms are in-memory (single Node.js process).
-- **Deferred Features**: No disputes/complaints resolution endpoints (`AD09`), no PDF export for organizer bookings (`O10` provides JSON + UTF-8 BOM CSV), no invoice PDF download (`A11`), no quotation PDF upload (`V10`), and no profile photo upload (`A14` / `V05`).
+- **Deferred Features**: No PDF export for organizer bookings (`O10` provides JSON + UTF-8 BOM CSV), no invoice PDF download (`A11`), no quotation PDF upload (`V10`), and no profile photo upload (`A14` / `V05`). Disputes (`AD09` / `US-S05`) are implemented under `/disputes` and `/admin/disputes`.
 - **New Step 15 Endpoints**: `POST /api/v1/admin/notifications/broadcast` (5/hr rate limit), `POST /api/v1/users/me/password` (auth rate limit + `Cache-Control: no-store`), `GET /api/v1/organizer/events/:id/bookings?format=csv` (UTF-8 BOM CSV), and conditional `meta.externalResults` on `GET /api/v1/events?q=...`.

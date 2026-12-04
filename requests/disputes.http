@@ -1,0 +1,32 @@
+### Open a booking dispute
+POST {{baseUrl}}/disputes
+Authorization: Bearer {{attendeeToken}}
+Content-Type: application/json
+
+{
+  "bookingId": 1,
+  "reason": "Duplicate payment charge",
+  "description": "Attendee was charged twice for booking #1."
+}
+
+### List own disputes
+GET {{baseUrl}}/disputes
+Authorization: Bearer {{attendeeToken}}
+
+### Get dispute detail (party or admin)
+GET {{baseUrl}}/disputes/1
+Authorization: Bearer {{attendeeToken}}
+
+### Admin: list all disputes
+GET {{baseUrl}}/admin/disputes?status=OPEN
+Authorization: Bearer {{adminToken}}
+
+### Admin: resolve dispute
+PATCH {{baseUrl}}/admin/disputes/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "RESOLVED",
+  "resolutionNotes": "Verified and refunded duplicate payment."
+}

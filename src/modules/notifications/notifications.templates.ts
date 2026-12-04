@@ -106,4 +106,18 @@ export const notificationTemplates = {
     message: `You received a new ${rating}-star review for order #${orderNumber}.`,
     actionUrl: `/vendor/reviews`,
   }),
+
+  disputeOpened: (disputeId: number, reason: string) => ({
+    title: `Dispute #${disputeId} Opened`,
+    message: `A new dispute (#${disputeId}) was opened: "${reason}".`,
+    actionUrl: `/disputes/${disputeId}`,
+  }),
+
+  disputeUpdated: (disputeId: number, status: string, resolutionNotes?: string | null) => ({
+    title: `Dispute #${disputeId} ${status}`,
+    message: resolutionNotes
+      ? `Dispute #${disputeId} is now ${status}. Notes: ${resolutionNotes}`
+      : `Dispute #${disputeId} status changed to ${status}.`,
+    actionUrl: `/disputes/${disputeId}`,
+  }),
 };

@@ -61,6 +61,7 @@ import {
   adminAnalyticsRouter,
 } from "./modules/analytics/analytics.router.js";
 import { aiRouter } from "./modules/ai/ai.router.js";
+import { disputesRouter, adminDisputesRouter } from "./modules/disputes/disputes.router.js";
 
 export const app = express();
 
@@ -197,6 +198,10 @@ mountApi("/favorites", favoritesRouter);
 
 // AI routes
 mountApi("/ai", aiRouter);
+
+// Disputes routes
+mountApi("/disputes", disputesRouter);
+mountApi("/admin/disputes", adminDisputesRouter);
 
 // Dashboards & Analytics routes
 mountApi("/organizer", organizerAnalyticsRouter);

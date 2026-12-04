@@ -64,6 +64,11 @@ import {
   payBookingSchema,
 } from "../modules/bookings/bookings.schemas.js";
 import {
+  createDisputeSchema,
+  queryDisputesSchema,
+  resolveDisputeSchema,
+} from "../modules/disputes/disputes.schemas.js";
+import {
   listCheckinsQuerySchema,
   verifyCheckinSchema,
 } from "../modules/checkins/checkins.schemas.js";
@@ -1529,6 +1534,57 @@ export function buildOpenApiSpec() {
           roles: ["ORGANIZER", "ADMIN"],
           permission: "events.create",
           body: logisticsSuggestInputSchema,
+        }),
+      },
+
+      // Disputes
+      "/api/v1/disputes": {
+        post: op({
+          tag: "Disputes",
+          summary: "Open a dispute on a booking, service order, or contract",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
+          permission: "users.profile.read",
+          body: createDisputeSchema,
+        }),
+        get: op({
+          tag: "Disputes",
+          summary: "List own reported disputes",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
+          permission: "users.profile.read",
+          query: queryDisputesSchema,
+        }),
+      },
+      "/api/v1/disputes/{id}": {
+        get: op({
+          tag: "Disputes",
+          summary: "Get dispute details (parties or admin)",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"],
+          permission: "users.profile.read",
+          params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/admin/disputes": {
+        get: op({
+          tag: "Admin",
+          summary: "List all disputes for admin review",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "admin.dashboard.view",
+          query: queryDisputesSchema,
+        }),
+      },
+      "/api/v1/admin/disputes/{id}": {
+        patch: op({
+          tag: "Admin",
+          summary: "Update dispute status / resolve or dismiss dispute",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "admin.dashboard.view",
+          params: [pathParam("id")],
+          body: resolveDisputeSchema,
         }),
       },
 
