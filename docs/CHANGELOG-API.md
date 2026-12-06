@@ -12,10 +12,42 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 ## 2026-12-06 — Item 1: Socket.IO Event Documentation Alignment
 - **No runtime breaking change** (code already used `join_event`, `attendance_update`, `notification`).
 - Updated OpenAPI description (`src/docs/openapi.ts` / `docs/openapi.json`) from shared constants (`src/realtime/events.ts`):
-  - Path: `/realtime`
-  - Client → Server: `join_event` (`{ eventId }`, ack `{ success, error? }`) joining room `event:<id>`
-  - Server → Client: `attendance_update` (`{ eventId, checkedInCount, totalCapacity }`) on `event:<id>`
-  - Server → Client: `notification` (`{ id?, type, title, message, actionUrl, createdAt }`) on `user:<id>`
+  - **Path**: `/realtime` (handshake auth: `{ auth: { token: "<JWT>" } }`; every connected user automatically joins `user:<userId>`).
+  - **Client → Server `join_event`**:
+    - Payload: `{ "eventId": 42 }`
+    - Acknowledgement shape (joins room `event:<eventId>`, allowed for owning organizer or `ADMIN`):
+      - Success: `{ "success": true }`
+      - Failure: `{ "success": false, "error": "Invalid eventId" | "Event not found" | "Not authorized to join event room" | "Failed to join event room" }`
+  - **Server → Client `attendance_update`** (emitted to room `event:<eventId>`):
+    ```json
+    {
+      "eventId": 42,
+      "checkedInCount": 18,
+      "totalCapacity": 200
+    }
+    ```
+  - **Server → Client `notification`** (emitted to room `user:<userId>`):
+    - Single-user notification (`notifyUser`):
+      ```json
+      {
+        "id": 105,
+        "type": "BOOKING_CONFIRMED",
+        "title": "Booking Confirmed",
+        "message": "Your booking #12 is confirmed.",
+        "actionUrl": "/bookings/12",
+        "createdAt": "2026-12-06T03:00:00.000Z"
+      }
+      ```
+    - Broadcast notification (`broadcastToUsers`, uses `createMany` so `id` is omitted):
+      ```json
+      {
+        "type": "EVENT_UPDATED",
+        "title": "Event Schedule Updated",
+        "message": "The schedule for Tech Summit has been updated.",
+        "actionUrl": "/events/42",
+        "createdAt": "2026-12-06T03:00:00.000Z"
+      }
+      ```
   - Removed erroneous `join:event`, `leave:event`, and `attendance:update` doc references.
 
 ## 2026-12-06 — Item 2: Limited Event Edits After Approval
@@ -23,7 +55,51 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - Any request in `APPROVED` or `PUBLISHED` containing a locked field (`title`, `categoryId`, `format`, `venueId`, `startAt`, etc.) is rejected atomically with `409 EVENT_FIELD_LOCKED` and `error.details.fields`.
 - Schedules, speakers, and sponsors endpoints are now writable in `APPROVED` and `PUBLISHED`; ticket types remain editable only in `DRAFT` and `REJECTED`.
 - Updating `endAt` or schedules on a `PUBLISHED` event notifies attendees with `CONFIRMED` bookings (`type: "EVENT_UPDATED"`).
-- **New Error Codes**: `EVENT_FIELD_LOCKED` (`409`), `INVALID_EVENT_EDIT` (`409`), `CAPACITY_BELOW_SOLD` (`409`).
+- **New Error Codes (Raw HTTP 409 Examples)**:
+  - `EVENT_FIELD_LOCKED` (`409`):
+    ```json
+    {
+      "success": false,
+      "data": {
+        "fields": ["title"]
+      },
+      "error": {
+        "code": "EVENT_FIELD_LOCKED",
+        "message": "Cannot modify locked field(s) in PUBLISHED status: title",
+        "details": {
+          "fields": ["title"]
+        },
+        "requestId": "677ca2b5-7cd4-409c-bb7c-340bd15e635c"
+      },
+      "requestId": "677ca2b5-7cd4-409c-bb7c-340bd15e635c"
+    }
+    ```
+  - `INVALID_EVENT_EDIT` (`409`):
+    ```json
+    {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "INVALID_EVENT_EDIT",
+        "message": "endAt must be strictly later than the current endAt for approved/published events",
+        "requestId": "27695b8a-4a22-4c72-8f0d-211d3f522226"
+      },
+      "requestId": "27695b8a-4a22-4c72-8f0d-211d3f522226"
+    }
+    ```
+  - `CAPACITY_BELOW_SOLD` (`409`):
+    ```json
+    {
+      "success": false,
+      "data": null,
+      "error": {
+        "code": "CAPACITY_BELOW_SOLD",
+        "message": "Event capacity (1) cannot be below tickets already sold (2)",
+        "requestId": "abb05d69-f0e9-4357-863a-e7c682270c9a"
+      },
+      "requestId": "abb05d69-f0e9-4357-863a-e7c682270c9a"
+    }
+    ```
 
 ## 2026-12-06 — Item 3: Create Venue (`POST /api/v1/venues`)
 - **New Endpoint**: `POST /api/v1/venues` (roles: `ORGANIZER`, `ADMIN`; permission: `events.create`; rate limit: 20/hour per user, override `VENUE_CREATE_RATE_LIMIT_MAX`).
@@ -51,3 +127,26 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 ## 2026-12-06 — Item 26: Event `shareUrl` and `FRONTEND_URL`
 - **Additive Field**: `GET /api/v1/events/:id` now includes `shareUrl` (built via the `URL` class against `FRONTEND_URL` with no double slashes, e.g. `https://smartevent.example.com/events/42`) for publicly visible events (`PUBLISHED`, `ACTIVE`, `COMPLETED`), and omits `shareUrl` for non-public statuses (`DRAFT`, `PENDING_APPROVAL`, `REJECTED`, `APPROVED`, `CANCELLED`).
 - **Environment Variable**: Added `FRONTEND_URL` (defaults to `http://localhost:5173` in development/test; required and must use `https://` when `NODE_ENV=production`).
+
+---
+
+## How to Upgrade (Frontend & Mobile Developers)
+
+1. Pull the latest backend changes:
+   ```bash
+   git pull
+   ```
+2. Add `FRONTEND_URL` to your `.env` (optional in local dev where it defaults to `http://localhost:5173`; required and must start with `https://` in production):
+   ```env
+   FRONTEND_URL=http://localhost:5173
+   ```
+3. Apply the new database migrations and seed:
+   ```bash
+   npx prisma migrate deploy
+   npm run db:seed
+   ```
+   Or, for the recommended clean frontend/demo dataset (`smartevent_demo`):
+   ```bash
+   npm run demo:reset
+   npm run demo:server
+   ```

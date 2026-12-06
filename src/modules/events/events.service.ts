@@ -423,13 +423,6 @@ export class EventsService {
         }
       }
       if (input.capacity !== undefined) {
-        if (input.capacity < current.capacity) {
-          throw new AppError(
-            409,
-            "INVALID_EVENT_EDIT",
-            `Event capacity (${input.capacity}) cannot be lowered below current capacity (${current.capacity}) after approval`
-          );
-        }
         const ticketTypes = await prisma.ticketType.findMany({
           where: { eventId: id },
           select: { capacity: true, availableQuantity: true },
@@ -443,6 +436,13 @@ export class EventsService {
             409,
             "CAPACITY_BELOW_SOLD",
             `Event capacity (${input.capacity}) cannot be below tickets already sold (${totalSold})`
+          );
+        }
+        if (input.capacity < current.capacity) {
+          throw new AppError(
+            409,
+            "INVALID_EVENT_EDIT",
+            `Event capacity (${input.capacity}) cannot be lowered below current capacity (${current.capacity}) after approval`
           );
         }
       }
