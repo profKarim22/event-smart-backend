@@ -12,6 +12,16 @@ function sanitizeVenueText(s: string): string {
   return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }
 
+const PUBLIC_VENUE_SELECT = {
+  id: true,
+  name: true,
+  address: true,
+  city: true,
+  latitude: true,
+  longitude: true,
+  capacity: true,
+} satisfies Prisma.VenueSelect;
+
 export class CategoriesService {
   async listCategories() {
     return prisma.eventCategory.findMany({
@@ -90,6 +100,7 @@ export class CategoriesService {
       where: {
         ...(query.city && { city: { contains: query.city } }),
       },
+      select: PUBLIC_VENUE_SELECT,
       orderBy: [{ city: "asc" }, { name: "asc" }, { id: "asc" }],
     });
   }
@@ -111,6 +122,7 @@ export class CategoriesService {
 
     const existing = await prisma.venue.findFirst({
       where: { name, city },
+      select: PUBLIC_VENUE_SELECT,
     });
     if (existing) {
       return { venue: existing, created: false };
@@ -127,12 +139,14 @@ export class CategoriesService {
           longitude: input.longitude ?? null,
           createdById: userId,
         },
+        select: PUBLIC_VENUE_SELECT,
       });
       return { venue, created: true };
     } catch (err) {
       if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
         const winner = await prisma.venue.findFirst({
           where: { name, city },
+          select: PUBLIC_VENUE_SELECT,
         });
         if (winner) {
           return { venue: winner, created: false };

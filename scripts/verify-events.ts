@@ -1331,10 +1331,31 @@ async function run() {
       vCreate.body.data.name === `Nile ${venueToken}` &&
       vCreate.body.data.address === "x10 Corniche Road" &&
       vCreate.body.data.city === "Cairo" &&
-      vCreate.body.data.createdById === org1UserId,
-    "POST /venues creates venue (201), strips HTML, collapses whitespace, and sets createdById"
+      !("createdById" in vCreate.body.data),
+    "POST /venues creates venue (201), strips HTML, collapses whitespace, and omits createdById from response"
   );
   const createdVenueId = vCreate.body.data.id as number;
+  const createdVenueRow = await prisma.venue.findUnique({
+    where: { id: createdVenueId },
+    select: { createdById: true },
+  });
+  assert(
+    createdVenueRow?.createdById === org1UserId,
+    "POST /venues persists created_by_id in database column"
+  );
+  const venuesListPrivacy = await request("/venues");
+  const eventDetailPrivacy = await request(`/events/${eventId}`, {
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(
+    venuesListPrivacy.status === 200 &&
+      Array.isArray(venuesListPrivacy.body.data) &&
+      venuesListPrivacy.body.data.every((v: any) => !("createdById" in v)) &&
+      eventDetailPrivacy.status === 200 &&
+      eventDetailPrivacy.body.data.venue &&
+      !("createdById" in eventDetailPrivacy.body.data.venue),
+    "GET /venues and GET /events/:id venue block omit createdById"
+  );
 
   const vDupVariant = await request("/venues", {
     method: "POST",
@@ -1346,8 +1367,10 @@ async function run() {
     }),
   });
   assert(
-    vDupVariant.status === 200 && vDupVariant.body.data.id === createdVenueId,
-    "POST /venues duplicate with case/spacing variant returns 200 and same id"
+    vDupVariant.status === 200 &&
+      vDupVariant.body.data.id === createdVenueId &&
+      !("createdById" in vDupVariant.body.data),
+    "POST /venues duplicate with case/spacing variant returns 200, same id, and omits createdById"
   );
 
   // 10 simultaneous identical creations -> 1x 201, 9x 200, 1 DB row

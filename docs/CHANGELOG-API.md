@@ -29,7 +29,7 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - **New Endpoint**: `POST /api/v1/venues` (roles: `ORGANIZER`, `ADMIN`; permission: `events.create`; rate limit: 20/hour per user, override `VENUE_CREATE_RATE_LIMIT_MAX`).
 - **Request**: `{ "name": "Nile Hall", "address": "10 Corniche Rd", "city": "Cairo", "capacity": 500, "latitude": 30.0444, "longitude": 31.2357 }` (`latitude` and `longitude` must be sent together or both omitted; HTML stripped and whitespace collapsed).
 - **Response**: `201 Created` on insert, or `200 OK` returning the existing venue if `(name, city)` already exists (case- and whitespace-insensitive, enforced via unique index `venues_name_city_key`).
-- **Schema**: Added nullable `venues.created_by_id` FK → `users(id)` (`ON DELETE SET NULL`).
+- **Schema**: Added nullable `venues.created_by_id` FK → `users(id)` (`ON DELETE SET NULL`), stored internally in the database only and omitted from `GET /venues`, `POST /venues`, and `GET /events/:id` venue responses.
 
 ## 2026-12-06 — Item 4: Admin Cancels Any Event (`POST /api/v1/events/:id/cancel`)
 - **Behaviour Extension**: `POST /api/v1/events/:id/cancel` now allows `ADMIN` users to cancel any cancellable event (in addition to the owning organizer), requiring `reason` (3..500 chars).
