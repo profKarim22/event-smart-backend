@@ -165,7 +165,9 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:all` | *(runs all 16 verification scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
-| `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md`. |
+| `dev:reset` | `tsx scripts/dev-reset.ts` | Recreate the development `smartevent` database from migrations + base seed only (requires `--yes`; refuses `NODE_ENV=production` or any database other than `smartevent`). Note: `smartevent` currently contains thousands of leftover test rows; use `demo:reset` (`smartevent_demo`) as the recommended database for frontend work. |
+| `verify:dev-reset` | `tsx scripts/verify-dev-reset.ts` | Verify `dev:reset` safety guards (missing `--yes`, wrong DB name, `NODE_ENV=production`, empty URL) without touching `smartevent`. |
+| `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md` (recommended database for frontend work). |
 | `demo:server` | `tsx scripts/demo/server.ts` | Start isolated demo API (4000) + AI stub (8000) + Swagger UI (`/api/docs`) on `smartevent_demo`. |
 | `demo:check` | `tsx scripts/demo/check.ts` | Verify `smartevent_demo` counts, health, and sample API queries. |
 | `demo:concurrency` | `tsx scripts/demo/concurrency.ts` | Live 20-thread atomic seat race on a 5-seat event (`5x 201`, `15x 409`). |
