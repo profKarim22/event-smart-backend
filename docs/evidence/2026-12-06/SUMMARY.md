@@ -4,7 +4,7 @@
 
 | Script | File | PASS (`grep -c`) | FAIL (`grep -c`) | Exit Code |
 | :--- | :--- | ---: | ---: | ---: |
-| `verify:events` | `verify-events.txt` | 115 | 0 | 0 |
+| `verify:events` | `verify-events.txt` | 117 | 0 | 0 |
 | `verify:bookings` | `verify-bookings.txt` | 44 | 0 | 0 |
 | `verify:checkin` | `verify-checkin.txt` | 30 | 0 | 0 |
 | `verify:vendors` | `verify-vendors.txt` | 92 | 0 | 0 |
@@ -16,11 +16,12 @@
 | `verify:engagement` | `verify-engagement.txt` | 60 | 0 | 0 |
 | `verify:dashboards` | `verify-dashboards.txt` | 101 | 0 | 0 |
 | `verify:ai` | `verify-ai.txt` | 117 | 0 | 0 |
-| `verify:security` | `verify-security.txt` | 93 | 0 | 0 |
+| `verify:security` | `verify-security.txt` | 94 | 0 | 0 |
 | `verify:docs` | `verify-docs.txt` | 9 | 0 | 0 |
 | `verify:disputes` | `verify-disputes.txt` | 18 | 0 | 0 |
 | `api:breaking` | `api-breaking.txt` | 6 | 0 | 0 |
-| **GRAND TOTAL** | *(sum check)* | **922** | **0** | — |
+| `verify:dev-reset` | `verify-dev-reset.txt` | 5 | 0 | 0 |
+| **GRAND TOTAL** | *(sum check)* | **930** | **0** | — |
 
 ## Key Concurrency, Security & Latency Lines
 
@@ -31,18 +32,18 @@
 ### Double Pay Protection (`verify-bookings.txt`)
 - `L138: --- 6. Double Pay Idempotency & Concurrency ---`
 - `L154: ✅ PASS: Double pay concurrency: exactly 2 tickets created (2) and exactly 1 SUCCESS payment (1)`
-- `L179: [0mPOST /api/v1/bookings/11/pay [33m409[0m 6.637 ms - 226[0m`
+- `L179: [0mPOST /api/v1/bookings/11/pay [33m409[0m 4.892 ms - 226[0m`
 - `L180: ✅ PASS: Paying expired booking rejected with 409 BOOKING_EXPIRED (Status 409)`
-- `L187: [0mPOST /api/v1/bookings/8/cancel [33m409[0m 5.548 ms - 215[0m`
+- `L187: [0mPOST /api/v1/bookings/8/cancel [33m409[0m 3.507 ms - 215[0m`
 - `L188: ✅ PASS: Cancelling twice rejected with 409 (Status 409)`
 
 ### Check-in Replay (10 simultaneous scans) & p95 (`verify-checkin.txt`)
 - `L108: --- 5. Concurrency Benchmark: 10 Simultaneous Scans of Same Token ---`
 - `L109: Firing 10 simultaneous POST /checkins/verify requests on ticket 2...`
-- `L760: - P95:  236.16 ms`
-- `L762: ✅ PASS: 50 distinct successful check-ins executed: P95 is 236.16 ms (target < 1000 ms, PASS)`
-- `L816: - P95:  6.07 ms`
-- `L818: ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 6.07 ms (target < 1000 ms, PASS)`
+- `L760: - P95:  20.82 ms`
+- `L762: ✅ PASS: 50 distinct successful check-ins executed: P95 is 20.82 ms (target < 1000 ms, PASS)`
+- `L816: - P95:  6.21 ms`
+- `L818: ✅ PASS: 50 replay check-ins rejected with ALREADY_USED: P95 is 6.21 ms (target < 1000 ms, PASS)`
 
 ### Favorites Concurrency (10 simultaneous adds) (`verify-engagement.txt`)
 - `L803: ✅ PASS: All 10 simultaneous favorite POSTs returned 200 (no 500s)`
@@ -54,12 +55,12 @@
 - `L312: ✅ PASS: 20 simultaneous public GETs incremented views to exactly 20 (got 20)`
 
 ### Duplicate Review Protection (`verify-engagement.txt`)
-- `L14: │ To:      org1_1796527540960_1796527540960@test.com`
-- `L17: │ Hello org1_1796527540960 User,`
-- `L33: │ To:      org2_1796527540960_1796527540960@test.com`
-- `L36: │ Hello org2_1796527540960 User,`
-- `L52: │ To:      att1_1796527540960_1796527540960@test.com`
-- `L71: │ To:      att2_1796527540960_1796527540960@test.com`
+- `L169: │ To:      second_admin_1796555240912_n0obp@test.com`
+- `L219: │ To:      second_admin_1796555240912_n0obp@test.com`
+- `L417: [0mPOST /api/v1/events/57/reviews [33m409[0m 8.152 ms - 216[0m`
+- `L418: ✅ PASS: Second review of same event returns 409 ALREADY_REVIEWED`
+- `L419: [0mPOST /api/v1/events/57/reviews [33m409[0m 50.997 ms - 216[0m`
+- `L430: ✅ PASS: Two simultaneous review POSTs yield exactly one 201 and one 409`
 
 ### RFQ Award Race (`verify-marketplace.txt`)
 - *(no matching lines)*

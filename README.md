@@ -83,7 +83,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
    npm run verify:security
    npm run verify:docs
    ```
-   To run all 16 verification suites (**922 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
+   To run all 17 verification suites (**930 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
    ```bash
    npm run verify:all
    ```
@@ -160,9 +160,9 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `api:breaking` | `tsx scripts/check-breaking.ts` | Verify zero breaking OpenAPI changes against `docs/openapi.baseline.json` (plus 5 self-tests). |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
 | `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
-| `evidence` | `tsx scripts/evidence.ts` | Run all 16 verification suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
+| `evidence` | `tsx scripts/evidence.ts` | Run all 17 verification suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
 | `audit:prod` | `npm audit --omit=dev` | Run npm vulnerability audit on production dependencies. |
-| `verify:all` | *(runs all 16 verification scripts)* | Full end-to-end verification suite. |
+| `verify:all` | *(runs all 17 verification scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
 | `dev:reset` | `tsx scripts/dev-reset.ts` | Recreate the development `smartevent` database from migrations + base seed only (requires `--yes`; refuses `NODE_ENV=production` or any database other than `smartevent`). Note: `smartevent` currently contains thousands of leftover test rows; use `demo:reset` (`smartevent_demo`) as the recommended database for frontend work. |

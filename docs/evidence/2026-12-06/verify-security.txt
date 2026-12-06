@@ -36,24 +36,24 @@ SmartEvent - Security & Configuration Verification Suite
 --- 2. CORS Allowlist & Preflight ---
   ✅ PASS: Allowed origin receives matching Access-Control-Allow-Origin on preflight
   ✅ PASS: Allowed origin receives Access-Control-Allow-Credentials: true
-[0mGET /api/v1/health [32m200[0m 2.117 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 2.576 ms - 52[0m
   ✅ PASS: Allowed origin receives matching Access-Control-Allow-Origin on GET
   ✅ PASS: Access-Control-Allow-Origin is never wildcard '*'
-[0mGET /api/v1/health [32m200[0m 0.405 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.378 ms - 52[0m
   ✅ PASS: Disallowed origin receives no Access-Control-Allow-Origin header
-[0mGET /api/v1/health [32m200[0m 0.211 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.193 ms - 52[0m
   ✅ PASS: Request without Origin header succeeds and emits no Access-Control-Allow-Origin header
   ✅ PASS: validateEnv rejects wildcard '*' in CORS_ORIGINS
 
 --- 3. 100 KB JSON Body Size Limit ---
-[0mPOST /api/v1/auth/register [33m413[0m 1.841 ms - 222[0m
+[0mPOST /api/v1/auth/register [33m413[0m 2.449 ms - 222[0m
   ✅ PASS: Request with JSON body > 100 KB returns HTTP 413
   ✅ PASS: 413 response uses unified error format with code PAYLOAD_TOO_LARGE
   ✅ PASS: 413 error response includes matching X-Request-Id header and body requestId
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      sec_normal_1796527566855@test.com
+│ To:      sec_normal_1796555289639@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Normal Payload User,
@@ -61,13 +61,13 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 072d34b58c12a6dfae846ce03527833518fd2b5dee9fb757550b343cbb70b07f
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=072d34b58c12a6dfae846ce03527833518fd2b5dee9fb757550b343cbb70b07f
+│ Token: c8168f0222baaca4e9e6e4fa0e9715192b8a77579cff40cad96d620a010dc2b6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c8168f0222baaca4e9e6e4fa0e9715192b8a77579cff40cad96d620a010dc2b6
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 244.744 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 227.047 ms - 123[0m
   ✅ PASS: Request with JSON body <= 100 KB succeeds (201)
 
 --- 4. Production Error Sanitization & X-Request-Id ---
@@ -77,14 +77,14 @@ SmartEvent - Security & Configuration Verification Suite
   ✅ PASS: Production 500 response includes X-Request-Id header and requestId in error body
   ✅ PASS: Development error handler includes diagnostic message for debugging
   ✅ PASS: Development error response also attaches X-Request-Id header and body requestId
-[0mGET /api/v1/health [32m200[0m 0.354 ms - 52[0m
+[0mGET /api/v1/health [32m200[0m 0.259 ms - 52[0m
   ✅ PASS: Every HTTP response includes X-Request-Id header
 
 --- 5. Log Hygiene Across Auth, KYC & AI Flows ---
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      logaudit_1796527566855@test.com
+│ To:      logaudit_1796555289639@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Log Audit User,
@@ -92,27 +92,27 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: b2965a362ece62fc5c9d1019ef2cbb8b2a71a0acc8d4ae178c944c211af3eab9
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=b2965a362ece62fc5c9d1019ef2cbb8b2a71a0acc8d4ae178c944c211af3eab9
+│ Token: ab55c7aa921071be1481938acc4a3996a27eb61ebade8acb51ddd18f92ad4310
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ab55c7aa921071be1481938acc4a3996a27eb61ebade8acb51ddd18f92ad4310
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 93.270 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 81.727 ms - 123[0m
   ✅ PASS: Log audit user registered (201)
   ✅ PASS: POST /auth/register sets Cache-Control: no-store
-[0mPOST /api/v1/auth/verify-email [32m200[0m 16.085 ms - 99[0m
+[0mPOST /api/v1/auth/verify-email [32m200[0m 17.623 ms - 99[0m
   ✅ PASS: Log audit verify-email succeeded (200)
-[0mPOST /api/v1/auth/login [32m200[0m 88.426 ms - 418[0m
+[0mPOST /api/v1/auth/login [32m200[0m 76.198 ms - 418[0m
   ✅ PASS: Log audit login succeeded (200)
   ✅ PASS: POST /auth/login sets Cache-Control: no-store
-[0mPOST /api/v1/auth/refresh [32m200[0m 11.981 ms - 317[0m
+[0mPOST /api/v1/auth/refresh [32m200[0m 11.353 ms - 317[0m
   ✅ PASS: POST /auth/refresh succeeded (200)
   ✅ PASS: POST /auth/refresh sets Cache-Control: no-store
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      logaudit_1796527566855@test.com
+│ To:      logaudit_1796555289639@test.com
 │ Subject: SmartEvent - Password reset request
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Log Audit User,
@@ -120,23 +120,23 @@ SmartEvent - Security & Configuration Verification Suite
 │ You recently requested to reset your password for your SmartEvent account.
 │ Use the token below to set a new password:
 │ 
-│ Token: 419a80896cdf07f54cb57254db0d57bf6dab82a8bb2f571cce65c2f3374a94ad
-│ Link:  http://localhost:4000/api/v1/auth/reset-password?token=419a80896cdf07f54cb57254db0d57bf6dab82a8bb2f571cce65c2f3374a94ad
+│ Token: 016a0da622c77c7a81d63e2dd00469e4d9a6f9ca7551e5f4d4d7e3044558d8cd
+│ Link:  http://localhost:4000/api/v1/auth/reset-password?token=016a0da622c77c7a81d63e2dd00469e4d9a6f9ca7551e5f4d4d7e3044558d8cd
 │ 
 │ This reset link will expire in 1 hour.
 │ If you did not make this request, you can safely ignore this email.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/forgot-password [32m200[0m 5.687 ms - 132[0m
+[0mPOST /api/v1/auth/forgot-password [32m200[0m 5.122 ms - 132[0m
   ✅ PASS: Log audit forgot-password succeeded (200)
-[0mPOST /api/v1/auth/reset-password [32m200[0m 159.796 ms - 131[0m
+[0mPOST /api/v1/auth/reset-password [32m200[0m 76.592 ms - 131[0m
   ✅ PASS: Log audit reset-password succeeded (200)
   ✅ PASS: POST /auth/reset-password sets Cache-Control: no-store
-[0mPOST /api/v1/auth/login [32m200[0m 95.710 ms - 418[0m
+[0mPOST /api/v1/auth/login [32m200[0m 66.480 ms - 418[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      sec_vendor_1796527566855@test.com
+│ To:      sec_vendor_1796555289639@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Sec Vendor,
@@ -144,54 +144,54 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: f33691eb01bcfc06d7a5f61d8c66f7758fe8da8347eb8aaf9fc08d8eea2510fa
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=f33691eb01bcfc06d7a5f61d8c66f7758fe8da8347eb8aaf9fc08d8eea2510fa
+│ Token: 5b8762516bfcc7c5ea24e57a6128fe3edddf1343028a38bed3a52c7600efc1cc
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=5b8762516bfcc7c5ea24e57a6128fe3edddf1343028a38bed3a52c7600efc1cc
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 85.893 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 70.574 ms - 411[0m
-[0mPATCH /api/v1/users/me [32m200[0m 14.453 ms - 904[0m
+[0mPOST /api/v1/auth/register [32m201[0m 72.445 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.349 ms - 411[0m
+[0mPATCH /api/v1/users/me [32m200[0m 15.144 ms - 904[0m
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
 │ To:      admin@smartevent.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796527566855" (User ID: 79) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796555289639" (User ID: 79) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796527490616@test.com
+│ To:      second_admin_1796555238453@test.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796527566855" (User ID: 79) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796555289639" (User ID: 79) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      second_admin_1796527494926_8id4e@test.com
+│ To:      second_admin_1796555240912_n0obp@test.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796527566855" (User ID: 79) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796555289639" (User ID: 79) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      admin.adm.1796527495881@test.com
+│ To:      admin.adm.1796555241493@test.com
 │ Subject: New Vendor KYC Submission
 ├─────────────────────────────────────────────────────────────────────────────
-│ Vendor "Sec Vendor Co 1796527566855" (User ID: 79) submitted KYC documents for review.
+│ Vendor "Sec Vendor Co 1796555289639" (User ID: 79) submitted KYC documents for review.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/companies/kyc [32m200[0m 28.446 ms - 230[0m
+[0mPOST /api/v1/companies/kyc [32m200[0m 33.422 ms - 230[0m
   ✅ PASS: Vendor KYC upload succeeded (200)
-[0mPOST /api/v1/ai/chat [32m200[0m 30.943 ms - 1470[0m
+[0mPOST /api/v1/ai/chat [32m200[0m 36.375 ms - 1470[0m
   ✅ PASS: AI chat request succeeded (200)
   ✅ PASS: Logs never contain user passwords
   ✅ PASS: Logs never contain submitted verification or reset request tokens
@@ -209,18 +209,18 @@ SmartEvent - Security & Configuration Verification Suite
   ✅ PASS: validateEnv parses TRUST_PROXY=2 as number 2
   ✅ PASS: GET /companies/kyc/documents/commercial-register returns 200
   ✅ PASS: KYC document download stream sets Cache-Control: no-store
-[0mGET /api/v1/companies/kyc/documents/commercial-register [32m200[0m 3.319 ms - -[0m
-[0mPOST /api/v1/auth/login [32m200[0m 58.385 ms - 404[0m
+[0mGET /api/v1/companies/kyc/documents/commercial-register [32m200[0m 4.081 ms - -[0m
+[0mPOST /api/v1/auth/login [32m200[0m 64.333 ms - 404[0m
   ✅ PASS: Admin KYC document stream sets Cache-Control: no-store
 
 --- 7. Authenticated Password Change (POST /users/me/password) ---
-[0mGET /api/v1/admin/companies/79/documents/commercial-register [32m200[0m 5.521 ms - -[0m
-[0mPOST /api/v1/users/me/password [33m401[0m 0.713 ms - 214[0m
+[0mGET /api/v1/admin/companies/79/documents/commercial-register [32m200[0m 7.514 ms - -[0m
+[0mPOST /api/v1/users/me/password [33m401[0m 0.766 ms - 214[0m
   ✅ PASS: POST /users/me/password without token returns 401
 
 ┌─────────────────────────────────────────────────────────────────────────────
 │ 📧 [ConsoleMailer] Outgoing Email
-│ To:      pw_change_1796527566855@test.com
+│ To:      pw_change_1796555289639@test.com
 │ Subject: SmartEvent - Verify your email address
 ├─────────────────────────────────────────────────────────────────────────────
 │ Hello Password Change User,
@@ -228,62 +228,63 @@ SmartEvent - Security & Configuration Verification Suite
 │ Thank you for registering with SmartEvent.
 │ Please verify your email address using the token below:
 │ 
-│ Token: 75a72ad079db0acd520365505c2a9610ab6d863fd2fb0c76190d2fe28f360aeb
-│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=75a72ad079db0acd520365505c2a9610ab6d863fd2fb0c76190d2fe28f360aeb
+│ Token: 96a09484217771c7df54adcf9776812bb874ac7261b78170bcc170355cf56cb3
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=96a09484217771c7df54adcf9776812bb874ac7261b78170bcc170355cf56cb3
 │ 
 │ This verification link will expire in 24 hours.
 └─────────────────────────────────────────────────────────────────────────────
 
-[0mPOST /api/v1/auth/register [32m201[0m 61.200 ms - 123[0m
-[0mPOST /api/v1/auth/login [32m200[0m 73.152 ms - 425[0m
-[0mPOST /api/v1/users/me/password [33m401[0m 53.122 ms - 212[0m
+[0mPOST /api/v1/auth/register [32m201[0m 71.385 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.022 ms - 425[0m
+[0mPOST /api/v1/users/me/password [33m401[0m 66.454 ms - 212[0m
   ✅ PASS: Wrong currentPassword returns 401 INVALID_CREDENTIALS
-[0mPOST /api/v1/users/me/password [33m400[0m 2.449 ms - 292[0m
+[0mPOST /api/v1/users/me/password [33m400[0m 2.587 ms - 292[0m
   ✅ PASS: Weak newPassword returns 400
-[0mPOST /api/v1/users/me/password [33m400[0m 1.706 ms - 239[0m
+[0mPOST /api/v1/users/me/password [33m400[0m 3.320 ms - 239[0m
   ✅ PASS: Same newPassword as currentPassword returns 400
-[0mPOST /api/v1/users/me/password [32m200[0m 168.960 ms - 317[0m
+[0mPOST /api/v1/users/me/password [32m200[0m 132.797 ms - 317[0m
   ✅ PASS: POST /users/me/password succeeds and sets Cache-Control: no-store
   ✅ PASS: Password changed email sent once without including passwords
   ✅ PASS: Response and logs contain neither old nor new password
-[0mPOST /api/v1/auth/login [33m401[0m 64.619 ms - 208[0m
+[0mPOST /api/v1/auth/login [33m401[0m 53.272 ms - 208[0m
   ✅ PASS: Old password cannot log in after password change
-[0mPOST /api/v1/auth/login [32m200[0m 78.516 ms - 425[0m
+[0mPOST /api/v1/auth/login [32m200[0m 56.023 ms - 425[0m
   ✅ PASS: New password logs in successfully
-[0mPOST /api/v1/auth/refresh [32m200[0m 6.010 ms - 317[0m
+[0mPOST /api/v1/auth/refresh [32m200[0m 5.345 ms - 317[0m
   ✅ PASS: Returned refresh token from password change works
-[0mPOST /api/v1/auth/refresh [33m401[0m 5.533 ms - 274[0m
+[0mPOST /api/v1/auth/refresh [33m401[0m 3.134 ms - 274[0m
   ✅ PASS: Old refresh token rejected after password change
-[0mPOST /api/v1/users/me/password [33m429[0m 1.761 ms - 248[0m
+[0mPOST /api/v1/users/me/password [33m429[0m 1.513 ms - 248[0m
   ✅ PASS: POST /users/me/password enforces authRateLimiter (429 RATE_LIMIT_EXCEEDED)
 
 --- 8. Resend Verification Email (POST /auth/resend-verification) ---
-[0mPOST /api/v1/auth/register [32m201[0m 83.498 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 58.566 ms - 123[0m
   ✅ PASS: Pending user registered for resend-verification test
   ✅ PASS: Initial verification token captured on registration
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 8.029 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 16.321 ms - 137[0m
   ✅ PASS: POST /auth/resend-verification returns 200 with Cache-Control: no-store
   ✅ PASS: Pending user outside 60s cooldown receives a new verification email
   ✅ PASS: Resend generates a fresh token distinct from the initial token
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 2.158 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 4.503 ms - 137[0m
   ✅ PASS: Resend within 60s cooldown returns identical 200 payload without sending email
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 0.998 ms - 137[0m
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 0.989 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 2.529 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 1.818 ms - 137[0m
   ✅ PASS: Unknown and already-ACTIVE emails return deep-equal 200 payload with 0 emails sent
-[0mPOST /api/v1/auth/verify-email [33m400[0m 0.921 ms - 231[0m
+  ✅ PASS: All 4 resend-verification cases (unknown, active, pending outside cooldown, pending inside cooldown) return deep-equal response bodies
+[0mPOST /api/v1/auth/verify-email [33m400[0m 1.428 ms - 231[0m
   ✅ PASS: Old verification token stops working after resend
-[0mPOST /api/v1/auth/verify-email [32m200[0m 7.132 ms - 99[0m
+[0mPOST /api/v1/auth/verify-email [32m200[0m 6.999 ms - 99[0m
   ✅ PASS: New verification token from resend verifies the account
-[0mPOST /api/v1/auth/register [32m201[0m 84.767 ms - 123[0m
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 6.412 ms - 137[0m
+[0mPOST /api/v1/auth/register [32m201[0m 54.372 ms - 123[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 5.539 ms - 137[0m
   ✅ PASS: Throwing mailer still returns 200 on POST /auth/resend-verification
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 2.930 ms - 137[0m
-[0mPOST /api/v1/auth/resend-verification [32m200[0m 1.147 ms - 137[0m
-[0mPOST /api/v1/auth/resend-verification [33m429[0m 0.430 ms - 261[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 1.050 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [32m200[0m 0.880 ms - 137[0m
+[0mPOST /api/v1/auth/resend-verification [33m429[0m 0.364 ms - 261[0m
   ✅ PASS: POST /auth/resend-verification enforces per-email rate limit (429 RATE_LIMIT_EXCEEDED)
 
 ==================================================
-Verification Complete: 93 Passed, 0 Failed
+Verification Complete: 94 Passed, 0 Failed
 ==================================================
 [Error][requestId=req-test-id-12345] Error [PrismaClientKnownRequestError]: Invalid `prisma.user.findUnique()` invocation:
 SELECT `id`, `email`, `password_hash` FROM `users` WHERE `email` = 'secret@test.com'
@@ -298,7 +299,7 @@ SELECT `id`, `email`, `password_hash` FROM `users` WHERE `email` = 'secret@test.
   code: 'P2021'
 }
 Failed to resend verification email: Error: Simulated SMTP failure
-    at Object.sendVerificationEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:1129:15)
+    at Object.sendVerificationEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-security.ts:1137:15)
     at Object.sendVerificationEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:108:18)
     at AuthService.resendVerification (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/auth/auth.service.ts:201:24)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

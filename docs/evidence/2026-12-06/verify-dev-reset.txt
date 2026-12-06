@@ -1,0 +1,16 @@
+
+> smartevent-backend@1.0.0 verify:dev-reset
+> tsx scripts/verify-dev-reset.ts
+
+==================================================
+SmartEvent - dev:reset Guard Verification Suite
+==================================================
+  ✅ PASS: Missing --yes prints planned actions and exits non-zero
+  ✅ PASS: Wrong database name 'smartevent_test' is refused even with --yes
+  ✅ PASS: Wrong database name 'smartevent_demo' is refused even with --yes
+  ✅ PASS: NODE_ENV=production is refused even with smartevent and --yes
+  ✅ PASS: Empty DATABASE_URL is refused
+
+==================================================
+Verification Complete: 5 Passed, 0 Failed
+==================================================
