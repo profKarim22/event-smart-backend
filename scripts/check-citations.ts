@@ -109,7 +109,7 @@ if (fs.existsSync(evidenceDir)) {
       let grandPass: number | null = null;
       let grandFail: number | null = null;
       for (const l of summaryLines) {
-        const rowMatch = l.match(/^\|\s*`verify:[^`]+`\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/);
+        const rowMatch = l.match(/^\|\s*`(?:verify|api):[^`]+`\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/);
         if (rowMatch) {
           suiteCount++;
           sumPass += Number(rowMatch[1]);

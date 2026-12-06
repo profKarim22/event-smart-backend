@@ -29,10 +29,10 @@ function loadVerifySuitesFromPackageJson(): string[] {
     if (part === "npm run test:db:reset") {
       continue;
     }
-    const m = part.match(/^npm\s+run\s+(verify:[A-Za-z0-9_-]+)$/);
+    const m = part.match(/^npm\s+run\s+((?:verify|api):[A-Za-z0-9_-]+)$/);
     if (!m) {
       throw new Error(
-        `Unexpected command in verify:all chain: '${part}'. Expected 'npm run verify:<name>'.`
+        `Unexpected command in verify:all chain: '${part}'. Expected 'npm run verify:<name>' or 'npm run api:<name>'.`
       );
     }
     const name = m[1];
