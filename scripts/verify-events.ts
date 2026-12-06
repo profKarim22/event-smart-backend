@@ -1541,6 +1541,84 @@ async function run() {
     "Admin cancel of ACTIVE event leaves booking with USED ticket untouched"
   );
 
+  // =========================================================================
+  // 25. shareUrl on GET /events/:id (public statuses only, no double slashes)
+  // =========================================================================
+  console.log("\n--- 25. shareUrl on GET /events/:id ---");
+  const shareEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: `ShareUrl Event ${ts}`,
+      description: "Testing shareUrl visibility across statuses",
+      format: "ONLINE",
+      categoryId: catConference.id,
+      capacity: 40,
+      startAt: futureIso(31, 10),
+      endAt: futureIso(31, 16),
+    }),
+  });
+  const shareEvId = shareEvRes.body.data.id as number;
+  const draftDetail = await request(`/events/${shareEvId}`, {
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(
+    draftDetail.status === 200 && draftDetail.body.data.shareUrl === undefined,
+    "GET /events/:id omits shareUrl for DRAFT event"
+  );
+
+  await request(`/events/${shareEvId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Online Pass", price: 0, capacity: 40 }),
+  });
+  await request(`/events/${shareEvId}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  await request(`/admin/events/${shareEvId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "APPROVE" }),
+  });
+  const approvedDetail = await request(`/events/${shareEvId}`, {
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  assert(
+    approvedDetail.status === 200 && approvedDetail.body.data.shareUrl === undefined,
+    "GET /events/:id omits shareUrl for APPROVED (non-public) event"
+  );
+
+  await request(`/events/${shareEvId}/publish`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
+  const prevFrontendUrl = process.env.FRONTEND_URL;
+  process.env.FRONTEND_URL = "https://smartevent.example.com///";
+  try {
+    const pubDetail = await request(`/events/${shareEvId}`);
+    assert(
+      pubDetail.status === 200 &&
+        pubDetail.body.data.shareUrl === `https://smartevent.example.com/events/${shareEvId}` &&
+        !pubDetail.body.data.shareUrl.replace(/^https?:\/\//, "").includes("//"),
+      "GET /events/:id returns clean shareUrl without double slashes for PUBLISHED event"
+    );
+  } finally {
+    if (prevFrontendUrl === undefined) {
+      delete process.env.FRONTEND_URL;
+    } else {
+      process.env.FRONTEND_URL = prevFrontendUrl;
+    }
+  }
+
+  const cancelledDetail = await request(`/events/${actEvId}`, {
+    headers: { Authorization: `Bearer ${adminToken}` },
+  });
+  assert(
+    cancelledDetail.status === 200 && cancelledDetail.body.data.shareUrl === undefined,
+    "GET /events/:id omits shareUrl for CANCELLED event"
+  );
+
   // Summary
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);

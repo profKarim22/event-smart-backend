@@ -276,11 +276,19 @@ export class EventsService {
         });
     }
 
+    const shareUrl = PUBLIC_DETAIL_STATUSES.includes(event.status)
+      ? new URL(
+          `events/${event.id}`,
+          `${(process.env.FRONTEND_URL || env.FRONTEND_URL).replace(/\/+$/, "")}/`
+        ).toString()
+      : undefined;
+
     return {
       ...detail,
       ratingAverage,
       reviewsCount,
       ...(isFavorite !== undefined && { isFavorite }),
+      ...(shareUrl !== undefined && { shareUrl }),
     };
   }
 

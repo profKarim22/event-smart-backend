@@ -106,6 +106,7 @@ const envSchema = z.object({
   JWT_ACCESS_EXPIRES_IN: z.string().default("15m"),
   REFRESH_TOKEN_DAYS: z.coerce.number().int().positive().default(30),
   APP_BASE_URL: z.string().url().default("http://localhost:4000"),
+  FRONTEND_URL: z.string().url().optional(),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().min(1).optional(),
   QR_SIGNING_SECRET: z.string().min(1, "QR_SIGNING_SECRET is required"),
@@ -135,7 +136,10 @@ const envSchema = z.object({
   TRUST_PROXY: trustProxyPreprocess,
 });
 
-export type Env = z.infer<typeof envSchema> & { CORS_ORIGINS: string };
+export type Env = z.infer<typeof envSchema> & {
+  CORS_ORIGINS: string;
+  FRONTEND_URL: string;
+};
 
 export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
   const parsed = envSchema.safeParse(rawEnv);
@@ -154,6 +158,13 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
   const resolvedCorsOrigins =
     data.CORS_ORIGINS !== undefined
       ? data.CORS_ORIGINS
+      : data.NODE_ENV === "production"
+        ? ""
+        : "http://localhost:5173";
+
+  const resolvedFrontendUrl =
+    data.FRONTEND_URL !== undefined
+      ? data.FRONTEND_URL
       : data.NODE_ENV === "production"
         ? ""
         : "http://localhost:5173";
@@ -193,6 +204,12 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
         "MAILER: cannot use 'console' mailer in production unless MAILER_ALLOW_CONSOLE=true is explicitly set"
       );
     }
+
+    if (!resolvedFrontendUrl) {
+      issues.push("FRONTEND_URL: is required in production");
+    } else if (!resolvedFrontendUrl.startsWith("https://")) {
+      issues.push("FRONTEND_URL: must use https:// in production");
+    }
   } else {
     if (data.ADMIN_PASSWORD !== undefined && data.ADMIN_PASSWORD.length < 8) {
       issues.push("ADMIN_PASSWORD: String must contain at least 8 character(s)");
@@ -208,6 +225,7 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
   return {
     ...data,
     CORS_ORIGINS: resolvedCorsOrigins,
+    FRONTEND_URL: resolvedFrontendUrl,
   };
 }
 

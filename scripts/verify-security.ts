@@ -72,6 +72,7 @@ async function run() {
     AI_SERVICE_API_KEY: "prod_ai_internal_secret_with_more_than_32_chars_456789",
     MAILER: "smtp",
     CORS_ORIGINS: "https://smartevent.example.com",
+    FRONTEND_URL: "https://smartevent.example.com",
   };
 
   // Valid production env succeeds
@@ -209,6 +210,40 @@ async function run() {
   assert(
     allowedConsoleEnv.MAILER === "console" && allowedConsoleEnv.MAILER_ALLOW_CONSOLE === true,
     "Production allows MAILER=console when MAILER_ALLOW_CONSOLE=true is explicitly set"
+  );
+
+  // FRONTEND_URL validation in production & default in development
+  let missingFrontendErr = "";
+  try {
+    const { FRONTEND_URL: _omit, ...withoutFrontend } = validProdBase;
+    validateEnv(withoutFrontend);
+  } catch (e: any) {
+    missingFrontendErr = e.message;
+  }
+  assert(
+    missingFrontendErr.includes("FRONTEND_URL") && missingFrontendErr.includes("required"),
+    "Production rejects missing FRONTEND_URL"
+  );
+
+  let httpFrontendErr = "";
+  try {
+    validateEnv({ ...validProdBase, FRONTEND_URL: "http://smartevent.example.com" });
+  } catch (e: any) {
+    httpFrontendErr = e.message;
+  }
+  assert(
+    httpFrontendErr.includes("FRONTEND_URL") && httpFrontendErr.includes("https://"),
+    "Production rejects non-https FRONTEND_URL"
+  );
+
+  const devDefaultFrontend = validateEnv({
+    ...validProdBase,
+    NODE_ENV: "development",
+    FRONTEND_URL: undefined,
+  });
+  assert(
+    devDefaultFrontend.FRONTEND_URL === "http://localhost:5173",
+    "Development defaults FRONTEND_URL to http://localhost:5173"
   );
 
   // Spawn child process with NODE_ENV=production and weak secret -> exits non-zero without printing secret

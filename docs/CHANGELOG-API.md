@@ -47,3 +47,7 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - **New Endpoint**: `POST /api/v1/auth/resend-verification` (public; rate-limited per IP via `authRateLimiter` and per email at 5 requests/hour via `RESEND_VERIFICATION_EMAIL_LIMIT_MAX`, plus a 60-second per-email cooldown).
 - **Request**: `{ "email": "user@example.com" }`.
 - **Behaviour**: Always returns the exact same `200 OK` payload (`{ "message": "If an unverified account exists for that email, a new verification link has been sent." }`) with `Cache-Control: no-store` regardless of whether the email exists, is already verified, or is within the 60-second cooldown. For `PENDING_VERIFICATION` accounts outside cooldown, invalidates earlier unused verification tokens, creates a fresh 24-hour token, and sends the verification email (mailer errors are caught and logged without failing the response).
+
+## 2026-12-06 — Item 26: Event `shareUrl` and `FRONTEND_URL`
+- **Additive Field**: `GET /api/v1/events/:id` now includes `shareUrl` (built via the `URL` class against `FRONTEND_URL` with no double slashes, e.g. `https://smartevent.example.com/events/42`) for publicly visible events (`PUBLISHED`, `ACTIVE`, `COMPLETED`), and omits `shareUrl` for non-public statuses (`DRAFT`, `PENDING_APPROVAL`, `REJECTED`, `APPROVED`, `CANCELLED`).
+- **Environment Variable**: Added `FRONTEND_URL` (defaults to `http://localhost:5173` in development/test; required and must use `https://` when `NODE_ENV=production`).
