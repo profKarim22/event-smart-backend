@@ -17,3 +17,10 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
   - Server → Client: `attendance_update` (`{ eventId, checkedInCount, totalCapacity }`) on `event:<id>`
   - Server → Client: `notification` (`{ id?, type, title, message, actionUrl, createdAt }`) on `user:<id>`
   - Removed erroneous `join:event`, `leave:event`, and `attendance:update` doc references.
+
+## 2026-12-06 — Item 2: Limited Event Edits After Approval
+- **Behaviour Change**: `PATCH /api/v1/events/:id` in `APPROVED` and `PUBLISHED` now permits editing `description`, `coverImagePath`, `endAt` (strictly later than current `endAt`), and `capacity` (non-decreasing, `>= sold`, `>= sum(ticketType.capacity)`), without changing event status.
+- Any request in `APPROVED` or `PUBLISHED` containing a locked field (`title`, `categoryId`, `format`, `venueId`, `startAt`, etc.) is rejected atomically with `409 EVENT_FIELD_LOCKED` and `error.details.fields`.
+- Schedules, speakers, and sponsors endpoints are now writable in `APPROVED` and `PUBLISHED`; ticket types remain editable only in `DRAFT` and `REJECTED`.
+- Updating `endAt` or schedules on a `PUBLISHED` event notifies attendees with `CONFIRMED` bookings (`type: "EVENT_UPDATED"`).
+- **New Error Codes**: `EVENT_FIELD_LOCKED` (`409`), `INVALID_EVENT_EDIT` (`409`), `CAPACITY_BELOW_SOLD` (`409`).

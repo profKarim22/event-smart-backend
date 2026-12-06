@@ -6,6 +6,7 @@ import { futureDate, futureIso } from "./lib/testDates.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
 import { runEventLifecycleSweep } from "../src/modules/events/events.sweeper.js";
+import { getMailer, setMailer } from "../src/lib/mailer.js";
 
 let server: Server | null = null;
 let baseUrl = "http://localhost:4000/api/v1";
@@ -608,14 +609,19 @@ async function run() {
     body: JSON.stringify({ decision: "APPROVE" }),
   });
 
-  // PATCH returns 409 EVENT_NOT_EDITABLE in APPROVED
+  // PATCH locked field returns 409 EVENT_FIELD_LOCKED in APPROVED
   const patchApproved = await request(`/events/${eventId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ title: "Trying to edit in APPROVED" }),
   });
-  assert(patchApproved.status === 409 && patchApproved.body.error?.code === "EVENT_NOT_EDITABLE",
-    "PATCH returns 409 EVENT_NOT_EDITABLE in APPROVED");
+  assert(
+    patchApproved.status === 409 &&
+      patchApproved.body.error?.code === "EVENT_FIELD_LOCKED" &&
+      Array.isArray(patchApproved.body.error?.details?.fields) &&
+      patchApproved.body.error.details.fields.includes("title"),
+    "PATCH locked field (title) returns 409 EVENT_FIELD_LOCKED with details.fields in APPROVED"
+  );
 
   // Publish
   const publishRes = await request(`/events/${eventId}/publish`, {
@@ -624,14 +630,19 @@ async function run() {
   });
   assert(publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED", "Event published");
 
-  // PATCH returns 409 EVENT_NOT_EDITABLE in PUBLISHED
+  // PATCH locked field returns 409 EVENT_FIELD_LOCKED in PUBLISHED
   const patchPublished = await request(`/events/${eventId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ title: "Trying to edit in PUBLISHED" }),
   });
-  assert(patchPublished.status === 409 && patchPublished.body.error?.code === "EVENT_NOT_EDITABLE",
-    "PATCH returns 409 EVENT_NOT_EDITABLE in PUBLISHED");
+  assert(
+    patchPublished.status === 409 &&
+      patchPublished.body.error?.code === "EVENT_FIELD_LOCKED" &&
+      Array.isArray(patchPublished.body.error?.details?.fields) &&
+      patchPublished.body.error.details.fields.includes("title"),
+    "PATCH locked field (title) returns 409 EVENT_FIELD_LOCKED with details.fields in PUBLISHED"
+  );
 
   // Anonymous GET /events/:id returns all 4 content arrays
   const anonDetail = await request(`/events/${eventId}`);
@@ -1106,6 +1117,170 @@ async function run() {
     `GET /events with 25 identical startAt rows paginates 25 unique IDs with no duplicates or gaps (got ${tieIds.length}, unique=${uniqueTieIds.size})`
   );
   await prisma.event.deleteMany({ where: { title: { startsWith: tieToken } } });
+
+  // 22. Limited Edits in APPROVED & PUBLISHED + EVENT_UPDATED Notifications (Item 2)
+  console.log("\n--- 22. Limited Edits in APPROVED & PUBLISHED (Item 2) ---");
+  const limStart = futureIso(25, 10);
+  const limEnd = futureIso(25, 16);
+  const limEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: `Limited Edit Event ${Date.now()}`,
+      description: "Initial description for limited edit tests.",
+      format: "IN_PERSON",
+      categoryId: catConference.id,
+      venueId,
+      capacity: 100,
+      startAt: limStart,
+      endAt: limEnd,
+    }),
+  });
+  const limEvId = limEvRes.body.data.id as number;
+  const limTtRes = await request(`/events/${limEvId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "General", price: 100, capacity: 80, cancellable: true }),
+  });
+  const limTtId = limTtRes.body.data.id as number;
+  await request(`/events/${limEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/admin/events/${limEvId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "APPROVE" }),
+  });
+
+  // Allowed fields in APPROVED
+  const appAllowed = await request(`/events/${limEvId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      description: "Updated in APPROVED",
+      coverImagePath: "https://example.com/cover-approved.jpg",
+      endAt: futureIso(25, 17),
+      capacity: 120,
+    }),
+  });
+  assert(
+    appAllowed.status === 200 &&
+      appAllowed.body.data.status === "APPROVED" &&
+      appAllowed.body.data.description === "Updated in APPROVED" &&
+      appAllowed.body.data.capacity === 120,
+    "PATCH allowed fields (description, coverImagePath, endAt, capacity) succeeds in APPROVED without changing status"
+  );
+
+  // Mixed locked + allowed rejects whole request with no partial update
+  const appMixed = await request(`/events/${limEvId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      description: "Should NOT be applied",
+      title: "Locked Title",
+      startAt: futureIso(25, 9),
+    }),
+  });
+  const afterMixed = await prisma.event.findUniqueOrThrow({ where: { id: limEvId } });
+  assert(
+    appMixed.status === 409 &&
+      appMixed.body.error?.code === "EVENT_FIELD_LOCKED" &&
+      appMixed.body.error.details.fields.includes("title") &&
+      appMixed.body.error.details.fields.includes("startAt") &&
+      afterMixed.description === "Updated in APPROVED",
+    "Mixed locked + allowed PATCH returns 409 EVENT_FIELD_LOCKED with details.fields and performs no partial update"
+  );
+
+  // Ticket types stay locked in APPROVED, schedules/sponsors/speakers are writable
+  const appTicketBlocked = await request(`/events/${limEvId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "VIP Late", price: 300, capacity: 10 }),
+  });
+  assert(
+    appTicketBlocked.status === 409 && appTicketBlocked.body.error?.code === "EVENT_NOT_EDITABLE",
+    "Ticket type creation remains blocked with 409 EVENT_NOT_EDITABLE in APPROVED"
+  );
+
+  const appSponsorOk = await request(`/events/${limEvId}/sponsors`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Approved Stage Sponsor", tier: "GOLD" }),
+  });
+  assert(appSponsorOk.status === 201, "Sponsors are writable in APPROVED (201)");
+
+  // Publish & create a CONFIRMED booking for attToken
+  await request(`/events/${limEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  const limBook = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ eventId: limEvId, items: [{ ticketTypeId: limTtId, quantity: 1 }] }),
+  });
+  await request(`/bookings/${limBook.body.data.id}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ simulate: "success" }),
+  });
+
+  // Earlier endAt and lowered capacity rejected with 409 in PUBLISHED
+  const earlierEnd = await request(`/events/${limEvId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ endAt: futureIso(25, 16) }),
+  });
+  assert(earlierEnd.status === 409 && earlierEnd.body.error?.code === "INVALID_EVENT_EDIT", "Earlier endAt in PUBLISHED rejected with 409");
+
+  const lowerCap = await request(`/events/${limEvId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ capacity: 110 }),
+  });
+  assert(lowerCap.status === 409 && lowerCap.body.error?.code === "INVALID_EVENT_EDIT", "Lowered capacity in PUBLISHED rejected with 409");
+
+  // Other organizer gets 404
+  const otherOrgPatch = await request(`/events/${limEvId}`, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ description: "Hijack attempt" }),
+  });
+  assert(otherOrgPatch.status === 404, "Other organizer PATCH on PUBLISHED event returns 404");
+
+  // Updating endAt in PUBLISHED notifies confirmed attendees (1 notification) and never organizer, even if mailer throws
+  const attId = (await prisma.user.findUniqueOrThrow({ where: { email: attEmail } })).id;
+  const beforeNotifCount = await prisma.notification.count({ where: { userId: attId, type: "EVENT_UPDATED" } });
+  const beforeOrgNotifCount = await prisma.notification.count({ where: { userId: org1UserId, type: "EVENT_UPDATED" } });
+
+  const savedMailer = getMailer();
+  setMailer({
+    async sendEmail() {
+      throw new Error("Simulated mailer outage on EVENT_UPDATED");
+    },
+    async sendVerificationEmail() {},
+    async sendPasswordResetEmail() {},
+  });
+  let pubEndRes: any;
+  let pubSchedRes: any;
+  try {
+    pubEndRes = await request(`/events/${limEvId}`, {
+      method: "PATCH",
+      headers: { Authorization: `Bearer ${org1Token}` },
+      body: JSON.stringify({ endAt: futureIso(25, 19), capacity: 150 }),
+    });
+    pubSchedRes = await request(`/events/${limEvId}/schedules`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${org1Token}` },
+      body: JSON.stringify({ title: "Added Panel", startAt: futureIso(25, 17), endAt: futureIso(25, 18) }),
+    });
+  } finally {
+    setMailer(savedMailer);
+  }
+  assert(pubEndRes.status === 200 && pubEndRes.body.data.status === "PUBLISHED", "PATCH endAt & capacity in PUBLISHED succeeds even with throwing mailer");
+  assert(pubSchedRes.status === 201, "POST schedule in PUBLISHED succeeds even with throwing mailer");
+
+  const afterNotifCount = await prisma.notification.count({ where: { userId: attId, type: "EVENT_UPDATED" } });
+  const afterOrgNotifCount = await prisma.notification.count({ where: { userId: org1UserId, type: "EVENT_UPDATED" } });
+  assert(
+    afterNotifCount === beforeNotifCount + 2 && afterOrgNotifCount === beforeOrgNotifCount,
+    `Confirmed attendee received 2 EVENT_UPDATED notifications (endAt + schedule), organizer received 0 (att delta=${afterNotifCount - beforeNotifCount}, org delta=${afterOrgNotifCount - beforeOrgNotifCount})`
+  );
 
   // Summary
   console.log("\n==================================================");

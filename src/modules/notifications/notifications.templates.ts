@@ -120,4 +120,10 @@ export const notificationTemplates = {
       : `Dispute #${disputeId} status changed to ${status}.`,
     actionUrl: `/disputes/${disputeId}`,
   }),
+
+  eventUpdatedAttendees: (eventTitle: string, eventId: number, changedFields: string[]) => ({
+    title: "Event Updated",
+    message: `The event "${eventTitle}" has been updated (${changedFields.join(", ")}). Please check the latest details.`,
+    actionUrl: `/events/${eventId}`,
+  }),
 };

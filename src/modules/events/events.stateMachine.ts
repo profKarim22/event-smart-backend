@@ -25,8 +25,19 @@ export const EVENT_TRANSITIONS: Readonly<Record<EventStatus, readonly EventStatu
   CANCELLED: [],
 };
 
-/** Statuses in which the organizer may edit the event or its sub-resources. */
+/** Statuses in which the organizer may fully edit the event and ticket types. */
 export const EDITABLE_STATUSES: readonly EventStatus[] = ["DRAFT", "REJECTED"];
+
+/** Statuses in which limited edits (and schedule/speaker/sponsor edits) are allowed. */
+export const LIMITED_EDITABLE_STATUSES: readonly EventStatus[] = ["APPROVED", "PUBLISHED"];
+
+/** Fields allowed in PATCH /events/:id while APPROVED or PUBLISHED. */
+export const LIMITED_EDIT_ALLOWED_FIELDS: ReadonlySet<string> = new Set([
+  "description",
+  "coverImagePath",
+  "endAt",
+  "capacity",
+]);
 
 /** Statuses visible in public listing (GET /events). */
 export const PUBLIC_LIST_STATUSES: readonly EventStatus[] = ["PUBLISHED", "ACTIVE"];
@@ -66,6 +77,58 @@ export function assertEventEditable(status: EventStatus): void {
       409,
       "EVENT_NOT_EDITABLE",
       `Events can only be edited in DRAFT or REJECTED status (current: ${status})`
+    );
+  }
+}
+
+/**
+ * Single source of truth for PATCH /events/:id field editability by status.
+ * - DRAFT / REJECTED: all fields allowed.
+ * - APPROVED / PUBLISHED: only LIMITED_EDIT_ALLOWED_FIELDS; any other field rejects
+ *   the entire request with 409 EVENT_FIELD_LOCKED and details.fields.
+ * - All other statuses: 409 EVENT_NOT_EDITABLE.
+ */
+export function assertEventPatchable(status: EventStatus, fields: string[]): void {
+  if (EDITABLE_STATUSES.includes(status)) {
+    return;
+  }
+  if (LIMITED_EDITABLE_STATUSES.includes(status)) {
+    const locked = fields.filter((f) => !LIMITED_EDIT_ALLOWED_FIELDS.has(f));
+    if (locked.length > 0) {
+      throw new AppError(
+        409,
+        "EVENT_FIELD_LOCKED",
+        `Cannot modify locked field(s) in ${status} status: ${locked.join(", ")}`,
+        { fields: locked }
+      );
+    }
+    return;
+  }
+  throw new AppError(
+    409,
+    "EVENT_NOT_EDITABLE",
+    `Events cannot be edited in ${status} status`
+  );
+}
+
+/**
+ * Single source of truth for event sub-resource editability.
+ * - Schedules, speakers, sponsors: DRAFT, REJECTED, APPROVED, PUBLISHED.
+ * - Ticket types: DRAFT, REJECTED only.
+ */
+export function assertEventContentEditable(
+  status: EventStatus,
+  kind: "schedule" | "speaker" | "sponsor" | "ticketType"
+): void {
+  if (kind === "ticketType") {
+    assertEventEditable(status);
+    return;
+  }
+  if (!EDITABLE_STATUSES.includes(status) && !LIMITED_EDITABLE_STATUSES.includes(status)) {
+    throw new AppError(
+      409,
+      "EVENT_NOT_EDITABLE",
+      `Event ${kind}s cannot be modified in ${status} status`
     );
   }
 }

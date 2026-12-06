@@ -1,6 +1,7 @@
 export interface ApiError {
   code: string;
   message: string;
+  details?: unknown;
   requestId?: string;
 }
 
@@ -32,13 +33,14 @@ export function fail<D = null>(
   data: D = null as D,
   requestId?: string
 ): FailResponse<D> {
+  const detailsPart = data !== null && data !== undefined ? { details: data } : {};
   if (requestId) {
     return {
       success: false,
       data,
-      error: { code, message, requestId },
+      error: { code, message, ...detailsPart, requestId },
       requestId,
     };
   }
-  return { success: false, data, error: { code, message } };
+  return { success: false, data, error: { code, message, ...detailsPart } };
 }
