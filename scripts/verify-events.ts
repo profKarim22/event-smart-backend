@@ -1282,6 +1282,115 @@ async function run() {
     `Confirmed attendee received 2 EVENT_UPDATED notifications (endAt + schedule), organizer received 0 (att delta=${afterNotifCount - beforeNotifCount}, org delta=${afterOrgNotifCount - beforeOrgNotifCount})`
   );
 
+  // 23. Create Venue (POST /venues — Item 3)
+  console.log("\n--- 23. Create Venue (POST /venues — Item 3) ---");
+  const prevVenueLimit = process.env.VENUE_CREATE_RATE_LIMIT_MAX;
+  process.env.VENUE_CREATE_RATE_LIMIT_MAX = "50";
+  const vAnon = await request("/venues", {
+    method: "POST",
+    body: JSON.stringify({ name: "Anon Hall", address: "123 St", city: "Cairo" }),
+  });
+  assert(vAnon.status === 401, "Anonymous POST /venues returns 401");
+
+  const vAtt = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ name: "Att Hall", address: "123 St", city: "Cairo" }),
+  });
+  assert(vAtt.status === 403, "Attendee POST /venues returns 403");
+
+  const vBadCoord = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Bad Coord Hall", address: "123 St", city: "Cairo", latitude: 30.05 }),
+  });
+  assert(vBadCoord.status === 400, "POST /venues with latitude without longitude returns 400");
+
+  const vRangeCoord = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Out Of Range Hall", address: "123 St", city: "Cairo", latitude: 95, longitude: 31 }),
+  });
+  assert(vRangeCoord.status === 400, "POST /venues with out-of-range latitude returns 400");
+
+  const venueToken = `Hall_${Date.now()}`;
+  const vCreate = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: `  <b>Nile   ${venueToken}</b>  `,
+      address: "<script>x</script>10  Corniche  Road",
+      city: "  Cairo  ",
+      capacity: 500,
+      latitude: 30.0444,
+      longitude: 31.2357,
+    }),
+  });
+  assert(
+    vCreate.status === 201 &&
+      vCreate.body.data.name === `Nile ${venueToken}` &&
+      vCreate.body.data.address === "x10 Corniche Road" &&
+      vCreate.body.data.city === "Cairo" &&
+      vCreate.body.data.createdById === org1UserId,
+    "POST /venues creates venue (201), strips HTML, collapses whitespace, and sets createdById"
+  );
+  const createdVenueId = vCreate.body.data.id as number;
+
+  const vDupVariant = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      name: `nile   ${venueToken.toLowerCase()}`,
+      address: "Different Address",
+      city: "CAIRO",
+    }),
+  });
+  assert(
+    vDupVariant.status === 200 && vDupVariant.body.data.id === createdVenueId,
+    "POST /venues duplicate with case/spacing variant returns 200 and same id"
+  );
+
+  // 10 simultaneous identical creations -> 1x 201, 9x 200, 1 DB row
+  const raceVenueName = `RaceVenue ${Date.now()}`;
+  const raceResponses = await Promise.all(
+    Array.from({ length: 10 }, () =>
+      request("/venues", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${org1Token}` },
+        body: JSON.stringify({ name: raceVenueName, address: "1 Race Way", city: "Alexandria", capacity: 300 }),
+      })
+    )
+  );
+  const v201 = raceResponses.filter((r) => r.status === 201).length;
+  const v200 = raceResponses.filter((r) => r.status === 200).length;
+  const raceRows = await prisma.venue.count({ where: { name: raceVenueName, city: "Alexandria" } });
+  console.log(`   POST /venues 10x race: 201=${v201}, 200=${v200}, dbRows=${raceRows}`);
+  assert(
+    v201 === 1 && v200 === 9 && raceRows === 1,
+    `10 simultaneous identical POST /venues yield exact 1x 201, 9x 200, and 1 DB row (201=${v201}, 200=${v200}, rows=${raceRows})`
+  );
+
+  // Rate limit check on org2 with limit=2
+  process.env.VENUE_CREATE_RATE_LIMIT_MAX = "2";
+  await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ name: `RL1 ${Date.now()}`, address: "Addr 1", city: "Giza" }),
+  });
+  await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ name: `RL2 ${Date.now()}`, address: "Addr 2", city: "Giza" }),
+  });
+  const vRl = await request("/venues", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ name: `RL3 ${Date.now()}`, address: "Addr 3", city: "Giza" }),
+  });
+  assert(vRl.status === 429 && vRl.body.error?.code === "RATE_LIMIT_EXCEEDED", "POST /venues enforces rate limit (429 RATE_LIMIT_EXCEEDED)");
+  if (prevVenueLimit === undefined) delete process.env.VENUE_CREATE_RATE_LIMIT_MAX;
+  else process.env.VENUE_CREATE_RATE_LIMIT_MAX = prevVenueLimit;
+
   // Summary
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);

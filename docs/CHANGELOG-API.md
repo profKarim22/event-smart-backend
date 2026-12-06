@@ -24,3 +24,9 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - Schedules, speakers, and sponsors endpoints are now writable in `APPROVED` and `PUBLISHED`; ticket types remain editable only in `DRAFT` and `REJECTED`.
 - Updating `endAt` or schedules on a `PUBLISHED` event notifies attendees with `CONFIRMED` bookings (`type: "EVENT_UPDATED"`).
 - **New Error Codes**: `EVENT_FIELD_LOCKED` (`409`), `INVALID_EVENT_EDIT` (`409`), `CAPACITY_BELOW_SOLD` (`409`).
+
+## 2026-12-06 — Item 3: Create Venue (`POST /api/v1/venues`)
+- **New Endpoint**: `POST /api/v1/venues` (roles: `ORGANIZER`, `ADMIN`; permission: `events.create`; rate limit: 20/hour per user, override `VENUE_CREATE_RATE_LIMIT_MAX`).
+- **Request**: `{ "name": "Nile Hall", "address": "10 Corniche Rd", "city": "Cairo", "capacity": 500, "latitude": 30.0444, "longitude": 31.2357 }` (`latitude` and `longitude` must be sent together or both omitted; HTML stripped and whitespace collapsed).
+- **Response**: `201 Created` on insert, or `200 OK` returning the existing venue if `(name, city)` already exists (case- and whitespace-insensitive, enforced via unique index `venues_name_city_key`).
+- **Schema**: Added nullable `venues.created_by_id` FK → `users(id)` (`ON DELETE SET NULL`).

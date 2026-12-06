@@ -34,6 +34,7 @@ import {
 } from "../modules/users/users.schemas.js";
 import {
   createCategorySchema,
+  createVenueSchema,
   updateCategorySchema,
   venuesQuerySchema,
 } from "../modules/categories/categories.schemas.js";
@@ -481,6 +482,16 @@ export function buildOpenApiSpec() {
           auth: "public",
           query: venuesQuerySchema,
           errors: [400],
+        }),
+        post: op({
+          tag: "Events",
+          summary: "Create a venue (idempotent on name + city; 201 created, 200 existing)",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.create",
+          body: createVenueSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 429],
         }),
       },
       "/api/v1/admin/categories": {

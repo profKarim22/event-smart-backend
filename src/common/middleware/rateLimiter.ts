@@ -137,3 +137,31 @@ export const disputesRateLimiter = rateLimit({
       );
   },
 });
+
+// 6. Venue Creation Rate Limiting (20 requests per hour per user)
+export const VENUE_CREATE_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+export const VENUE_CREATE_RATE_LIMIT_MAX = 20;
+
+export const venueCreateRateLimiter = rateLimit({
+  windowMs: VENUE_CREATE_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.VENUE_CREATE_RATE_LIMIT_MAX
+      ? Number(process.env.VENUE_CREATE_RATE_LIMIT_MAX)
+      : VENUE_CREATE_RATE_LIMIT_MAX,
+  keyGenerator: (req) =>
+    (req as { user?: { id?: number } }).user?.id
+      ? `user_${(req as { user?: { id?: number } }).user!.id}`
+      : ipKeyGenerator(req.ip || "127.0.0.1"),
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Venue creation rate limit exceeded. Please try again later."
+        )
+      );
+  },
+});

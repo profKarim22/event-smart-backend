@@ -106,6 +106,7 @@ model User {
   reviews                 Review[]
   reportedDisputes        Dispute[] @relation("DisputeReporter")
   resolvedDisputes        Dispute[] @relation("DisputeResolver")
+  createdVenues           Venue[]   @relation("VenueCreator")
 
   @@index([roleId])
   @@index([status])
@@ -257,17 +258,21 @@ model EventCategory {
 }
 
 model Venue {
-  id        Int      @id @default(autoincrement())
-  name      String   @db.VarChar(200)
-  address   String   @db.VarChar(255)
-  city      String   @db.VarChar(100)
-  latitude  Decimal? @db.Decimal(10, 8)
-  longitude Decimal? @db.Decimal(11, 8)
-  capacity  Int?
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(200)
+  address     String   @db.VarChar(255)
+  city        String   @db.VarChar(100)
+  latitude    Decimal? @db.Decimal(10, 8)
+  longitude   Decimal? @db.Decimal(11, 8)
+  capacity    Int?
+  createdById Int?     @map("created_by_id")
 
-  events Event[]
+  createdBy User?   @relation("VenueCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  events    Event[]
 
+  @@unique([name, city])
   @@index([city])
+  @@index([createdById])
   @@map("venues")
 }
 

@@ -1,10 +1,16 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
+import { Prisma } from "../../generated/prisma/client.js";
 import type {
   CreateCategoryInput,
   UpdateCategoryInput,
   VenuesQuery,
+  CreateVenueInput,
 } from "./categories.schemas.js";
+
+function sanitizeVenueText(s: string): string {
+  return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
 
 export class CategoriesService {
   async listCategories() {
@@ -86,6 +92,54 @@ export class CategoriesService {
       },
       orderBy: [{ city: "asc" }, { name: "asc" }, { id: "asc" }],
     });
+  }
+
+  async createVenue(userId: number, input: CreateVenueInput) {
+    const name = sanitizeVenueText(input.name);
+    const address = sanitizeVenueText(input.address);
+    const city = sanitizeVenueText(input.city);
+
+    if (name.length < 2 || name.length > 200) {
+      throw new AppError(400, "VALIDATION_ERROR", "Venue name must be 2..200 characters after sanitization");
+    }
+    if (address.length < 2 || address.length > 255) {
+      throw new AppError(400, "VALIDATION_ERROR", "Venue address must be 2..255 characters after sanitization");
+    }
+    if (city.length < 2 || city.length > 100) {
+      throw new AppError(400, "VALIDATION_ERROR", "Venue city must be 2..100 characters after sanitization");
+    }
+
+    const existing = await prisma.venue.findFirst({
+      where: { name, city },
+    });
+    if (existing) {
+      return { venue: existing, created: false };
+    }
+
+    try {
+      const venue = await prisma.venue.create({
+        data: {
+          name,
+          address,
+          city,
+          capacity: input.capacity ?? null,
+          latitude: input.latitude ?? null,
+          longitude: input.longitude ?? null,
+          createdById: userId,
+        },
+      });
+      return { venue, created: true };
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+        const winner = await prisma.venue.findFirst({
+          where: { name, city },
+        });
+        if (winner) {
+          return { venue: winner, created: false };
+        }
+      }
+      throw err;
+    }
   }
 }
 
