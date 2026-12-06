@@ -956,6 +956,189 @@ async function run() {
     "POST /users/me/password enforces authRateLimiter (429 RATE_LIMIT_EXCEEDED)"
   );
 
+  // ===========================================================================
+  // SECTION 8: Resend Verification Email (POST /auth/resend-verification)
+  // ===========================================================================
+  console.log("\n--- 8. Resend Verification Email (POST /auth/resend-verification) ---");
+
+  const resendPendingEmail = `pending_resend_${ts}@test.com`;
+  const sentVerifyCalls: Array<{ to: string; token: string }> = [];
+  const origMailer8 = getMailer();
+
+  setMailer({
+    async sendEmail() {},
+    async sendVerificationEmail(to, _name, token) {
+      sentVerifyCalls.push({ to, token });
+    },
+    async sendPasswordResetEmail() {},
+  });
+
+  try {
+    // 8a. Register pending user (captures initial token)
+    const regPending = await request("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        email: resendPendingEmail,
+        password: "Password123!",
+        name: "Pending Resend User",
+        role: "ATTENDEE",
+      }),
+    });
+    assert(regPending.status === 201, "Pending user registered for resend-verification test");
+    // Give fire-and-forget register mailer a tick to record initial token
+    await new Promise((r) => setTimeout(r, 50));
+    const initialToken = sentVerifyCalls.find((c) => c.to === resendPendingEmail)?.token;
+    assert(Boolean(initialToken), "Initial verification token captured on registration");
+
+    // 8b. Backdate initial token by 120s so it is outside the 60s cooldown, then resend
+    const pendingUserRow = await prisma.user.findUniqueOrThrow({
+      where: { email: resendPendingEmail },
+      select: { id: true },
+    });
+    await prisma.emailVerificationToken.updateMany({
+      where: { userId: pendingUserRow.id },
+      data: { createdAt: new Date(Date.now() - 120_000) },
+    });
+
+    const countBeforeResend = sentVerifyCalls.length;
+    const resendRes1 = await fetch(`${baseUrl}/auth/resend-verification`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: resendPendingEmail }),
+    });
+    const resendBody1 = await resendRes1.json();
+    assert(
+      resendRes1.status === 200 && resendRes1.headers.get("cache-control") === "no-store",
+      "POST /auth/resend-verification returns 200 with Cache-Control: no-store"
+    );
+    assert(
+      sentVerifyCalls.length === countBeforeResend + 1,
+      "Pending user outside 60s cooldown receives a new verification email"
+    );
+    const secondToken = sentVerifyCalls[sentVerifyCalls.length - 1]?.token;
+    assert(
+      Boolean(secondToken) && secondToken !== initialToken,
+      "Resend generates a fresh token distinct from the initial token"
+    );
+
+    // 8c. Immediate second call within 60s cooldown -> same 200 payload, 0 new emails
+    const countBeforeCooldown = sentVerifyCalls.length;
+    const resendCooldown = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: resendPendingEmail }),
+    });
+    assert(
+      resendCooldown.status === 200 &&
+        JSON.stringify(resendCooldown.body) === JSON.stringify(resendBody1) &&
+        sentVerifyCalls.length === countBeforeCooldown,
+      "Resend within 60s cooldown returns identical 200 payload without sending email"
+    );
+
+    // 8d. Unknown email & already-ACTIVE email -> deep-equal 200 payload, 0 emails
+    const unknownResend = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: `unknown_resend_${ts}@test.com` }),
+    });
+    const activeResend = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: pwUserEmail }),
+    });
+    assert(
+      unknownResend.status === 200 &&
+        activeResend.status === 200 &&
+        JSON.stringify(unknownResend.body) === JSON.stringify(resendBody1) &&
+        JSON.stringify(activeResend.body) === JSON.stringify(resendBody1) &&
+        sentVerifyCalls.length === countBeforeCooldown,
+      "Unknown and already-ACTIVE emails return deep-equal 200 payload with 0 emails sent"
+    );
+
+    // 8e. Old token is invalidated; new token verifies account
+    const oldVerify = await request("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token: initialToken }),
+    });
+    assert(
+      oldVerify.status === 400 && oldVerify.body.error?.code === "INVALID_TOKEN",
+      "Old verification token stops working after resend"
+    );
+    const newVerify = await request("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token: secondToken }),
+    });
+    assert(newVerify.status === 200, "New verification token from resend verifies the account");
+
+    // 8f. Throwing mailer still returns 200
+    const throwEmail = `pending_throw_${ts}@test.com`;
+    await request("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({
+        email: throwEmail,
+        password: "Password123!",
+        name: "Throw Mailer User",
+        role: "ATTENDEE",
+      }),
+    });
+    const throwUser = await prisma.user.findUniqueOrThrow({
+      where: { email: throwEmail },
+      select: { id: true },
+    });
+    await prisma.emailVerificationToken.updateMany({
+      where: { userId: throwUser.id },
+      data: { createdAt: new Date(Date.now() - 120_000) },
+    });
+    setMailer({
+      async sendEmail() {
+        throw new Error("Simulated SMTP failure");
+      },
+      async sendVerificationEmail() {
+        throw new Error("Simulated SMTP failure");
+      },
+      async sendPasswordResetEmail() {
+        throw new Error("Simulated SMTP failure");
+      },
+    });
+    const throwRes = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: throwEmail }),
+    });
+    assert(
+      throwRes.status === 200 &&
+        JSON.stringify(throwRes.body) === JSON.stringify(resendBody1),
+      "Throwing mailer still returns 200 on POST /auth/resend-verification"
+    );
+
+    // 8g. Per-email hourly rate limit (5/hour default, tested via override)
+    const prevEmailLimit = process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX;
+    process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX = "2";
+    const rlEmail = `rl_resend_${ts}@test.com`;
+    const r1 = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: rlEmail }),
+    });
+    const r2 = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: rlEmail }),
+    });
+    const r3 = await request("/auth/resend-verification", {
+      method: "POST",
+      body: JSON.stringify({ email: rlEmail }),
+    });
+    if (prevEmailLimit === undefined) {
+      delete process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX;
+    } else {
+      process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX = prevEmailLimit;
+    }
+    assert(
+      r1.status === 200 &&
+        r2.status === 200 &&
+        r3.status === 429 &&
+        r3.body.error?.code === "RATE_LIMIT_EXCEEDED",
+      "POST /auth/resend-verification enforces per-email rate limit (429 RATE_LIMIT_EXCEEDED)"
+    );
+  } finally {
+    setMailer(origMailer8);
+  }
+
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);
   console.log("==================================================");

@@ -4,6 +4,7 @@ import { authService } from "./auth.service.js";
 import {
   registerSchema,
   verifyEmailSchema,
+  resendVerificationSchema,
   loginSchema,
   refreshTokenSchema,
   forgotPasswordSchema,
@@ -25,6 +26,17 @@ export const verifyEmail: RequestHandler = async (req, res, next) => {
   try {
     const input = verifyEmailSchema.parse(req.body);
     const result = await authService.verifyEmail(input);
+    res.setHeader("Cache-Control", "no-store");
+    res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const resendVerification: RequestHandler = async (req, res, next) => {
+  try {
+    const input = resendVerificationSchema.parse(req.body);
+    const result = await authService.resendVerification(input);
     res.setHeader("Cache-Control", "no-store");
     res.json(ok(result));
   } catch (err) {

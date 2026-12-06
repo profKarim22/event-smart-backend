@@ -169,6 +169,7 @@ async function run() {
   console.log("\n--- 4. Rate-Limit Constants Parity ---");
   const expectedLimits: Record<string, { max: number; windowMs: number }> = {
     "POST /api/v1/auth/register": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/auth/resend-verification": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/auth/login": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/auth/forgot-password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/users/me/password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },

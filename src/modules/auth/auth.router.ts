@@ -1,8 +1,12 @@
 import { Router } from "express";
-import { authRateLimiter } from "../../common/middleware/rateLimiter.js";
+import {
+  authRateLimiter,
+  resendVerificationEmailRateLimiter,
+} from "../../common/middleware/rateLimiter.js";
 import {
   register,
   verifyEmail,
+  resendVerification,
   login,
   refresh,
   logout,
@@ -14,6 +18,12 @@ export const authRouter = Router();
 
 authRouter.post("/register", authRateLimiter, register);
 authRouter.post("/verify-email", verifyEmail);
+authRouter.post(
+  "/resend-verification",
+  authRateLimiter,
+  resendVerificationEmailRateLimiter,
+  resendVerification
+);
 authRouter.post("/login", authRateLimiter, login);
 authRouter.post("/refresh", refresh);
 authRouter.post("/logout", logout);

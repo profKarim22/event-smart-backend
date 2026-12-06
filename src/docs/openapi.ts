@@ -23,6 +23,7 @@ import {
   loginSchema,
   refreshTokenSchema,
   registerSchema,
+  resendVerificationSchema,
   resetPasswordSchema,
   verifyEmailSchema,
 } from "../modules/auth/auth.schemas.js";
@@ -358,6 +359,18 @@ export function buildOpenApiSpec() {
           auth: "public",
           body: verifyEmailSchema,
           errors: [400, 404, 409],
+        }),
+      },
+      "/api/v1/auth/resend-verification": {
+        post: op({
+          tag: "Auth",
+          summary: "Resend email verification link",
+          description:
+            "Re-sends a verification email for unverified accounts. Always returns the same 200 payload regardless of whether the email exists or is already verified. Subject to a 60-second per-email cooldown, 5 requests/hour per email, and the standard auth IP rate limit.",
+          auth: "public",
+          body: resendVerificationSchema,
+          rateLimit: AUTH_LIMIT,
+          errors: [400, 429],
         }),
       },
       "/api/v1/auth/login": {

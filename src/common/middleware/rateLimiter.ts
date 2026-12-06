@@ -165,3 +165,34 @@ export const venueCreateRateLimiter = rateLimit({
       );
   },
 });
+
+// 7. Resend Verification Email Rate Limiting (5 requests per hour per email)
+export const RESEND_VERIFICATION_EMAIL_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
+export const RESEND_VERIFICATION_EMAIL_RATE_LIMIT_MAX = 5;
+
+export const resendVerificationEmailRateLimiter = rateLimit({
+  windowMs: RESEND_VERIFICATION_EMAIL_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX
+      ? Number(process.env.RESEND_VERIFICATION_EMAIL_LIMIT_MAX)
+      : RESEND_VERIFICATION_EMAIL_RATE_LIMIT_MAX,
+  keyGenerator: (req) => {
+    const email =
+      typeof (req.body as { email?: unknown } | undefined)?.email === "string"
+        ? (req.body as { email: string }).email.trim().toLowerCase()
+        : "";
+    return email ? `resend_email_${email}` : ipKeyGenerator(req.ip || "127.0.0.1");
+  },
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Too many verification email requests for this address. Please try again later."
+        )
+      );
+  },
+});

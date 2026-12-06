@@ -42,3 +42,8 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - **Request**: `{ "name": "Jane Doe", "email": "jane@example.com", "phone": "+201001112233", "role": "ATTENDEE|ORGANIZER|VENDOR|ADMIN", "password": "OptionalStrongPassword1!" }`.
 - **Behaviour**: Lowercases email (`409 EMAIL_ALREADY_EXISTS` on duplicate), creates user `ACTIVE` with `emailVerifiedAt` set and matching role profile (`VENDOR` starts with `KYC PENDING`). When `password` is omitted, stores a random unusable hash and emails a 48-hour set-password link via `POST /api/v1/auth/reset-password`. Never returns, logs, or emails plaintext passwords. Creating an `ADMIN` notifies other active admins (`type: "ADMIN_CREATED"`).
 - **Response**: `201 Created` with the same user shape as one item of `GET /api/v1/admin/users` and `Cache-Control: no-store`.
+
+## 2026-12-06 — Item 7: Resend Verification Email (`POST /api/v1/auth/resend-verification`)
+- **New Endpoint**: `POST /api/v1/auth/resend-verification` (public; rate-limited per IP via `authRateLimiter` and per email at 5 requests/hour via `RESEND_VERIFICATION_EMAIL_LIMIT_MAX`, plus a 60-second per-email cooldown).
+- **Request**: `{ "email": "user@example.com" }`.
+- **Behaviour**: Always returns the exact same `200 OK` payload (`{ "message": "If an unverified account exists for that email, a new verification link has been sent." }`) with `Cache-Control: no-store` regardless of whether the email exists, is already verified, or is within the 60-second cooldown. For `PENDING_VERIFICATION` accounts outside cooldown, invalidates earlier unused verification tokens, creates a fresh 24-hour token, and sends the verification email (mailer errors are caught and logged without failing the response).

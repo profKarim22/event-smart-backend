@@ -13,6 +13,7 @@ import type { RoleName } from "../../generated/prisma/client.js";
 import type {
   RegisterInput,
   VerifyEmailInput,
+  ResendVerificationInput,
   LoginInput,
   RefreshTokenInput,
   ForgotPasswordInput,
@@ -21,6 +22,9 @@ import type {
 
 const VERIFICATION_TOKEN_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 const PASSWORD_RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
+const RESEND_VERIFICATION_COOLDOWN_MS = 60 * 1000; // 60 seconds
+const GENERIC_RESEND_VERIFICATION_MESSAGE =
+  "If an unverified account exists for that email, a new verification link has been sent.";
 
 export class AuthService {
   /**
@@ -142,6 +146,67 @@ export class AuthService {
 
     return {
       message: "Email verified successfully. You can now log in.",
+    };
+  }
+
+  /**
+   * Re-send email verification link for PENDING_VERIFICATION accounts.
+   * Always returns the exact same 200 payload regardless of whether the email exists,
+   * is already verified, or is within the 60-second cooldown window.
+   */
+  async resendVerification(input: ResendVerificationInput) {
+    const email = input.email.toLowerCase();
+    const user = await prisma.user.findUnique({
+      where: { email },
+      select: { id: true, email: true, name: true, status: true },
+    });
+
+    // Always generate a candidate token + hash so timing stays uniform across branches
+    const rawToken = generateRandomToken(32);
+    const tokenHash = hashToken(rawToken);
+    const expiresAt = new Date(Date.now() + VERIFICATION_TOKEN_TTL_MS);
+
+    if (user && user.status === "PENDING_VERIFICATION") {
+      const cooldownMs = process.env.RESEND_VERIFICATION_COOLDOWN_MS
+        ? Number(process.env.RESEND_VERIFICATION_COOLDOWN_MS)
+        : RESEND_VERIFICATION_COOLDOWN_MS;
+
+      const latestToken = await prisma.emailVerificationToken.findFirst({
+        where: { userId: user.id },
+        orderBy: { createdAt: "desc" },
+        select: { createdAt: true },
+      });
+
+      const elapsedMs = latestToken
+        ? Date.now() - latestToken.createdAt.getTime()
+        : Number.POSITIVE_INFINITY;
+
+      if (elapsedMs >= cooldownMs) {
+        const now = new Date();
+        await prisma.$transaction(async (tx) => {
+          await tx.emailVerificationToken.updateMany({
+            where: { userId: user.id, usedAt: null },
+            data: { usedAt: now },
+          });
+          await tx.emailVerificationToken.create({
+            data: {
+              userId: user.id,
+              tokenHash,
+              expiresAt,
+            },
+          });
+        });
+
+        try {
+          await mailer.sendVerificationEmail(user.email, user.name, rawToken);
+        } catch (err) {
+          console.error("Failed to resend verification email:", err);
+        }
+      }
+    }
+
+    return {
+      message: GENERIC_RESEND_VERIFICATION_MESSAGE,
     };
   }
 
