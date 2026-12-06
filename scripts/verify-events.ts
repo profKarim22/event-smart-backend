@@ -1391,6 +1391,156 @@ async function run() {
   if (prevVenueLimit === undefined) delete process.env.VENUE_CREATE_RATE_LIMIT_MAX;
   else process.env.VENUE_CREATE_RATE_LIMIT_MAX = prevVenueLimit;
 
+  // 24. Admin Cancels Any Event (POST /events/:id/cancel — Item 4)
+  console.log("\n--- 24. Admin Cancels Any Event (Item 4) ---");
+  const admEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: `Admin Cancel Target ${Date.now()}`,
+      description: "Event to be cancelled by admin with cascade.",
+      format: "IN_PERSON",
+      categoryId: catConference.id,
+      venueId,
+      capacity: 50,
+      startAt: futureIso(28, 10),
+      endAt: futureIso(28, 18),
+    }),
+  });
+  const admEvId = admEvRes.body.data.id as number;
+  const admTtRes = await request(`/events/${admEvId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Pass", price: 150, capacity: 50 }),
+  });
+  const admTtId = admTtRes.body.data.id as number;
+  await request(`/events/${admEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/admin/events/${admEvId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "APPROVE" }),
+  });
+  await request(`/events/${admEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+
+  // Create a confirmed booking (will be cancelled & refunded)
+  const admBook = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ eventId: admEvId, items: [{ ticketTypeId: admTtId, quantity: 1 }] }),
+  });
+  await request(`/bookings/${admBook.body.data.id}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ simulate: "success" }),
+  });
+
+  // Authorization & validation checks
+  const cancelOtherOrg = await request(`/events/${admEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org2Token}` },
+    body: JSON.stringify({ reason: "Not my event" }),
+  });
+  assert(cancelOtherOrg.status === 404, "Other organizer POST /events/:id/cancel returns 404");
+
+  const cancelAtt = await request(`/events/${admEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ reason: "Attendee cannot cancel" }),
+  });
+  assert(cancelAtt.status === 403, "Attendee POST /events/:id/cancel returns 403");
+
+  const cancelNoReason = await request(`/events/${admEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({}),
+  });
+  assert(cancelNoReason.status === 400, "Admin cancel without reason returns 400");
+
+  const orgCancelNotifsBefore = await prisma.notification.count({
+    where: { userId: org1UserId, type: "EVENT_CANCELLED" },
+  });
+  const adminUser = await prisma.user.findUniqueOrThrow({ where: { email: process.env.ADMIN_EMAIL || "admin@smartevent.com" } });
+
+  const adminCancelOk = await request(`/events/${admEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ reason: "Safety compliance violation" }),
+  });
+  assert(
+    adminCancelOk.status === 200 &&
+      adminCancelOk.body.data.status === "CANCELLED" &&
+      adminCancelOk.body.data.cancelledById === adminUser.id &&
+      adminCancelOk.body.data.bookingsCancelled === 1 &&
+      adminCancelOk.body.data.paymentsRefunded === 1,
+    "Admin cancels another organizer's event with full cascade counts and sets cancelledById"
+  );
+
+  const orgCancelNotifsAfter = await prisma.notification.count({
+    where: { userId: org1UserId, type: "EVENT_CANCELLED" },
+  });
+  assert(
+    orgCancelNotifsAfter === orgCancelNotifsBefore + 1,
+    "Organizer receives EVENT_CANCELLED notification when admin cancels their event"
+  );
+
+  const cancelAlready = await request(`/events/${admEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ reason: "Cancel again" }),
+  });
+  assert(cancelAlready.status === 409, "Cancelling an already CANCELLED event returns 409");
+
+  // ACTIVE event cancelled by admin keeps USED-ticket booking untouched
+  const actEvRes = await request("/events", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({
+      title: `Admin Cancel Active ${Date.now()}`,
+      description: "Active event with USED ticket",
+      format: "IN_PERSON",
+      categoryId: catConference.id,
+      venueId,
+      capacity: 50,
+      startAt: futureIso(29, 10),
+      endAt: futureIso(29, 18),
+    }),
+  });
+  const actEvId = actEvRes.body.data.id as number;
+  const actTtRes = await request(`/events/${actEvId}/ticket-types`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+    body: JSON.stringify({ name: "Active Pass", price: 100, capacity: 50 }),
+  });
+  await request(`/events/${actEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/admin/events/${actEvId}/review`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ decision: "APPROVE" }),
+  });
+  await request(`/events/${actEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  const actBook = await request("/bookings", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ eventId: actEvId, items: [{ ticketTypeId: actTtRes.body.data.id, quantity: 1 }] }),
+  });
+  await request(`/bookings/${actBook.body.data.id}/pay`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${attToken}` },
+    body: JSON.stringify({ simulate: "success" }),
+  });
+  await prisma.ticket.updateMany({ where: { bookingId: actBook.body.data.id }, data: { status: "USED" } });
+  await prisma.event.update({ where: { id: actEvId }, data: { status: "ACTIVE" } });
+
+  const adminCancelActive = await request(`/events/${actEvId}/cancel`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ reason: "Emergency shutdown during active event" }),
+  });
+  assert(
+    adminCancelActive.status === 200 && adminCancelActive.body.data.bookingsLeftUntouched === 1,
+    "Admin cancel of ACTIVE event leaves booking with USED ticket untouched"
+  );
+
   // Summary
   console.log("\n==================================================");
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);

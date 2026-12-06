@@ -30,3 +30,9 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - **Request**: `{ "name": "Nile Hall", "address": "10 Corniche Rd", "city": "Cairo", "capacity": 500, "latitude": 30.0444, "longitude": 31.2357 }` (`latitude` and `longitude` must be sent together or both omitted; HTML stripped and whitespace collapsed).
 - **Response**: `201 Created` on insert, or `200 OK` returning the existing venue if `(name, city)` already exists (case- and whitespace-insensitive, enforced via unique index `venues_name_city_key`).
 - **Schema**: Added nullable `venues.created_by_id` FK → `users(id)` (`ON DELETE SET NULL`).
+
+## 2026-12-06 — Item 4: Admin Cancels Any Event (`POST /api/v1/events/:id/cancel`)
+- **Behaviour Extension**: `POST /api/v1/events/:id/cancel` now allows `ADMIN` users to cancel any cancellable event (in addition to the owning organizer), requiring `reason` (3..500 chars).
+- Reuses the full booking/payment/waiting-list/RFQ/contract/service-order cascade (including leaving `USED`-ticket bookings untouched on `ACTIVE` events).
+- Notifies the event's organizer (`EVENT_CANCELLED`) when cancelled by an admin.
+- **Schema**: Added nullable `events.cancelled_by_id` FK → `users(id)` (`ON DELETE SET NULL`), exposed as `cancelledById` on event responses.

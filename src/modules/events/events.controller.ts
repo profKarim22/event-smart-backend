@@ -82,7 +82,8 @@ export const cancelEvent: RequestHandler = async (req, res, next) => {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
     const { reason } = cancelEventSchema.parse(req.body);
-    const { event, summary } = await eventsService.cancel(req.user.id, id, reason);
+    const isAdmin = req.user.role === "ADMIN";
+    const { event, summary } = await eventsService.cancel(req.user.id, id, reason, isAdmin);
     res.json(
       ok({
         ...event,

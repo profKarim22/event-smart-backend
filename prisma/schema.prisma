@@ -107,6 +107,7 @@ model User {
   reportedDisputes        Dispute[] @relation("DisputeReporter")
   resolvedDisputes        Dispute[] @relation("DisputeResolver")
   createdVenues           Venue[]   @relation("VenueCreator")
+  cancelledEvents         Event[]   @relation("EventCanceller")
 
   @@index([roleId])
   @@index([status])
@@ -291,13 +292,15 @@ model Event {
   status             EventStatus @default(DRAFT)
   rejectionReason    String?     @map("rejection_reason") @db.Text
   cancellationReason String?     @map("cancellation_reason") @db.Text
+  cancelledById      Int?        @map("cancelled_by_id")
   publishedAt        DateTime?   @map("published_at")
   createdAt          DateTime    @default(now()) @map("created_at")
   updatedAt          DateTime    @updatedAt @map("updated_at")
 
-  organizer Organizer     @relation(fields: [organizerId], references: [userId], onDelete: Restrict)
-  category  EventCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
-  venue     Venue?        @relation(fields: [venueId], references: [id], onDelete: Restrict)
+  organizer   Organizer     @relation(fields: [organizerId], references: [userId], onDelete: Restrict)
+  cancelledBy User?         @relation("EventCanceller", fields: [cancelledById], references: [id], onDelete: SetNull)
+  category    EventCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  venue       Venue?        @relation(fields: [venueId], references: [id], onDelete: Restrict)
 
   schedules          EventSchedule[]
   speakers           EventSpeaker[]

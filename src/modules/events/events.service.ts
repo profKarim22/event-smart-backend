@@ -48,6 +48,7 @@ const eventBaseSelect = {
   status: true,
   rejectionReason: true,
   cancellationReason: true,
+  cancelledById: true,
   publishedAt: true,
   createdAt: true,
   updatedAt: true,
@@ -525,15 +526,20 @@ export class EventsService {
     return this.getOwned(userId, id);
   }
 
-  async cancel(userId: number, id: number, reason: string) {
-    const event = await this.findOwned(userId, id);
+  async cancel(userId: number, id: number, reason: string, isAdmin = false) {
+    const event = isAdmin
+      ? await prisma.event.findUnique({ where: { id } })
+      : await this.findOwned(userId, id);
+    if (!event) {
+      throw new AppError(404, "EVENT_NOT_FOUND", "Event not found");
+    }
     assertTransition(event.status, "CANCELLED");
 
     const result = await prisma.$transaction(async (tx) => {
       // 1. Conditional event status change
       const updateRes = await tx.event.updateMany({
-        where: { id, status: event.status, organizerId: userId },
-        data: { status: "CANCELLED", cancellationReason: reason },
+        where: { id, status: event.status, ...(isAdmin ? {} : { organizerId: userId }) },
+        data: { status: "CANCELLED", cancellationReason: reason, cancelledById: userId },
       });
       if (updateRes.count === 0) {
         throw this.concurrentChange();
@@ -794,6 +800,18 @@ export class EventsService {
         .notifyMany(vendorUserIds, {
           type: NotificationType.EVENT_CANCELLED,
           ...notificationTemplates.eventCancelledVendor(result.event.title, reason),
+        })
+        .catch(() => {});
+    }
+
+    // When an admin cancels another organizer's event, also notify the organizer
+    if (isAdmin && event.organizerId !== userId) {
+      await notificationsService
+        .notify(event.organizerId, {
+          type: NotificationType.EVENT_CANCELLED,
+          title: "Event Cancelled by Admin",
+          message: `Your event "${result.event.title}" was cancelled by an administrator. Reason: ${reason}`,
+          actionUrl: `/organizer/events/${id}`,
         })
         .catch(() => {});
     }
