@@ -212,3 +212,36 @@ Content-Type: application/json
 
 ### Public Event Search with Conditional External Fallback (FR-E07)
 GET {{baseUrl}}/events?q=QuantumSummit&city=Cairo
+
+### Create Venue (Organizer or Admin; 201 Created or 200 Existing on (name, city))
+POST {{baseUrl}}/venues
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "name": "Nile Conference Hall",
+  "address": "10 Corniche El Nil",
+  "city": "Cairo",
+  "capacity": 500,
+  "latitude": 30.0444,
+  "longitude": 31.2357
+}
+
+### Limited Edit on Approved/Published Event (description, coverImagePath, endAt, capacity)
+PATCH {{baseUrl}}/events/{{eventId}}
+Authorization: Bearer {{organizerToken}}
+Content-Type: application/json
+
+{
+  "description": "Updated published event description with expanded Q&A.",
+  "capacity": 250
+}
+
+### Admin Cancels Any Event (full cascade + organizer notification)
+POST {{baseUrl}}/events/{{eventId}}/cancel
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "reason": "Cancelled by platform admin due to venue safety notice."
+}

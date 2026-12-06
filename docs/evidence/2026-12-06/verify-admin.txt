@@ -1,0 +1,94 @@
+
+> smartevent-backend@1.0.0 verify:admin
+> tsx scripts/run-test.ts scripts/verify-admin-users.ts
+
+==================================================
+Admin User Management & Suspension Verification
+Testing against: http://localhost:46307/api/v1
+==================================================
+
+[0mPOST /api/v1/auth/login [32m200[0m 242.701 ms - 404[0m
+  ✅ PASS: Admin login successful
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      susp_target_1796527494926_8id4e@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Suspension Target User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: ead99ddb5d26bb85d3a5ce795c444f0fe5f267836e29a80049efcdeb62c7e204
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=ead99ddb5d26bb85d3a5ce795c444f0fe5f267836e29a80049efcdeb62c7e204
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 111.751 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 97.925 ms - 435[0m
+  ✅ PASS: Target attendee logged in successfully
+[0mGET /api/v1/admin/users [33m403[0m 12.714 ms - 220[0m
+  ✅ PASS: Non-admin gets 403 on GET /admin/users
+[0mPATCH /api/v1/admin/users/17/status [33m403[0m 3.586 ms - 220[0m
+  ✅ PASS: Non-admin gets 403 on PATCH /admin/users/:id/status
+[0mPATCH /api/v1/admin/users/1/status [33m409[0m 8.353 ms - 221[0m
+  ✅ PASS: Admin cannot suspend self (409 CANNOT_MODIFY_SELF)
+[0mPATCH /api/v1/admin/users/18/status [33m409[0m 6.165 ms - 242[0m
+  ✅ PASS: Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)
+[0mPATCH /api/v1/admin/users/17/status [32m200[0m 47.540 ms - 320[0m
+  ✅ PASS: Admin suspends target user successfully (Status 200)
+  ✅ PASS: User status updated to SUSPENDED
+[0mGET /api/v1/users/me [33m403[0m 2.254 ms - 212[0m
+  ✅ PASS: Held access token stops working on next request (403 ACCOUNT_SUSPENDED)
+[0mPOST /api/v1/auth/login [33m403[0m 67.523 ms - 212[0m
+  ✅ PASS: Suspended user cannot log in (403 ACCOUNT_SUSPENDED)
+[0mPOST /api/v1/auth/refresh [33m401[0m 6.580 ms - 274[0m
+  ✅ PASS: Refresh with old refresh token fails (401/403)
+[0mPATCH /api/v1/admin/users/17/status [32m200[0m 21.732 ms - 317[0m
+  ✅ PASS: Admin reactivates user (Status 200)
+  ✅ PASS: User status restored to ACTIVE
+[0mPOST /api/v1/auth/login [32m200[0m 129.877 ms - 435[0m
+  ✅ PASS: Reactivation restores login successfully (Status 200)
+[0mGET /api/v1/admin/users?page=1&limit=5 [32m200[0m 29.349 ms - 1786[0m
+  ✅ PASS: GET /admin/users returns 200
+  ✅ PASS: Pagination meta page is 1
+  ✅ PASS: Pagination meta limit is 5
+  ✅ PASS: Pagination meta total is a number
+  ✅ PASS: Password hash is NEVER returned
+[0mGET /api/v1/admin/users?role=VENDOR [32m200[0m 8.799 ms - 1269[0m
+  ✅ PASS: Filter by role returns 200
+  ✅ PASS: All items match role VENDOR
+[0mGET /api/v1/admin/users?q=susp_target_1796527494926_8id4e%40test.com [32m200[0m 9.673 ms - 434[0m
+  ✅ PASS: Search by q returns 200
+  ✅ PASS: Search q matched target email
+
+--- Admin Creates Users (POST /admin/users — Item 5) ---
+[0mPOST /api/v1/admin/users [33m401[0m 0.368 ms - 214[0m
+  ✅ PASS: Anonymous POST /admin/users returns 401
+[0mPOST /api/v1/admin/users [33m403[0m 3.353 ms - 220[0m
+  ✅ PASS: Non-admin POST /admin/users returns 403
+[0mPOST /api/v1/admin/users [33m400[0m 3.241 ms - 286[0m
+  ✅ PASS: POST /admin/users with weak password returns 400
+[0mPOST /api/v1/admin/users [32m201[0m 85.551 ms - 380[0m
+  ✅ PASS: POST /admin/users creates ACTIVE ATTENDEE with lowercase email, Customer profile, and never returns password
+[0mPOST /api/v1/admin/users [33m409[0m 2.779 ms - 225[0m
+  ✅ PASS: Duplicate email on POST /admin/users returns 409 EMAIL_ALREADY_EXISTS
+[0mPOST /api/v1/admin/users [32m201[0m 132.013 ms - 398[0m
+  ✅ PASS: POST /admin/users creates ORGANIZER without password and emails 48h set-password link
+[0mPOST /api/v1/auth/reset-password [32m200[0m 145.615 ms - 131[0m
+[0mPOST /api/v1/auth/reset-password [33m400[0m 1.838 ms - 233[0m
+[0mPOST /api/v1/auth/login [32m200[0m 66.736 ms - 424[0m
+  ✅ PASS: Set-password link works once (200), rejects reuse (400), and allows login with chosen password (200)
+[0mPOST /api/v1/admin/users [32m201[0m 126.530 ms - 421[0m
+  ✅ PASS: POST /admin/users creates VENDOR with ExecutionCompany KYC status PENDING
+[0mPOST /api/v1/admin/users [32m201[0m 171.277 ms - 354[0m
+  ✅ PASS: POST /admin/users creates ADMIN and notifies other active admins
+[0mPOST /api/v1/admin/users [32m201[0m 190.020 ms - 379[0m
+  ✅ PASS: Throwing mailer does not fail POST /admin/users (201)
+
+==================================================
+Verification Complete: 33 Passed, 0 Failed
+==================================================
+

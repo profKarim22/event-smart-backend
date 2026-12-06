@@ -251,3 +251,23 @@ Content-Type: application/json
   "currentPassword": "{{userPassword}}",
   "newPassword": "{{newUserPassword}}"
 }
+
+### Resend Verification Email (Anti-enumeration, 60s cooldown, 5/hr per email)
+POST {{baseUrl}}/auth/resend-verification
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com"
+}
+
+### Admin Create User (optional password; if omitted, emails 48h set-password link)
+POST {{baseUrl}}/admin/users
+Authorization: Bearer {{adminAccessToken}}
+Content-Type: application/json
+
+{
+  "name": "New Organizer",
+  "email": "new.organizer@example.com",
+  "phone": "+201001112233",
+  "role": "ORGANIZER"
+}

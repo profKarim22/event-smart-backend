@@ -1,0 +1,261 @@
+
+> smartevent-backend@1.0.0 verify:compat
+> tsx scripts/run-test.ts scripts/verify-compat.ts
+
+==================================================
+MariaDB Specific Compatibility Verification Suite
+Testing against: http://localhost:35353/api/v1
+==================================================
+
+>>> CHECK 1: JSON Columns (Customer preferencesJson & Vendor service_areas_json)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      cust_json_1796527498492_hx686@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Customer Json Test,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: e1de26a66a100ab9d7409270be4b2a59b21ffd4a11029fec65ca081adfe35093
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e1de26a66a100ab9d7409270be4b2a59b21ffd4a11029fec65ca081adfe35093
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 409.926 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 121.976 ms - 429[0m
+[0mPATCH /api/v1/users/me [32m200[0m 30.700 ms - 539[0m
+[0mGET /api/v1/users/me [32m200[0m 5.653 ms - 539[0m
+Customer preferencesJson Raw Returned: {"theme":"dark","categories":["music","tech"]}
+Type of preferencesJson: object
+Is real object (not string): true
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      vendor_json_1796527498492_hx686@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Vendor Json Test,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: d93f9288a71da766fb08a83ea0b4a0289c66544789ad23c4d6d4d0fbcfcb455b
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d93f9288a71da766fb08a83ea0b4a0289c66544789ad23c4d6d4d0fbcfcb455b
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 109.573 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 99.840 ms - 424[0m
+[0mPATCH /api/v1/users/me [32m200[0m 66.825 ms - 967[0m
+[0mGET /api/v1/users/me [32m200[0m 8.408 ms - 967[0m
+Vendor serviceAreasJson Raw Returned: ["Cairo","Giza","Alexandria"]
+Is real Array object (not string): true
+✅ JSON Columns Status: OK
+
+>>> CHECK 2: Decimal (100.50 ticket price, 2 x 100.50 = 201.00 booking total)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_dec_1796527498492_hx686@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Org Decimal Test,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: fd813dcaa6601d19fe162b409caaf252e3066cf4e2a4df555f9351f02ddbf410
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=fd813dcaa6601d19fe162b409caaf252e3066cf4e2a4df555f9351f02ddbf410
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 80.626 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 88.876 ms - 427[0m
+[0mPOST /api/v1/events [32m201[0m 30.282 ms - 668[0m
+[0mPOST /api/v1/events/46/ticket-types [32m201[0m 58.435 ms - 240[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Decimal Precision Event 1796527498492_hx686" (ID: 46) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796527490616@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Decimal Precision Event 1796527498492_hx686" (ID: 46) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796527494926_8id4e@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Decimal Precision Event 1796527498492_hx686" (ID: 46) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796527495881@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Decimal Precision Event 1796527498492_hx686" (ID: 46) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/46/submit [32m200[0m 47.524 ms - 791[0m
+[0mPOST /api/v1/auth/login [32m200[0m 79.847 ms - 404[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_dec_1796527498492_hx686@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Decimal Precision Event 1796527498492_hx686" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/46/review [32m200[0m 72.287 ms - 783[0m
+[0mPOST /api/v1/events/46/publish [32m200[0m 31.902 ms - 806[0m
+[0mPOST /api/v1/bookings [32m201[0m 28.209 ms - 503[0m
+Ticket Type Price in API response: 100.5
+Ticket Type Price in Database: 100.5
+Booking Total in API response: 201
+Booking Total in Database: 201
+✅ Decimal Precision Status: OK
+
+>>> CHECK 3: Dates (Explicit UTC ISO string round-trip without timezone drift)
+[0mPOST /api/v1/events [32m201[0m 30.798 ms - 651[0m
+[0mGET /api/v1/events/47 [32m200[0m 6.746 ms - 689[0m
+Input StartAt UTC:    2027-03-06T14:30:00.000Z
+Returned StartAt UTC: 2027-03-06T14:30:00.000Z
+Input EndAt UTC:      2027-03-06T20:45:00.000Z
+Returned EndAt UTC:   2027-03-06T20:45:00.000Z
+✅ Dates Round-trip Status: OK
+
+>>> CHECK 4: Concurrency (20 concurrent bookings for 5 seats & 10 concurrent scans)
+[0mPOST /api/v1/events [32m201[0m 8.043 ms - 648[0m
+[0mPOST /api/v1/events/48/ticket-types [32m201[0m 29.754 ms - 226[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Event 1796527498492_hx686" (ID: 48) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796527490616@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Event 1796527498492_hx686" (ID: 48) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796527494926_8id4e@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Event 1796527498492_hx686" (ID: 48) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796527495881@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Event 1796527498492_hx686" (ID: 48) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/48/submit [32m200[0m 43.128 ms - 757[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_dec_1796527498492_hx686@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Concurrency Event 1796527498492_hx686" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/48/review [32m200[0m 35.293 ms - 749[0m
+[0mPOST /api/v1/events/48/publish [32m200[0m 9.615 ms - 772[0m
+Firing 20 simultaneous booking requests using attendee token...
+[0mPOST /api/v1/bookings [32m201[0m 60.407 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 83.222 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 96.132 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 96.041 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 105.844 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 94.107 ms - 256[0m
+[0mPOST /api/v1/bookings [32m201[0m 106.059 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 103.904 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 91.610 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 88.071 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 85.428 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 80.895 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 77.430 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 74.702 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 70.047 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 66.107 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 62.677 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 59.435 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 54.125 ms - 256[0m
+[0mPOST /api/v1/bookings [33m409[0m 50.557 ms - 256[0m
+Concurrent Booking Results: 5 Succeeded (201), 15 Sold Out (409)
+Database availableQuantity: 0
+
+Preparing 1 ticket for 10 concurrent scans...
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      cust_json_1796527498492_hx686@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #27 for "Concurrency Event 1796527498492_hx686" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/27/pay [32m200[0m 119.976 ms - 816[0m
+[0mGET /api/v1/tickets/me [32m200[0m 13.890 ms - 290[0m
+[0mGET /api/v1/tickets/70/qr [32m200[0m 42.996 ms - 5807[0m
+Firing 10 simultaneous check-in scan requests...
+[0mPOST /api/v1/checkins/verify [33m400[0m 53.208 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 54.748 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 55.714 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 56.927 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 64.796 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 66.571 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 63.955 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 64.530 ms - 404[0m
+[0mPOST /api/v1/checkins/verify [33m400[0m 68.487 ms - 404[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      cust_json_1796527498492_hx686@test.com
+│ Subject: Check-in Successful
+├─────────────────────────────────────────────────────────────────────────────
+│ Ticket SE-7573D9F2 for "Concurrency Event 1796527498492_hx686" was checked in successfully. Enjoy the event!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/checkins/verify [32m200[0m 88.450 ms - 199[0m
+Concurrent Scan Results: 1 Succeeded (200), 9 Already Used (400)
+Database checkins row count: 1
+✅ Concurrency Status: OK
+
+==================================================
+OVERALL COMPATIBILITY: ALL CHECKS OK
+==================================================

@@ -1,0 +1,17 @@
+
+> smartevent-backend@1.0.0 api:breaking
+> tsx scripts/check-breaking.ts
+
+==================================================
+SmartEvent - OpenAPI Breaking-Change Checker
+==================================================
+  ✅ PASS: [self-test] Detects removed path
+  ✅ PASS: [self-test] Detects new required request property
+  ✅ PASS: [self-test] Detects removed enum value
+  ✅ PASS: [self-test] Allows additive optional request prop, response prop, and enum value
+  ✅ PASS: [self-test] Allowlist entry accepts explicitly allowlisted break
+  ✅ PASS: Zero breaking OpenAPI changes against docs/openapi.baseline.json
+
+==================================================
+Verification Complete: 6 Passed, 0 Failed
+==================================================

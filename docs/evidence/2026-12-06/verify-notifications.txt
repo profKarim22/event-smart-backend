@@ -1,0 +1,270 @@
+
+> smartevent-backend@1.0.0 verify:notifications
+> tsx scripts/run-test.ts scripts/verify-notifications.ts
+
+==================================================
+SmartEvent - Notifications Verification Suite
+==================================================
+Target API URL: http://localhost:37499/api/v1
+Target Socket URL: http://localhost:37499
+[0mPOST /api/v1/auth/login [32m200[0m 230.986 ms - 404[0m
+[0mPOST /api/v1/auth/register [32m201[0m 105.773 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 155.399 ms - 447[0m
+[0mPOST /api/v1/auth/register [32m201[0m 184.659 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 151.773 ms - 449[0m
+[0mPOST /api/v1/auth/register [32m201[0m 267.054 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 194.701 ms - 449[0m
+[0mPOST /api/v1/auth/register [32m201[0m 479.821 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 145.116 ms - 442[0m
+
+--- 1. Notification Preferences & Defaults ---
+[0mGET /api/v1/users/me/notification-preferences [33m401[0m 1.270 ms - 214[0m
+  ✅ PASS: Anonymous GET /users/me/notification-preferences returns 401
+[0mGET /api/v1/users/me/notification-preferences [32m200[0m 12.338 ms - 123[0m
+  ✅ PASS: GET /users/me/notification-preferences returns 200
+  ✅ PASS: Default emailEnabled is true
+  ✅ PASS: Default smsEnabled is false
+  ✅ PASS: Default bookingUpdates is true
+  ✅ PASS: Default marketingAlerts is false
+[0mPATCH /api/v1/users/me/notification-preferences [33m400[0m 5.879 ms - 212[0m
+  ✅ PASS: PATCH preferences with unknown extra property rejected with 400
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 43.143 ms - 123[0m
+  ✅ PASS: PATCH /users/me/notification-preferences returns 200
+  ✅ PASS: marketingAlerts updated to true
+  ✅ PASS: emailEnabled updated to false
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 8.895 ms - 123[0m
+
+--- 2. Realtime Push via Socket.IO ---
+  ✅ PASS: Socket connected and authenticated for attendee
+  ✅ PASS: Socket2 connected and authenticated for organizer
+  ✅ PASS: Socket client received 'notification' event within 2s
+  ✅ PASS: Realtime event payload has correct title
+  ✅ PASS: Another user does not receive the notification on their socket connection
+
+--- 3. Read Flow & Notification Management ---
+[0mGET /api/v1/notifications [33m401[0m 0.610 ms - 214[0m
+  ✅ PASS: Anonymous GET /notifications returns 401
+[0mGET /api/v1/notifications?page=1&limit=10 [32m200[0m 16.730 ms - 306[0m
+  ✅ PASS: GET /notifications returns 200
+  ✅ PASS: Notifications returned as array
+  ✅ PASS: Meta total count is >= 1
+[0mGET /api/v1/notifications/unread-count [32m200[0m 5.861 ms - 54[0m
+  ✅ PASS: GET /notifications/unread-count returns 200
+  ✅ PASS: Unread count reflects unread notifications
+[0mPATCH /api/v1/notifications/199/read [32m200[0m 19.266 ms - 271[0m
+  ✅ PASS: PATCH /notifications/:id/read returns 200
+  ✅ PASS: Notification isRead is true
+  ✅ PASS: Notification readAt is populated
+[0mPATCH /api/v1/notifications/199/read [32m200[0m 2.723 ms - 271[0m
+  ✅ PASS: Marking already read notification is idempotent (returns 200)
+[0mPATCH /api/v1/notifications/199/read [33m404[0m 2.383 ms - 208[0m
+  ✅ PASS: Another user accessing notification gets 404
+[0mDELETE /api/v1/notifications/199 [33m404[0m 3.474 ms - 208[0m
+  ✅ PASS: Another user deleting notification gets 404
+[0mPOST /api/v1/notifications/read-all [32m200[0m 6.213 ms - 55[0m
+  ✅ PASS: POST /notifications/read-all returns 200
+  ✅ PASS: updatedCount >= 1
+[0mGET /api/v1/notifications/unread-count [32m200[0m 2.628 ms - 54[0m
+  ✅ PASS: Unread count is 0 after mark-all-read
+[0mDELETE /api/v1/notifications/199 [32m200[0m 30.862 ms - 53[0m
+  ✅ PASS: DELETE /notifications/:id returns 200
+  ✅ PASS: Notification is deleted from database
+
+--- 4. Hook Verifications with Exact Row Counts ---
+[0mPOST /api/v1/events [32m201[0m 114.819 ms - 681[0m
+[0mPOST /api/v1/events/53/ticket-types [32m201[0m 62.204 ms - 227[0m
+[0mPOST /api/v1/events/53/submit [32m200[0m 84.597 ms - 791[0m
+  ✅ PASS: Hook 4 (Submit): Admin received exact 1 EVENT_SUBMITTED notification (before=11, after=12)
+[0mPOST /api/v1/admin/events/53/review [32m200[0m 65.386 ms - 783[0m
+  ✅ PASS: Hook 4 (Review): Organizer received exact 1 EVENT_APPROVED notification (before=0, after=1)
+[0mPOST /api/v1/events/53/publish [32m200[0m 56.804 ms - 806[0m
+[0mPOST /api/v1/bookings [32m201[0m 68.308 ms - 483[0m
+[0mPOST /api/v1/bookings/32/pay [32m200[0m 111.755 ms - 815[0m
+  ✅ PASS: Booking payment succeeded
+  ✅ PASS: Hook 1 (Booking Confirmed): Attendee received exact 1 BOOKING_CONFIRMED row (before=0, after=1)
+  ✅ PASS: Hook 1: Email dispatched to attendee for confirmed booking
+[0mGET /api/v1/tickets/me [32m200[0m 13.725 ms - 289[0m
+[0mGET /api/v1/tickets/71/qr [32m200[0m 46.707 ms - 5819[0m
+[0mPOST /api/v1/checkins/verify [32m200[0m 547.842 ms - 209[0m
+  ✅ PASS: Ticket check-in scan succeeded
+  ✅ PASS: Hook 7 (Check-in Successful): Attendee received exact 1 CHECKIN_SUCCESSFUL notification (before=0, after=1)
+  ✅ PASS: Hook 5 (KYC Submit): Admin received exact 1 KYC_SUBMITTED notification
+  ✅ PASS: Hook 5 (KYC Review): Vendor received exact 1 KYC_REVIEWED notification
+[0mPOST /api/v1/rfq [32m201[0m 49.999 ms - 537[0m
+  ✅ PASS: Hook 6 (RFQ Created): Verified vendor offering service received exact 1 RFQ_CREATED notification
+[0mPOST /api/v1/quotations [32m201[0m 43.350 ms - 411[0m
+  ✅ PASS: Hook 6 (Quotation Submitted): Organizer received exact 1 QUOTATION_SUBMITTED notification
+[0mPATCH /api/v1/rfq/18/select-vendor [32m200[0m 50.704 ms - 820[0m
+  ✅ PASS: Hook 6 (Contract Awarded): Winning vendor received exact 1 CONTRACT_AWARDED notification
+[0mPATCH /api/v1/service-orders/10/status [32m200[0m 50.751 ms - 420[0m
+  ✅ PASS: Hook 6 (Order Status Changed): Organizer received exact 1 ORDER_STATUS_CHANGED notification when vendor accepted
+  ✅ PASS: Actor is never notified of their own action
+[0mPOST /api/v1/events/53/cancel [32m200[0m 150.146 ms - 1336[0m
+  ✅ PASS: Hook 2 (Event Cancelled): Attendee received exact 1 EVENT_CANCELLED notification
+  ✅ PASS: Hook 2 (Event Cancelled): Affected vendor received exact 1 EVENT_CANCELLED notification
+
+--- 5. Preferences Suppression & Delivery Rules ---
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 15.340 ms - 124[0m
+  ✅ PASS: bookingUpdates=false suppresses BOOKING in-app notification creation
+  ✅ PASS: bookingUpdates=false suppresses booking notifications but not others
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 14.239 ms - 124[0m
+  ✅ PASS: emailEnabled=false still creates in-app notification row
+  ✅ PASS: emailEnabled=false prevents sending email
+[0mPATCH /api/v1/users/me/notification-preferences [32m200[0m 4.899 ms - 123[0m
+[0mPOST /api/v1/auth/register [32m201[0m 120.698 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 271.798 ms - 447[0m
+  ✅ PASS: Suspended user is never notified (0 rows created)
+
+--- 6. Failure Isolation ---
+[0mPOST /api/v1/events [32m201[0m 9.689 ms - 666[0m
+[0mPOST /api/v1/events/54/ticket-types [32m201[0m 10.205 ms - 228[0m
+[0mPOST /api/v1/events/54/submit [32m200[0m 26.414 ms - 777[0m
+[0mPOST /api/v1/admin/events/54/review [32m200[0m 14.279 ms - 769[0m
+[0mPOST /api/v1/events/54/publish [32m200[0m 16.349 ms - 792[0m
+[0mPOST /api/v1/bookings [32m201[0m 11.450 ms - 476[0m
+[0mPOST /api/v1/bookings/33/pay [32m200[0m 24.310 ms - 808[0m
+  ✅ PASS: Payment succeeds with 200 even when email delivery throws an error (failure isolation)
+[0mPOST /api/v1/events/54/cancel [32m200[0m 21.643 ms - 1318[0m
+  ✅ PASS: Event cancellation succeeds with 200 even when mailer throws an error (failure isolation)
+[0mPOST /api/v1/auth/register [32m201[0m 76.545 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 73.478 ms - 438[0m
+[0mPATCH /api/v1/admin/companies/38/kyc [32m200[0m 16.341 ms - 178[0m
+  ✅ PASS: KYC review succeeds with 200 even when mailer throws an error (failure isolation)
+
+--- 7. Waiting List Seat Release & Concurrency ---
+[0mPOST /api/v1/events [32m201[0m 6.460 ms - 678[0m
+[0mPOST /api/v1/auth/register [32m201[0m 77.628 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 91.707 ms - 433[0m
+[0mPOST /api/v1/auth/register [32m201[0m 84.057 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 74.964 ms - 433[0m
+[0mPOST /api/v1/auth/register [32m201[0m 87.440 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 80.983 ms - 433[0m
+  ✅ PASS: onSeatsReleased(2) returns 2 actually notified
+  ✅ PASS: First FIFO entry (w1) status is NOTIFIED in DB
+  ✅ PASS: Second FIFO entry (w2) status is NOTIFIED in DB
+  ✅ PASS: Third FIFO entry (w3) status remains WAITING in DB
+  ✅ PASS: w1 received exact 1 SEATS_RELEASED notification
+  ✅ PASS: Second release notifies remaining 1 entry (w3)
+  ✅ PASS: Third entry (w3) status is now NOTIFIED in DB
+  ✅ PASS: A second release when no WAITING entries remain returns 0
+  ✅ PASS: A second release does not re-notify already notified entries
+[0mPOST /api/v1/auth/register [32m201[0m 74.885 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 66.280 ms - 435[0m
+[0mPOST /api/v1/auth/register [32m201[0m 79.294 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 77.273 ms - 435[0m
+[0mPOST /api/v1/events [32m201[0m 12.700 ms - 660[0m
+  ✅ PASS: Two simultaneous seat releases notified exactly 2 total entries without collisions (A=1, B=1)
+  ✅ PASS: Concurrent attendee c1 received exactly 1 notification (never duplicate)
+  ✅ PASS: Concurrent attendee c2 received exactly 1 notification (never duplicate)
+
+--- 8. Admin Broadcast Notifications ---
+[0mPOST /api/v1/admin/notifications/broadcast [33m401[0m 0.458 ms - 214[0m
+  ✅ PASS: Anonymous POST /admin/notifications/broadcast returns 401
+[0mPOST /api/v1/admin/notifications/broadcast [33m403[0m 1.508 ms - 220[0m
+  ✅ PASS: Non-admin POST /admin/notifications/broadcast returns 403
+[0mPOST /api/v1/auth/register [32m201[0m 87.203 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 77.504 ms - 443[0m
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 27.826 ms - 54[0m
+  ✅ PASS: Broadcast to ATTENDEES returns 200
+  ✅ PASS: Broadcast ATTENDEES exact count matches DB (18 == 18)
+  ✅ PASS: Realtime SYSTEM_BROADCAST delivered to connected recipient with HTML stripped
+  ✅ PASS: Suspended user received 0 broadcast notifications
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 11.016 ms - 54[0m
+  ✅ PASS: Broadcast ORGANIZERS exact count matches DB (10 == 10)
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 7.938 ms - 54[0m
+  ✅ PASS: Broadcast VENDORS exact count matches DB (10 == 10)
+[0mPOST /api/v1/admin/notifications/broadcast [32m200[0m 15.692 ms - 54[0m
+  ✅ PASS: Broadcast ALL with throwing mailer returns 200 and exact DB count (41 == 41)
+  ✅ PASS: Broadcast sender (admin) receives 0 broadcast notifications
+[0mPOST /api/v1/admin/notifications/broadcast [33m400[0m 1.993 ms - 270[0m
+  ✅ PASS: Invalid broadcast audience returns 400
+[0mPOST /api/v1/admin/notifications/broadcast [33m429[0m 1.551 ms - 257[0m
+  ✅ PASS: 6th broadcast within 1 hour returns 429 RATE_LIMIT_EXCEEDED
+
+--- 9. Stable Pagination Tiebreaker (GET /notifications) ---
+[0mPOST /api/v1/auth/register [32m201[0m 81.141 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 89.402 ms - 419[0m
+[0mGET /api/v1/notifications?limit=10&page=1 [32m200[0m 10.372 ms - 2133[0m
+  ✅ PASS: GET /notifications tiebreaker page 1 returns 200
+[0mGET /api/v1/notifications?limit=10&page=2 [32m200[0m 8.793 ms - 2125[0m
+  ✅ PASS: GET /notifications tiebreaker page 2 returns 200
+[0mGET /api/v1/notifications?limit=10&page=3 [32m200[0m 4.615 ms - 1103[0m
+  ✅ PASS: GET /notifications tiebreaker page 3 returns 200
+  ✅ PASS: GET /notifications with 25 identical createdAt rows paginates 25 unique IDs with no duplicates or gaps (got 25, unique=25)
+
+==================================================
+Verification Complete: 84 Passed, 0 Failed
+==================================================
+[Notifications] Email send error for user 1: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at <anonymous> (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:195:28)
+    at Array.map (<anonymous>)
+    at NotificationsService.notifyMany (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:193:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.submit (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:519:7)
+    at async submitEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:62:19)
+[Notifications] Email send error for user 16: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at <anonymous> (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:195:28)
+    at Array.map (<anonymous>)
+    at NotificationsService.notifyMany (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:193:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.submit (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:519:7)
+    at async submitEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:62:19)
+[Notifications] Email send error for user 18: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at <anonymous> (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:195:28)
+    at Array.map (<anonymous>)
+    at NotificationsService.notifyMany (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:193:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.submit (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:519:7)
+    at async submitEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:62:19)
+[Notifications] Email send error for user 22: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at <anonymous> (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:195:28)
+    at Array.map (<anonymous>)
+    at NotificationsService.notifyMany (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:193:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.submit (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:519:7)
+    at async submitEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:62:19)
+[Notifications] Email send error for user 35: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:87:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.review (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:1222:7)
+    at async reviewEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:132:19)
+[Notifications] Email send error for user 33: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:87:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async BookingsService.payBooking (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/bookings/bookings.service.ts:407:7)
+    at async payBooking (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/bookings/bookings.controller.ts:52:20)
+[Notifications] Email send error for user 33: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at <anonymous> (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:195:28)
+    at Array.map (<anonymous>)
+    at NotificationsService.notifyMany (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:193:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async EventsService.cancel (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.service.ts:796:7)
+    at async cancelEvent (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/events/events.controller.ts:86:32)
+Failed to send verification email: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at TestMailer.sendVerificationEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:86:16)
+    at Object.sendVerificationEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:108:18)
+    at AuthService.register (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/auth/auth.service.ts:100:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async register (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/auth/auth.controller.ts:17:20)
+[Notifications] Email send error for user 38: Error: SMTP connection simulated failure
+    at TestMailer.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-notifications.ts:81:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:106:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:87:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async MarketplaceService.reviewKyc (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/marketplace/marketplace.service.ts:336:7)
+    at async patchAdminCompanyKyc (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/marketplace/marketplace.controller.ts:114:20)

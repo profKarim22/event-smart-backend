@@ -83,7 +83,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
    npm run verify:security
    npm run verify:docs
    ```
-   To run all 15 verification suites (**862 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
+   To run all 16 verification suites (**922 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
    ```bash
    npm run verify:all
    ```
@@ -102,6 +102,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `JWT_ACCESS_EXPIRES_IN` | `15m` | No | Access token TTL. |
 | `REFRESH_TOKEN_DAYS` | `30` | No | Opaque refresh token lifetime in days. |
 | `APP_BASE_URL` | `http://localhost:4000` | No | Base URL used in verification and password reset links. |
+| `FRONTEND_URL` | `http://localhost:5173` (dev/test) / *(none)* (prod) | Yes (`https://`) | Frontend base URL used to build `shareUrl` on public `GET /api/v1/events/:id` responses. |
 | `ADMIN_EMAIL` | *(optional)* | No (for seed) | Initial admin email used by `prisma/seed.ts`. |
 | `ADMIN_PASSWORD` | *(optional)* | Yes for seed (`>= 12` chars) | Initial admin password; production seed rejects known defaults. |
 | `QR_SIGNING_SECRET` | *(none)* | Yes (`>= 32` chars) | HMAC-SHA256 secret for signing and verifying QR ticket tokens. |
@@ -154,13 +155,14 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `verify:dashboards` | `tsx scripts/verify-dashboards.ts` | Verify organizer, vendor, and admin analytics dashboards. |
 | `verify:ai` | `tsx scripts/verify-ai.ts` | Verify AI contract schemas, chat, recommendations, logistics, vendor matches, circuit breaker. |
 | `verify:security` | `tsx scripts/verify-security.ts` | Verify production env validation, CORS, 100 KB limit, log redaction, error sanitization. |
-| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 127-route Express parity, RBAC slugs, rate limits, auth. |
+| `verify:docs` | `tsx scripts/verify-docs.ts` | Verify OpenAPI 3.1 validity, 130-route Express parity, RBAC slugs, rate limits, auth, Socket.IO events. |
 | `verify:disputes` | `tsx scripts/verify-disputes.ts` | Verify booking & service-order disputes, contract DISPUTED transition, admin resolution. |
+| `api:breaking` | `tsx scripts/check-breaking.ts` | Verify zero breaking OpenAPI changes against `docs/openapi.baseline.json` (plus 5 self-tests). |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
 | `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
-| `evidence` | `tsx scripts/evidence.ts` | Run all 15 `verify:*` suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
+| `evidence` | `tsx scripts/evidence.ts` | Run all 16 verification suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
 | `audit:prod` | `npm audit --omit=dev` | Run npm vulnerability audit on production dependencies. |
-| `verify:all` | *(runs all 15 `verify:*` scripts)* | Full end-to-end verification suite. |
+| `verify:all` | *(runs all 16 verification scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
 | `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md`. |
@@ -180,6 +182,7 @@ See [docs/demo-script.md](docs/demo-script.md) (Arabic defense walkthrough) and 
 
 - **Swagger UI**: `http://localhost:4000/api/docs` (available when `NODE_ENV !== "production"` or `API_DOCS_ENABLED=true`)
 - **OpenAPI 3.1 JSON**: `http://localhost:4000/api/docs.json` and [docs/openapi.json](docs/openapi.json)
+- **API Changelog & Baseline**: [docs/CHANGELOG-API.md](docs/CHANGELOG-API.md) and [docs/openapi.baseline.json](docs/openapi.baseline.json) (`api-v1.0`)
 - **Internal AI Contract**: [docs/ai-contract.md](docs/ai-contract.md) and [docs/ai-contract.schemas.json](docs/ai-contract.schemas.json)
 - **Requirements Traceability**: [docs/traceability.md](docs/traceability.md)
 - **Phase 1 Deviations**: [docs/deviations.md](docs/deviations.md)
@@ -221,3 +224,4 @@ Latest measurements and `EXPLAIN` plans are recorded in [docs/perf-results.md](d
 - **Single-Instance Assumptions**: Rate-limit counters, the AI circuit breaker, the 60-second booking expiry sweeper, and Socket.IO rooms are in-memory (single Node.js process).
 - **Deferred Features**: No PDF export for organizer bookings (`O10` provides JSON + UTF-8 BOM CSV), no invoice PDF download (`A11`), no quotation PDF upload (`V10`), and no profile photo upload (`A14` / `V05`). Disputes (`AD09` / `US-S05`) are implemented under `/disputes` and `/admin/disputes`.
 - **New Step 15 Endpoints**: `POST /api/v1/admin/notifications/broadcast` (5/hr rate limit), `POST /api/v1/users/me/password` (auth rate limit + `Cache-Control: no-store`), `GET /api/v1/organizer/events/:id/bookings?format=csv` (UTF-8 BOM CSV), and conditional `meta.externalResults` on `GET /api/v1/events?q=...`.
+- **New Step 18 Endpoints & Capabilities**: `POST /api/v1/venues` (20/hr rate limit, `(name, city)` deduplication), `POST /api/v1/admin/users` (optional password with 48h reset link), `POST /api/v1/auth/resend-verification` (anti-enumeration, 60s cooldown, 5/hr per-email + IP limit), limited `PATCH /api/v1/events/:id` in `APPROVED`/`PUBLISHED`, admin `POST /api/v1/events/:id/cancel` with `cancelledById`, and `shareUrl` on public `GET /api/v1/events/:id`.
