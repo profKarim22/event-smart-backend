@@ -10,13 +10,40 @@ import {
   verifyPassword,
 } from "../../common/security.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
-import type { RoleName } from "../../generated/prisma/client.js";
+import { Prisma, type RoleName } from "../../generated/prisma/client.js";
+import { notificationsService } from "../notifications/notifications.service.js";
+import { notificationTemplates } from "../notifications/notifications.templates.js";
+import { NotificationType } from "../notifications/notifications.types.js";
 import type {
   UpdateMeInput,
   AdminUsersQuery,
   UpdateUserStatusInput,
   ChangePasswordInput,
+  AdminCreateUserInput,
 } from "./users.schemas.js";
+
+const ADMIN_USER_SELECT = {
+  id: true,
+  email: true,
+  name: true,
+  phone: true,
+  status: true,
+  emailVerifiedAt: true,
+  createdAt: true,
+  updatedAt: true,
+  role: {
+    select: { id: true, name: true },
+  },
+  customer: {
+    select: { city: true },
+  },
+  organizer: {
+    select: { organizationName: true },
+  },
+  executionCompany: {
+    select: { companyName: true, verificationStatus: true },
+  },
+} as const;
 
 export class UsersService {
   /**
@@ -285,33 +312,116 @@ export class UsersService {
         orderBy: [{ createdAt: "desc" }, { id: "desc" }],
         skip,
         take,
-        select: {
-          id: true,
-          email: true,
-          name: true,
-          phone: true,
-          status: true,
-          emailVerifiedAt: true,
-          createdAt: true,
-          updatedAt: true,
-          role: {
-            select: { id: true, name: true },
-          },
-          customer: {
-            select: { city: true },
-          },
-          organizer: {
-            select: { organizationName: true },
-          },
-          executionCompany: {
-            select: { companyName: true, verificationStatus: true },
-          },
-        },
+        select: ADMIN_USER_SELECT,
       }),
     ]);
 
     const meta: PageMeta = { page: query.page, limit: query.limit, total };
     return { items: users, meta };
+  }
+
+  /**
+   * Admin creates a user directly (ACTIVE, emailVerifiedAt set, role profile created).
+   * If password is omitted, stores a random unusable hash and emails a 48h set-password link.
+   */
+  async adminCreateUser(actorAdminId: number, input: AdminCreateUserInput) {
+    const email = input.email.toLowerCase();
+
+    const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
+    if (existing) {
+      throw new AppError(409, "EMAIL_ALREADY_EXISTS", "An account with this email already exists");
+    }
+
+    const role = await prisma.role.findUnique({ where: { name: input.role as RoleName } });
+    if (!role) {
+      throw new AppError(500, "ROLE_NOT_FOUND", `Role ${input.role} is not configured`);
+    }
+
+    const rawPassword = input.password ?? generateRandomToken(32);
+    const passwordHash = await hashPassword(rawPassword);
+    const needsSetPasswordEmail = !input.password;
+    const rawResetToken = needsSetPasswordEmail ? generateRandomToken(32) : null;
+    const resetTokenHash = rawResetToken ? hashToken(rawResetToken) : null;
+    const resetExpiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000); // 48 hours
+
+    let created;
+    try {
+      created = await prisma.$transaction(async (tx) => {
+        const user = await tx.user.create({
+          data: {
+            email,
+            passwordHash,
+            name: input.name,
+            phone: input.phone ?? null,
+            roleId: role.id,
+            status: "ACTIVE",
+            emailVerifiedAt: new Date(),
+            ...(input.role === "ATTENDEE" ? { customer: { create: {} } } : {}),
+            ...(input.role === "ORGANIZER"
+              ? { organizer: { create: { organizationName: input.name } } }
+              : {}),
+            ...(input.role === "VENDOR"
+              ? {
+                  executionCompany: {
+                    create: {
+                      companyName: input.name,
+                      contactPerson: input.name,
+                      location: "",
+                      verificationStatus: "PENDING",
+                    },
+                  },
+                }
+              : {}),
+          },
+          select: ADMIN_USER_SELECT,
+        });
+
+        if (resetTokenHash) {
+          await tx.passwordResetToken.create({
+            data: {
+              userId: user.id,
+              tokenHash: resetTokenHash,
+              expiresAt: resetExpiresAt,
+            },
+          });
+        }
+
+        return user;
+      });
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
+        throw new AppError(409, "EMAIL_ALREADY_EXISTS", "An account with this email already exists");
+      }
+      throw err;
+    }
+
+    if (rawResetToken) {
+      await mailer
+        .sendPasswordResetEmail(created.email, created.name, rawResetToken)
+        .catch(() => {});
+    }
+
+    if (input.role === "ADMIN") {
+      const otherAdmins = await prisma.user.findMany({
+        where: {
+          role: { name: "ADMIN" },
+          status: "ACTIVE",
+          id: { notIn: [actorAdminId, created.id] },
+        },
+        select: { id: true },
+      });
+      const recipientIds = otherAdmins.map((a) => a.id);
+      if (recipientIds.length > 0) {
+        await notificationsService
+          .notifyMany(recipientIds, {
+            type: NotificationType.ADMIN_CREATED,
+            ...notificationTemplates.adminCreatedAdmins(created.email, created.id),
+          })
+          .catch(() => {});
+      }
+    }
+
+    return created;
   }
 
   /**

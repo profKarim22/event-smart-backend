@@ -126,4 +126,10 @@ export const notificationTemplates = {
     message: `The event "${eventTitle}" has been updated (${changedFields.join(", ")}). Please check the latest details.`,
     actionUrl: `/events/${eventId}`,
   }),
+
+  adminCreatedAdmins: (newAdminEmail: string, newAdminId: number) => ({
+    title: "New Admin Account Created",
+    message: `A new ADMIN account (${newAdminEmail}, ID: ${newAdminId}) was created.`,
+    actionUrl: `/admin/users`,
+  }),
 };

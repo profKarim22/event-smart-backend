@@ -8,6 +8,7 @@ import {
   adminUsersQuerySchema,
   updateUserStatusSchema,
   changePasswordSchema,
+  adminCreateUserSchema,
 } from "./users.schemas.js";
 
 export const getMe: RequestHandler = async (req, res, next) => {
@@ -54,6 +55,20 @@ export const patchUserStatus: RequestHandler = async (req, res, next) => {
     const input = updateUserStatusSchema.parse(req.body);
     const result = await usersService.updateUserStatus(req.user.id, id, input);
     res.json(ok(result));
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const postAdminUser: RequestHandler = async (req, res, next) => {
+  try {
+    if (!req.user) {
+      throw new AppError(401, "UNAUTHORIZED", "Authentication required");
+    }
+    const input = adminCreateUserSchema.parse(req.body);
+    const created = await usersService.adminCreateUser(req.user.id, input);
+    res.setHeader("Cache-Control", "no-store");
+    res.status(201).json(ok(created));
   } catch (err) {
     next(err);
   }

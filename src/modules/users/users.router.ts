@@ -7,6 +7,7 @@ import {
   updateMe,
   changePassword,
   getAdminUsers,
+  postAdminUser,
   patchUserStatus,
 } from "./users.controller.js";
 import {
@@ -29,5 +30,6 @@ export const adminUsersRouter = Router();
 adminUsersRouter.use(authenticate, requirePermission("admin.users.manage"));
 
 adminUsersRouter.get("/", getAdminUsers);
+adminUsersRouter.post("/", postAdminUser);
 adminUsersRouter.patch("/:id/status", patchUserStatus);
 

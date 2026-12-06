@@ -36,3 +36,9 @@ Baseline snapshot: tag `api-v1.0` (`83f2185`), saved at `docs/openapi.baseline.j
 - Reuses the full booking/payment/waiting-list/RFQ/contract/service-order cascade (including leaving `USED`-ticket bookings untouched on `ACTIVE` events).
 - Notifies the event's organizer (`EVENT_CANCELLED`) when cancelled by an admin.
 - **Schema**: Added nullable `events.cancelled_by_id` FK → `users(id)` (`ON DELETE SET NULL`), exposed as `cancelledById` on event responses.
+
+## 2026-12-06 — Item 5: Admin Creates Users (`POST /api/v1/admin/users`)
+- **New Endpoint**: `POST /api/v1/admin/users` (role: `ADMIN`; permission: `admin.users.manage`).
+- **Request**: `{ "name": "Jane Doe", "email": "jane@example.com", "phone": "+201001112233", "role": "ATTENDEE|ORGANIZER|VENDOR|ADMIN", "password": "OptionalStrongPassword1!" }`.
+- **Behaviour**: Lowercases email (`409 EMAIL_ALREADY_EXISTS` on duplicate), creates user `ACTIVE` with `emailVerifiedAt` set and matching role profile (`VENDOR` starts with `KYC PENDING`). When `password` is omitted, stores a random unusable hash and emails a 48-hour set-password link via `POST /api/v1/auth/reset-password`. Never returns, logs, or emails plaintext passwords. Creating an `ADMIN` notifies other active admins (`type: "ADMIN_CREATED"`).
+- **Response**: `201 Created` with the same user shape as one item of `GET /api/v1/admin/users` and `Cache-Control: no-store`.

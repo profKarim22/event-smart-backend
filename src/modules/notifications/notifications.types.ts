@@ -19,6 +19,7 @@ export enum NotificationType {
   VENDOR_REVIEW_SUBMITTED = "VENDOR_REVIEW_SUBMITTED",
   DISPUTE_OPENED = "DISPUTE_OPENED",
   DISPUTE_UPDATED = "DISPUTE_UPDATED",
+  ADMIN_CREATED = "ADMIN_CREATED",
   SYSTEM_BROADCAST = "SYSTEM_BROADCAST",
 }
 
@@ -45,6 +46,7 @@ export const NOTIFICATION_CATEGORIES: Record<NotificationType, NotificationCateg
   [NotificationType.VENDOR_REVIEW_SUBMITTED]: "GENERAL",
   [NotificationType.DISPUTE_OPENED]: "GENERAL",
   [NotificationType.DISPUTE_UPDATED]: "GENERAL",
+  [NotificationType.ADMIN_CREATED]: "GENERAL",
   [NotificationType.SYSTEM_BROADCAST]: "GENERAL",
 };
 

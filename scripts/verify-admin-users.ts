@@ -4,6 +4,7 @@ import type { Server } from "node:http";
 import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
+import { getMailer, setMailer } from "../src/lib/mailer.js";
 
 let server: Server | null = null;
 let baseUrl = "http://localhost:4000/api/v1";
@@ -216,6 +217,189 @@ async function run() {
     searchQ.body.data.items.some((u: any) => u.email === targetEmail),
     "Search q matched target email"
   );
+
+  // --- Admin Creates Users (POST /admin/users — Item 5) ---
+  console.log("\n--- Admin Creates Users (POST /admin/users — Item 5) ---");
+  const anonCreate = await request("/admin/users", {
+    method: "POST",
+    body: JSON.stringify({ name: "Anon", email: `anon_${Date.now()}@test.com`, role: "ATTENDEE" }),
+  });
+  assert(anonCreate.status === 401, "Anonymous POST /admin/users returns 401");
+
+  const nonAdminCreate = await request("/admin/users", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${targetAccessToken}` },
+    body: JSON.stringify({ name: "NonAdmin", email: `na_${Date.now()}@test.com`, role: "ATTENDEE" }),
+  });
+  assert(nonAdminCreate.status === 403, "Non-admin POST /admin/users returns 403");
+
+  const weakPwCreate = await request("/admin/users", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${adminToken}` },
+    body: JSON.stringify({ name: "Weak", email: `weak_${Date.now()}@test.com`, role: "ATTENDEE", password: "123" }),
+  });
+  assert(weakPwCreate.status === 400, "POST /admin/users with weak password returns 400");
+
+  const savedMailer = getMailer();
+  const capturedResetTokens: Array<{ to: string; token: string }> = [];
+  setMailer({
+    async sendEmail() {},
+    async sendVerificationEmail() {},
+    async sendPasswordResetEmail(to, _name, token) {
+      capturedResetTokens.push({ to, token });
+    },
+  });
+
+  try {
+    const ts5 = Date.now();
+    // 1. ATTENDEE with explicit password
+    const explicitPw = "StrongPass987!";
+    const attCreated = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Created Attendee",
+        email: `ADMIN.ATT.${ts5}@TEST.COM`,
+        phone: "+201001112233",
+        role: "ATTENDEE",
+        password: explicitPw,
+      }),
+    });
+    assert(
+      attCreated.status === 201 &&
+        attCreated.body.data.email === `admin.att.${ts5}@test.com` &&
+        attCreated.body.data.status === "ACTIVE" &&
+        Boolean(attCreated.body.data.emailVerifiedAt) &&
+        attCreated.body.data.role.name === "ATTENDEE" &&
+        attCreated.body.data.customer !== null &&
+        !JSON.stringify(attCreated.body).includes(explicitPw) &&
+        !attCreated.body.data.passwordHash,
+      "POST /admin/users creates ACTIVE ATTENDEE with lowercase email, Customer profile, and never returns password"
+    );
+
+    // Duplicate email -> 409 EMAIL_ALREADY_EXISTS
+    const dupEmail = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Dup Attendee",
+        email: `admin.att.${ts5}@test.com`,
+        role: "ATTENDEE",
+      }),
+    });
+    assert(
+      dupEmail.status === 409 && dupEmail.body.error?.code === "EMAIL_ALREADY_EXISTS",
+      "Duplicate email on POST /admin/users returns 409 EMAIL_ALREADY_EXISTS"
+    );
+
+    // 2. ORGANIZER without password -> 48h set-password link works once and expires
+    const orgCreated = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Created Organizer",
+        email: `admin.org.${ts5}@test.com`,
+        role: "ORGANIZER",
+      }),
+    });
+    const sentOrgReset = capturedResetTokens.find((x) => x.to === `admin.org.${ts5}@test.com`);
+    const dbResetRow = await prisma.passwordResetToken.findFirst({
+      where: { userId: orgCreated.body.data.id },
+      orderBy: { createdAt: "desc" },
+    });
+    const ttlHours = dbResetRow ? (dbResetRow.expiresAt.getTime() - dbResetRow.createdAt.getTime()) / 3_600_000 : 0;
+    assert(
+      orgCreated.status === 201 &&
+        orgCreated.body.data.organizer?.organizationName === "Created Organizer" &&
+        Boolean(sentOrgReset?.token) &&
+        ttlHours >= 47.5 &&
+        ttlHours <= 48.5,
+      "POST /admin/users creates ORGANIZER without password and emails 48h set-password link"
+    );
+
+    // Use set-password link once -> succeeds, second use -> fails, then user logs in
+    const chosenPw = "ChosenOrgPass99!";
+    const setPw1 = await request("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token: sentOrgReset!.token, newPassword: chosenPw }),
+    });
+    const setPw2 = await request("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token: sentOrgReset!.token, newPassword: "AnotherPass99!" }),
+    });
+    const loginOrg = await request("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email: `admin.org.${ts5}@test.com`, password: chosenPw }),
+    });
+    assert(
+      setPw1.status === 200 && setPw2.status === 400 && loginOrg.status === 200,
+      "Set-password link works once (200), rejects reuse (400), and allows login with chosen password (200)"
+    );
+
+    // 3. VENDOR -> ExecutionCompany with PENDING KYC
+    const venCreated = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Created Vendor Co",
+        email: `admin.ven.${ts5}@test.com`,
+        role: "VENDOR",
+        password: "VendorPass123!",
+      }),
+    });
+    assert(
+      venCreated.status === 201 &&
+        venCreated.body.data.executionCompany?.verificationStatus === "PENDING",
+      "POST /admin/users creates VENDOR with ExecutionCompany KYC status PENDING"
+    );
+
+    // 4. ADMIN -> notifies other active admins (not actor)
+    const otherAdminNotifsBefore = await prisma.notification.count({
+      where: { userId: secondAdminUser.id, type: "ADMIN_CREATED" },
+    });
+    const admCreated = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Created Admin",
+        email: `admin.adm.${ts5}@test.com`,
+        role: "ADMIN",
+        password: "AdminNewPass123!",
+      }),
+    });
+    const otherAdminNotifsAfter = await prisma.notification.count({
+      where: { userId: secondAdminUser.id, type: "ADMIN_CREATED" },
+    });
+    assert(
+      admCreated.status === 201 &&
+        admCreated.body.data.role.name === "ADMIN" &&
+        otherAdminNotifsAfter === otherAdminNotifsBefore + 1,
+      "POST /admin/users creates ADMIN and notifies other active admins"
+    );
+
+    // 5. Throwing mailer does not fail 201
+    setMailer({
+      async sendEmail() {
+        throw new Error("Simulated mailer outage");
+      },
+      async sendVerificationEmail() {},
+      async sendPasswordResetEmail() {
+        throw new Error("Simulated reset mailer outage");
+      },
+    });
+    const mailFailCreate = await request("/admin/users", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({
+        name: "Mailer Resilient User",
+        email: `admin.mailfail.${ts5}@test.com`,
+        role: "ATTENDEE",
+      }),
+    });
+    assert(mailFailCreate.status === 201, "Throwing mailer does not fail POST /admin/users (201)");
+  } finally {
+    setMailer(savedMailer);
+  }
 
   console.log(`\n==================================================`);
   console.log(`Verification Complete: ${passed} Passed, ${failed} Failed`);

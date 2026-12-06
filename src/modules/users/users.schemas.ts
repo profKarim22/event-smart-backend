@@ -65,3 +65,15 @@ export const changePasswordSchema = z
 
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 
+export const adminCreateUserSchema = z
+  .object({
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
+    email: z.string().trim().email("Valid email is required").max(255),
+    phone: z.string().trim().min(5).max(30).optional(),
+    role: z.enum(["ATTENDEE", "ORGANIZER", "VENDOR", "ADMIN"]),
+    password: passwordSchema.optional(),
+  })
+  .strict();
+
+export type AdminCreateUserInput = z.infer<typeof adminCreateUserSchema>;
+

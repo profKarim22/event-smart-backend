@@ -27,6 +27,7 @@ import {
   verifyEmailSchema,
 } from "../modules/auth/auth.schemas.js";
 import {
+  adminCreateUserSchema,
   adminUsersQuerySchema,
   changePasswordSchema,
   updateMeSchema,
@@ -457,6 +458,16 @@ export function buildOpenApiSpec() {
           roles: ["ADMIN"],
           permission: "admin.users.manage",
           query: adminUsersQuerySchema,
+        }),
+        post: op({
+          tag: "Admin",
+          summary: "Create a user directly (ACTIVE; optional password or 48h set-password email)",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "admin.users.manage",
+          body: adminCreateUserSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 409],
         }),
       },
       "/api/v1/admin/users/{id}/status": {
