@@ -1087,6 +1087,14 @@ async function run() {
       "Unknown and already-ACTIVE emails return deep-equal 200 payload with 0 emails sent"
     );
 
+    const { isDeepStrictEqual } = await import("node:util");
+    assert(
+      isDeepStrictEqual(unknownResend.body, activeResend.body) &&
+        isDeepStrictEqual(activeResend.body, resendBody1) &&
+        isDeepStrictEqual(resendBody1, resendCooldown.body),
+      "All 4 resend-verification cases (unknown, active, pending outside cooldown, pending inside cooldown) return deep-equal response bodies"
+    );
+
     // 8e. Old token is invalidated; new token verifies account
     const oldVerify = await request("/auth/verify-email", {
       method: "POST",
