@@ -7,6 +7,7 @@ import type { Server } from "node:http";
 import { closeHttpServer, flushAndSetExitCode } from "./lib/exit.js";
 import { validate as validateOpenApi } from "@readme/openapi-parser";
 import { app } from "../src/app.js";
+import { SOCKET_EVENTS, SOCKET_PATH } from "../src/realtime/events.js";
 import { buildOpenApiSpec } from "../src/docs/openapi.js";
 import { prisma } from "../src/lib/prisma.js";
 import {
@@ -235,6 +236,26 @@ async function run() {
   assert(
     authFailures === 0,
     `Auth consistency verified across all ${specOps.length} routes (bearer -> 401, public/optional -> non-401)`
+  );
+
+  // 6. Socket.IO Event Name & Payload Documentation Parity
+  console.log("\n--- 6. Socket.IO Event Name Parity ---");
+  const infoDesc = String((spec as any).info?.description ?? "");
+  const allSocketEventsDocumented = Object.values(SOCKET_EVENTS).every((evt) =>
+    infoDesc.includes(`\`${evt}\``)
+  );
+  const hasNoStaleSocketNames =
+    !infoDesc.includes("join:event") &&
+    !infoDesc.includes("leave:event") &&
+    !infoDesc.includes("attendance:update");
+  assert(
+    allSocketEventsDocumented &&
+      hasNoStaleSocketNames &&
+      infoDesc.includes(`\`${SOCKET_PATH}\``) &&
+      infoDesc.includes("totalCapacity") &&
+      infoDesc.includes("user:<id>") &&
+      infoDesc.includes("event:<id>"),
+    "Documented Socket.IO event names, rooms, path, and payloads match src/realtime/events.ts constants"
   );
 
   console.log("\n==================================================");

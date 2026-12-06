@@ -3,6 +3,7 @@ import { Server as SocketIOServer, Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { prisma } from "../lib/prisma.js";
+import { SOCKET_EVENTS, SOCKET_PATH, SOCKET_ROOMS } from "./events.js";
 
 export interface AttendanceUpdatePayload {
   eventId: number;
@@ -19,7 +20,7 @@ let io: SocketIOServer | null = null;
 
 export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   io = new SocketIOServer(httpServer, {
-    path: "/realtime",
+    path: SOCKET_PATH,
     maxHttpBufferSize: 16 * 1024, // 16 KB cap against memory exhaustion
     pingTimeout: 20000,
     pingInterval: 25000,
@@ -68,11 +69,11 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   io.on("connection", (socket: Socket) => {
     const user: SocketUser = socket.data.user;
     if (user?.id) {
-      socket.join(`user:${user.id}`);
+      socket.join(SOCKET_ROOMS.user(user.id));
     }
 
     socket.on(
-      "join_event",
+      SOCKET_EVENTS.JOIN_EVENT,
       async (
         data: { eventId: number },
         ack?: (res: { success: boolean; error?: string }) => void
@@ -103,7 +104,7 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
             return;
           }
 
-          await socket.join(`event:${eventId}`);
+          await socket.join(SOCKET_ROOMS.event(eventId));
           ack?.({ success: true });
         } catch (err) {
           ack?.({ success: false, error: "Failed to join event room" });
@@ -128,7 +129,7 @@ export function emitAttendanceUpdate(
   payload: AttendanceUpdatePayload
 ): void {
   if (!io) return;
-  io.to(`event:${eventId}`).emit("attendance_update", payload);
+  io.to(SOCKET_ROOMS.event(eventId)).emit(SOCKET_EVENTS.ATTENDANCE_UPDATE, payload);
 }
 
 /**
@@ -137,5 +138,5 @@ export function emitAttendanceUpdate(
  */
 export function emitToUser(userId: number, event: string, payload: any): void {
   if (!io) return;
-  io.to(`user:${userId}`).emit(event, payload);
+  io.to(SOCKET_ROOMS.user(userId)).emit(event, payload);
 }

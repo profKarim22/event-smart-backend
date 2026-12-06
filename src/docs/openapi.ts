@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SOCKET_EVENTS, SOCKET_PATH } from "../realtime/events.js";
 import {
   AUTH_RATE_LIMIT_MAX,
   AUTH_RATE_LIMIT_WINDOW_MS,
@@ -247,9 +248,9 @@ export function buildOpenApiSpec() {
         "All JSON responses use `{ success: true, data, meta? }` on success or `{ success: false, error: { code, message, details?, requestId }, requestId }` on failure.",
         "",
         "### Real-Time Socket.IO Events",
-        "- Connect to the HTTP server with Socket.IO `auth: { token: '<JWT>' }` (requires `ACTIVE` user).",
-        "- Automatically joins room `user:<userId>` for real-time `notification` events (`{ id, type, title, message, actionUrl, isRead, createdAt }`).",
-        "- Organizers/Admins may emit `join:event` (`{ eventId }`) and `leave:event` (`{ eventId }`) to receive live `attendance:update` events (`{ eventId, checkedInCount, capacity }`).",
+        `- Connect to the HTTP server at path \`${SOCKET_PATH}\` with Socket.IO \`auth: { token: '<JWT>' }\` (requires \`ACTIVE\` user).`,
+        `- Automatically joins room \`user:<id>\` for real-time \`${SOCKET_EVENTS.NOTIFICATION}\` events (\`{ id?, type, title, message, actionUrl, createdAt }\`).`,
+        `- Organizers/Admins may emit \`${SOCKET_EVENTS.JOIN_EVENT}\` (\`{ eventId }\`, ack \`{ success, error? }\`) to join room \`event:<id>\` and receive live \`${SOCKET_EVENTS.ATTENDANCE_UPDATE}\` events (\`{ eventId, checkedInCount, totalCapacity }\`).`,
         "",
         "### Internal AI Microservice Contract",
         "See `docs/ai-contract.md` and `docs/ai-contract.schemas.json` for the internal FastAPI/stub contract.",

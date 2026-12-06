@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
 import { mailer } from "../../lib/mailer.js";
 import { emitToUser } from "../../realtime/socket.js";
+import { SOCKET_EVENTS } from "../../realtime/events.js";
 import { AppError } from "../../common/errors.js";
 import {
   NotificationType,
@@ -67,7 +68,7 @@ export class NotificationsService {
 
         // Realtime Socket.IO push
         try {
-          emitToUser(userId, "notification", {
+          emitToUser(userId, SOCKET_EVENTS.NOTIFICATION, {
             id: createdNotification.id,
             type: createdNotification.type,
             title: createdNotification.title,
@@ -170,7 +171,7 @@ export class NotificationsService {
           // Realtime emissions per user after commit
           for (const uid of chunk) {
             try {
-              emitToUser(uid, "notification", {
+              emitToUser(uid, SOCKET_EVENTS.NOTIFICATION, {
                 type: payload.type,
                 title: payload.title,
                 message: payload.message,
