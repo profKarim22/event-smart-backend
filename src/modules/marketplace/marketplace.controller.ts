@@ -4,6 +4,7 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { marketplaceService } from "./marketplace.service.js";
+import { vendorsKycService } from "./vendors.kyc.service.js";
 import {
   adminCompaniesQuerySchema,
   publicCompaniesQuerySchema,
@@ -28,7 +29,7 @@ export const postKyc: RequestHandler = async (req, res, next) => {
     const commercialRegister = files?.["commercialRegister"]?.[0];
     const taxCard = files?.["taxCard"]?.[0];
 
-    const result = await marketplaceService.submitKyc(req.user.id, {
+    const result = await vendorsKycService.submitKyc(req.user.id, {
       commercialRegister,
       taxCard,
     });
@@ -51,7 +52,7 @@ export const getMyKycDocument: RequestHandler = async (req, res, next) => {
       throw new AppError(404, "NOT_FOUND", "Unknown document type");
     }
 
-    const { absPath, contentType } = await marketplaceService.getDocument(
+    const { absPath, contentType } = await vendorsKycService.getDocument(
       req.user.id,
       typeParam,
       req.user
@@ -77,7 +78,7 @@ export const getCompanyDocument: RequestHandler = async (req, res, next) => {
       throw new AppError(404, "NOT_FOUND", "Unknown document type");
     }
 
-    const { absPath, contentType } = await marketplaceService.getDocument(
+    const { absPath, contentType } = await vendorsKycService.getDocument(
       id,
       typeParam,
       req.user
@@ -97,7 +98,7 @@ export const getCompanyDocument: RequestHandler = async (req, res, next) => {
 export const getAdminCompanies: RequestHandler = async (req, res, next) => {
   try {
     const query = adminCompaniesQuerySchema.parse(req.query);
-    const result = await marketplaceService.listAdminCompanies(query);
+    const result = await vendorsKycService.listAdminCompanies(query);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -111,7 +112,7 @@ export const patchAdminCompanyKyc: RequestHandler = async (req, res, next) => {
   try {
     const { id } = idParamSchema.parse(req.params);
     const input = kycReviewSchema.parse(req.body);
-    const result = await marketplaceService.reviewKyc(id, input);
+    const result = await vendorsKycService.reviewKyc(id, input);
     res.json(ok(result));
   } catch (err) {
     next(err);
