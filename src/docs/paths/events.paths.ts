@@ -1,0 +1,362 @@
+import { SEARCH_LIMIT, op, pathParam } from "../openapi.helpers.js";
+import {
+  cancelEventSchema,
+  createEventSchema,
+  publicEventsQuerySchema,
+  reviewEventSchema,
+  statusListQuerySchema,
+  updateEventSchema,
+} from "../../modules/events/events.schemas.js";
+import {
+  createScheduleSchema,
+  createSponsorSchema,
+  createTicketTypeSchema,
+  updateScheduleSchema,
+  updateSponsorSchema,
+  updateTicketTypeSchema,
+} from "../../modules/events/events.content.schemas.js";
+import { linkSpeakerSchema } from "../../modules/speakers/speakers.schemas.js";
+import {
+  createEventReviewSchema,
+  listReviewsQuerySchema,
+} from "../../modules/reviews/reviews.schemas.js";
+import { listCheckinsQuerySchema } from "../../modules/checkins/checkins.schemas.js";
+import { organizerEventBookingsQuerySchema } from "../../modules/analytics/analytics.schemas.js";
+
+export const eventsPaths: Record<string, any> = {
+      // Events
+      "/api/v1/events": {
+        get: op({
+          tag: "Events",
+          summary: "Search and list public events",
+          auth: "public",
+          query: publicEventsQuerySchema,
+          rateLimit: SEARCH_LIMIT,
+          errors: [400, 429],
+        }),
+        post: op({
+          tag: "Events",
+          summary: "Create a new event (DRAFT)",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.create",
+          body: createEventSchema,
+          successStatus: 201,
+        }),
+      },
+      "/api/v1/events/{id}": {
+        get: op({
+          tag: "Events",
+          summary: "Get event details",
+          auth: "optional",
+          params: [pathParam("id")],
+          errors: [400, 404],
+        }),
+        patch: op({
+          tag: "Events",
+          summary: "Update event (DRAFT or REJECTED)",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          body: updateEventSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/submit": {
+        post: op({
+          tag: "Events",
+          summary: "Submit event for admin approval",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.submit",
+          params: [pathParam("id")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/publish": {
+        post: op({
+          tag: "Events",
+          summary: "Publish approved event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/cancel": {
+        post: op({
+          tag: "Events",
+          summary: "Cancel event and cascade refunds/marketplace cancellations",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.delete",
+          params: [pathParam("id")],
+          body: cancelEventSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/schedules": {
+        post: op({
+          tag: "Events",
+          summary: "Add schedule session to event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          body: createScheduleSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/schedules/{scheduleId}": {
+        patch: op({
+          tag: "Events",
+          summary: "Update schedule session",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("scheduleId")],
+          body: updateScheduleSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+        delete: op({
+          tag: "Events",
+          summary: "Delete schedule session",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("scheduleId")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/speakers": {
+        post: op({
+          tag: "Events",
+          summary: "Link speaker to event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          body: linkSpeakerSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/speakers/{speakerId}": {
+        delete: op({
+          tag: "Events",
+          summary: "Unlink speaker from event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("speakerId")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/sponsors": {
+        post: op({
+          tag: "Events",
+          summary: "Add sponsor to event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          body: createSponsorSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/sponsors/{sponsorId}": {
+        patch: op({
+          tag: "Events",
+          summary: "Update event sponsor",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("sponsorId")],
+          body: updateSponsorSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+        delete: op({
+          tag: "Events",
+          summary: "Delete event sponsor",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("sponsorId")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/ticket-types": {
+        post: op({
+          tag: "Events",
+          summary: "Create ticket type for event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id")],
+          body: createTicketTypeSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/ticket-types/{ticketTypeId}": {
+        patch: op({
+          tag: "Events",
+          summary: "Update ticket type",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("ticketTypeId")],
+          body: updateTicketTypeSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+        delete: op({
+          tag: "Events",
+          summary: "Delete ticket type",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.update",
+          params: [pathParam("id"), pathParam("ticketTypeId")],
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+      "/api/v1/events/{id}/reviews": {
+        post: op({
+          tag: "Reviews",
+          summary: "Submit event review",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ADMIN"],
+          permission: "reviews.create",
+          params: [pathParam("id")],
+          body: createEventReviewSchema,
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+        get: op({
+          tag: "Reviews",
+          summary: "List event reviews",
+          auth: "optional",
+          params: [pathParam("id")],
+          query: listReviewsQuerySchema,
+          errors: [400, 404],
+        }),
+      },
+      "/api/v1/events/{id}/favorite": {
+        post: op({
+          tag: "Favorites",
+          summary: "Save event to favorites",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ADMIN"],
+          permission: "bookings.create",
+          params: [pathParam("id")],
+        }),
+        delete: op({
+          tag: "Favorites",
+          summary: "Remove event from favorites",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ADMIN"],
+          permission: "bookings.create",
+          params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/events/{id}/waiting-list": {
+        post: op({
+          tag: "Bookings",
+          summary: "Join sold-out event waiting list",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ADMIN"],
+          permission: "bookings.create",
+          params: [pathParam("id")],
+          successStatus: 201,
+          errors: [400, 401, 403, 404, 409],
+        }),
+        delete: op({
+          tag: "Bookings",
+          summary: "Leave event waiting list",
+          auth: "bearer",
+          roles: ["ATTENDEE", "ADMIN"],
+          permission: "bookings.create",
+          params: [pathParam("id")],
+        }),
+      },
+
+      // Organizer & Admin Events
+      "/api/v1/organizer/events": {
+        get: op({
+          tag: "Events",
+          summary: "List organizer's own events",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.create",
+          query: statusListQuerySchema,
+        }),
+      },
+      "/api/v1/organizer/events/{id}/attendance": {
+        get: op({
+          tag: "Check-ins",
+          summary: "Get live event attendance summary",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "checkins.view",
+          params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/organizer/events/{id}/checkins": {
+        get: op({
+          tag: "Check-ins",
+          summary: "List check-ins for event",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "checkins.view",
+          params: [pathParam("id")],
+          query: listCheckinsQuerySchema,
+        }),
+      },
+      "/api/v1/organizer/events/{id}/analytics": {
+        get: op({
+          tag: "Analytics",
+          summary: "Get per-event analytics",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.analytics.view",
+          params: [pathParam("id")],
+        }),
+      },
+      "/api/v1/organizer/events/{id}/bookings": {
+        get: op({
+          tag: "Analytics",
+          summary: "List organizer event bookings or export UTF-8 BOM CSV (PDF export out of scope)",
+          auth: "bearer",
+          roles: ["ORGANIZER", "ADMIN"],
+          permission: "events.analytics.view",
+          params: [pathParam("id")],
+          query: organizerEventBookingsQuerySchema,
+        }),
+      },
+      "/api/v1/admin/events": {
+        get: op({
+          tag: "Admin",
+          summary: "List events for admin moderation",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "events.approve",
+          query: statusListQuerySchema,
+        }),
+      },
+      "/api/v1/admin/events/{id}/review": {
+        post: op({
+          tag: "Admin",
+          summary: "Approve or reject event",
+          auth: "bearer",
+          roles: ["ADMIN"],
+          permission: "events.approve",
+          params: [pathParam("id")],
+          body: reviewEventSchema,
+          errors: [400, 401, 403, 404, 409],
+        }),
+      },
+
+};
