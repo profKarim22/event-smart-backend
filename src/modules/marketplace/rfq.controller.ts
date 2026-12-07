@@ -18,16 +18,20 @@ import {
   getRfqById,
   updateRfq,
   closeRfq,
+} from "./rfq.service.js";
+import {
   submitQuotation,
   updateQuotation,
   withdrawQuotation,
   listMyQuotations,
   getRfqQuotationsComparison,
+} from "./quotations.service.js";
+import {
   selectVendor,
   listServiceOrders,
   getServiceOrderById,
   updateServiceOrderStatus,
-} from "./rfq.service.js";
+} from "./serviceOrders.service.js";
 
 // ---------------------------------------------------------------------------
 // RFQ Controllers
