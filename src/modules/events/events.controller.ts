@@ -3,6 +3,8 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { eventsService } from "./events.service.js";
+import { eventsDiscoveryService } from "./events.discovery.service.js";
+import { eventsCancelService } from "./events.cancel.service.js";
 import {
   createEventSchema,
   updateEventSchema,
@@ -15,7 +17,7 @@ import {
 export const listPublicEvents: RequestHandler = async (req, res, next) => {
   try {
     const query = publicEventsQuerySchema.parse(req.query);
-    const { items, meta } = await eventsService.listPublic(query);
+    const { items, meta } = await eventsDiscoveryService.listPublic(query);
     res.json(ok(items, meta));
   } catch (err) {
     next(err);
@@ -25,7 +27,7 @@ export const listPublicEvents: RequestHandler = async (req, res, next) => {
 export const getEventById: RequestHandler = async (req, res, next) => {
   try {
     const { id } = idParamSchema.parse(req.params);
-    const event = await eventsService.getById(id, req.user);
+    const event = await eventsDiscoveryService.getById(id, req.user);
     res.json(ok(event));
   } catch (err) {
     next(err);
@@ -83,7 +85,7 @@ export const cancelEvent: RequestHandler = async (req, res, next) => {
     const { id } = idParamSchema.parse(req.params);
     const { reason } = cancelEventSchema.parse(req.body);
     const isAdmin = req.user.role === "ADMIN";
-    const { event, summary } = await eventsService.cancel(req.user.id, id, reason, isAdmin);
+    const { event, summary } = await eventsCancelService.cancel(req.user.id, id, reason, isAdmin);
     res.json(
       ok({
         ...event,
