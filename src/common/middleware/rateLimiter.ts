@@ -196,3 +196,53 @@ export const resendVerificationEmailRateLimiter = rateLimit({
       );
   },
 });
+
+// 8. Check-in Rate Limiting (120 requests per minute per user)
+export const CHECKIN_RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
+export const CHECKIN_RATE_LIMIT_MAX = 120; // 120 requests per minute per user
+
+export const checkinRateLimiter = rateLimit({
+  windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS,
+  limit: () =>
+    process.env.CHECKIN_RATE_LIMIT_MAX
+      ? Number(process.env.CHECKIN_RATE_LIMIT_MAX)
+      : CHECKIN_RATE_LIMIT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  keyGenerator: (req) =>
+    req.user?.id ? `user_${req.user.id}` : ipKeyGenerator(req.ip || "127.0.0.1"),
+  message: {
+    success: false,
+    data: null,
+    error: {
+      code: "TOO_MANY_REQUESTS",
+      message: "Check-in rate limit exceeded. Please slow down.",
+    },
+  },
+});
+
+// 9. Admin Broadcast Rate Limiting (5 broadcasts per hour per admin)
+export const BROADCAST_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000; // 1 hour
+export const BROADCAST_RATE_LIMIT_MAX = 5; // 5 broadcasts per hour per admin
+
+export const broadcastRateLimiter = rateLimit({
+  windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS,
+  max: () =>
+    process.env.BROADCAST_RATE_LIMIT_MAX
+      ? Number(process.env.BROADCAST_RATE_LIMIT_MAX)
+      : BROADCAST_RATE_LIMIT_MAX,
+  keyGenerator: (req) =>
+    req.user ? `user:${req.user.id}` : ipKeyGenerator(req.ip || "127.0.0.1"),
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler: (_req, res) => {
+    res
+      .status(429)
+      .json(
+        fail(
+          "RATE_LIMIT_EXCEEDED",
+          "Too many broadcast requests. Please wait before sending another broadcast."
+        )
+      );
+  },
+});

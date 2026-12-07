@@ -13,21 +13,17 @@ import { prisma } from "../src/lib/prisma.js";
 import {
   AUTH_RATE_LIMIT_MAX,
   AUTH_RATE_LIMIT_WINDOW_MS,
+  BROADCAST_RATE_LIMIT_MAX,
+  BROADCAST_RATE_LIMIT_WINDOW_MS,
   CHAT_RATE_LIMIT_MAX,
   CHAT_RATE_LIMIT_WINDOW_MS,
+  CHECKIN_RATE_LIMIT_MAX,
+  CHECKIN_RATE_LIMIT_WINDOW_MS,
   PAYMENT_RATE_LIMIT_MAX,
   PAYMENT_RATE_LIMIT_WINDOW_MS,
   SEARCH_RATE_LIMIT_MAX,
   SEARCH_RATE_LIMIT_WINDOW_MS,
 } from "../src/common/middleware/rateLimiter.js";
-import {
-  CHECKIN_RATE_LIMIT_MAX,
-  CHECKIN_RATE_LIMIT_WINDOW_MS,
-} from "../src/modules/checkins/checkins.router.js";
-import {
-  BROADCAST_RATE_LIMIT_MAX,
-  BROADCAST_RATE_LIMIT_WINDOW_MS,
-} from "../src/modules/notifications/notifications.router.js";
 
 let passed = 0;
 let failed = 0;

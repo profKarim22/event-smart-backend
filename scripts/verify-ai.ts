@@ -17,7 +17,7 @@ import {
   SEARCH_RATE_LIMIT_MAX,
   CHAT_RATE_LIMIT_MAX,
 } from "../src/common/middleware/rateLimiter.js";
-import { CHECKIN_RATE_LIMIT_MAX } from "../src/modules/checkins/checkins.router.js";
+import { CHECKIN_RATE_LIMIT_MAX } from "../src/common/middleware/rateLimiter.js";
 import {
   nlpChatRequestSchema,
   nlpChatResponseSchema,
