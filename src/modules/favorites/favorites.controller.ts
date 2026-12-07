@@ -1,11 +1,12 @@
 import type { RequestHandler } from "express";
+import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { favoritesService } from "./favorites.service.js";
 import { listFavoritesQuerySchema } from "./favorites.schemas.js";
 
-function assertAttendee(user: any) {
+function assertAttendee(user: AuthenticatedUser | undefined) {
   if (!user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
   if (user.role !== "ATTENDEE") {
     throw new AppError(403, "FORBIDDEN", "Only attendees can access favorites");

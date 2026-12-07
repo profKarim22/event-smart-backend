@@ -1,5 +1,6 @@
 import type { Server as HttpServer } from "node:http";
-import { Server as SocketIOServer, Socket } from "socket.io";
+import type { Socket } from "socket.io";
+import { Server as SocketIOServer } from "socket.io";
 import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 import { prisma } from "../lib/prisma.js";
@@ -38,14 +39,15 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
         return next(new Error("Authentication token required"));
       }
 
-      let decoded: any;
+      let decoded: string | jwt.JwtPayload;
       try {
         decoded = jwt.verify(token, env.JWT_SECRET);
       } catch {
         return next(new Error("Invalid or expired token"));
       }
 
-      const userId = Number(decoded.sub);
+      const sub = typeof decoded === "object" && decoded !== null ? decoded.sub : undefined;
+      const userId = Number(sub);
       if (!userId) {
         return next(new Error("Invalid token payload"));
       }
@@ -61,7 +63,7 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
 
       socket.data.user = { id: user.id, role: user.role.name } as SocketUser;
       next();
-    } catch (err) {
+    } catch {
       next(new Error("Authentication failed"));
     }
   });
@@ -106,7 +108,7 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
 
           await socket.join(SOCKET_ROOMS.event(eventId));
           ack?.({ success: true });
-        } catch (err) {
+        } catch {
           ack?.({ success: false, error: "Failed to join event room" });
         }
       }
@@ -132,7 +134,7 @@ export function emitAttendanceUpdate(
  * Emits realtime event to room `user:{userId}`.
  * Safe no-op if socket server is not initialized.
  */
-export function emitToUser(userId: number, event: string, payload: any): void {
+export function emitToUser(userId: number, event: string, payload: unknown): void {
   if (!io) return;
   io.to(SOCKET_ROOMS.user(userId)).emit(event, payload);
 }

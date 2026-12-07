@@ -889,8 +889,8 @@ async function run() {
 
   assert(dbPending?.status === "CANCELLED", "PENDING booking set to CANCELLED");
   assert(dbConfirmed?.status === "CANCELLED", "CONFIRMED booking set to CANCELLED");
-  assert(dbConfirmed?.tickets.every((t: any) => t.status === "CANCELLED"), "Tickets of cancelled booking set to CANCELLED");
-  assert(dbConfirmed?.payments.every((p: any) => p.status === "REFUNDED"), "Payments of cancelled booking marked REFUNDED");
+  assert(Boolean(dbConfirmed?.tickets.every((t: any) => t.status === "CANCELLED")), "Tickets of cancelled booking set to CANCELLED");
+  assert(Boolean(dbConfirmed?.payments.every((p: any) => p.status === "REFUNDED")), "Payments of cancelled booking marked REFUNDED");
   assert(dbWait?.status === "CANCELLED", "Waiting list entry set to CANCELLED");
 
   console.log("\n--- 20. Cancellation Cascade on ACTIVE Event with USED Ticket ---");

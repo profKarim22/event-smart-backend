@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma.js";
+import { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { notificationsService } from "../notifications/notifications.service.js";
@@ -97,8 +98,8 @@ export class ReviewsService {
         });
 
       return presentReview(review);
-    } catch (err: any) {
-      if (err.code === "P2002") {
+    } catch (err: unknown) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
         throw new AppError(409, "ALREADY_REVIEWED", "You have already reviewed this event");
       }
       throw err;
@@ -185,8 +186,8 @@ export class ReviewsService {
         });
 
       return presentReview(review);
-    } catch (err: any) {
-      if (err.code === "P2002") {
+    } catch (err: unknown) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
         throw new AppError(409, "ALREADY_REVIEWED", "This service order has already been reviewed");
       }
       throw err;

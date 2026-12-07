@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma.js";
+import { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import type {
   createQuotationSchema,
@@ -88,8 +89,8 @@ export async function submitQuotation(
     }
 
     return createdQuotation;
-  } catch (err: any) {
-    if (err.code === "P2002") {
+  } catch (err: unknown) {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
       throw new AppError(
         409,
         "ALREADY_QUOTED",
@@ -165,7 +166,7 @@ export async function listMyQuotations(
   const skip = (query.page - 1) * query.limit;
   const take = query.limit;
 
-  const where: any = { companyId: vendorUserId };
+  const where: Prisma.QuotationWhereInput = { companyId: vendorUserId };
   if (query.status) where.status = query.status;
 
   const [total, items] = await Promise.all([

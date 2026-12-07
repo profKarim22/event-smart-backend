@@ -9,6 +9,13 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
+    "typecheck:scripts": "tsc -p tsconfig.scripts.json --noEmit",
+    "lint": "eslint src --max-warnings 35",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.ts\" \"prisma/**/*.ts\" \"ai-stub/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.ts\" \"prisma/**/*.ts\" \"ai-stub/**/*.ts\"",
+    "check:cycles": "npx --yes madge --circular --extensions ts --exclude '^generated/' src",
+    "check": "npm run build && npm run typecheck:scripts && npm run lint && npm run format:check && npm run check:cycles",
     "start": "node dist/server.js",
     "prisma:migrate": "prisma migrate dev",
     "prisma:studio": "prisma studio",
@@ -35,11 +42,12 @@
     "verify:docs": "tsx scripts/run-test.ts scripts/verify-docs.ts",
     "verify:disputes": "tsx scripts/run-test.ts scripts/verify-disputes.ts",
     "verify:dev-reset": "tsx scripts/verify-dev-reset.ts",
+    "verify:structure": "tsx scripts/verify-structure.ts",
     "trace:check": "tsx scripts/trace-check.ts",
     "api:breaking": "tsx scripts/check-breaking.ts",
     "docs:citations": "tsx scripts/check-citations.ts",
     "evidence": "tsx scripts/evidence.ts",
-    "verify:all": "npm run test:db:reset && npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security && npm run verify:docs && npm run verify:disputes && npm run api:breaking && npm run verify:dev-reset",
+    "verify:all": "npm run test:db:reset && npm run verify:events && npm run verify:bookings && npm run verify:checkin && npm run verify:vendors && npm run verify:admin && npm run verify:compat && npm run verify:marketplace && npm run verify:notifications && npm run verify:smoke && npm run verify:engagement && npm run verify:dashboards && npm run verify:ai && npm run verify:security && npm run verify:docs && npm run verify:disputes && npm run api:breaking && npm run verify:dev-reset && npm run verify:structure",
     "perf:seed": "tsx scripts/perf/seed-perf.ts",
     "perf:measure": "tsx scripts/perf/measure.ts",
     "audit:prod": "npm audit --omit=dev",
@@ -84,10 +92,13 @@
     "@types/node": "^26.6.5",
     "@types/qrcode": "^1.5.6",
     "@types/swagger-ui-express": "^4.1.8",
+    "eslint": "^10.16.0",
     "mariadb": "3.5.4",
+    "prettier": "^3.10.2",
     "prisma": "7.10.1",
     "socket.io-client": "^4.8.4",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }

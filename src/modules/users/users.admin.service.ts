@@ -49,7 +49,7 @@ export class UsersAdminService {
     const { role, status, q } = query;
     const { skip, take } = toSkipTake(query);
 
-    const where: any = {};
+    const where: Prisma.UserWhereInput = {};
     if (role) {
       where.role = { name: role };
     }

@@ -1,0 +1,10 @@
+dist
+node_modules
+src/generated
+docs/evidence
+docs/openapi.json
+docs/openapi.baseline.json
+docs/ai-contract.schemas.json
+package-lock.json
+storage
+demo-out

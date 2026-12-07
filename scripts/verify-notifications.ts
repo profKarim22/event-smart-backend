@@ -11,7 +11,7 @@ import { setMailer, getMailer, type Mailer, type EmailPayload } from "../src/lib
 import { notificationsService } from "../src/modules/notifications/notifications.service.js";
 import { notificationTemplates } from "../src/modules/notifications/notifications.templates.js";
 import { NotificationType } from "../src/modules/notifications/notifications.types.js";
-import { onSeatsReleased } from "../src/modules/bookings/bookings.sweeper.ts";
+import { onSeatsReleased } from "../src/modules/bookings/bookings.sweeper.js";
 
 let server: Server | null = null;
 let baseUrl = "http://localhost:4000/api/v1";

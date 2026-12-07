@@ -387,7 +387,7 @@ async function main() {
   // 4b. 10 concurrent scans on 1 ticket
   console.log("\nPreparing 1 ticket for 10 concurrent scans...");
   const firstSuccess = bookingResults.find((r) => r.status === 201);
-  const firstBookingId = firstSuccess.body.data.id;
+  const firstBookingId = firstSuccess!.body.data.id;
   await request(`/bookings/${firstBookingId}/pay`, {
     method: "POST",
     headers: { Authorization: `Bearer ${custToken}` },

@@ -58,7 +58,7 @@ export async function handleListRfqs(
 ) {
   try {
     const query = queryRfqSchema.parse(req.query);
-    const result = await listRfqs(req.user as any, query);
+    const result = await listRfqs(req.user!, query);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -72,7 +72,7 @@ export async function handleGetRfqById(
 ) {
   try {
     const id = Number(req.params.id);
-    const result = await getRfqById(id, req.user as any);
+    const result = await getRfqById(id, req.user!);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -116,7 +116,7 @@ export async function handleGetRfqQuotations(
   try {
     const id = Number(req.params.id);
     const query = queryRfqQuotationsSchema.parse(req.query);
-    const result = await getRfqQuotationsComparison(id, req.user as any, query.sort);
+    const result = await getRfqQuotationsComparison(id, req.user!, query.sort);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -210,7 +210,7 @@ export async function handleListServiceOrders(
 ) {
   try {
     const query = queryServiceOrdersSchema.parse(req.query);
-    const result = await listServiceOrders(req.user as any, query);
+    const result = await listServiceOrders(req.user!, query);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -224,7 +224,7 @@ export async function handleGetServiceOrderById(
 ) {
   try {
     const id = Number(req.params.id);
-    const result = await getServiceOrderById(id, req.user as any);
+    const result = await getServiceOrderById(id, req.user!);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -239,7 +239,7 @@ export async function handleUpdateServiceOrderStatus(
   try {
     const id = Number(req.params.id);
     const body = updateServiceOrderStatusSchema.parse(req.body);
-    const result = await updateServiceOrderStatus(id, req.user as any, body.status);
+    const result = await updateServiceOrderStatus(id, req.user!, body.status);
     res.json(ok(result));
   } catch (err) {
     next(err);

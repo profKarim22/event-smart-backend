@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import { z } from "zod";
+import type { z } from "zod";
 import { env } from "../../config/env.js";
 import {
   AI_INTERNAL_KEY_HEADER,
@@ -188,7 +188,7 @@ export class AiClient {
       let json: unknown;
       try {
         json = await response.json();
-      } catch (jsonErr: unknown) {
+      } catch {
         throw new AiClientError(
           "Failed to parse AI service JSON response",
           "AI_INVALID_JSON",

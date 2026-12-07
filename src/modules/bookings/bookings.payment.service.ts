@@ -3,7 +3,7 @@ import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
 import { signQrToken } from "../../lib/qr.js";
 import { paymentGateway } from "../../lib/payments/paymentGateway.js";
-import { releaseExpiredBookings, onSeatsReleased } from "./bookings.sweeper.js";
+import { onSeatsReleased } from "./bookings.sweeper.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";

@@ -2,6 +2,7 @@ import path from "node:path";
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
@@ -213,7 +214,7 @@ export class VendorsKycService {
     const { status } = query;
     const { skip, take } = toSkipTake(query);
 
-    const where: any = { verificationStatus: status };
+    const where: Prisma.ExecutionCompanyWhereInput = { verificationStatus: status };
     if (status === "PENDING") {
       where.kycSubmittedAt = { not: null };
       where.commercialRegisterPath = { not: null };

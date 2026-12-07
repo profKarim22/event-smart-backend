@@ -1,5 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
+import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import type {
   createRfqSchema,
   updateRfqSchema,
@@ -10,12 +12,7 @@ import { notificationTemplates } from "../notifications/notifications.templates.
 import { NotificationType } from "../notifications/notifications.types.js";
 import type { z } from "zod";
 
-export interface AuthenticatedUser {
-  id: number;
-  email: string;
-  role: string;
-  status: string;
-}
+export type { AuthenticatedUser };
 
 // ===========================================================================
 // 1. RFQ (Service Request) Logic
@@ -122,7 +119,7 @@ export async function listRfqs(
   const skip = (query.page - 1) * query.limit;
   const take = query.limit;
 
-  let where: any = {};
+  let where: Prisma.ServiceRequestWhereInput = {};
   let includeQuotationsCount = false;
 
   if (user.role === "ORGANIZER") {
@@ -149,7 +146,7 @@ export async function listRfqs(
     });
     const catalogServiceIds = catalogItems.map((c) => c.serviceId);
 
-    const vendorScope: any = {
+    const vendorScope: Prisma.ServiceRequestWhereInput = {
       OR: [
         {
           status: "OPEN",
@@ -244,7 +241,7 @@ export async function getRfqById(id: number, user: AuthenticatedUser) {
 
   // Authorization check
   if (user.role === "ADMIN") {
-    const { quotations, _count, ...rest } = rfq;
+    const { quotations: _quotations, _count, ...rest } = rfq;
     return {
       ...rest,
       quotationsCount: _count.quotations,
@@ -255,7 +252,7 @@ export async function getRfqById(id: number, user: AuthenticatedUser) {
     if (rfq.organizerId !== user.id) {
       throw new AppError(404, "RFQ_NOT_FOUND", "RFQ not found");
     }
-    const { quotations, _count, ...rest } = rfq;
+    const { quotations: _quotations, _count, ...rest } = rfq;
     return {
       ...rest,
       quotationsCount: _count.quotations,

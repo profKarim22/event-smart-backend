@@ -1,9 +1,9 @@
 export class AppError extends Error {
   public readonly statusCode: number;
   public readonly code: string;
-  public readonly data?: any;
+  public readonly data?: unknown;
 
-  constructor(statusCode: number, code: string, message: string, data?: any) {
+  constructor(statusCode: number, code: string, message: string, data?: unknown) {
     super(message);
     this.name = "AppError";
     this.statusCode = statusCode;

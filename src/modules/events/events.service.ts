@@ -1,7 +1,8 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
-import { toSkipTake, type PageMeta } from "../../common/pagination.js";
-import { Prisma, type EventFormat, type EventStatus } from "../../generated/prisma/client.js";
+import { toSkipTake } from "../../common/pagination.js";
+import type { Prisma} from "../../generated/prisma/client.js";
+import { type EventFormat, type EventStatus } from "../../generated/prisma/client.js";
 import {
   assertTransition,
   LIMITED_EDITABLE_STATUSES,
@@ -17,14 +18,12 @@ import { notificationTemplates } from "../notifications/notifications.templates.
 import { NotificationType } from "../notifications/notifications.types.js";
 import {
   concurrentEventModification,
-  eventBaseSelect,
   eventDetailSelect,
   findOwnedEvent,
   listEventSelect,
   notFound,
   notifyConfirmedAttendeesOfUpdate,
   prepareEventForWrite,
-  presentBase,
   presentDetail,
   presentList,
 } from "./events.presenters.js";

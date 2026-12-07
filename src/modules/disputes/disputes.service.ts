@@ -29,8 +29,8 @@ export async function createDispute(
     throw new AppError(400, "VALIDATION_ERROR", "Description must be at least 10 non-HTML characters");
   }
 
-  let bookingId: number | null = data.bookingId ?? null;
-  let serviceOrderId: number | null = data.serviceOrderId ?? null;
+  const bookingId: number | null = data.bookingId ?? null;
+  const serviceOrderId: number | null = data.serviceOrderId ?? null;
   let contractId: number | null = data.contractId ?? null;
   const counterpartyIds = new Set<number>();
 

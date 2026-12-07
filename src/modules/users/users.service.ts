@@ -94,10 +94,13 @@ export class UsersService {
 
       // 2. Update role-specific profile fields
       if (role === "ATTENDEE") {
-        const customerData: { preferencesJson?: any; city?: string | null } = {};
+        const customerData: {
+          preferencesJson?: Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput;
+          city?: string | null;
+        } = {};
         const pref = input.preferencesJson !== undefined ? input.preferencesJson : input.preferences_json;
         if (pref !== undefined) {
-          customerData.preferencesJson = pref;
+          customerData.preferencesJson = pref === null ? Prisma.JsonNull : (pref as Prisma.InputJsonValue);
         }
         if (input.city !== undefined) {
           customerData.city = input.city;
@@ -148,7 +151,7 @@ export class UsersService {
           companyName?: string;
           contactPerson?: string;
           location?: string;
-          serviceAreasJson?: any;
+          serviceAreasJson?: Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput;
           commercialRegisterPath?: string | null;
           taxCardPath?: string | null;
         } = {};
@@ -161,7 +164,10 @@ export class UsersService {
         if (compName !== undefined) companyData.companyName = compName;
         if (contPerson !== undefined) companyData.contactPerson = contPerson;
         if (input.location !== undefined) companyData.location = input.location;
-        if (sAreas !== undefined) companyData.serviceAreasJson = sAreas;
+        if (sAreas !== undefined) {
+          companyData.serviceAreasJson =
+            sAreas === null ? Prisma.JsonNull : (sAreas as Prisma.InputJsonValue);
+        }
         if (crPath !== undefined) companyData.commercialRegisterPath = crPath;
         if (tcPath !== undefined) companyData.taxCardPath = tcPath;
 

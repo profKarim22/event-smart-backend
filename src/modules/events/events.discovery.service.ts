@@ -2,7 +2,7 @@ import { prisma } from "../../lib/prisma.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { roleHasPermission } from "../../common/middleware/rbac.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
-import { Prisma } from "../../generated/prisma/client.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { env } from "../../config/env.js";
 import { searchExternalWithIsolation } from "./external/externalSearch.js";
 import {

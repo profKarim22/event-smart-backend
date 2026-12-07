@@ -9,7 +9,6 @@ import {
   concurrentEventModification,
   eventDetailSelect,
   findOwnedEvent,
-  notFound,
   presentDetail,
 } from "./events.presenters.js";
 

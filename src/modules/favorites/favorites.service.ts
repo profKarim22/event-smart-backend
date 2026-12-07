@@ -1,4 +1,5 @@
 import { prisma } from "../../lib/prisma.js";
+import { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { ListFavoritesQuery } from "./favorites.schemas.js";
@@ -32,8 +33,8 @@ export class FavoritesService {
         },
         update: {},
       });
-    } catch (err: any) {
-      if (err.code === "P2002") {
+    } catch (err: unknown) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
         // Concurrently inserted by another in-flight request: treat as success
         return { success: true, isFavorite: true };
       }

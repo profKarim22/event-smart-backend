@@ -16,7 +16,7 @@ const statusCounts = {
  * Tracks total requests, status codes by class, and response time percentiles
  * over the last 1,000 requests. Resets on process restart.
  */
-export function requestMetricsMiddleware(req: Request, res: Response, next: NextFunction) {
+export function requestMetricsMiddleware(_req: Request, res: Response, next: NextFunction) {
   const start = process.hrtime();
   totalRequests++;
 

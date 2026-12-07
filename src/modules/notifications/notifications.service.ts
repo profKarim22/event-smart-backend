@@ -1,15 +1,17 @@
 import { prisma } from "../../lib/prisma.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { mailer } from "../../lib/mailer.js";
 import { emitToUser } from "../../realtime/socket.js";
 import { SOCKET_EVENTS } from "../../realtime/events.js";
 import { AppError } from "../../common/errors.js";
+import type {
+  NotificationPayload,
+  NotificationCategory} from "./notifications.types.js";
 import {
   NotificationType,
-  NotificationPayload,
-  NotificationCategory,
   NOTIFICATION_CATEGORIES,
 } from "./notifications.types.js";
-import {
+import type {
   UpdateNotificationPreferencesInput,
   BroadcastNotificationInput,
 } from "./notifications.schemas.js";
@@ -264,7 +266,7 @@ export class NotificationsService {
   // ---------------------------------------------------------------------------
 
   async list(userId: number, query: { page: number; limit: number; unread?: boolean }) {
-    const where: any = { userId };
+    const where: Prisma.NotificationWhereInput = { userId };
     if (query.unread === true) {
       where.isRead = false;
     }

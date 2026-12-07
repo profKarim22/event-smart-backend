@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import type {
   selectVendorSchema,
@@ -168,7 +169,7 @@ export async function listServiceOrders(
   const skip = (query.page - 1) * query.limit;
   const take = query.limit;
 
-  let where: any = {};
+  const where: Prisma.ServiceOrderWhereInput = {};
   if (query.status) where.status = query.status;
 
   if (user.role === "ORGANIZER") {
@@ -356,7 +357,7 @@ export async function updateServiceOrderStatus(
   validateServiceOrderTransition(order.status, targetStatus, actorRole);
 
   const updatedOrder = await prisma.$transaction(async (tx) => {
-    const updateData: any = { status: targetStatus };
+    const updateData: Prisma.ServiceOrderUpdateInput = { status: targetStatus };
     if (targetStatus === "COMPLETED") {
       updateData.completionDate = new Date();
     }

@@ -1,6 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
-import { toSkipTake, type PageMeta } from "../../common/pagination.js";
+import { toSkipTake } from "../../common/pagination.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import type {
   PublicCompaniesQuery,
@@ -249,7 +250,7 @@ export class MarketplaceService {
    * Public: List verified execution companies with optional serviceId, categoryId, location, search filters.
    */
   async listPublicCompanies(query: PublicCompaniesQuery) {
-    const where: any = {
+    const where: Prisma.ExecutionCompanyWhereInput = {
       verificationStatus: "VERIFIED",
       ...(query.location && { location: { contains: query.location } }),
       ...(query.search && { companyName: { contains: query.search } }),

@@ -36,7 +36,7 @@ export function verifyQrToken(token: string): QrTokenPayload {
       eid: decoded.eid,
       code: decoded.code,
     };
-  } catch (err: any) {
+  } catch {
     throw new AppError(400, "INVALID_QR_TOKEN", "QR token verification failed: invalid or forged token");
   }
 }

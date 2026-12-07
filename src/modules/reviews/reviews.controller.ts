@@ -72,7 +72,7 @@ export const getEventReviews: RequestHandler = async (req, res, next) => {
   try {
     const { id: eventId } = idParamSchema.parse(req.params);
     const query = listReviewsQuerySchema.parse(req.query);
-    const { items, meta } = await reviewsService.listEventReviews(eventId, query, req.user as any);
+    const { items, meta } = await reviewsService.listEventReviews(eventId, query, req.user);
     res.json(ok(items, meta));
   } catch (err) {
     next(err);
@@ -83,7 +83,7 @@ export const getCompanyReviews: RequestHandler = async (req, res, next) => {
   try {
     const { id: companyId } = idParamSchema.parse(req.params);
     const query = listReviewsQuerySchema.parse(req.query);
-    const { items, meta } = await reviewsService.listCompanyReviews(companyId, query, req.user as any);
+    const { items, meta } = await reviewsService.listCompanyReviews(companyId, query, req.user);
     res.json(ok(items, meta));
   } catch (err) {
     next(err);

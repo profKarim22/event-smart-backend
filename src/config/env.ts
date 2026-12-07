@@ -149,8 +149,8 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
     for (const issue of parsed.error.issues) {
       issues.push(`${issue.path.join(".")}: ${issue.message}`);
     }
-    const err = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
-    (err as any).issues = issues;
+    const err: Error & { issues?: string[] } = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
+    err.issues = issues;
     throw err;
   }
 
@@ -217,8 +217,8 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
   }
 
   if (issues.length > 0) {
-    const err = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
-    (err as any).issues = issues;
+    const err: Error & { issues?: string[] } = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
+    err.issues = issues;
     throw err;
   }
 
@@ -232,11 +232,12 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
 let parsedEnv: Env;
 try {
   parsedEnv = validateEnv(process.env);
-} catch (err: any) {
+} catch (err: unknown) {
   console.error("❌ Invalid environment variables:");
-  if (Array.isArray(err?.issues)) {
-    for (const issue of err.issues) {
-      console.error(`  - ${issue}`);
+  const issues = (err as { issues?: unknown } | null)?.issues;
+  if (Array.isArray(issues)) {
+    for (const issue of issues) {
+      console.error(`  - ${String(issue)}`);
     }
   } else {
     console.error(`  - ${err instanceof Error ? err.message : "Configuration error"}`);
