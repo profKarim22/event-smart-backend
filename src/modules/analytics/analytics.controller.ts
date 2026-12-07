@@ -3,12 +3,13 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { analyticsService } from "./analytics.service.js";
+import { organizerAnalyticsService } from "./analytics.organizer.service.js";
 import { organizerEventBookingsQuerySchema } from "./analytics.schemas.js";
 
 export const getOrganizerDashboard: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
-    const data = await analyticsService.getOrganizerDashboard(req.user.id);
+    const data = await organizerAnalyticsService.getOrganizerDashboard(req.user.id);
     res.json(ok(data));
   } catch (err) {
     next(err);
@@ -19,7 +20,7 @@ export const getOrganizerEventAnalytics: RequestHandler = async (req, res, next)
   try {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
-    const data = await analyticsService.getOrganizerEventAnalytics(id, req.user.id);
+    const data = await organizerAnalyticsService.getOrganizerEventAnalytics(id, req.user.id);
     res.json(ok(data));
   } catch (err) {
     next(err);
@@ -31,7 +32,7 @@ export const getOrganizerEventBookings: RequestHandler = async (req, res, next) 
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
     const query = organizerEventBookingsQuerySchema.parse(req.query);
-    const result = await analyticsService.getOrganizerEventBookings(
+    const result = await organizerAnalyticsService.getOrganizerEventBookings(
       id,
       req.user.id,
       req.user.role,
