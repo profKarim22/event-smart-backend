@@ -1,12 +1,9 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
 import { toSkipTake } from "../../common/pagination.js";
-import type { Prisma} from "../../generated/prisma/client.js";
+import type { Prisma } from "../../generated/prisma/client.js";
 import { type EventFormat, type EventStatus } from "../../generated/prisma/client.js";
-import {
-  assertTransition,
-  LIMITED_EDITABLE_STATUSES,
-} from "./events.stateMachine.js";
+import { assertTransition, LIMITED_EDITABLE_STATUSES } from "./events.stateMachine.js";
 import type {
   CreateEventInput,
   UpdateEventInput,
@@ -36,7 +33,11 @@ export class EventsService {
   async create(userId: number, input: CreateEventInput) {
     const organizer = await prisma.organizer.findUnique({ where: { userId } });
     if (!organizer) {
-      throw new AppError(403, "ORGANIZER_PROFILE_REQUIRED", "Only organizer accounts can create events");
+      throw new AppError(
+        403,
+        "ORGANIZER_PROFILE_REQUIRED",
+        "Only organizer accounts can create events"
+      );
     }
 
     await this.assertReferences(input.categoryId, input.venueId ?? null, input.format);
@@ -59,7 +60,6 @@ export class EventsService {
     });
     return presentDetail(event);
   }
-
 
   async update(userId: number, id: number, input: UpdateEventInput) {
     const providedFields = Object.keys(input).filter(
@@ -215,7 +215,6 @@ export class EventsService {
     return this.getOwned(userId, id);
   }
 
-
   async listOwn(userId: number, query: StatusListQuery) {
     const where: Prisma.EventWhereInput = {
       organizerId: userId,
@@ -232,7 +231,6 @@ export class EventsService {
     ]);
     return { items: rows.map(presentList), meta: { page: query.page, limit: query.limit, total } };
   }
-
 
   // ---------------------------------------------------------------------------
   // Admin review
@@ -253,7 +251,10 @@ export class EventsService {
   }
 
   async review(id: number, input: ReviewEventInput) {
-    const event = await prisma.event.findUnique({ where: { id }, select: { id: true, status: true } });
+    const event = await prisma.event.findUnique({
+      where: { id },
+      select: { id: true, status: true },
+    });
     if (!event) throw notFound();
 
     if (input.decision === "APPROVE") {
@@ -285,7 +286,6 @@ export class EventsService {
 
     return detail;
   }
-
 
   // ---------------------------------------------------------------------------
   // Helpers
@@ -337,8 +337,6 @@ export class EventsService {
     });
     if (result.count === 0) throw concurrentEventModification();
   }
-
 }
 
 export const eventsService = new EventsService();
-

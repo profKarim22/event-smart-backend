@@ -13,10 +13,11 @@ export const createCategorySchema = z.object({
 
 export type CreateCategoryInput = z.infer<typeof createCategorySchema>;
 
-export const updateCategorySchema = createCategorySchema.partial().refine(
-  (data) => Object.keys(data).length > 0,
-  { message: "At least one field is required for update" }
-);
+export const updateCategorySchema = createCategorySchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field is required for update",
+  });
 
 export type UpdateCategoryInput = z.infer<typeof updateCategorySchema>;
 

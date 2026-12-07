@@ -36,9 +36,4 @@ adminReviewsRouter.delete(
  */
 export const vendorReviewsRouter = Router();
 
-vendorReviewsRouter.get(
-  "/",
-  authenticate,
-  requirePermission("reviews.reply"),
-  getVendorOwnReviews
-);
+vendorReviewsRouter.get("/", authenticate, requirePermission("reviews.reply"), getVendorOwnReviews);

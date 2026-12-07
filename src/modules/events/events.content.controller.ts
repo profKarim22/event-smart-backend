@@ -142,7 +142,12 @@ export const updateTicketType: RequestHandler = async (req, res, next) => {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id, ticketTypeId } = ticketTypeParamSchema.parse(req.params);
     const input = updateTicketTypeSchema.parse(req.body);
-    const ticketType = await eventsContentService.updateTicketType(req.user.id, id, ticketTypeId, input);
+    const ticketType = await eventsContentService.updateTicketType(
+      req.user.id,
+      id,
+      ticketTypeId,
+      input
+    );
     res.json(ok(ticketType));
   } catch (err) {
     next(err);

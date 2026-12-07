@@ -6,14 +6,19 @@ const BOOKING_STATUSES = ["PENDING", "CONFIRMED", "CANCELLED", "EXPIRED", "COMPL
 const TICKET_STATUSES = ["RESERVED", "CONFIRMED", "USED", "CANCELLED"] as const;
 
 export const bookingItemInputSchema = z.object({
-  ticketTypeId: z.coerce.number().int().positive({ message: "ticketTypeId must be a positive integer" }),
+  ticketTypeId: z.coerce
+    .number()
+    .int()
+    .positive({ message: "ticketTypeId must be a positive integer" }),
   quantity: z.coerce.number().int().min(1, { message: "quantity must be at least 1" }),
 });
 
 export const createBookingSchema = z
   .object({
     eventId: z.coerce.number().int().positive({ message: "eventId must be a positive integer" }),
-    items: z.array(bookingItemInputSchema).min(1, { message: "items must contain at least one ticket type" }),
+    items: z
+      .array(bookingItemInputSchema)
+      .min(1, { message: "items must contain at least one ticket type" }),
     totalAmount: z.any().optional(), // ignored, computed on server
   })
   .refine(
@@ -42,10 +47,10 @@ export const payBookingSchema = z
     simulate: z.enum(["success", "fail"]).optional(),
   })
   .strict()
-  .refine(
-    (v) => v.simulate !== "fail" || env.NODE_ENV !== "production",
-    { message: "Simulate failure is only allowed outside production environment", path: ["simulate"] }
-  );
+  .refine((v) => v.simulate !== "fail" || env.NODE_ENV !== "production", {
+    message: "Simulate failure is only allowed outside production environment",
+    path: ["simulate"],
+  });
 
 export type PayBookingInput = z.infer<typeof payBookingSchema>;
 

@@ -104,7 +104,8 @@ export class FavoritesService {
         }
       }
 
-      const isAvailable = hasAvailableTickets && (e.status === "PUBLISHED" || e.status === "ACTIVE");
+      const isAvailable =
+        hasAvailableTickets && (e.status === "PUBLISHED" || e.status === "ACTIVE");
 
       return {
         eventId: e.id,

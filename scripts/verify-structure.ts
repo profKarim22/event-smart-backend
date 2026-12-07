@@ -154,3 +154,4 @@ main().catch(async (err) => {
   console.error("FATAL in verify-structure:", err);
   await flushAndSetExitCode(1);
 });
+

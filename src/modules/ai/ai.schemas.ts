@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 export const chatInputSchema = z.object({
-  message: z.string().trim().min(1, "Message cannot be empty").max(1000, "Message cannot exceed 1000 characters"),
+  message: z
+    .string()
+    .trim()
+    .min(1, "Message cannot be empty")
+    .max(1000, "Message cannot exceed 1000 characters"),
   sessionId: z.string().uuid("sessionId must be a valid UUID").optional(),
 });
 export type ChatInput = z.infer<typeof chatInputSchema>;

@@ -207,7 +207,7 @@ async function main() {
     headers: { Authorization: `Bearer ${orgToken}` },
     body: JSON.stringify({
       name: "Standard Decimal Ticket",
-      price: 100.50,
+      price: 100.5,
       capacity: 50,
     }),
   });
@@ -316,7 +316,9 @@ async function main() {
   // -------------------------------------------------------------------------
   // 4. Concurrency: 20-Concurrent-Bookings & 10-Concurrent-Scans
   // -------------------------------------------------------------------------
-  console.log(">>> CHECK 4: Concurrency (20 concurrent bookings for 5 seats & 10 concurrent scans)");
+  console.log(
+    ">>> CHECK 4: Concurrency (20 concurrent bookings for 5 seats & 10 concurrent scans)"
+  );
 
   // 4a. 20 concurrent bookings for 5 seats
   const concEventRes = await request("/events", {
@@ -378,7 +380,9 @@ async function main() {
   ).length;
 
   const dbConcTicket = await prisma.ticketType.findUnique({ where: { id: concTicketTypeId } });
-  console.log(`Concurrent Booking Results: ${successBookings} Succeeded (201), ${soldOutBookings} Sold Out (409)`);
+  console.log(
+    `Concurrent Booking Results: ${successBookings} Succeeded (201), ${soldOutBookings} Sold Out (409)`
+  );
   console.log(`Database availableQuantity: ${dbConcTicket?.availableQuantity}`);
 
   const bookingsConcurrencyPass =
@@ -430,7 +434,9 @@ async function main() {
   ).length;
 
   const checkinRowCount = await prisma.checkin.count({ where: { ticketId: myTicket.id } });
-  console.log(`Concurrent Scan Results: ${successScans} Succeeded (200), ${replayScans} Already Used (400)`);
+  console.log(
+    `Concurrent Scan Results: ${successScans} Succeeded (200), ${replayScans} Already Used (400)`
+  );
   console.log(`Database checkins row count: ${checkinRowCount}`);
 
   const scansConcurrencyPass = successScans === 1 && replayScans === 9 && checkinRowCount === 1;

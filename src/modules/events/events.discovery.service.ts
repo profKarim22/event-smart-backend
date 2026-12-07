@@ -5,10 +5,7 @@ import type { AuthenticatedUser } from "../../common/middleware/authenticate.js"
 import type { Prisma } from "../../generated/prisma/client.js";
 import { env } from "../../config/env.js";
 import { searchExternalWithIsolation } from "./external/externalSearch.js";
-import {
-  PUBLIC_LIST_STATUSES,
-  PUBLIC_DETAIL_STATUSES,
-} from "./events.stateMachine.js";
+import { PUBLIC_LIST_STATUSES, PUBLIC_DETAIL_STATUSES } from "./events.stateMachine.js";
 import type { PublicEventsQuery } from "./events.schemas.js";
 import {
   eventDetailSelect,
@@ -105,9 +102,10 @@ export class EventsDiscoveryService {
       _avg: { ratingOverall: true },
       _count: { id: true },
     });
-    const ratingAverage = reviewStats._avg.ratingOverall != null
-      ? Number(reviewStats._avg.ratingOverall.toFixed(1))
-      : null;
+    const ratingAverage =
+      reviewStats._avg.ratingOverall != null
+        ? Number(reviewStats._avg.ratingOverall.toFixed(1))
+        : null;
     const reviewsCount = reviewStats._count.id;
 
     // Optional isFavorite (Part B): for authenticated attendee only
@@ -161,7 +159,6 @@ export class EventsDiscoveryService {
       ...(shareUrl !== undefined && { shareUrl }),
     };
   }
-
 }
 
 export const eventsDiscoveryService = new EventsDiscoveryService();

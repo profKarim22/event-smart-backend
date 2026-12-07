@@ -60,9 +60,7 @@ export function resolveSafeTestDatabaseUrl(): TestDbConfig {
 
   const dbName = parsed.pathname.replace(/^\//, "");
   if (dbName !== "smartevent_test") {
-    console.error(
-      `❌ TEST REFUSED: Database name must be 'smartevent_test', got '${dbName}'.`
-    );
+    console.error(`❌ TEST REFUSED: Database name must be 'smartevent_test', got '${dbName}'.`);
     process.exit(1);
   }
 
@@ -77,4 +75,3 @@ export function resolveSafeTestDatabaseUrl(): TestDbConfig {
     database: dbName,
   };
 }
-

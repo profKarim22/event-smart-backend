@@ -141,7 +141,10 @@ async function run() {
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ status: "SUSPENDED" }),
   });
-  assert(suspendAdmin.status === 409, "Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)");
+  assert(
+    suspendAdmin.status === 409,
+    "Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)"
+  );
 
   // 6. Admin suspends target user
   const suspendTarget = await request(`/admin/users/${targetUserId}/status`, {
@@ -156,7 +159,10 @@ async function run() {
   const meAfterSusp = await request("/users/me", {
     headers: { Authorization: `Bearer ${targetAccessToken}` },
   });
-  assert(meAfterSusp.status === 403, "Held access token stops working on next request (403 ACCOUNT_SUSPENDED)");
+  assert(
+    meAfterSusp.status === 403,
+    "Held access token stops working on next request (403 ACCOUNT_SUSPENDED)"
+  );
 
   // 8. Suspended user cannot log in (403 ACCOUNT_SUSPENDED)
   const loginSusp = await request("/auth/login", {
@@ -188,7 +194,10 @@ async function run() {
     method: "POST",
     body: JSON.stringify({ email: targetEmail, password: "Password123!" }),
   });
-  assert(loginAfterReactivate.status === 200, "Reactivation restores login successfully (Status 200)");
+  assert(
+    loginAfterReactivate.status === 200,
+    "Reactivation restores login successfully (Status 200)"
+  );
 
   // 11. Admin users list: pagination, role filter, search query
   const adminUsersList = await request("/admin/users?page=1&limit=5", {
@@ -197,7 +206,10 @@ async function run() {
   assert(adminUsersList.status === 200, "GET /admin/users returns 200");
   assert(adminUsersList.body.data.meta.page === 1, "Pagination meta page is 1");
   assert(adminUsersList.body.data.meta.limit === 5, "Pagination meta limit is 5");
-  assert(typeof adminUsersList.body.data.meta.total === "number", "Pagination meta total is a number");
+  assert(
+    typeof adminUsersList.body.data.meta.total === "number",
+    "Pagination meta total is a number"
+  );
   assert(!adminUsersList.body.data.items[0].passwordHash, "Password hash is NEVER returned");
 
   const filterVendorRole = await request("/admin/users?role=VENDOR", {
@@ -229,14 +241,23 @@ async function run() {
   const nonAdminCreate = await request("/admin/users", {
     method: "POST",
     headers: { Authorization: `Bearer ${targetAccessToken}` },
-    body: JSON.stringify({ name: "NonAdmin", email: `na_${Date.now()}@test.com`, role: "ATTENDEE" }),
+    body: JSON.stringify({
+      name: "NonAdmin",
+      email: `na_${Date.now()}@test.com`,
+      role: "ATTENDEE",
+    }),
   });
   assert(nonAdminCreate.status === 403, "Non-admin POST /admin/users returns 403");
 
   const weakPwCreate = await request("/admin/users", {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
-    body: JSON.stringify({ name: "Weak", email: `weak_${Date.now()}@test.com`, role: "ATTENDEE", password: "123" }),
+    body: JSON.stringify({
+      name: "Weak",
+      email: `weak_${Date.now()}@test.com`,
+      role: "ATTENDEE",
+      password: "123",
+    }),
   });
   assert(weakPwCreate.status === 400, "POST /admin/users with weak password returns 400");
 
@@ -307,7 +328,9 @@ async function run() {
       where: { userId: orgCreated.body.data.id },
       orderBy: { createdAt: "desc" },
     });
-    const ttlHours = dbResetRow ? (dbResetRow.expiresAt.getTime() - dbResetRow.createdAt.getTime()) / 3_600_000 : 0;
+    const ttlHours = dbResetRow
+      ? (dbResetRow.expiresAt.getTime() - dbResetRow.createdAt.getTime()) / 3_600_000
+      : 0;
     assert(
       orgCreated.status === 201 &&
         orgCreated.body.data.organizer?.organizationName === "Created Organizer" &&

@@ -2,11 +2,7 @@ import { prisma } from "../../lib/prisma.js";
 import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
-import type {
-  createRfqSchema,
-  updateRfqSchema,
-  queryRfqSchema,
-} from "./rfq.schemas.js";
+import type { createRfqSchema, updateRfqSchema, queryRfqSchema } from "./rfq.schemas.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
@@ -18,10 +14,7 @@ export type { AuthenticatedUser };
 // 1. RFQ (Service Request) Logic
 // ===========================================================================
 
-export async function createRfq(
-  organizerId: number,
-  data: z.infer<typeof createRfqSchema>
-) {
+export async function createRfq(organizerId: number, data: z.infer<typeof createRfqSchema>) {
   // 1. Event must belong to organizer and not be CANCELLED or COMPLETED
   const event = await prisma.event.findFirst({
     where: { id: data.eventId, organizerId },
@@ -57,7 +50,11 @@ export async function createRfq(
     );
   }
   if (deadlineDate <= now) {
-    throw new AppError(400, "INVALID_QUOTATION_DEADLINE", "Quotation deadline must be in the future");
+    throw new AppError(
+      400,
+      "INVALID_QUOTATION_DEADLINE",
+      "Quotation deadline must be in the future"
+    );
   }
   if (deadlineDate >= execDate) {
     throw new AppError(
@@ -97,9 +94,7 @@ export async function createRfq(
     },
     select: { companyId: true },
   });
-  const vendorUserIds = matchingVendors
-    .map((m) => m.companyId)
-    .filter((id) => id !== organizerId);
+  const vendorUserIds = matchingVendors.map((m) => m.companyId).filter((id) => id !== organizerId);
   if (vendorUserIds.length > 0) {
     await notificationsService
       .notifyMany(vendorUserIds, {
@@ -112,10 +107,7 @@ export async function createRfq(
   return rfq;
 }
 
-export async function listRfqs(
-  user: AuthenticatedUser,
-  query: z.infer<typeof queryRfqSchema>
-) {
+export async function listRfqs(user: AuthenticatedUser, query: z.infer<typeof queryRfqSchema>) {
   const skip = (query.page - 1) * query.limit;
   const take = query.limit;
 
@@ -132,11 +124,7 @@ export async function listRfqs(
       where: { userId: user.id },
     });
     if (!company || company.verificationStatus !== "VERIFIED") {
-      throw new AppError(
-        403,
-        "COMPANY_NOT_VERIFIED",
-        "Company KYC must be VERIFIED to view RFQs"
-      );
+      throw new AppError(403, "COMPANY_NOT_VERIFIED", "Company KYC must be VERIFIED to view RFQs");
     }
 
     // Available services from vendor catalog
@@ -332,7 +320,11 @@ export async function updateRfq(
 
   if (data.quotationDeadline) {
     if (deadlineDate <= now) {
-      throw new AppError(400, "INVALID_QUOTATION_DEADLINE", "Quotation deadline must be in the future");
+      throw new AppError(
+        400,
+        "INVALID_QUOTATION_DEADLINE",
+        "Quotation deadline must be in the future"
+      );
     }
   }
 
@@ -367,7 +359,11 @@ export async function closeRfq(id: number, organizerId: number) {
     if (!rfq) {
       throw new AppError(404, "RFQ_NOT_FOUND", "RFQ not found or does not belong to you");
     }
-    throw new AppError(409, "INVALID_STATE_TRANSITION", `Cannot close an RFQ in status ${rfq.status}`);
+    throw new AppError(
+      409,
+      "INVALID_STATE_TRANSITION",
+      `Cannot close an RFQ in status ${rfq.status}`
+    );
   }
 
   return prisma.serviceRequest.findUniqueOrThrow({ where: { id } });

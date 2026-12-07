@@ -64,7 +64,9 @@ async function main() {
   const baseUrl = `http://localhost:${freePort}/api/v1`;
   const socketUrl = `http://localhost:${freePort}`;
 
-  console.log(`\n--- 2. Spawning server process on port ${freePort} (AI_SERVICE_URL pointing at closed port ${closedAiPort}) ---`);
+  console.log(
+    `\n--- 2. Spawning server process on port ${freePort} (AI_SERVICE_URL pointing at closed port ${closedAiPort}) ---`
+  );
   const serverProcess = spawn("node", ["dist/server.js"], {
     env: {
       ...process.env,
@@ -100,7 +102,10 @@ async function main() {
     if (!isUp || serverProcessExited) {
       throw new Error(`Server failed to start or crashed with exit code ${exitCode}`);
     }
-    assert(isUp, "Server started and /api/v1/health responds 200 OK when AI_SERVICE_URL points at a closed port");
+    assert(
+      isUp,
+      "Server started and /api/v1/health responds 200 OK when AI_SERVICE_URL points at a closed port"
+    );
 
     // 4. One register -> verify -> login flow
     console.log("\n--- 3. Register -> Verify -> Login Flow ---");
@@ -148,7 +153,10 @@ async function main() {
     const loginBody = (await loginRes.json()) as any;
     const accessToken = loginBody.data.accessToken;
     const userId = loginBody.data.user.id;
-    assert(typeof accessToken === "string" && userId === user.id, "Access token and user ID returned");
+    assert(
+      typeof accessToken === "string" && userId === user.id,
+      "Access token and user ID returned"
+    );
 
     // 5. Open Socket.IO connection with access token
     console.log("\n--- 4. Socket.IO Connection & User Room Verification ---");
@@ -211,7 +219,9 @@ async function main() {
   try {
     const isUpDisabled = await waitForHealth(baseUrlDisabled, 10000);
     if (!isUpDisabled || disabledExited) {
-      throw new Error(`Server (AI_ENABLED=false) failed to start or crashed with exit code ${disabledExitCode}`);
+      throw new Error(
+        `Server (AI_ENABLED=false) failed to start or crashed with exit code ${disabledExitCode}`
+      );
     }
     assert(isUpDisabled, "Server started and /api/v1/health responds 200 OK when AI_ENABLED=false");
   } finally {

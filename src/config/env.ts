@@ -39,15 +39,10 @@ function isKnownWeakSecret(val: string): boolean {
   return false;
 }
 
-export function validateProductionAdminPassword(
-  nodeEnv: string,
-  adminPassword?: string
-): void {
+export function validateProductionAdminPassword(nodeEnv: string, adminPassword?: string): void {
   if (nodeEnv !== "production") return;
   if (!adminPassword || adminPassword.trim().length === 0) {
-    throw new Error(
-      "ADMIN_PASSWORD is required in production and cannot be empty"
-    );
+    throw new Error("ADMIN_PASSWORD is required in production and cannot be empty");
   }
   const lower = adminPassword.trim().toLowerCase();
   if (
@@ -61,9 +56,7 @@ export function validateProductionAdminPassword(
     );
   }
   if (adminPassword.length < 12) {
-    throw new Error(
-      "ADMIN_PASSWORD must be at least 12 characters long in production"
-    );
+    throw new Error("ADMIN_PASSWORD must be at least 12 characters long in production");
   }
 }
 
@@ -81,18 +74,21 @@ const booleanPreprocess = (defaultVal: boolean) =>
     .default(defaultVal);
 
 const trustProxyPreprocess = z
-  .preprocess((v) => {
-    if (v === undefined || v === null || v === "") return false;
-    if (typeof v === "boolean" || typeof v === "number") return v;
-    if (typeof v === "string") {
-      const lower = v.trim().toLowerCase();
-      if (lower === "true") return true;
-      if (lower === "false" || lower === "0") return false;
-      if (/^\d+$/.test(lower)) return Number(lower);
-      return v.trim();
-    }
-    return false;
-  }, z.union([z.boolean(), z.number(), z.string()]))
+  .preprocess(
+    (v) => {
+      if (v === undefined || v === null || v === "") return false;
+      if (typeof v === "boolean" || typeof v === "number") return v;
+      if (typeof v === "string") {
+        const lower = v.trim().toLowerCase();
+        if (lower === "true") return true;
+        if (lower === "false" || lower === "0") return false;
+        if (/^\d+$/.test(lower)) return Number(lower);
+        return v.trim();
+      }
+      return false;
+    },
+    z.union([z.boolean(), z.number(), z.string()])
+  )
   .default(false);
 
 const envSchema = z.object({
@@ -149,7 +145,9 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
     for (const issue of parsed.error.issues) {
       issues.push(`${issue.path.join(".")}: ${issue.message}`);
     }
-    const err: Error & { issues?: string[] } = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
+    const err: Error & { issues?: string[] } = new Error(
+      `Invalid environment variables:\n  - ${issues.join("\n  - ")}`
+    );
     err.issues = issues;
     throw err;
   }
@@ -217,7 +215,9 @@ export function validateEnv(rawEnv: NodeJS.ProcessEnv = process.env): Env {
   }
 
   if (issues.length > 0) {
-    const err: Error & { issues?: string[] } = new Error(`Invalid environment variables:\n  - ${issues.join("\n  - ")}`);
+    const err: Error & { issues?: string[] } = new Error(
+      `Invalid environment variables:\n  - ${issues.join("\n  - ")}`
+    );
     err.issues = issues;
     throw err;
   }

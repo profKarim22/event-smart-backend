@@ -1,8 +1,6 @@
 const rawDbUrl = process.env.DATABASE_URL;
 if (!rawDbUrl) {
-  console.error(
-    "❌ Error: DATABASE_URL must be explicitly provided and point to smartevent_perf."
-  );
+  console.error("❌ Error: DATABASE_URL must be explicitly provided and point to smartevent_perf.");
   process.exit(1);
 }
 
@@ -141,67 +139,258 @@ async function main() {
   });
 
   const PERMISSIONS = [
-    { id: 1, module: "auth", slug: "auth.sessions.manage", description: "View and revoke own login sessions" },
+    {
+      id: 1,
+      module: "auth",
+      slug: "auth.sessions.manage",
+      description: "View and revoke own login sessions",
+    },
     { id: 2, module: "auth", slug: "auth.password.change", description: "Change own password" },
     { id: 3, module: "users", slug: "users.profile.read", description: "View own profile" },
     { id: 4, module: "users", slug: "users.profile.update", description: "Update own profile" },
-    { id: 5, module: "events", slug: "events.view", description: "Browse and view published events" },
+    {
+      id: 5,
+      module: "events",
+      slug: "events.view",
+      description: "Browse and view published events",
+    },
     { id: 6, module: "events", slug: "events.create", description: "Create events" },
     { id: 7, module: "events", slug: "events.update", description: "Update own events" },
     { id: 8, module: "events", slug: "events.delete", description: "Delete or cancel own events" },
-    { id: 9, module: "events", slug: "events.submit", description: "Submit own event for admin approval" },
-    { id: 10, module: "events", slug: "events.analytics.view", description: "View sales and attendance analytics for own events" },
-    { id: 11, module: "events", slug: "events.approve", description: "Approve or reject submitted events" },
-    { id: 12, module: "bookings", slug: "bookings.create", description: "Book tickets for an event" },
+    {
+      id: 9,
+      module: "events",
+      slug: "events.submit",
+      description: "Submit own event for admin approval",
+    },
+    {
+      id: 10,
+      module: "events",
+      slug: "events.analytics.view",
+      description: "View sales and attendance analytics for own events",
+    },
+    {
+      id: 11,
+      module: "events",
+      slug: "events.approve",
+      description: "Approve or reject submitted events",
+    },
+    {
+      id: 12,
+      module: "bookings",
+      slug: "bookings.create",
+      description: "Book tickets for an event",
+    },
     { id: 13, module: "bookings", slug: "bookings.view_own", description: "View own bookings" },
     { id: 14, module: "bookings", slug: "bookings.cancel_own", description: "Cancel own bookings" },
-    { id: 15, module: "bookings", slug: "bookings.tickets.view", description: "View and download own tickets" },
-    { id: 16, module: "bookings", slug: "bookings.view_event", description: "View bookings and attendee list for own events" },
-    { id: 17, module: "checkins", slug: "checkins.verify", description: "Scan and verify tickets at the venue" },
-    { id: 18, module: "checkins", slug: "checkins.view", description: "View check-in statistics for own events" },
-    { id: 19, module: "marketplace", slug: "rfq.create", description: "Create requests for quotation (RFQs)" },
-    { id: 20, module: "marketplace", slug: "rfq.view_own", description: "View and manage own RFQs" },
-    { id: 21, module: "marketplace", slug: "rfq.view_open", description: "Browse open RFQs from organizers" },
-    { id: 22, module: "marketplace", slug: "quotations.submit", description: "Submit quotations on RFQs" },
-    { id: 23, module: "marketplace", slug: "quotations.view_own", description: "View own submitted quotations" },
-    { id: 24, module: "marketplace", slug: "quotations.view_received", description: "View quotations received on own RFQs" },
-    { id: 25, module: "marketplace", slug: "quotations.accept", description: "Accept or reject quotations on own RFQs" },
-    { id: 26, module: "marketplace", slug: "catalog.view", description: "Browse vendor service catalogs" },
-    { id: 27, module: "marketplace", slug: "catalog.manage", description: "Manage own service catalog" },
-    { id: 28, module: "marketplace", slug: "orders.create", description: "Place orders with vendors" },
-    { id: 29, module: "marketplace", slug: "orders.view_own", description: "View own marketplace orders" },
-    { id: 30, module: "marketplace", slug: "orders.manage", description: "Update status of orders received" },
-    { id: 31, module: "marketplace", slug: "kyc.submit", description: "Submit company verification (KYC) documents" },
-    { id: 32, module: "reviews", slug: "reviews.create", description: "Write reviews for attended events or used vendors" },
-    { id: 33, module: "reviews", slug: "reviews.update_own", description: "Edit or delete own reviews" },
-    { id: 34, module: "reviews", slug: "reviews.reply", description: "Reply to reviews about own events or services" },
+    {
+      id: 15,
+      module: "bookings",
+      slug: "bookings.tickets.view",
+      description: "View and download own tickets",
+    },
+    {
+      id: 16,
+      module: "bookings",
+      slug: "bookings.view_event",
+      description: "View bookings and attendee list for own events",
+    },
+    {
+      id: 17,
+      module: "checkins",
+      slug: "checkins.verify",
+      description: "Scan and verify tickets at the venue",
+    },
+    {
+      id: 18,
+      module: "checkins",
+      slug: "checkins.view",
+      description: "View check-in statistics for own events",
+    },
+    {
+      id: 19,
+      module: "marketplace",
+      slug: "rfq.create",
+      description: "Create requests for quotation (RFQs)",
+    },
+    {
+      id: 20,
+      module: "marketplace",
+      slug: "rfq.view_own",
+      description: "View and manage own RFQs",
+    },
+    {
+      id: 21,
+      module: "marketplace",
+      slug: "rfq.view_open",
+      description: "Browse open RFQs from organizers",
+    },
+    {
+      id: 22,
+      module: "marketplace",
+      slug: "quotations.submit",
+      description: "Submit quotations on RFQs",
+    },
+    {
+      id: 23,
+      module: "marketplace",
+      slug: "quotations.view_own",
+      description: "View own submitted quotations",
+    },
+    {
+      id: 24,
+      module: "marketplace",
+      slug: "quotations.view_received",
+      description: "View quotations received on own RFQs",
+    },
+    {
+      id: 25,
+      module: "marketplace",
+      slug: "quotations.accept",
+      description: "Accept or reject quotations on own RFQs",
+    },
+    {
+      id: 26,
+      module: "marketplace",
+      slug: "catalog.view",
+      description: "Browse vendor service catalogs",
+    },
+    {
+      id: 27,
+      module: "marketplace",
+      slug: "catalog.manage",
+      description: "Manage own service catalog",
+    },
+    {
+      id: 28,
+      module: "marketplace",
+      slug: "orders.create",
+      description: "Place orders with vendors",
+    },
+    {
+      id: 29,
+      module: "marketplace",
+      slug: "orders.view_own",
+      description: "View own marketplace orders",
+    },
+    {
+      id: 30,
+      module: "marketplace",
+      slug: "orders.manage",
+      description: "Update status of orders received",
+    },
+    {
+      id: 31,
+      module: "marketplace",
+      slug: "kyc.submit",
+      description: "Submit company verification (KYC) documents",
+    },
+    {
+      id: 32,
+      module: "reviews",
+      slug: "reviews.create",
+      description: "Write reviews for attended events or used vendors",
+    },
+    {
+      id: 33,
+      module: "reviews",
+      slug: "reviews.update_own",
+      description: "Edit or delete own reviews",
+    },
+    {
+      id: 34,
+      module: "reviews",
+      slug: "reviews.reply",
+      description: "Reply to reviews about own events or services",
+    },
     { id: 35, module: "reviews", slug: "reviews.moderate", description: "Hide or remove reviews" },
-    { id: 36, module: "admin", slug: "admin.dashboard.view", description: "View the admin dashboard and platform stats" },
-    { id: 37, module: "admin", slug: "admin.users.manage", description: "View, suspend and reactivate user accounts" },
-    { id: 38, module: "admin", slug: "admin.kyc.review", description: "Approve, reject or request revision of vendor KYC" },
-    { id: 39, module: "admin", slug: "admin.roles.manage", description: "Manage roles and permission assignments" },
-    { id: 40, module: "admin", slug: "admin.reports.view", description: "View and export platform reports" },
+    {
+      id: 36,
+      module: "admin",
+      slug: "admin.dashboard.view",
+      description: "View the admin dashboard and platform stats",
+    },
+    {
+      id: 37,
+      module: "admin",
+      slug: "admin.users.manage",
+      description: "View, suspend and reactivate user accounts",
+    },
+    {
+      id: 38,
+      module: "admin",
+      slug: "admin.kyc.review",
+      description: "Approve, reject or request revision of vendor KYC",
+    },
+    {
+      id: 39,
+      module: "admin",
+      slug: "admin.roles.manage",
+      description: "Manage roles and permission assignments",
+    },
+    {
+      id: 40,
+      module: "admin",
+      slug: "admin.reports.view",
+      description: "View and export platform reports",
+    },
   ];
   await prisma.permission.createMany({ data: PERMISSIONS });
 
   const slugToId = new Map(PERMISSIONS.map((p) => [p.slug, p.id]));
   const rolePermMap: Record<number, string[]> = {
     1: [
-      "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "events.view", "bookings.create", "bookings.view_own", "bookings.cancel_own",
-      "bookings.tickets.view", "reviews.create", "reviews.update_own",
+      "auth.sessions.manage",
+      "auth.password.change",
+      "users.profile.read",
+      "users.profile.update",
+      "events.view",
+      "bookings.create",
+      "bookings.view_own",
+      "bookings.cancel_own",
+      "bookings.tickets.view",
+      "reviews.create",
+      "reviews.update_own",
     ],
     2: [
-      "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "events.view", "events.create", "events.update", "events.delete", "events.submit",
-      "events.analytics.view", "bookings.view_event", "checkins.verify", "checkins.view",
-      "rfq.create", "rfq.view_own", "quotations.view_received", "quotations.accept",
-      "catalog.view", "orders.create", "orders.view_own", "reviews.create", "reviews.update_own", "reviews.reply",
+      "auth.sessions.manage",
+      "auth.password.change",
+      "users.profile.read",
+      "users.profile.update",
+      "events.view",
+      "events.create",
+      "events.update",
+      "events.delete",
+      "events.submit",
+      "events.analytics.view",
+      "bookings.view_event",
+      "checkins.verify",
+      "checkins.view",
+      "rfq.create",
+      "rfq.view_own",
+      "quotations.view_received",
+      "quotations.accept",
+      "catalog.view",
+      "orders.create",
+      "orders.view_own",
+      "reviews.create",
+      "reviews.update_own",
+      "reviews.reply",
     ],
     3: [
-      "auth.sessions.manage", "auth.password.change", "users.profile.read", "users.profile.update",
-      "rfq.view_open", "quotations.submit", "quotations.view_own", "catalog.view",
-      "catalog.manage", "orders.view_own", "orders.manage", "kyc.submit", "reviews.reply",
+      "auth.sessions.manage",
+      "auth.password.change",
+      "users.profile.read",
+      "users.profile.update",
+      "rfq.view_open",
+      "quotations.submit",
+      "quotations.view_own",
+      "catalog.view",
+      "catalog.manage",
+      "orders.view_own",
+      "orders.manage",
+      "kyc.submit",
+      "reviews.reply",
     ],
     4: PERMISSIONS.map((p) => p.slug),
   };
@@ -231,14 +420,78 @@ async function main() {
   const cities = ["Cairo", "Giza", "Alexandria", "Sharm El-Sheikh", "Luxor"];
   await prisma.venue.createMany({
     data: [
-      { id: 1, name: "Cairo International Convention Centre", address: "El-Nasr Rd, Nasr City", city: "Cairo", latitude: 30.0531, longitude: 31.3175, capacity: 5000 },
-      { id: 2, name: "The GrEEK Campus Downtown", address: "28 Falaki St, Bab El Louk", city: "Cairo", latitude: 30.0435, longitude: 31.2401, capacity: 1200 },
-      { id: 3, name: "Smart Village Conference Hall", address: "Km 28 Cairo-Alex Desert Rd", city: "Giza", latitude: 30.0711, longitude: 31.0167, capacity: 2500 },
-      { id: 4, name: "Bibliotheca Alexandrina Center", address: "El-Gaish Rd, Shatby", city: "Alexandria", latitude: 31.2089, longitude: 29.9092, capacity: 1800 },
-      { id: 5, name: "Sharm El-Sheikh International Congress Center", address: "Peace Rd, Nabq Bay", city: "Sharm El-Sheikh", latitude: 27.945, longitude: 34.39, capacity: 3000 },
-      { id: 6, name: "Luxor Heritage Cultural Palace", address: "Corniche El Nil", city: "Luxor", latitude: 25.6872, longitude: 32.6396, capacity: 1000 },
-      { id: 7, name: "New Administrative Capital Expo City", address: "Regional Ring Rd", city: "Cairo", latitude: 30.0131, longitude: 31.7175, capacity: 10000 },
-      { id: 8, name: "Zamalek Opera Main Hall", address: "Gezira St, Zamalek", city: "Cairo", latitude: 30.0426, longitude: 31.2236, capacity: 1500 },
+      {
+        id: 1,
+        name: "Cairo International Convention Centre",
+        address: "El-Nasr Rd, Nasr City",
+        city: "Cairo",
+        latitude: 30.0531,
+        longitude: 31.3175,
+        capacity: 5000,
+      },
+      {
+        id: 2,
+        name: "The GrEEK Campus Downtown",
+        address: "28 Falaki St, Bab El Louk",
+        city: "Cairo",
+        latitude: 30.0435,
+        longitude: 31.2401,
+        capacity: 1200,
+      },
+      {
+        id: 3,
+        name: "Smart Village Conference Hall",
+        address: "Km 28 Cairo-Alex Desert Rd",
+        city: "Giza",
+        latitude: 30.0711,
+        longitude: 31.0167,
+        capacity: 2500,
+      },
+      {
+        id: 4,
+        name: "Bibliotheca Alexandrina Center",
+        address: "El-Gaish Rd, Shatby",
+        city: "Alexandria",
+        latitude: 31.2089,
+        longitude: 29.9092,
+        capacity: 1800,
+      },
+      {
+        id: 5,
+        name: "Sharm El-Sheikh International Congress Center",
+        address: "Peace Rd, Nabq Bay",
+        city: "Sharm El-Sheikh",
+        latitude: 27.945,
+        longitude: 34.39,
+        capacity: 3000,
+      },
+      {
+        id: 6,
+        name: "Luxor Heritage Cultural Palace",
+        address: "Corniche El Nil",
+        city: "Luxor",
+        latitude: 25.6872,
+        longitude: 32.6396,
+        capacity: 1000,
+      },
+      {
+        id: 7,
+        name: "New Administrative Capital Expo City",
+        address: "Regional Ring Rd",
+        city: "Cairo",
+        latitude: 30.0131,
+        longitude: 31.7175,
+        capacity: 10000,
+      },
+      {
+        id: 8,
+        name: "Zamalek Opera Main Hall",
+        address: "Gezira St, Zamalek",
+        city: "Cairo",
+        latitude: 30.0426,
+        longitude: 31.2236,
+        capacity: 1500,
+      },
     ],
   });
 
@@ -262,7 +515,9 @@ async function main() {
   await prisma.service.createMany({ data: serviceRows });
 
   // 3. Seed Users (1 Admin, 100 Organizers, 500 Vendors, 20,000 Attendees = 20,601 Users)
-  console.log("[3/12] Seeding 20,601 Users (1 Admin, 100 Organizers, 500 Vendors, 20,000 Attendees)...");
+  console.log(
+    "[3/12] Seeding 20,601 Users (1 Admin, 100 Organizers, 500 Vendors, 20,000 Attendees)..."
+  );
   const commonHash = await hashPassword("PerfTestPass123!");
 
   const userRows: Array<{
@@ -272,7 +527,7 @@ async function main() {
     name: string;
     phone: string;
     roleId: number;
-    status: typeof UserStatus[keyof typeof UserStatus];
+    status: (typeof UserStatus)[keyof typeof UserStatus];
     emailVerifiedAt: Date;
   }> = [];
 
@@ -326,7 +581,7 @@ async function main() {
     serviceAreasJson: string[];
     commercialRegisterPath: string;
     taxCardPath: string;
-    verificationStatus: typeof VerificationStatus[keyof typeof VerificationStatus];
+    verificationStatus: (typeof VerificationStatus)[keyof typeof VerificationStatus];
     kycSubmittedAt: Date;
     reviewedAt: Date;
   }> = [];
@@ -410,7 +665,9 @@ async function main() {
   await chunkedInsert(userRows, 1000, (c) => prisma.user.createMany({ data: c }));
   await prisma.organizer.createMany({ data: organizerRows });
   await prisma.executionCompany.createMany({ data: companyRows });
-  await chunkedInsert(companyServiceRows, 1000, (c) => prisma.companyService.createMany({ data: c }));
+  await chunkedInsert(companyServiceRows, 1000, (c) =>
+    prisma.companyService.createMany({ data: c })
+  );
   await chunkedInsert(customerRows, 1000, (c) => prisma.customer.createMany({ data: c }));
 
   // 4. Seed 5,000 Events + Schedules, Speakers, Sponsors & 15,000 Ticket Types
@@ -422,11 +679,11 @@ async function main() {
     venueId: number;
     title: string;
     description: string;
-    format: typeof EventFormat[keyof typeof EventFormat];
+    format: (typeof EventFormat)[keyof typeof EventFormat];
     capacity: number;
     startAt: Date;
     endAt: Date;
-    status: typeof EventStatus[keyof typeof EventStatus];
+    status: (typeof EventStatus)[keyof typeof EventStatus];
     publishedAt: Date | null;
   }> = [];
 
@@ -448,7 +705,7 @@ async function main() {
     const categoryId = ((e - 1) % 8) + 1;
     const venueId = e <= 50 || e % 2 === 0 ? 1 : ((e - 1) % 8) + 1;
 
-    let status: typeof EventStatus[keyof typeof EventStatus];
+    let status: (typeof EventStatus)[keyof typeof EventStatus];
     if (e <= 1800) {
       status = EventStatus.PUBLISHED;
     } else if (e <= 2200) {
@@ -579,7 +836,7 @@ async function main() {
     customerId: number;
     eventId: number;
     totalAmount: number;
-    status: typeof BookingStatus[keyof typeof BookingStatus];
+    status: (typeof BookingStatus)[keyof typeof BookingStatus];
     createdAt: Date;
     updatedAt: Date;
   }> = [];
@@ -596,9 +853,9 @@ async function main() {
     id: number;
     bookingId: number;
     amount: number;
-    provider: typeof PaymentProvider[keyof typeof PaymentProvider];
+    provider: (typeof PaymentProvider)[keyof typeof PaymentProvider];
     providerReference: string;
-    status: typeof PaymentStatus[keyof typeof PaymentStatus];
+    status: (typeof PaymentStatus)[keyof typeof PaymentStatus];
     paidAt: Date;
   }> = [];
 
@@ -644,7 +901,7 @@ async function main() {
 
     const isConfirmed = b <= 55000;
     const status = isConfirmed ? BookingStatus.CONFIRMED : BookingStatus.CANCELLED;
-    const bDate = new Date(now.getTime() - ((b % 30) * 86400_000));
+    const bDate = new Date(now.getTime() - (b % 30) * 86400_000);
 
     bookingRows.push({
       id: b,
@@ -694,7 +951,7 @@ async function main() {
     bookingId: number;
     ticketTypeId: number;
     ticketCode: string;
-    status: typeof TicketStatus[keyof typeof TicketStatus];
+    status: (typeof TicketStatus)[keyof typeof TicketStatus];
   }> = [];
 
   const qrBatch: Array<{
@@ -724,10 +981,8 @@ async function main() {
       // - On Event 1: bookings 21..520 (500 tickets) are USED (checked in).
       // - On Event 1: bookings 521..820 (300 tickets) remain CONFIRMED with real signed JWT QR tokens for POST /checkins/verify!
       // - On other events: bookings 1020..30519 (29,500 first tickets) are USED (checked in), giving 500 + 29,500 = 30,000 check-ins!
-      let tStatus: typeof TicketStatus[keyof typeof TicketStatus] =
-        bRow.status === BookingStatus.CONFIRMED
-          ? TicketStatus.CONFIRMED
-          : TicketStatus.CANCELLED;
+      let tStatus: (typeof TicketStatus)[keyof typeof TicketStatus] =
+        bRow.status === BookingStatus.CONFIRMED ? TicketStatus.CONFIRMED : TicketStatus.CANCELLED;
 
       if (b >= 21 && b <= 520 && q === 0) {
         tStatus = TicketStatus.USED;
@@ -787,7 +1042,9 @@ async function main() {
   await chunkedInsert(checkinBatch, 1000, (c) => prisma.checkin.createMany({ data: c }));
 
   // 7. Seed 2,000 RFQs, 6,000 Quotations, 1,000 Contracts & 1,000 Service Orders
-  console.log("[7/12] Seeding 2,000 RFQs, 6,000 Quotations, 1,000 Contracts & 1,000 Service Orders...");
+  console.log(
+    "[7/12] Seeding 2,000 RFQs, 6,000 Quotations, 1,000 Contracts & 1,000 Service Orders..."
+  );
   const rfqRows = [];
   const quoteRows = [];
   const contractRows = [];
@@ -819,14 +1076,12 @@ async function main() {
     for (let q = 0; q < 3; q++) {
       const qId = quoteIdCounter++;
       // Ensure perf_vendor (102) owns quotations on first 200 RFQs
-      const companyId =
-        r <= 200 && q === 0 ? 102 : 103 + ((r * 3 + q) % 499);
-      const qStatus =
-        isAwarded
-          ? q === 0
-            ? QuotationStatus.ACCEPTED
-            : QuotationStatus.REJECTED
-          : QuotationStatus.PENDING;
+      const companyId = r <= 200 && q === 0 ? 102 : 103 + ((r * 3 + q) % 499);
+      const qStatus = isAwarded
+        ? q === 0
+          ? QuotationStatus.ACCEPTED
+          : QuotationStatus.REJECTED
+        : QuotationStatus.PENDING;
 
       quoteRows.push({
         id: qId,
@@ -1040,9 +1295,7 @@ async function main() {
   };
 
   console.table(counts);
-  console.log(
-    `✅ perf:seed completed in ${((Date.now() - startTime) / 1000).toFixed(1)}s`
-  );
+  console.log(`✅ perf:seed completed in ${((Date.now() - startTime) / 1000).toFixed(1)}s`);
   await prisma.$disconnect();
 }
 

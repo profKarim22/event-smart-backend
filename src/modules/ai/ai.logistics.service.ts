@@ -12,7 +12,11 @@ export class AiLogisticsService {
   // 3. Logistics Planner
   // ===========================================================================
 
-  public async suggestLogistics(organizerId: number, input: LogisticsSuggestInput, stubMode?: string) {
+  public async suggestLogistics(
+    organizerId: number,
+    input: LogisticsSuggestInput,
+    stubMode?: string
+  ) {
     // 1. Verify event ownership
     const event = await prisma.event.findUnique({
       where: { id: input.eventId },
@@ -40,9 +44,7 @@ export class AiLogisticsService {
     }));
 
     const capacity =
-      event.capacity ||
-      event.ticketTypes.reduce((acc, t) => acc + t.capacity, 0) ||
-      100;
+      event.capacity || event.ticketTypes.reduce((acc, t) => acc + t.capacity, 0) || 100;
 
     const durationHours = Math.max(
       1,

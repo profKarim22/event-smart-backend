@@ -6,11 +6,7 @@ import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import { app } from "../src/app.js";
 import { prisma } from "../src/lib/prisma.js";
-import {
-  env,
-  validateEnv,
-  validateProductionAdminPassword,
-} from "../src/config/env.js";
+import { env, validateEnv, validateProductionAdminPassword } from "../src/config/env.js";
 import { errorHandler } from "../src/common/middleware/errorHandler.js";
 import { createAiStubApp } from "../ai-stub/server.js";
 
@@ -248,21 +244,17 @@ async function run() {
 
   // Spawn child process with NODE_ENV=production and weak secret -> exits non-zero without printing secret
   const childMarkerSecret = "weak_secret_marker_do_not_print";
-  const childRes = spawnSync(
-    process.execPath,
-    ["--import", "tsx", "src/config/env.ts"],
-    {
-      env: {
-        ...process.env,
-        NODE_ENV: "production",
-        JWT_SECRET: childMarkerSecret,
-        QR_SIGNING_SECRET: "prod_qr_signing_secret_with_more_than_32_chars_xyz789",
-        AI_SERVICE_API_KEY: "prod_ai_internal_secret_with_more_than_32_chars_456789",
-        MAILER: "smtp",
-      },
-      encoding: "utf-8",
-    }
-  );
+  const childRes = spawnSync(process.execPath, ["--import", "tsx", "src/config/env.ts"], {
+    env: {
+      ...process.env,
+      NODE_ENV: "production",
+      JWT_SECRET: childMarkerSecret,
+      QR_SIGNING_SECRET: "prod_qr_signing_secret_with_more_than_32_chars_xyz789",
+      AI_SERVICE_API_KEY: "prod_ai_internal_secret_with_more_than_32_chars_456789",
+      MAILER: "smtp",
+    },
+    encoding: "utf-8",
+  });
   assert(
     childRes.status !== 0,
     "Child process exits with non-zero code on invalid production secrets"
@@ -696,11 +688,7 @@ async function run() {
       new Blob([pdfBytes], { type: "application/pdf" }),
       "cr.pdf"
     );
-    formData.append(
-      "taxCard",
-      new Blob([pdfBytes], { type: "application/pdf" }),
-      "tax.pdf"
-    );
+    formData.append("taxCard", new Blob([pdfBytes], { type: "application/pdf" }), "tax.pdf");
 
     const kycUploadRes = await fetch(`${baseUrl}/companies/kyc`, {
       method: "POST",
@@ -763,27 +751,18 @@ async function run() {
       prodLogText.includes("[REDACTED]"),
     "Production-mode ConsoleMailer (MAILER_ALLOW_CONSOLE=true) redacts verification and reset tokens"
   );
-  assert(
-    !fullLogText.includes(capturedRefreshToken),
-    "Logs never contain refresh tokens"
-  );
+  assert(!fullLogText.includes(capturedRefreshToken), "Logs never contain refresh tokens");
   assert(
     !fullLogText.includes(capturedAccessToken) && !fullLogText.includes(vendorToken),
     "Logs never contain JWT access tokens"
   );
-  assert(
-    !fullLogText.includes(sampleQrToken),
-    "Logs never contain signed QR tokens"
-  );
+  assert(!fullLogText.includes(sampleQrToken), "Logs never contain signed QR tokens");
   assert(
     !fullLogText.includes(env.AI_SERVICE_API_KEY),
     "Logs never contain AI_SERVICE_API_KEY (X-Internal-Key)"
   );
   if (env.ADMIN_PASSWORD) {
-    assert(
-      !fullLogText.includes(env.ADMIN_PASSWORD),
-      "Logs never contain ADMIN_PASSWORD"
-    );
+    assert(!fullLogText.includes(env.ADMIN_PASSWORD), "Logs never contain ADMIN_PASSWORD");
   }
 
   // ===========================================================================
@@ -801,13 +780,13 @@ async function run() {
   assert(proxyHopsEnv.TRUST_PROXY === 2, "validateEnv parses TRUST_PROXY=2 as number 2");
 
   // KYC document download stream Cache-Control: no-store
-  const kycStreamRes = await fetch(
-    `${baseUrl}/companies/kyc/documents/commercial-register`,
-    {
-      headers: { Authorization: `Bearer ${vendorToken}` },
-    }
+  const kycStreamRes = await fetch(`${baseUrl}/companies/kyc/documents/commercial-register`, {
+    headers: { Authorization: `Bearer ${vendorToken}` },
+  });
+  assert(
+    kycStreamRes.status === 200,
+    "GET /companies/kyc/documents/commercial-register returns 200"
   );
-  assert(kycStreamRes.status === 200, "GET /companies/kyc/documents/commercial-register returns 200");
   assert(
     kycStreamRes.headers.get("cache-control") === "no-store",
     "KYC document download stream sets Cache-Control: no-store"
@@ -1145,8 +1124,7 @@ async function run() {
       body: JSON.stringify({ email: throwEmail }),
     });
     assert(
-      throwRes.status === 200 &&
-        JSON.stringify(throwRes.body) === JSON.stringify(resendBody1),
+      throwRes.status === 200 && JSON.stringify(throwRes.body) === JSON.stringify(resendBody1),
       "Throwing mailer still returns 200 on POST /auth/resend-verification"
     );
 
@@ -1199,4 +1177,3 @@ run().catch(async (err) => {
   await prisma.$disconnect();
   await flushAndSetExitCode(1);
 });
-

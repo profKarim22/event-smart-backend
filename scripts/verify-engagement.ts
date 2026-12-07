@@ -25,7 +25,10 @@ function assert(condition: boolean, message: string) {
 let server: Server | null = null;
 let baseUrl = "";
 
-async function request(path: string, options: RequestInit = {}): Promise<{ status: number; body: any }> {
+async function request(
+  path: string,
+  options: RequestInit = {}
+): Promise<{ status: number; body: any }> {
   const url = `${baseUrl}${path}`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -253,7 +256,11 @@ async function run() {
 
   // cancelledTicketAttendee books completedEvent and ticket gets cancelled
   const cancelledTicketAttendee = await registerUser("ATTENDEE", `att_cancelled_${ts}`);
-  const { ticket: cancTicket } = await bookAndPay(cancelledTicketAttendee.token, completedEventId, compTtId);
+  const { ticket: cancTicket } = await bookAndPay(
+    cancelledTicketAttendee.token,
+    completedEventId,
+    compTtId
+  );
   await prisma.ticket.update({ where: { id: cancTicket.id }, data: { status: "CANCELLED" } });
 
   // concAtt books completedEvent and checks in
@@ -263,7 +270,11 @@ async function run() {
 
   // mailerFailAtt books completedEvent and checks in (for throwing mailer isolation test)
   const mailerFailAtt = await registerUser("ATTENDEE", `att_mailer_fail_${ts}`);
-  const { ticket: mailerFailTicket } = await bookAndPay(mailerFailAtt.token, completedEventId, compTtId);
+  const { ticket: mailerFailTicket } = await bookAndPay(
+    mailerFailAtt.token,
+    completedEventId,
+    compTtId
+  );
   await prisma.ticket.update({ where: { id: mailerFailTicket.id }, data: { status: "USED" } });
 
   // att3 books publishedEvent and checks in (status = USED, but event remains PUBLISHED)
@@ -304,7 +315,8 @@ async function run() {
     body: JSON.stringify({ ratingOverall: 5 }),
   });
   assert(
-    notCompletedReview.status === 403 && notCompletedReview.body.data?.reason === "EVENT_NOT_COMPLETED",
+    notCompletedReview.status === 403 &&
+      notCompletedReview.body.data?.reason === "EVENT_NOT_COMPLETED",
     "Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED"
   );
 
@@ -358,7 +370,10 @@ async function run() {
   });
   assert(validReviewRes.status === 201, "Eligible attendee review POST returns 201");
   const review1Id = validReviewRes.body.data.id;
-  assert(validReviewRes.body.data.author.displayName === "Sarah M.", "Author display name formatted properly");
+  assert(
+    validReviewRes.body.data.author.displayName === "Sarah M.",
+    "Author display name formatted properly"
+  );
   assert(validReviewRes.body.data.author.email === undefined, "Author email is never leaked");
   assert(validReviewRes.body.data.author.phone === undefined, "Author phone is never leaked");
 
@@ -366,7 +381,10 @@ async function run() {
   const notifCountAfterReview = await prisma.notification.count({
     where: { userId: org1.userId, type: NotificationType.EVENT_REVIEW_SUBMITTED },
   });
-  assert(notifCountAfterReview === notifCountBeforeReview + 1, "Organizer received EVENT_REVIEW_SUBMITTED notification");
+  assert(
+    notifCountAfterReview === notifCountBeforeReview + 1,
+    "Organizer received EVENT_REVIEW_SUBMITTED notification"
+  );
 
   // Check 8: Duplicate review of same event by same author returns 409 ALREADY_REVIEWED
   const duplicateReviewRes = await request(`/events/${completedEventId}/reviews`, {
@@ -374,7 +392,10 @@ async function run() {
     headers: { Authorization: `Bearer ${att1.token}` },
     body: JSON.stringify({ ratingOverall: 4 }),
   });
-  assert(duplicateReviewRes.status === 409, "Second review of same event returns 409 ALREADY_REVIEWED");
+  assert(
+    duplicateReviewRes.status === 409,
+    "Second review of same event returns 409 ALREADY_REVIEWED"
+  );
 
   // Check 9: Concurrency: Two simultaneous review POSTs leave exactly one row
   const [conc1, conc2] = await Promise.all([
@@ -390,7 +411,10 @@ async function run() {
     }),
   ]);
   const statuses = [conc1.status, conc2.status].sort();
-  assert(statuses[0] === 201 && statuses[1] === 409, "Two simultaneous review POSTs yield exactly one 201 and one 409");
+  assert(
+    statuses[0] === 201 && statuses[1] === 409,
+    "Two simultaneous review POSTs yield exactly one 201 and one 409"
+  );
   const dbReviewCount = await prisma.review.count({
     where: { authorId: concAtt.userId, eventId: completedEventId },
   });
@@ -545,7 +569,10 @@ async function run() {
       // missing communicationScore & valueScore
     }),
   });
-  assert(missingSubScore.status === 400, "Missing required sub-scores for vendor review returns 400");
+  assert(
+    missingSubScore.status === 400,
+    "Missing required sub-scores for vendor review returns 400"
+  );
 
   // Check 14: Valid vendor review returns 201
   const venNotifBefore = await prisma.notification.count({
@@ -570,7 +597,10 @@ async function run() {
   const venNotifAfter = await prisma.notification.count({
     where: { userId: ven1.userId, type: NotificationType.VENDOR_REVIEW_SUBMITTED },
   });
-  assert(venNotifAfter === venNotifBefore + 1, "Vendor received VENDOR_REVIEW_SUBMITTED notification");
+  assert(
+    venNotifAfter === venNotifBefore + 1,
+    "Vendor received VENDOR_REVIEW_SUBMITTED notification"
+  );
 
   // Check 15: Duplicate review on same service order returns 409 ALREADY_REVIEWED
   const dupVendorReview = await request(`/companies/${ven1.userId}/reviews`, {
@@ -641,7 +671,11 @@ async function run() {
   const a2 = await registerUser("ATTENDEE", `r2_${ts}`);
   const a3 = await registerUser("ATTENDEE", `r3_${ts}`);
 
-  for (const [attUser, score] of [[a1, 5], [a2, 4], [a3, 3]] as const) {
+  for (const [attUser, score] of [
+    [a1, 5],
+    [a2, 4],
+    [a3, 3],
+  ] as const) {
     const { ticket } = await bookAndPay(attUser.token, aggEventId, aggTtId);
     await prisma.ticket.update({ where: { id: ticket.id }, data: { status: "USED" } });
   }
@@ -649,7 +683,11 @@ async function run() {
   // Move to COMPLETED before reviews
   await prisma.event.update({ where: { id: aggEventId }, data: { status: "COMPLETED" } });
 
-  for (const [attUser, score] of [[a1, 5], [a2, 4], [a3, 3]] as const) {
+  for (const [attUser, score] of [
+    [a1, 5],
+    [a2, 4],
+    [a3, 3],
+  ] as const) {
     await request(`/events/${aggEventId}/reviews`, {
       method: "POST",
       headers: { Authorization: `Bearer ${attUser.token}` },
@@ -660,15 +698,24 @@ async function run() {
   // GET /events/:id returns ratingAverage 4.0 and reviewsCount 3
   const evDetailRes = await request(`/events/${aggEventId}`);
   assert(evDetailRes.status === 200, "GET /events/:id returns 200");
-  assert(evDetailRes.body.data.ratingAverage === 4.0, `Event ratingAverage === 4.0 (got ${evDetailRes.body.data.ratingAverage})`);
-  assert(evDetailRes.body.data.reviewsCount === 3, `Event reviewsCount === 3 (got ${evDetailRes.body.data.reviewsCount})`);
+  assert(
+    evDetailRes.body.data.ratingAverage === 4.0,
+    `Event ratingAverage === 4.0 (got ${evDetailRes.body.data.ratingAverage})`
+  );
+  assert(
+    evDetailRes.body.data.reviewsCount === 3,
+    `Event reviewsCount === 3 (got ${evDetailRes.body.data.reviewsCount})`
+  );
 
   // Public reviews listing: newest first, no emails/phones
   const pubEventReviews = await request(`/events/${aggEventId}/reviews?page=1&limit=10`);
   assert(pubEventReviews.status === 200, "GET /events/:id/reviews returns 200");
   assert(pubEventReviews.body.data.length === 3, "Public listing returns 3 reviews");
   assert(pubEventReviews.body.data[0].ratingOverall === 3, "Newest review is first");
-  assert(pubEventReviews.body.data[0].author.displayName.includes("."), "Author display name formatted");
+  assert(
+    pubEventReviews.body.data[0].author.displayName.includes("."),
+    "Author display name formatted"
+  );
   assert(pubEventReviews.body.data[0].author.email === undefined, "No email in public reviews");
 
   // Reviews of unverified company return 404 for public
@@ -678,7 +725,10 @@ async function run() {
   // GET /companies/:id returns ratingAverage and reviewsCount
   const compDetailRes = await request(`/companies/${ven1.userId}`);
   assert(compDetailRes.status === 200, "GET /companies/:id returns 200");
-  assert(typeof compDetailRes.body.data.reviewsCount === "number", "Company reviewsCount is present");
+  assert(
+    typeof compDetailRes.body.data.reviewsCount === "number",
+    "Company reviewsCount is present"
+  );
 
   // Vendor own review feed
   const vendorFeedRes = await request("/vendor/reviews", {
@@ -736,10 +786,16 @@ async function run() {
   const checkFavAttendee = await request(`/events/${aggEventId}`, {
     headers: { Authorization: `Bearer ${a1.token}` },
   });
-  assert(checkFavAttendee.body.data.isFavorite === true, "GET /events/:id has isFavorite: true for attendee");
+  assert(
+    checkFavAttendee.body.data.isFavorite === true,
+    "GET /events/:id has isFavorite: true for attendee"
+  );
 
   const checkFavAnon = await request(`/events/${aggEventId}`);
-  assert(checkFavAnon.body.data.isFavorite === undefined, "GET /events/:id omits isFavorite for anonymous");
+  assert(
+    checkFavAnon.body.data.isFavorite === undefined,
+    "GET /events/:id omits isFavorite for anonymous"
+  );
 
   // GET /favorites listing
   const favListRes = await request("/favorites", {
@@ -750,7 +806,11 @@ async function run() {
   assert(favListRes.body.data[0].minTicketPrice === 25.0, "minTicketPrice returned properly");
 
   // Cancelled event stays listed in favorites
-  const { evId: toCancelEvId } = await makeEvent(org1.token, `Cancel Favorite Event ${ts}`, "PUBLISHED");
+  const { evId: toCancelEvId } = await makeEvent(
+    org1.token,
+    `Cancel Favorite Event ${ts}`,
+    "PUBLISHED"
+  );
   await request(`/events/${toCancelEvId}/favorite`, {
     method: "POST",
     headers: { Authorization: `Bearer ${a1.token}` },
@@ -795,7 +855,10 @@ async function run() {
   const favRowCount = await prisma.favorite.count({
     where: { customerId: favUser.userId, eventId: aggEventId },
   });
-  assert(favRowCount === 1, `Exactly 1 favorite row in DB after 10 simultaneous POSTs (got ${favRowCount})`);
+  assert(
+    favRowCount === 1,
+    `Exactly 1 favorite row in DB after 10 simultaneous POSTs (got ${favRowCount})`
+  );
 
   // ===========================================================================
   // Summary

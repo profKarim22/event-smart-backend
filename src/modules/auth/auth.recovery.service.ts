@@ -1,10 +1,6 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
-import {
-  hashPassword,
-  generateRandomToken,
-  hashToken,
-} from "../../common/security.js";
+import { hashPassword, generateRandomToken, hashToken } from "../../common/security.js";
 import { mailer } from "../../lib/mailer.js";
 import type {
   VerifyEmailInput,
@@ -144,11 +140,9 @@ export class AuthRecoveryService {
         },
       });
 
-      mailer
-        .sendPasswordResetEmail(user.email, user.name, rawToken)
-        .catch((err) => {
-          console.error("Failed to send password reset email:", err);
-        });
+      mailer.sendPasswordResetEmail(user.email, user.name, rawToken).catch((err) => {
+        console.error("Failed to send password reset email:", err);
+      });
     }
 
     return {

@@ -122,10 +122,7 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
  * Broadcasts attendance update to room `event:{eventId}`.
  * Safe no-op if socket server is not initialized.
  */
-export function emitAttendanceUpdate(
-  eventId: number,
-  payload: AttendanceUpdatePayload
-): void {
+export function emitAttendanceUpdate(eventId: number, payload: AttendanceUpdatePayload): void {
   if (!io) return;
   io.to(SOCKET_ROOMS.event(eventId)).emit(SOCKET_EVENTS.ATTENDANCE_UPDATE, payload);
 }

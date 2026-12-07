@@ -82,15 +82,30 @@ async function run() {
 
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: orgEmail, password: "Password123!", name: "Booking Organizer", role: "ORGANIZER" }),
+    body: JSON.stringify({
+      email: orgEmail,
+      password: "Password123!",
+      name: "Booking Organizer",
+      role: "ORGANIZER",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: att1Email, password: "Password123!", name: "Alice Attendee", role: "ATTENDEE" }),
+    body: JSON.stringify({
+      email: att1Email,
+      password: "Password123!",
+      name: "Alice Attendee",
+      role: "ATTENDEE",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: att2Email, password: "Password123!", name: "Bob Attendee", role: "ATTENDEE" }),
+    body: JSON.stringify({
+      email: att2Email,
+      password: "Password123!",
+      name: "Bob Attendee",
+      role: "ATTENDEE",
+    }),
   });
 
   await prisma.user.updateMany({
@@ -181,7 +196,10 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${orgToken}` },
   });
-  assert(publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED", "Event published with ticket types");
+  assert(
+    publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED",
+    "Event published with ticket types"
+  );
 
   // 3. Validation & Access Checks
   console.log("\n--- 3. Validation & Access Checks ---");
@@ -190,7 +208,10 @@ async function run() {
     method: "POST",
     body: JSON.stringify({ eventId, items: [{ ticketTypeId: regTicketId, quantity: 1 }] }),
   });
-  assert(anonBooking.status === 401, `Anonymous booking returns 401 (Status ${anonBooking.status})`);
+  assert(
+    anonBooking.status === 401,
+    `Anonymous booking returns 401 (Status ${anonBooking.status})`
+  );
 
   // Organizer cannot book (403 FORBIDDEN - no bookings.create permission)
   const orgBooking = await request("/bookings", {
@@ -206,7 +227,10 @@ async function run() {
     headers: { Authorization: `Bearer ${att1Token}` },
     body: JSON.stringify({ eventId, items: [{ ticketTypeId: 999999, quantity: 1 }] }),
   });
-  assert(wrongEventTicket.status === 400, `Ticket not belonging to event returns 400 (Status ${wrongEventTicket.status})`);
+  assert(
+    wrongEventTicket.status === 400,
+    `Ticket not belonging to event returns 400 (Status ${wrongEventTicket.status})`
+  );
 
   // Quantity 0
   const zeroQty = await request("/bookings", {
@@ -228,7 +252,10 @@ async function run() {
       ],
     }),
   });
-  assert(dupTicket.status === 400, `Duplicate ticketTypeId in items rejected with 400 (Status ${dupTicket.status})`);
+  assert(
+    dupTicket.status === 400,
+    `Duplicate ticketTypeId in items rejected with 400 (Status ${dupTicket.status})`
+  );
 
   // Exceed MAX_TICKETS_PER_BOOKING (10)
   const excessQty = await request("/bookings", {
@@ -299,10 +326,15 @@ async function run() {
     body: JSON.stringify({ method: "MOCK", simulate: "success" }),
   });
   assert(
-    payRes.status === 200 && payRes.body.data.success === true && payRes.body.data.booking.status === "CONFIRMED",
+    payRes.status === 200 &&
+      payRes.body.data.success === true &&
+      payRes.body.data.booking.status === "CONFIRMED",
     "Booking paid and confirmed via mock gateway"
   );
-  assert(payRes.body.data.booking.tickets?.length === 2, "Exactly 2 tickets created for 2 units booked");
+  assert(
+    payRes.body.data.booking.tickets?.length === 2,
+    "Exactly 2 tickets created for 2 units booked"
+  );
   const ticket1 = payRes.body.data.booking.tickets[0];
 
   // Verify tickets in GET /tickets/me
@@ -320,15 +352,17 @@ async function run() {
   });
   assert(
     qrRes.status === 200 &&
-    typeof qrRes.body.data.token === "string" &&
-    qrRes.body.data.qrImageDataUrl?.startsWith("data:image/png;base64,"),
+      typeof qrRes.body.data.token === "string" &&
+      qrRes.body.data.qrImageDataUrl?.startsWith("data:image/png;base64,"),
     "GET /tickets/:id/qr returns signed token and on-demand PNG data URL"
   );
 
   // Verify QR token with shared verifyQrToken function
   const decodedQr = verifyQrToken(qrRes.body.data.token);
   assert(
-    decodedQr.tid === ticket1.id && decodedQr.eid === eventId && decodedQr.code === ticket1.ticketCode,
+    decodedQr.tid === ticket1.id &&
+      decodedQr.eid === eventId &&
+      decodedQr.code === ticket1.ticketCode,
     "QR token verified with verifyQrToken payload matching database"
   );
 
@@ -376,7 +410,10 @@ async function run() {
       body: JSON.stringify({ method: "MOCK", simulate: "success" }),
     }),
   ]);
-  assert(simPay1.status === 200 && simPay2.status === 200, "Both simultaneous pay requests succeed cleanly");
+  assert(
+    simPay1.status === 200 && simPay2.status === 200,
+    "Both simultaneous pay requests succeed cleanly"
+  );
 
   const ticketsCount = await prisma.ticket.count({ where: { bookingId: pendBookingId } });
   const successPaymentsCount = await prisma.payment.count({
@@ -401,13 +438,19 @@ async function run() {
     headers: { Authorization: `Bearer ${att1Token}` },
     body: JSON.stringify({ method: "MOCK", simulate: "fail" }),
   });
-  assert(failPay.status === 200 && failPay.body.data.success === false, "Simulated payment failure recorded");
+  assert(
+    failPay.status === 200 && failPay.body.data.success === false,
+    "Simulated payment failure recorded"
+  );
 
   // Booking remains PENDING
   const checkPending = await request(`/bookings/${failBookingId}`, {
     headers: { Authorization: `Bearer ${att1Token}` },
   });
-  assert(checkPending.body.data.status === "PENDING", "Booking remains PENDING after failed payment");
+  assert(
+    checkPending.body.data.status === "PENDING",
+    "Booking remains PENDING after failed payment"
+  );
 
   // Retry with success
   const retryPay = await request(`/bookings/${failBookingId}/pay`, {
@@ -416,7 +459,9 @@ async function run() {
     body: JSON.stringify({ method: "MOCK", simulate: "success" }),
   });
   assert(
-    retryPay.status === 200 && retryPay.body.data.success === true && retryPay.body.data.booking.status === "CONFIRMED",
+    retryPay.status === 200 &&
+      retryPay.body.data.success === true &&
+      retryPay.body.data.booking.status === "CONFIRMED",
     "Retry payment succeeds and confirms booking"
   );
 
@@ -469,14 +514,19 @@ async function run() {
   // 9. Cancellation & Refund Rules
   console.log("\n--- 9. Cancellation & Refund Rules ---");
   // Cancellable booking cancellation
-  const stockBeforeCancel = (await prisma.ticketType.findUnique({ where: { id: regTicketId } }))!.availableQuantity;
+  const stockBeforeCancel = (await prisma.ticketType.findUnique({ where: { id: regTicketId } }))!
+    .availableQuantity;
   const cancelRes = await request(`/bookings/${testBooking1Id}/cancel`, {
     method: "POST",
     headers: { Authorization: `Bearer ${att1Token}` },
   });
-  assert(cancelRes.status === 200 && cancelRes.body.data.cancelled === true, "Confirmed booking cancelled");
+  assert(
+    cancelRes.status === 200 && cancelRes.body.data.cancelled === true,
+    "Confirmed booking cancelled"
+  );
 
-  const stockAfterCancel = (await prisma.ticketType.findUnique({ where: { id: regTicketId } }))!.availableQuantity;
+  const stockAfterCancel = (await prisma.ticketType.findUnique({ where: { id: regTicketId } }))!
+    .availableQuantity;
   assert(
     stockAfterCancel === stockBeforeCancel + 2,
     `Stock restored after cancellation (+2 restored, now: ${stockAfterCancel})`
@@ -492,10 +542,18 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${att1Token}` },
   });
-  assert(cancelTwice.status === 409, `Cancelling twice rejected with 409 (Status ${cancelTwice.status})`);
+  assert(
+    cancelTwice.status === 409,
+    `Cancelling twice rejected with 409 (Status ${cancelTwice.status})`
+  );
 
-  const stockAfterDoubleCancel = (await prisma.ticketType.findUnique({ where: { id: regTicketId } }))!.availableQuantity;
-  assert(stockAfterDoubleCancel === stockAfterCancel, "Stock was not restored twice on repeat cancel");
+  const stockAfterDoubleCancel = (await prisma.ticketType.findUnique({
+    where: { id: regTicketId },
+  }))!.availableQuantity;
+  assert(
+    stockAfterDoubleCancel === stockAfterCancel,
+    "Stock was not restored twice on repeat cancel"
+  );
 
   // Non-cancellable ticket cancellation fails 409
   const cancelVip = await request(`/bookings/${failBookingId}/cancel`, {
@@ -525,9 +583,9 @@ async function run() {
   });
   assert(
     myBookingsFiltered.status === 200 &&
-    myBookingsFiltered.body.meta?.page === 1 &&
-    typeof myBookingsFiltered.body.meta?.total === "number" &&
-    myBookingsFiltered.body.data.every((b: any) => b.status === "CONFIRMED"),
+      myBookingsFiltered.body.meta?.page === 1 &&
+      typeof myBookingsFiltered.body.meta?.total === "number" &&
+      myBookingsFiltered.body.data.every((b: any) => b.status === "CONFIRMED"),
     "GET /bookings lists only my bookings with status filter and pagination"
   );
 
@@ -590,9 +648,13 @@ async function run() {
 
   const results = await Promise.all(promises);
   const successBookings = results.filter((r) => r.status === 201);
-  const soldOutBookings = results.filter((r) => r.status === 409 && r.body.error?.code === "SOLD_OUT");
+  const soldOutBookings = results.filter(
+    (r) => r.status === 409 && r.body.error?.code === "SOLD_OUT"
+  );
 
-  console.log(`   Results: ${successBookings.length} Success (201), ${soldOutBookings.length} Sold Out (409)`);
+  console.log(
+    `   Results: ${successBookings.length} Success (201), ${soldOutBookings.length} Sold Out (409)`
+  );
   assert(
     successBookings.length === 5,
     `Exactly 5 bookings succeeded out of 20 concurrent requests (got ${successBookings.length})`
@@ -651,7 +713,10 @@ async function run() {
     method: "DELETE",
     headers: { Authorization: `Bearer ${att2Token}` },
   });
-  assert(leaveRes.status === 200 && leaveRes.body.data.left === true, "Successfully left waiting list");
+  assert(
+    leaveRes.status === 200 && leaveRes.body.data.left === true,
+    "Successfully left waiting list"
+  );
 
   // Deleting a ticket type that has bookings returns 409
   await prisma.event.update({ where: { id: eventId }, data: { status: "DRAFT" } });
@@ -660,7 +725,8 @@ async function run() {
     headers: { Authorization: `Bearer ${orgToken}` },
   });
   assert(
-    deleteTtWithBookings.status === 409 && deleteTtWithBookings.body.error?.code === "TICKET_ALREADY_SOLD",
+    deleteTtWithBookings.status === 409 &&
+      deleteTtWithBookings.body.error?.code === "TICKET_ALREADY_SOLD",
     `Deleting ticket type with existing bookings rejected with 409 TICKET_ALREADY_SOLD (Status ${deleteTtWithBookings.status})`
   );
 

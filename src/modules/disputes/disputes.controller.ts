@@ -23,7 +23,13 @@ import {
 } from "./disputes.service.js";
 
 function parseSchema<T>(
-  schema: { safeParse: (input: unknown) => { success: boolean; data?: T; error?: { issues: Array<{ message: string; path: PropertyKey[] }> } } },
+  schema: {
+    safeParse: (input: unknown) => {
+      success: boolean;
+      data?: T;
+      error?: { issues: Array<{ message: string; path: PropertyKey[] }> };
+    };
+  },
   input: unknown
 ): T {
   const parsed = schema.safeParse(input);

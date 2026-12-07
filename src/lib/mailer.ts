@@ -91,8 +91,7 @@ export class SmtpMailerStub extends ConsoleMailer {
   }
 }
 
-let activeMailer: Mailer =
-  env.MAILER === "smtp" ? new SmtpMailerStub() : new ConsoleMailer();
+let activeMailer: Mailer = env.MAILER === "smtp" ? new SmtpMailerStub() : new ConsoleMailer();
 
 export function getMailer(): Mailer {
   return activeMailer;

@@ -29,12 +29,9 @@ export class ReviewsService {
     }
 
     if (event.status !== "COMPLETED") {
-      throw new AppError(
-        403,
-        "NOT_ELIGIBLE_TO_REVIEW",
-        "Event is not completed",
-        { reason: "EVENT_NOT_COMPLETED" }
-      );
+      throw new AppError(403, "NOT_ELIGIBLE_TO_REVIEW", "Event is not completed", {
+        reason: "EVENT_NOT_COMPLETED",
+      });
     }
 
     // Verify attendee has at least one ticket with status USED for this event
@@ -212,7 +209,9 @@ export class ReviewsService {
       data: {
         ...(input.ratingOverall !== undefined && { ratingOverall: input.ratingOverall }),
         ...(input.qualityScore !== undefined && { qualityScore: input.qualityScore }),
-        ...(input.communicationScore !== undefined && { communicationScore: input.communicationScore }),
+        ...(input.communicationScore !== undefined && {
+          communicationScore: input.communicationScore,
+        }),
         ...(input.valueScore !== undefined && { valueScore: input.valueScore }),
         ...(input.comment !== undefined && { comment: input.comment }),
       },
@@ -364,7 +363,8 @@ export class ReviewsService {
     });
 
     return {
-      ratingAverage: stats._avg.ratingOverall != null ? Number(stats._avg.ratingOverall.toFixed(1)) : null,
+      ratingAverage:
+        stats._avg.ratingOverall != null ? Number(stats._avg.ratingOverall.toFixed(1)) : null,
       reviewsCount: stats._count.id,
     };
   }
@@ -380,7 +380,8 @@ export class ReviewsService {
     });
 
     return {
-      ratingAverage: stats._avg.ratingOverall != null ? Number(stats._avg.ratingOverall.toFixed(1)) : null,
+      ratingAverage:
+        stats._avg.ratingOverall != null ? Number(stats._avg.ratingOverall.toFixed(1)) : null,
       reviewsCount: stats._count.id,
     };
   }

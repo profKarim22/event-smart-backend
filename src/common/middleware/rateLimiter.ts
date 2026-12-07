@@ -12,9 +12,7 @@ export const AUTH_RATE_LIMIT_MAX = 10; // 10 attempts per IP default in producti
 export const authRateLimiter = rateLimit({
   windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
   limit: () =>
-    process.env.AUTH_RATE_LIMIT_MAX
-      ? Number(process.env.AUTH_RATE_LIMIT_MAX)
-      : AUTH_RATE_LIMIT_MAX,
+    process.env.AUTH_RATE_LIMIT_MAX ? Number(process.env.AUTH_RATE_LIMIT_MAX) : AUTH_RATE_LIMIT_MAX,
   standardHeaders: true,
   legacyHeaders: false,
   handler: (_req, res) => {
@@ -48,12 +46,7 @@ export const paymentRateLimiter = rateLimit({
   handler: (_req, res) => {
     res
       .status(429)
-      .json(
-        fail(
-          "RATE_LIMIT_EXCEEDED",
-          "Payment rate limit exceeded. Please try again later."
-        )
-      );
+      .json(fail("RATE_LIMIT_EXCEEDED", "Payment rate limit exceeded. Please try again later."));
   },
 });
 
@@ -73,12 +66,7 @@ export const searchRateLimiter = rateLimit({
   handler: (_req, res) => {
     res
       .status(429)
-      .json(
-        fail(
-          "RATE_LIMIT_EXCEEDED",
-          "Search rate limit exceeded. Please try again later."
-        )
-      );
+      .json(fail("RATE_LIMIT_EXCEEDED", "Search rate limit exceeded. Please try again later."));
   },
 });
 
@@ -89,9 +77,7 @@ export const CHAT_RATE_LIMIT_MAX = 20; // 20 requests per user per minute defaul
 export const chatRateLimiter = rateLimit({
   windowMs: CHAT_RATE_LIMIT_WINDOW_MS,
   limit: () =>
-    process.env.CHAT_RATE_LIMIT_MAX
-      ? Number(process.env.CHAT_RATE_LIMIT_MAX)
-      : CHAT_RATE_LIMIT_MAX,
+    process.env.CHAT_RATE_LIMIT_MAX ? Number(process.env.CHAT_RATE_LIMIT_MAX) : CHAT_RATE_LIMIT_MAX,
   keyGenerator: (req) =>
     (req as { user?: { id?: number } }).user?.id
       ? `user_${(req as { user?: { id?: number } }).user!.id}`
@@ -101,12 +87,7 @@ export const chatRateLimiter = rateLimit({
   handler: (_req, res) => {
     res
       .status(429)
-      .json(
-        fail(
-          "RATE_LIMIT_EXCEEDED",
-          "Chat rate limit exceeded. Please try again later."
-        )
-      );
+      .json(fail("RATE_LIMIT_EXCEEDED", "Chat rate limit exceeded. Please try again later."));
   },
 });
 
@@ -130,10 +111,7 @@ export const disputesRateLimiter = rateLimit({
     res
       .status(429)
       .json(
-        fail(
-          "RATE_LIMIT_EXCEEDED",
-          "Dispute creation rate limit exceeded. Please try again later."
-        )
+        fail("RATE_LIMIT_EXCEEDED", "Dispute creation rate limit exceeded. Please try again later.")
       );
   },
 });
@@ -158,10 +136,7 @@ export const venueCreateRateLimiter = rateLimit({
     res
       .status(429)
       .json(
-        fail(
-          "RATE_LIMIT_EXCEEDED",
-          "Venue creation rate limit exceeded. Please try again later."
-        )
+        fail("RATE_LIMIT_EXCEEDED", "Venue creation rate limit exceeded. Please try again later.")
       );
   },
 });
@@ -231,8 +206,7 @@ export const broadcastRateLimiter = rateLimit({
     process.env.BROADCAST_RATE_LIMIT_MAX
       ? Number(process.env.BROADCAST_RATE_LIMIT_MAX)
       : BROADCAST_RATE_LIMIT_MAX,
-  keyGenerator: (req) =>
-    req.user ? `user:${req.user.id}` : ipKeyGenerator(req.ip || "127.0.0.1"),
+  keyGenerator: (req) => (req.user ? `user:${req.user.id}` : ipKeyGenerator(req.ip || "127.0.0.1")),
   standardHeaders: true,
   legacyHeaders: false,
   handler: (_req, res) => {

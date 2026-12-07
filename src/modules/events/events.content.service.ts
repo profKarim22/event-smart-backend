@@ -8,10 +8,7 @@ import type {
   CreateTicketTypeInput,
   UpdateTicketTypeInput,
 } from "./events.content.schemas.js";
-import {
-  notifyConfirmedAttendeesOfUpdate,
-  prepareEventForWrite,
-} from "./events.presenters.js";
+import { notifyConfirmedAttendeesOfUpdate, prepareEventForWrite } from "./events.presenters.js";
 
 export class EventsContentService {
   // ---------------------------------------------------------------------------
@@ -226,7 +223,11 @@ export class EventsContentService {
       where: { eventId_name: { eventId, name: input.name } },
     });
     if (existingName) {
-      throw new AppError(409, "TICKET_NAME_EXISTS", `Ticket type "${input.name}" already exists for this event`);
+      throw new AppError(
+        409,
+        "TICKET_NAME_EXISTS",
+        `Ticket type "${input.name}" already exists for this event`
+      );
     }
 
     const currentSum = await prisma.ticketType.aggregate({
@@ -279,7 +280,11 @@ export class EventsContentService {
         where: { eventId_name: { eventId, name: input.name } },
       });
       if (existingName) {
-        throw new AppError(409, "TICKET_NAME_EXISTS", `Ticket type "${input.name}" already exists for this event`);
+        throw new AppError(
+          409,
+          "TICKET_NAME_EXISTS",
+          `Ticket type "${input.name}" already exists for this event`
+        );
       }
     }
 
@@ -346,13 +351,16 @@ export class EventsContentService {
 
     const bookingItemCount = await prisma.bookingItem.count({ where: { ticketTypeId } });
     if (bookingItemCount > 0) {
-      throw new AppError(409, "TICKET_ALREADY_SOLD", "Cannot delete ticket type with existing bookings");
+      throw new AppError(
+        409,
+        "TICKET_ALREADY_SOLD",
+        "Cannot delete ticket type with existing bookings"
+      );
     }
 
     await prisma.ticketType.delete({ where: { id: ticketTypeId } });
     return { deleted: true };
   }
-
 }
 
 export const eventsContentService = new EventsContentService();

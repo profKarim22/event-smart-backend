@@ -10,10 +10,7 @@ import {
   verifyPassword,
 } from "../../common/security.js";
 import { Prisma, type RoleName } from "../../generated/prisma/client.js";
-import type {
-  UpdateMeInput,
-  ChangePasswordInput,
-} from "./users.schemas.js";
+import type { UpdateMeInput, ChangePasswordInput } from "./users.schemas.js";
 
 export class UsersService {
   /**
@@ -98,9 +95,11 @@ export class UsersService {
           preferencesJson?: Prisma.InputJsonValue | Prisma.NullableJsonNullValueInput;
           city?: string | null;
         } = {};
-        const pref = input.preferencesJson !== undefined ? input.preferencesJson : input.preferences_json;
+        const pref =
+          input.preferencesJson !== undefined ? input.preferencesJson : input.preferences_json;
         if (pref !== undefined) {
-          customerData.preferencesJson = pref === null ? Prisma.JsonNull : (pref as Prisma.InputJsonValue);
+          customerData.preferencesJson =
+            pref === null ? Prisma.JsonNull : (pref as Prisma.InputJsonValue);
         }
         if (input.city !== undefined) {
           customerData.city = input.city;
@@ -157,8 +156,12 @@ export class UsersService {
         } = {};
         const compName = input.companyName ?? input.company_name;
         const contPerson = input.contactPerson ?? input.contact_person;
-        const sAreas = input.serviceAreasJson !== undefined ? input.serviceAreasJson : input.service_areas_json;
-        const crPath = input.commercialRegisterPath !== undefined ? input.commercialRegisterPath : input.commercial_register_path;
+        const sAreas =
+          input.serviceAreasJson !== undefined ? input.serviceAreasJson : input.service_areas_json;
+        const crPath =
+          input.commercialRegisterPath !== undefined
+            ? input.commercialRegisterPath
+            : input.commercial_register_path;
         const tcPath = input.taxCardPath !== undefined ? input.taxCardPath : input.tax_card_path;
 
         if (compName !== undefined) companyData.companyName = compName;

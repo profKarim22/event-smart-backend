@@ -88,15 +88,24 @@ export class AiChatService {
           !("fallback" in (m.extractedSlotsJson as Record<string, unknown>))
       );
 
-    const currentSlots: NlpChatSlots = (lastAssistantWithSlots?.extractedSlotsJson as NlpChatSlots) || {};
+    const currentSlots: NlpChatSlots =
+      (lastAssistantWithSlots?.extractedSlotsJson as NlpChatSlots) || {};
 
     // 4. Reference taxonomy
-    const categories = (
-      await prisma.eventCategory.findMany({ select: { slug: true } })
-    ).map((c) => c.slug);
+    const categories = (await prisma.eventCategory.findMany({ select: { slug: true } })).map(
+      (c) => c.slug
+    );
     const venues = await prisma.venue.findMany({ select: { city: true }, distinct: ["city"] });
     const cities = Array.from(
-      new Set(["Cairo", "Alexandria", "Giza", "Mansoura", "Aswan", "Luxor", ...venues.map((v) => v.city)])
+      new Set([
+        "Cairo",
+        "Alexandria",
+        "Giza",
+        "Mansoura",
+        "Aswan",
+        "Luxor",
+        ...venues.map((v) => v.city),
+      ])
     );
 
     // 5. Try calling AI service with graceful fallback
@@ -244,11 +253,7 @@ export class AiChatService {
     return events.map(presentEventCard);
   }
 
-  private async searchEventsByKeywords(
-    message: string,
-    categories: string[],
-    cities: string[]
-  ) {
+  private async searchEventsByKeywords(message: string, categories: string[], cities: string[]) {
     const tokens = message
       .toLowerCase()
       .split(/\s+/)
@@ -407,7 +412,6 @@ export class AiChatService {
 
     return { success: true };
   }
-
 }
 
 export const aiChatService = new AiChatService();

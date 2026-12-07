@@ -82,7 +82,10 @@ export class LocalStubExternalEventProvider implements ExternalEventProvider {
     const category = params.category || "conference";
     return [
       {
-        externalId: `ext-${q.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 24)}-1`,
+        externalId: `ext-${q
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .slice(0, 24)}-1`,
         title: `${q} Global Expo`,
         description: `Partner listing for ${q} in ${city}.`,
         city,
@@ -91,7 +94,10 @@ export class LocalStubExternalEventProvider implements ExternalEventProvider {
         url: `https://events.partner.example.com/${encodeURIComponent(q)}/1`,
       },
       {
-        externalId: `ext-${q.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 24)}-2`,
+        externalId: `ext-${q
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .slice(0, 24)}-2`,
         title: `${q} Community Meetup`,
         description: `External community session covering ${q}.`,
         city,
@@ -132,7 +138,10 @@ export async function searchExternalWithIsolation(
     ]);
     return sanitizeExternalResults(Array.isArray(raw) ? raw : []);
   } catch (err) {
-    console.warn("[ExternalSearch] Provider failed or timed out, returning empty:", (err as Error)?.message);
+    console.warn(
+      "[ExternalSearch] Provider failed or timed out, returning empty:",
+      (err as Error)?.message
+    );
     return [];
   } finally {
     clearTimeout(timer);

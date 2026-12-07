@@ -6,27 +6,25 @@ import type {
   queryDisputesSchema,
   resolveDisputeSchema,
 } from "./disputes.schemas.js";
-import {
-  validateDisputeTransition,
-  type DisputeStatusType,
-} from "./disputes.stateMachine.js";
+import { validateDisputeTransition, type DisputeStatusType } from "./disputes.stateMachine.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
 
 import { stripHtml } from "../../common/sanitize.js";
 
-export async function createDispute(
-  reporterId: number,
-  data: z.infer<typeof createDisputeSchema>
-) {
+export async function createDispute(reporterId: number, data: z.infer<typeof createDisputeSchema>) {
   const cleanReason = stripHtml(data.reason);
   const cleanDescription = stripHtml(data.description);
   if (cleanReason.length < 5) {
     throw new AppError(400, "VALIDATION_ERROR", "Reason must be at least 5 non-HTML characters");
   }
   if (cleanDescription.length < 10) {
-    throw new AppError(400, "VALIDATION_ERROR", "Description must be at least 10 non-HTML characters");
+    throw new AppError(
+      400,
+      "VALIDATION_ERROR",
+      "Description must be at least 10 non-HTML characters"
+    );
   }
 
   const bookingId: number | null = data.bookingId ?? null;
@@ -39,7 +37,10 @@ export async function createDispute(
       where: { id: bookingId },
       include: { event: { select: { organizerId: true } } },
     });
-    if (!booking || (booking.customerId !== reporterId && booking.event.organizerId !== reporterId)) {
+    if (
+      !booking ||
+      (booking.customerId !== reporterId && booking.event.organizerId !== reporterId)
+    ) {
       throw new AppError(404, "BOOKING_NOT_FOUND", "Booking not found");
     }
     if (booking.customerId === reporterId) counterpartyIds.add(booking.event.organizerId);
@@ -116,11 +117,7 @@ export async function createDispute(
     },
   });
   if (existing) {
-    throw new AppError(
-      409,
-      "DUPLICATE_DISPUTE",
-      "An active dispute already exists for this item"
-    );
+    throw new AppError(409, "DUPLICATE_DISPUTE", "An active dispute already exists for this item");
   }
 
   const created = await prisma.$transaction(async (tx) => {
@@ -169,10 +166,7 @@ export async function createDispute(
   return created;
 }
 
-export async function listMyDisputes(
-  userId: number,
-  query: z.infer<typeof queryDisputesSchema>
-) {
+export async function listMyDisputes(userId: number, query: z.infer<typeof queryDisputesSchema>) {
   const skip = (query.page - 1) * query.limit;
   const where = {
     reporterId: userId,
@@ -200,11 +194,7 @@ export async function listMyDisputes(
   };
 }
 
-export async function getDisputeById(
-  userId: number,
-  userRole: string,
-  disputeId: number
-) {
+export async function getDisputeById(userId: number, userRole: string, disputeId: number) {
   const dispute = await prisma.dispute.findUnique({
     where: { id: disputeId },
     include: {
@@ -247,8 +237,7 @@ export async function getDisputeById(
   const isReporter = dispute.reporterId === userId;
   const isBookingParty =
     dispute.booking &&
-    (dispute.booking.customerId === userId ||
-      dispute.booking.event.organizerId === userId);
+    (dispute.booking.customerId === userId || dispute.booking.event.organizerId === userId);
   const isContractParty =
     dispute.contract &&
     (dispute.contract.quotation.companyId === userId ||
@@ -261,9 +250,7 @@ export async function getDisputeById(
   return dispute;
 }
 
-export async function adminListDisputes(
-  query: z.infer<typeof queryDisputesSchema>
-) {
+export async function adminListDisputes(query: z.infer<typeof queryDisputesSchema>) {
   const skip = (query.page - 1) * query.limit;
   const where = {
     ...(query.status ? { status: query.status } : {}),
@@ -318,16 +305,11 @@ export async function adminResolveDispute(
     throw new AppError(404, "DISPUTE_NOT_FOUND", "Dispute not found");
   }
 
-  validateDisputeTransition(
-    dispute.status as DisputeStatusType,
-    data.status as DisputeStatusType
-  );
+  validateDisputeTransition(dispute.status as DisputeStatusType, data.status as DisputeStatusType);
 
   const isTerminal = data.status === "RESOLVED" || data.status === "DISMISSED";
   const cleanNotes =
-    data.resolutionNotes !== undefined
-      ? stripHtml(data.resolutionNotes)
-      : dispute.resolutionNotes;
+    data.resolutionNotes !== undefined ? stripHtml(data.resolutionNotes) : dispute.resolutionNotes;
   if (isTerminal && (!cleanNotes || cleanNotes.length < 3)) {
     throw new AppError(
       400,
@@ -382,11 +364,7 @@ export async function adminResolveDispute(
 
   const payload = {
     type: NotificationType.DISPUTE_UPDATED,
-    ...notificationTemplates.disputeUpdated(
-      updated.id,
-      updated.status,
-      updated.resolutionNotes
-    ),
+    ...notificationTemplates.disputeUpdated(updated.id, updated.status, updated.resolutionNotes),
   };
   for (const uid of recipients) {
     if (uid !== adminId) {

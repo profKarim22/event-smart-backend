@@ -12,7 +12,8 @@ async function main() {
 
   const aiPort = Number(process.env.AI_STUB_PORT || 8000);
   const apiPort = Number(process.env.PORT || 4000);
-  process.env.AI_SERVICE_URL = process.env.AI_SERVICE_URL || `http://localhost:${aiPort}/internal/v1`;
+  process.env.AI_SERVICE_URL =
+    process.env.AI_SERVICE_URL || `http://localhost:${aiPort}/internal/v1`;
 
   console.log("=================================================================");
   console.log("SmartEvent Live Demo Server (ISOLATED DEMO MODE)");
@@ -28,7 +29,8 @@ async function main() {
   const { startAiStubServer } = await import("../../ai-stub/server.js");
   const { app } = await import("../../src/app.js");
   const { initSocketServer } = await import("../../src/realtime/socket.js");
-  const { startBookingExpirySweeper } = await import("../../src/modules/bookings/bookings.sweeper.js");
+  const { startBookingExpirySweeper } =
+    await import("../../src/modules/bookings/bookings.sweeper.js");
   const { startEventLifecycleSweeper } = await import("../../src/modules/events/events.sweeper.js");
   const { startRfqExpirySweeper } = await import("../../src/modules/marketplace/rfq.sweeper.js");
   const { prisma } = await import("../../src/lib/prisma.js");
@@ -67,4 +69,3 @@ main().catch((err) => {
   console.log("DEMO FAILED");
   process.exit(1);
 });
-

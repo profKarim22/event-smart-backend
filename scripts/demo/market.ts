@@ -6,13 +6,23 @@ async function main() {
   const srv = await ensureDemoServer(4000);
 
   try {
-    const org = await loginDemoUser(srv.baseUrl, "demo.organizer1@demo.smartevent.local", demoPassword);
+    const org = await loginDemoUser(
+      srv.baseUrl,
+      "demo.organizer1@demo.smartevent.local",
+      demoPassword
+    );
     const v1 = await loginDemoUser(srv.baseUrl, "vendor.audio@demo.smartevent.local", demoPassword);
-    const v2 = await loginDemoUser(srv.baseUrl, "vendor.catering@demo.smartevent.local", demoPassword);
+    const v2 = await loginDemoUser(
+      srv.baseUrl,
+      "vendor.catering@demo.smartevent.local",
+      demoPassword
+    );
 
     // Find an upcoming published event owned by org1 and a service offered by both v1 & v2
     const evRes = await apiFetch(srv.baseUrl, "/events?limit=20&status=PUBLISHED");
-    const targetEvent = (evRes.body.data as any[]).find((e) => e.organizer?.id === org.user.id || e.title.includes("Cairo Tech"));
+    const targetEvent = (evRes.body.data as any[]).find(
+      (e) => e.organizer?.id === org.user.id || e.title.includes("Cairo Tech")
+    );
     if (!targetEvent) throw new Error("No published event found for organizer1");
 
     const { prisma } = await import("../../src/lib/prisma.js");
@@ -50,7 +60,8 @@ async function main() {
         quotationDeadline: new Date(deadlineMs).toISOString(),
       }),
     });
-    if (rfqRes.status !== 201) throw new Error(`Create RFQ failed: ${rfqRes.status} ${JSON.stringify(rfqRes.body)}`);
+    if (rfqRes.status !== 201)
+      throw new Error(`Create RFQ failed: ${rfqRes.status} ${JSON.stringify(rfqRes.body)}`);
     const rfqId = rfqRes.body.data.id as number;
     console.log(`1. Created RFQ #${rfqId}: "${rfqRes.body.data.title}"`);
 
@@ -81,18 +92,24 @@ async function main() {
     const listQ = await apiFetch(srv.baseUrl, `/rfq/${rfqId}/quotations`, {
       headers: { Authorization: `Bearer ${org.accessToken}` },
     });
-    const quotations = Array.isArray(listQ.body.data) ? listQ.body.data : listQ.body.data?.quotations ?? [];
+    const quotations = Array.isArray(listQ.body.data)
+      ? listQ.body.data
+      : (listQ.body.data?.quotations ?? []);
     console.log(`2. Quotations compared (${quotations.length}):`);
     for (const q of quotations) {
       const vendorLabel = q.company?.companyName ?? q.companyName ?? `Vendor #${q.companyId}`;
-      console.log(`   - Quotation #${q.id} by ${vendorLabel}: ${q.proposedPrice} EGP (${q.deliveryDays}d)`);
+      console.log(
+        `   - Quotation #${q.id} by ${vendorLabel}: ${q.proposedPrice} EGP (${q.deliveryDays}d)`
+      );
     }
 
     const matchRes = await apiFetch(srv.baseUrl, `/rfq/${rfqId}/vendor-matches`, {
       headers: { Authorization: `Bearer ${org.accessToken}` },
     });
     const matches = matchRes.body?.data?.matches ?? matchRes.body?.data?.recommendations ?? [];
-    console.log(`3. AI/Rule Vendor Matches (${matchRes.status}): ${Array.isArray(matches) ? matches.length : 0} candidates`);
+    console.log(
+      `3. AI/Rule Vendor Matches (${matchRes.status}): ${Array.isArray(matches) ? matches.length : 0} candidates`
+    );
 
     const awardRes = await apiFetch(srv.baseUrl, `/rfq/${rfqId}/select-vendor`, {
       method: "PATCH",
@@ -101,7 +118,9 @@ async function main() {
     });
     if (awardRes.status !== 200) throw new Error(`Select vendor failed: ${awardRes.status}`);
     const order = awardRes.body.data.order;
-    console.log(`4. Awarded Quotation #${q1.body.data.id} -> Service Order ${order.orderNumber} (id=${order.id}, status=${order.status})`);
+    console.log(
+      `4. Awarded Quotation #${q1.body.data.id} -> Service Order ${order.orderNumber} (id=${order.id}, status=${order.status})`
+    );
 
     for (const nextStatus of ["ACCEPTED", "IN_PROGRESS", "COMPLETED"]) {
       const stRes = await apiFetch(srv.baseUrl, `/service-orders/${order.id}/status`, {
@@ -109,7 +128,8 @@ async function main() {
         headers: { Authorization: `Bearer ${v1.accessToken}` },
         body: JSON.stringify({ status: nextStatus }),
       });
-      if (stRes.status !== 200) throw new Error(`Order status ${nextStatus} failed: ${stRes.status}`);
+      if (stRes.status !== 200)
+        throw new Error(`Order status ${nextStatus} failed: ${stRes.status}`);
       console.log(`   -> Transitioned to ${stRes.body.data.status}`);
     }
 
@@ -119,7 +139,9 @@ async function main() {
     const v1Notifs = await apiFetch(srv.baseUrl, "/notifications?limit=5", {
       headers: { Authorization: `Bearer ${v1.accessToken}` },
     });
-    console.log(`5. Recent Organizer notifications (${orgNotifs.body.data.length}), Vendor notifications (${v1Notifs.body.data.length})`);
+    console.log(
+      `5. Recent Organizer notifications (${orgNotifs.body.data.length}), Vendor notifications (${v1Notifs.body.data.length})`
+    );
 
     console.log("DEMO OK");
   } finally {

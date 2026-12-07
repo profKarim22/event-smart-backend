@@ -182,9 +182,7 @@ export class EventsCancelService {
         const cancellableContractIds = Array.from(
           new Set(cancellableOrders.map((o) => o.contractId))
         );
-        affectedContractVendorIds = cancellableOrders.map(
-          (o) => o.contract.quotation.companyId
-        );
+        affectedContractVendorIds = cancellableOrders.map((o) => o.contract.quotation.companyId);
 
         ordersLeftInProgress = await tx.serviceOrder.count({
           where: {
@@ -223,12 +221,15 @@ export class EventsCancelService {
       );
 
       // Collect cancelled booking customer IDs and waiting list user IDs for notifications
-      const cancelledBookingCustomerIds = confirmedToCancel.length > 0
-        ? (await tx.booking.findMany({
-            where: { id: { in: confirmedIds } },
-            select: { customerId: true },
-          })).map((b) => b.customerId)
-        : [];
+      const cancelledBookingCustomerIds =
+        confirmedToCancel.length > 0
+          ? (
+              await tx.booking.findMany({
+                where: { id: { in: confirmedIds } },
+                select: { customerId: true },
+              })
+            ).map((b) => b.customerId)
+          : [];
 
       const cancelledWaitingListUserIds = (
         await tx.waitingListEntry.findMany({

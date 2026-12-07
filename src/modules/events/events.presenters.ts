@@ -30,7 +30,15 @@ export const eventBaseSelect = {
   organizerId: true,
   category: { select: { id: true, name: true, slug: true, icon: true } },
   venue: {
-    select: { id: true, name: true, address: true, city: true, latitude: true, longitude: true, capacity: true },
+    select: {
+      id: true,
+      name: true,
+      address: true,
+      city: true,
+      latitude: true,
+      longitude: true,
+      capacity: true,
+    },
   },
   organizer: { select: { userId: true, organizationName: true } },
 } satisfies Prisma.EventSelect;

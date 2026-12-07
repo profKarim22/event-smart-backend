@@ -135,10 +135,7 @@ async function run() {
   });
   const rolePermMap = new Map<string, Set<string>>();
   for (const r of dbRoles) {
-    rolePermMap.set(
-      r.name,
-      new Set(r.permissions.map((rp) => rp.permission.slug))
-    );
+    rolePermMap.set(r.name, new Set(r.permissions.map((rp) => rp.permission.slug)));
   }
 
   let permFailures = 0;
@@ -157,7 +154,10 @@ async function run() {
       }
     }
   }
-  assert(permFailures === 0, "All documented x-permission slugs exist in prisma/seed.ts and match x-roles");
+  assert(
+    permFailures === 0,
+    "All documented x-permission slugs exist in prisma/seed.ts and match x-roles"
+  );
 
   // -------------------------------------------------------------------------
   // 4. Rate-Limit Constants Parity
@@ -165,14 +165,29 @@ async function run() {
   console.log("\n--- 4. Rate-Limit Constants Parity ---");
   const expectedLimits: Record<string, { max: number; windowMs: number }> = {
     "POST /api/v1/auth/register": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
-    "POST /api/v1/auth/resend-verification": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/auth/resend-verification": {
+      max: AUTH_RATE_LIMIT_MAX,
+      windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
+    },
     "POST /api/v1/auth/login": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
-    "POST /api/v1/auth/forgot-password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
-    "POST /api/v1/users/me/password": { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS },
-    "POST /api/v1/bookings/{id}/pay": { max: PAYMENT_RATE_LIMIT_MAX, windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/auth/forgot-password": {
+      max: AUTH_RATE_LIMIT_MAX,
+      windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
+    },
+    "POST /api/v1/users/me/password": {
+      max: AUTH_RATE_LIMIT_MAX,
+      windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
+    },
+    "POST /api/v1/bookings/{id}/pay": {
+      max: PAYMENT_RATE_LIMIT_MAX,
+      windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS,
+    },
     "GET /api/v1/events": { max: SEARCH_RATE_LIMIT_MAX, windowMs: SEARCH_RATE_LIMIT_WINDOW_MS },
     "POST /api/v1/ai/chat": { max: CHAT_RATE_LIMIT_MAX, windowMs: CHAT_RATE_LIMIT_WINDOW_MS },
-    "POST /api/v1/checkins/verify": { max: CHECKIN_RATE_LIMIT_MAX, windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS },
+    "POST /api/v1/checkins/verify": {
+      max: CHECKIN_RATE_LIMIT_MAX,
+      windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS,
+    },
     "POST /api/v1/admin/notifications/broadcast": {
       max: BROADCAST_RATE_LIMIT_MAX,
       windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS,
@@ -183,7 +198,9 @@ async function run() {
     const found = specOps.find((o) => `${o.method} ${o.path}` === key);
     const rl = found?.op["x-rate-limit"];
     if (!rl || rl.max !== expected.max || rl.windowMs !== expected.windowMs) {
-      console.error(`    Rate limit mismatch for ${key}: got ${JSON.stringify(rl)} expected ${JSON.stringify(expected)}`);
+      console.error(
+        `    Rate limit mismatch for ${key}: got ${JSON.stringify(rl)} expected ${JSON.stringify(expected)}`
+      );
       rateLimitFailures++;
     }
   }
@@ -222,7 +239,9 @@ async function run() {
 
     const authMode = item.op["x-auth"];
     if (authMode === "bearer" && res.status !== 401) {
-      console.error(`    Expected 401 for bearer route ${item.method} ${item.path}, got ${res.status}`);
+      console.error(
+        `    Expected 401 for bearer route ${item.method} ${item.path}, got ${res.status}`
+      );
       authFailures++;
     }
     if ((authMode === "public" || authMode === "optional") && res.status === 401) {

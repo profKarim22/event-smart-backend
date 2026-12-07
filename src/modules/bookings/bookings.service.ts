@@ -67,7 +67,11 @@ export class BookingsService {
     // 2. Validate customer profile
     const customer = await prisma.customer.findUnique({ where: { userId: customerId } });
     if (!customer) {
-      throw new AppError(403, "CUSTOMER_PROFILE_REQUIRED", "Only customer/attendee accounts can create bookings");
+      throw new AppError(
+        403,
+        "CUSTOMER_PROFILE_REQUIRED",
+        "Only customer/attendee accounts can create bookings"
+      );
     }
 
     // 3. Validate event
@@ -80,11 +84,19 @@ export class BookingsService {
     }
 
     if (event.status !== "PUBLISHED" && event.status !== "ACTIVE") {
-      throw new AppError(400, "EVENT_NOT_BOOKABLE", "Tickets can only be booked for published or active events");
+      throw new AppError(
+        400,
+        "EVENT_NOT_BOOKABLE",
+        "Tickets can only be booked for published or active events"
+      );
     }
 
     if (event.endAt <= new Date()) {
-      throw new AppError(400, "EVENT_ENDED", "Cannot book tickets for an event that has already ended");
+      throw new AppError(
+        400,
+        "EVENT_ENDED",
+        "Cannot book tickets for an event that has already ended"
+      );
     }
 
     // 4. Validate that all ticket types belong to this event
@@ -291,7 +303,11 @@ export class BookingsService {
     }
 
     if (ticket.status !== "CONFIRMED") {
-      throw new AppError(400, "TICKET_NOT_CONFIRMED", "QR code is only available for confirmed tickets");
+      throw new AppError(
+        400,
+        "TICKET_NOT_CONFIRMED",
+        "QR code is only available for confirmed tickets"
+      );
     }
 
     let token = ticket.qrTicket?.token;
@@ -320,4 +336,3 @@ export class BookingsService {
 }
 
 export const bookingsService = new BookingsService();
-

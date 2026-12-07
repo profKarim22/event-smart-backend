@@ -9,10 +9,4 @@ import { listFavorites } from "./favorites.controller.js";
  */
 export const favoritesRouter = Router();
 
-favoritesRouter.get(
-  "/",
-  authenticate,
-  requirePermission("bookings.view_own"),
-  listFavorites
-);
-
+favoritesRouter.get("/", authenticate, requirePermission("bookings.view_own"), listFavorites);

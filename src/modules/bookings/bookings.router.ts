@@ -22,7 +22,12 @@ bookingsRouter.use(authenticate);
 bookingsRouter.post("/", requirePermission("bookings.create"), createBooking);
 bookingsRouter.get("/", requirePermission("bookings.view_own"), listBookings);
 bookingsRouter.get("/:id", requirePermission("bookings.view_own"), getBookingById);
-bookingsRouter.post("/:id/pay", requirePermission("bookings.create"), paymentRateLimiter, payBooking);
+bookingsRouter.post(
+  "/:id/pay",
+  requirePermission("bookings.create"),
+  paymentRateLimiter,
+  payBooking
+);
 bookingsRouter.post("/:id/cancel", requirePermission("bookings.cancel_own"), cancelBooking);
 
 /**

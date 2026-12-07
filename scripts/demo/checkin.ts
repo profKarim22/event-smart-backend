@@ -16,12 +16,22 @@ async function main() {
   });
 
   try {
-    const org = await loginDemoUser(srv.baseUrl, "demo.organizer1@demo.smartevent.local", demoPassword);
-    const sara = await loginDemoUser(srv.baseUrl, "sara.mansour@demo.smartevent.local", demoPassword);
+    const org = await loginDemoUser(
+      srv.baseUrl,
+      "demo.organizer1@demo.smartevent.local",
+      demoPassword
+    );
+    const sara = await loginDemoUser(
+      srv.baseUrl,
+      "sara.mansour@demo.smartevent.local",
+      demoPassword
+    );
 
     // Find the active showcase event
     const evList = await apiFetch(srv.baseUrl, "/events?limit=20&status=ACTIVE");
-    const activeEvent = (evList.body.data as any[])?.find((e) => e.title.includes("Live Gate Showcase")) || evList.body.data?.[0];
+    const activeEvent =
+      (evList.body.data as any[])?.find((e) => e.title.includes("Live Gate Showcase")) ||
+      evList.body.data?.[0];
     if (!activeEvent) {
       throw new Error("No ACTIVE showcase event found. Run 'npm run demo:reset' first.");
     }
@@ -35,7 +45,8 @@ async function main() {
       headers: { Authorization: `Bearer ${sara.accessToken}` },
       body: JSON.stringify({ eventId: activeEvent.id, items: [{ ticketTypeId, quantity: 1 }] }),
     });
-    if (bookRes.status !== 201) throw new Error(`Booking failed: ${bookRes.status} ${JSON.stringify(bookRes.body)}`);
+    if (bookRes.status !== 201)
+      throw new Error(`Booking failed: ${bookRes.status} ${JSON.stringify(bookRes.body)}`);
     const bookingId = bookRes.body.data.id as number;
 
     const payRes = await apiFetch(srv.baseUrl, `/bookings/${bookingId}/pay`, {
@@ -43,7 +54,8 @@ async function main() {
       headers: { Authorization: `Bearer ${sara.accessToken}` },
       body: JSON.stringify({ simulate: "success" }),
     });
-    if (payRes.status !== 200) throw new Error(`Payment failed: ${payRes.status} ${JSON.stringify(payRes.body)}`);
+    if (payRes.status !== 200)
+      throw new Error(`Payment failed: ${payRes.status} ${JSON.stringify(payRes.body)}`);
     const { prisma } = await import("../../src/lib/prisma.js");
     const tk = await prisma.ticket.findFirstOrThrow({
       where: { bookingId },
@@ -92,12 +104,16 @@ async function main() {
       `1. Valid QR scan   -> HTTP ${validScan.status} | valid=${validScan.body?.data?.valid} | ticket=${validScan.body?.data?.ticket?.ticketCode} | checkedIn=${validScan.body?.data?.checkedInCount}/${validScan.body?.data?.capacity}`
     );
     if (validScan.status !== 200 || validScan.body?.data?.valid !== true) {
-      throw new Error(`Expected 200 valid=true, got ${validScan.status} ${JSON.stringify(validScan.body)}`);
+      throw new Error(
+        `Expected 200 valid=true, got ${validScan.status} ${JSON.stringify(validScan.body)}`
+      );
     }
 
     // Wait briefly for Socket.IO attendance_update
     await new Promise((r) => setTimeout(r, 300));
-    console.log(`   Socket.IO attendance_update received: ${JSON.stringify(attendanceEvents[0] ?? null)}`);
+    console.log(
+      `   Socket.IO attendance_update received: ${JSON.stringify(attendanceEvents[0] ?? null)}`
+    );
     if (attendanceEvents.length < 1) {
       throw new Error("Expected Socket.IO attendance_update event after valid check-in");
     }
@@ -111,7 +127,9 @@ async function main() {
     const replayCode = replayScan.body?.data?.reason ?? replayScan.body?.error?.code;
     console.log(`2. Replay QR scan  -> HTTP ${replayScan.status} | reason=${replayCode}`);
     if (replayCode !== "ALREADY_USED") {
-      throw new Error(`Expected ALREADY_USED, got ${replayScan.status} ${JSON.stringify(replayScan.body)}`);
+      throw new Error(
+        `Expected ALREADY_USED, got ${replayScan.status} ${JSON.stringify(replayScan.body)}`
+      );
     }
 
     // 3. Forged QR scan -> 400 FORGED

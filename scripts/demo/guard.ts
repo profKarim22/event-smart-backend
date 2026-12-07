@@ -25,8 +25,7 @@ export function assertSafeDemoEnv(): DemoEnvConfig {
   }
 
   const demoUrl =
-    process.env.DEMO_DATABASE_URL ||
-    "mysql://smartevent:smartevent@localhost:3306/smartevent_demo";
+    process.env.DEMO_DATABASE_URL || "mysql://smartevent:smartevent@localhost:3306/smartevent_demo";
   const demoPassword = process.env.DEMO_PASSWORD || "Demo12345!";
 
   let parsed: URL;
@@ -162,5 +161,3 @@ export async function ensureDemoServer(port = 4000): Promise<DemoServerHandle> {
     },
   };
 }
-
-

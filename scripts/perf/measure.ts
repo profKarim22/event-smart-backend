@@ -1,8 +1,6 @@
 const rawDbUrl = process.env.DATABASE_URL;
 if (!rawDbUrl) {
-  console.error(
-    "❌ Error: DATABASE_URL must be explicitly provided and point to smartevent_perf."
-  );
+  console.error("❌ Error: DATABASE_URL must be explicitly provided and point to smartevent_perf.");
   process.exit(1);
 }
 
@@ -93,7 +91,9 @@ async function main() {
   (process.stdout as any).write = (chunk: any, ...args: any[]) => {
     if (suppressMorgan) {
       const str = typeof chunk === "string" ? chunk : chunk.toString();
-      if (/^(GET|POST|PATCH|DELETE|OPTIONS)\s+\/api\/v1\//.test(str.replace(/\x1b\[[0-9;]*m/g, ""))) {
+      if (
+        /^(GET|POST|PATCH|DELETE|OPTIONS)\s+\/api\/v1\//.test(str.replace(/\x1b\[[0-9;]*m/g, ""))
+      ) {
         return true;
       }
     }
@@ -159,15 +159,15 @@ async function main() {
     targetMs = 200,
     verifyBody?: (body: any) => void
   ) {
-    const headers: Record<string, string> = token
-      ? { Authorization: `Bearer ${token}` }
-      : {};
+    const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
 
     // 5 warm-up requests
     for (let i = 0; i < 5; i++) {
       const w = await timedFetch(path, { headers });
       if (w.status !== 200) {
-        throw new Error(`Warmup failed for ${name} (${path}): status=${w.status} body=${JSON.stringify(w.body)}`);
+        throw new Error(
+          `Warmup failed for ${name} (${path}): status=${w.status} body=${JSON.stringify(w.body)}`
+        );
       }
       if (i === 0 && verifyBody) {
         verifyBody(w.body);
@@ -214,17 +214,16 @@ async function main() {
     );
   }
 
-  origStdoutWrite("\nRunning GET Endpoint Benchmarks (5 warmup, 200 sequential, 10x20 concurrent)...\n");
+  origStdoutWrite(
+    "\nRunning GET Endpoint Benchmarks (5 warmup, 200 sequential, 10x20 concurrent)...\n"
+  );
 
   const unfilteredEventsRes = await timedFetch("/events?page=1&limit=20");
   const unfilteredEventsTotal = unfilteredEventsRes.body?.meta?.total ?? 0;
   const unfilteredCompaniesRes = await timedFetch("/companies?page=1&limit=20");
   const unfilteredCompaniesTotal = unfilteredCompaniesRes.body?.meta?.total ?? 0;
 
-  await benchmarkGetEndpoint(
-    "GET /events?page=1&limit=20",
-    "/events?page=1&limit=20"
-  );
+  await benchmarkGetEndpoint("GET /events?page=1&limit=20", "/events?page=1&limit=20");
   await benchmarkGetEndpoint(
     "GET /events?search=workshop&city=Cairo&page=1&limit=20",
     "/events?search=workshop&city=Cairo&page=1&limit=20",
@@ -283,7 +282,9 @@ async function main() {
       const items = body.data ?? [];
       const meta = body.meta;
       if (!(meta.total < unfilteredCompaniesTotal)) {
-        throw new Error(`Filter did not reduce companies total: ${meta.total} >= ${unfilteredCompaniesTotal}`);
+        throw new Error(
+          `Filter did not reduce companies total: ${meta.total} >= ${unfilteredCompaniesTotal}`
+        );
       }
       for (const c of items) {
         const hasSvc = (c.services ?? []).some((s: any) => s.serviceId === 1);
@@ -293,15 +294,8 @@ async function main() {
       }
     }
   );
-  await benchmarkGetEndpoint(
-    "GET /companies/:id (Vendor 102)",
-    "/companies/102"
-  );
-  await benchmarkGetEndpoint(
-    "GET /tickets/me (Attendee with 20 tickets)",
-    "/tickets/me",
-    attToken
-  );
+  await benchmarkGetEndpoint("GET /companies/:id (Vendor 102)", "/companies/102");
+  await benchmarkGetEndpoint("GET /tickets/me (Attendee with 20 tickets)", "/tickets/me", attToken);
   await benchmarkGetEndpoint(
     "GET /bookings?page=1&limit=20",
     "/bookings?page=1&limit=20",
@@ -332,21 +326,15 @@ async function main() {
     "/organizer/events/1/analytics",
     orgToken
   );
-  await benchmarkGetEndpoint(
-    "GET /vendor/dashboard",
-    "/vendor/dashboard",
-    venToken
-  );
-  await benchmarkGetEndpoint(
-    "GET /admin/analytics",
-    "/admin/analytics",
-    adminToken
-  );
+  await benchmarkGetEndpoint("GET /vendor/dashboard", "/vendor/dashboard", venToken);
+  await benchmarkGetEndpoint("GET /admin/analytics", "/admin/analytics", adminToken);
 
   // ===========================================================================
   // POST /bookings + POST /bookings/:id/pay (50 iterations each, measured separately)
   // ===========================================================================
-  origStdoutWrite("\nRunning POST /bookings and POST /bookings/:id/pay Benchmarks (50 iterations)...\n");
+  origStdoutWrite(
+    "\nRunning POST /bookings and POST /bookings/:id/pay Benchmarks (50 iterations)...\n"
+  );
 
   // Ensure Event 2 (bookable PUBLISHED event with high capacity) is ready for booking benchmark
   await prisma.event.update({
@@ -379,7 +367,9 @@ async function main() {
       }),
     });
     if (bRes.status !== 201) {
-      throw new Error(`Booking warmup failed: status=${bRes.status} body=${JSON.stringify(bRes.body)}`);
+      throw new Error(
+        `Booking warmup failed: status=${bRes.status} body=${JSON.stringify(bRes.body)}`
+      );
     }
     const bId = bRes.body.data.id;
     createdBookingIds.push(bId);
@@ -561,7 +551,9 @@ async function main() {
       body: JSON.stringify({ token: validTokens[i], gateNumber: "GATE-PERF" }),
     });
     if (r.status !== 200) {
-      throw new Error(`Valid checkin failed at i=${i}: status=${r.status} body=${JSON.stringify(r.body)}`);
+      throw new Error(
+        `Valid checkin failed at i=${i}: status=${r.status} body=${JSON.stringify(r.body)}`
+      );
     }
     checkinValidSeq.push(r.ms);
   }
@@ -653,9 +645,7 @@ async function main() {
   console.log(
     "| Endpoint | Min (ms) | Avg (ms) | p50 (ms) | p95 (ms) | p99 (ms) | Conc p95 (ms) | Target (ms) | Status |"
   );
-  console.log(
-    "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |"
-  );
+  console.log("| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |");
   for (const r of results) {
     console.log(
       `| \`${r.name}\` | ${r.min.toFixed(2)} | ${r.avg.toFixed(2)} | ${r.p50.toFixed(2)} | **${r.p95.toFixed(2)}** | ${r.p99.toFixed(2)} | ${r.concP95.toFixed(2)} | < ${r.targetMs} | ${r.passed ? "PASS" : "FAIL"} |`
@@ -675,4 +665,3 @@ main().catch((err) => {
   console.error("❌ Fatal error in perf:measure:", err);
   process.exit(1);
 });
-

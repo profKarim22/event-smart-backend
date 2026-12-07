@@ -76,4 +76,3 @@ export const adminCreateUserSchema = z
   .strict();
 
 export type AdminCreateUserInput = z.infer<typeof adminCreateUserSchema>;
-

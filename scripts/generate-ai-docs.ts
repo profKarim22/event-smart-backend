@@ -56,7 +56,9 @@ function main() {
     }
     const current = fs.readFileSync(schemasJsonPath, "utf8");
     if (current !== generated) {
-      console.error("❌ docs/ai-contract.schemas.json is stale or out of date. Run 'npm run docs:ai'");
+      console.error(
+        "❌ docs/ai-contract.schemas.json is stale or out of date. Run 'npm run docs:ai'"
+      );
       process.exit(1);
     }
     console.log("✅ docs/ai-contract.schemas.json is up to date");

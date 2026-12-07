@@ -23,10 +23,7 @@ import {
   getPublicCompanies,
   getCompanyProfile,
 } from "./marketplace.controller.js";
-import {
-  postCompanyReview,
-  getCompanyReviews,
-} from "../reviews/reviews.controller.js";
+import { postCompanyReview, getCompanyReviews } from "../reviews/reviews.controller.js";
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -56,10 +53,30 @@ companiesRouter.post(
 companiesRouter.get("/kyc/documents/:type", authenticate, getMyKycDocument);
 
 // Vendor Manage Own Catalog
-companiesRouter.post("/services", authenticate, requirePermission("catalog.manage"), postCompanyService);
-companiesRouter.get("/services", authenticate, requirePermission("catalog.manage"), getCompanyServices);
-companiesRouter.patch("/services/:id", authenticate, requirePermission("catalog.manage"), patchCompanyService);
-companiesRouter.delete("/services/:id", authenticate, requirePermission("catalog.manage"), deleteCompanyService);
+companiesRouter.post(
+  "/services",
+  authenticate,
+  requirePermission("catalog.manage"),
+  postCompanyService
+);
+companiesRouter.get(
+  "/services",
+  authenticate,
+  requirePermission("catalog.manage"),
+  getCompanyServices
+);
+companiesRouter.patch(
+  "/services/:id",
+  authenticate,
+  requirePermission("catalog.manage"),
+  patchCompanyService
+);
+companiesRouter.delete(
+  "/services/:id",
+  authenticate,
+  requirePermission("catalog.manage"),
+  deleteCompanyService
+);
 
 // Public list of verified companies
 companiesRouter.get("/", getPublicCompanies);
@@ -68,7 +85,12 @@ companiesRouter.get("/", getPublicCompanies);
 companiesRouter.get("/:id", optionalAuthenticate, getCompanyProfile);
 
 // Company Reviews
-companiesRouter.post("/:id/reviews", authenticate, requirePermission("reviews.create"), postCompanyReview);
+companiesRouter.post(
+  "/:id/reviews",
+  authenticate,
+  requirePermission("reviews.create"),
+  postCompanyReview
+);
 companiesRouter.get("/:id/reviews", optionalAuthenticate, getCompanyReviews);
 
 // ---------------------------------------------------------------------------

@@ -2,10 +2,7 @@ import crypto from "node:crypto";
 import { prisma } from "../../lib/prisma.js";
 import type { Prisma } from "../../generated/prisma/client.js";
 import { AppError } from "../../common/errors.js";
-import type {
-  selectVendorSchema,
-  queryServiceOrdersSchema,
-} from "./rfq.schemas.js";
+import type { selectVendorSchema, queryServiceOrdersSchema } from "./rfq.schemas.js";
 import {
   validateServiceOrderTransition,
   type ServiceOrderStatusType,
@@ -15,7 +12,6 @@ import { notificationTemplates } from "../notifications/notifications.templates.
 import { NotificationType } from "../notifications/notifications.types.js";
 import type { AuthenticatedUser } from "./rfq.service.js";
 import type { z } from "zod";
-
 
 export async function selectVendor(
   rfqId: number,
@@ -368,7 +364,11 @@ export async function updateServiceOrderStatus(
     });
 
     if (res.count === 0) {
-      throw new AppError(409, "CONCURRENT_CONFLICT", "Service order status was updated concurrently");
+      throw new AppError(
+        409,
+        "CONCURRENT_CONFLICT",
+        "Service order status was updated concurrently"
+      );
     }
 
     // On COMPLETED: Contract becomes FULFILLED
@@ -409,15 +409,10 @@ export async function updateServiceOrderStatus(
     await notificationsService
       .notifyMany(filteredTargetIds, {
         type: NotificationType.ORDER_STATUS_CHANGED,
-        ...notificationTemplates.orderStatusChanged(
-          order.orderNumber,
-          targetStatus,
-          actorRole
-        ),
+        ...notificationTemplates.orderStatusChanged(order.orderNumber, targetStatus, actorRole),
       })
       .catch(() => {});
   }
 
   return updatedOrder;
 }
-

@@ -87,7 +87,9 @@ export class OrganizerAnalyticsService {
         : Promise.resolve([]),
       // Per-event SUCCESS payment revenue
       eventIds.length > 0
-        ? prisma.$queryRaw<Array<{ eventId: number; rev: Prisma.Decimal | number | string | null }>>`
+        ? prisma.$queryRaw<
+            Array<{ eventId: number; rev: Prisma.Decimal | number | string | null }>
+          >`
             SELECT b.event_id AS eventId, SUM(p.amount) AS rev
             FROM payments p
             INNER JOIN bookings b ON b.id = p.booking_id

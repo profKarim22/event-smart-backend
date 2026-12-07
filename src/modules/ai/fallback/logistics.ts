@@ -31,7 +31,10 @@ export function suggestLogisticsFallback(req: LogisticsSuggestRequest): Logistic
       totalCost += cost;
     }
     // 2. Security Personnel (In Person)
-    else if (!isOnline && (cName.includes("security") || sName.includes("security") || sName.includes("guard"))) {
+    else if (
+      !isOnline &&
+      (cName.includes("security") || sName.includes("security") || sName.includes("guard"))
+    ) {
       const guards = Math.max(1, Math.ceil(capacity / 100));
       const cost = guards * 800;
       suggestions.push({
@@ -44,7 +47,13 @@ export function suggestLogisticsFallback(req: LogisticsSuggestRequest): Logistic
       totalCost += cost;
     }
     // 3. Catering / Coffee Break
-    else if (!isOnline && (cName.includes("cater") || sName.includes("catering") || sName.includes("coffee") || sName.includes("buffet"))) {
+    else if (
+      !isOnline &&
+      (cName.includes("cater") ||
+        sName.includes("catering") ||
+        sName.includes("coffee") ||
+        sName.includes("buffet"))
+    ) {
       const unitCost = 50;
       const cost = capacity * unitCost;
       suggestions.push({

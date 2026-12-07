@@ -42,7 +42,11 @@ async function main() {
       throw new Error(`Health check failed: ${health.status}`);
     }
 
-    const sara = await loginDemoUser(srv.baseUrl, "sara.mansour@demo.smartevent.local", demoPassword);
+    const sara = await loginDemoUser(
+      srv.baseUrl,
+      "sara.mansour@demo.smartevent.local",
+      demoPassword
+    );
     const eventsRes = await apiFetch(srv.baseUrl, "/events?limit=5");
     if (eventsRes.status !== 200) {
       throw new Error(`GET /events failed: ${eventsRes.status}`);
@@ -55,8 +59,12 @@ async function main() {
       throw new Error(`GET /notifications failed: ${notifRes.status}`);
     }
 
-    console.log(`Health: ${health.status} (${srv.external ? "external demo:server" : "ephemeral in-process"})`);
-    console.log(`Events returned: ${eventsRes.body?.data?.length ?? 0}, Sara notifications: ${notifRes.body?.data?.length ?? 0}`);
+    console.log(
+      `Health: ${health.status} (${srv.external ? "external demo:server" : "ephemeral in-process"})`
+    );
+    console.log(
+      `Events returned: ${eventsRes.body?.data?.length ?? 0}, Sara notifications: ${notifRes.body?.data?.length ?? 0}`
+    );
     console.log("DEMO OK");
   } finally {
     await conn.end();

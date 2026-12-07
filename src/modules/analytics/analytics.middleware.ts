@@ -71,4 +71,3 @@ export function getRequestMetrics() {
     p95Ms,
   };
 }
-

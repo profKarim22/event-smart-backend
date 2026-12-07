@@ -45,7 +45,10 @@ export class BookingsPaymentService {
     }
 
     // Check expiry (either already marked EXPIRED or PENDING past expiresAt)
-    if (booking.status === "EXPIRED" || (booking.status === "PENDING" && booking.expiresAt && booking.expiresAt < new Date())) {
+    if (
+      booking.status === "EXPIRED" ||
+      (booking.status === "PENDING" && booking.expiresAt && booking.expiresAt < new Date())
+    ) {
       if (booking.status === "PENDING") {
         const res = await prisma.booking.updateMany({
           where: { id, status: "PENDING" },
@@ -68,7 +71,11 @@ export class BookingsPaymentService {
     }
 
     if (booking.status !== "PENDING") {
-      throw new AppError(409, "BOOKING_NOT_PENDING", `Booking is in ${booking.status} status and cannot be paid`);
+      throw new AppError(
+        409,
+        "BOOKING_NOT_PENDING",
+        `Booking is in ${booking.status} status and cannot be paid`
+      );
     }
 
     // Process payment through gateway interface
@@ -254,7 +261,11 @@ export class BookingsPaymentService {
         where: { bookingId: id, status: "USED" },
       });
       if (usedTickets > 0) {
-        throw new AppError(409, "CANCELLATION_NOT_ALLOWED", "Cannot cancel booking with used tickets");
+        throw new AppError(
+          409,
+          "CANCELLATION_NOT_ALLOWED",
+          "Cannot cancel booking with used tickets"
+        );
       }
 
       const cancelResult = await prisma.$transaction(async (tx) => {

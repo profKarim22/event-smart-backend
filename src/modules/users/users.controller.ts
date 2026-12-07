@@ -88,4 +88,3 @@ export const changePassword: RequestHandler = async (req, res, next) => {
     next(err);
   }
 };
-

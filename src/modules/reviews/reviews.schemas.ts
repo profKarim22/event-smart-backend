@@ -61,4 +61,3 @@ export type CreateEventReviewInput = z.infer<typeof createEventReviewSchema>;
 export type CreateCompanyReviewInput = z.infer<typeof createCompanyReviewSchema>;
 export type UpdateReviewInput = z.infer<typeof updateReviewSchema>;
 export type ListReviewsQuery = z.infer<typeof listReviewsQuerySchema>;
-

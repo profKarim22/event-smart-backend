@@ -59,7 +59,11 @@ async function ensureServerRunning() {
   });
 }
 
-async function createUser(email: string, roleName: "ORGANIZER" | "VENDOR" | "ATTENDEE", name: string) {
+async function createUser(
+  email: string,
+  roleName: "ORGANIZER" | "VENDOR" | "ATTENDEE",
+  name: string
+) {
   await request("/auth/register", {
     method: "POST",
     body: JSON.stringify({ email, password: "Password123!", name, role: roleName }),
@@ -101,7 +105,11 @@ async function run() {
   const org2 = await createUser(`org2_mkt_${ts}@test.com`, "ORGANIZER", "Organizer Two");
   const vendor1 = await createUser(`vendor1_mkt_${ts}@test.com`, "VENDOR", "Vendor Alpha");
   const vendor2 = await createUser(`vendor2_mkt_${ts}@test.com`, "VENDOR", "Vendor Beta");
-  const vendorUnverified = await createUser(`vendor_unv_mkt_${ts}@test.com`, "VENDOR", "Vendor Unverified");
+  const vendorUnverified = await createUser(
+    `vendor_unv_mkt_${ts}@test.com`,
+    "VENDOR",
+    "Vendor Unverified"
+  );
   const attendee = await createUser(`att_mkt_${ts}@test.com`, "ATTENDEE", "Attendee Buyer");
 
   // Verify vendor1 & vendor2 companies
@@ -116,7 +124,11 @@ async function run() {
   // vendorUnverified stays PENDING
   await prisma.executionCompany.update({
     where: { userId: vendorUnverified.id },
-    data: { verificationStatus: "PENDING", companyName: "Unverified Productions", location: "Alexandria" },
+    data: {
+      verificationStatus: "PENDING",
+      companyName: "Unverified Productions",
+      location: "Alexandria",
+    },
   });
 
   // Services setup: Pick service 1 for matching, service 2 for unmatching
@@ -127,8 +139,18 @@ async function run() {
   // Add matching service to vendor1 & vendor2 catalog
   await prisma.companyService.createMany({
     data: [
-      { companyId: vendor1.id, serviceId: matchingServiceId, isAvailable: true, pricingReference: "5000/day" },
-      { companyId: vendor2.id, serviceId: matchingServiceId, isAvailable: true, pricingReference: "4000/day" },
+      {
+        companyId: vendor1.id,
+        serviceId: matchingServiceId,
+        isAvailable: true,
+        pricingReference: "5000/day",
+      },
+      {
+        companyId: vendor2.id,
+        serviceId: matchingServiceId,
+        isAvailable: true,
+        pricingReference: "4000/day",
+      },
     ],
   });
 
@@ -183,7 +205,8 @@ async function run() {
       eventId,
       serviceId: matchingServiceId,
       title: "Audio Visual & Lighting Rigging for Main Hall",
-      requirementsText: "Require full high-definition line arrays, lighting trusses, 4 wireless mics, and 2 on-site sound engineers.",
+      requirementsText:
+        "Require full high-definition line arrays, lighting trusses, 4 wireless mics, and 2 on-site sound engineers.",
       estimatedBudget: 25000,
       executionDate: futureIso(32, 10),
       quotationDeadline: futureIso(25, 18),
@@ -200,7 +223,8 @@ async function run() {
     body: JSON.stringify({
       requestId: rfqId,
       proposedPrice: 22000,
-      scopeOfWork: "Full AV setup, 8 line arrays, 4 subs, digital mixing console with 2 certified technicians.",
+      scopeOfWork:
+        "Full AV setup, 8 line arrays, 4 subs, digital mixing console with 2 certified technicians.",
       deliveryDays: 2,
       terms: "50% advance, 50% on delivery",
       deliverables: { engineerCount: 2, sparesIncluded: true },
@@ -228,7 +252,10 @@ async function run() {
   const comparePriceRes = await request(`/rfq/${rfqId}/quotations?sort=price`, {
     headers: { Authorization: `Bearer ${org1.token}` },
   });
-  assert(comparePriceRes.status === 200, "Organizer compares quotations sorted by price (Status 200)");
+  assert(
+    comparePriceRes.status === 200,
+    "Organizer compares quotations sorted by price (Status 200)"
+  );
   const sortedByPrice = comparePriceRes.body.data.quotations;
   assert(sortedByPrice.length === 2, "Comparison view shows 2 non-withdrawn quotations");
   assert(sortedByPrice[0].proposedPrice === 19500, "First quote is cheapest (Beta 19500)");
@@ -257,8 +284,14 @@ async function run() {
   assert(awardRes.status === 200, "Organizer selects vendor successfully (Status 200)");
   assert(awardRes.body.data.rfq.status === "AWARDED", "RFQ status updated to AWARDED");
   assert(awardRes.body.data.contract.status === "ACTIVE", "Contract created with status ACTIVE");
-  assert(awardRes.body.data.order.status === "PENDING", "Service order created with status PENDING");
-  assert(awardRes.body.data.order.orderNumber.startsWith("SO-"), "Service order number starts with SO-");
+  assert(
+    awardRes.body.data.order.status === "PENDING",
+    "Service order created with status PENDING"
+  );
+  assert(
+    awardRes.body.data.order.orderNumber.startsWith("SO-"),
+    "Service order number starts with SO-"
+  );
   const serviceOrderId = awardRes.body.data.order.id;
   const contractId = awardRes.body.data.contract.id;
 
@@ -293,13 +326,22 @@ async function run() {
     headers: { Authorization: `Bearer ${vendor2.token}` },
     body: JSON.stringify({ status: "COMPLETED" }),
   });
-  assert(completeOrderRes.status === 200, "Vendor completes service order (IN_PROGRESS -> COMPLETED)");
+  assert(
+    completeOrderRes.status === 200,
+    "Vendor completes service order (IN_PROGRESS -> COMPLETED)"
+  );
   assert(completeOrderRes.body.data.status === "COMPLETED", "Order status is COMPLETED");
-  assert(Boolean(completeOrderRes.body.data.completionDate), "Service order completionDate is recorded");
+  assert(
+    Boolean(completeOrderRes.body.data.completionDate),
+    "Service order completionDate is recorded"
+  );
 
   // Verify contract is FULFILLED
   const dbContractAfterCompletion = await prisma.contract.findUnique({ where: { id: contractId } });
-  assert(dbContractAfterCompletion?.status === "FULFILLED", "Contract status is FULFILLED after order completion");
+  assert(
+    dbContractAfterCompletion?.status === "FULFILLED",
+    "Contract status is FULFILLED after order completion"
+  );
 
   // -------------------------------------------------------------------------
   // 2. Visibility & Authorization Isolation
@@ -347,7 +389,11 @@ async function run() {
     headers: { Authorization: `Bearer ${vendor1.token}` },
   });
   assert(vendor1View.status === 200, "Vendor 1 views RFQ (Status 200)");
-  assert(vendor1View.body.data.myQuotation?.proposedPrice === "15000" || Number(vendor1View.body.data.myQuotation?.proposedPrice) === 15000, "Vendor 1 sees own quotation in myQuotation");
+  assert(
+    vendor1View.body.data.myQuotation?.proposedPrice === "15000" ||
+      Number(vendor1View.body.data.myQuotation?.proposedPrice) === 15000,
+    "Vendor 1 sees own quotation in myQuotation"
+  );
 
   // Vendor without matching service in catalog gets 404 on GET /rfq/:id
   const uncataloguedRfqRes = await request("/rfq", {
@@ -367,7 +413,10 @@ async function run() {
   const vendor1NoCatalog = await request(`/rfq/${uncataloguedRfqId}`, {
     headers: { Authorization: `Bearer ${vendor1.token}` },
   });
-  assert(vendor1NoCatalog.status === 404, "Vendor without matching service in catalog gets 404 on RFQ");
+  assert(
+    vendor1NoCatalog.status === 404,
+    "Vendor without matching service in catalog gets 404 on RFQ"
+  );
 
   const quoteNoCatalog = await request("/quotations", {
     method: "POST",
@@ -379,7 +428,10 @@ async function run() {
       deliveryDays: 1,
     }),
   });
-  assert(quoteNoCatalog.status === 400, "Vendor without service in catalog gets 400 when quoting (SERVICE_NOT_IN_CATALOG)");
+  assert(
+    quoteNoCatalog.status === 400,
+    "Vendor without service in catalog gets 400 when quoting (SERVICE_NOT_IN_CATALOG)"
+  );
 
   // Unverified vendor gets 403 COMPANY_NOT_VERIFIED
   const unvRfqList = await request("/rfq", {
@@ -390,7 +442,10 @@ async function run() {
   const unvRfqGet = await request(`/rfq/${freshRfqId}`, {
     headers: { Authorization: `Bearer ${vendorUnverified.token}` },
   });
-  assert(unvRfqGet.status === 403, "Unverified vendor gets 403 COMPANY_NOT_VERIFIED on GET /rfq/:id");
+  assert(
+    unvRfqGet.status === 403,
+    "Unverified vendor gets 403 COMPANY_NOT_VERIFIED on GET /rfq/:id"
+  );
 
   const unvQuote = await request("/quotations", {
     method: "POST",
@@ -402,7 +457,10 @@ async function run() {
       deliveryDays: 2,
     }),
   });
-  assert(unvQuote.status === 403, "Unverified vendor gets 403 COMPANY_NOT_VERIFIED on POST /quotations");
+  assert(
+    unvQuote.status === 403,
+    "Unverified vendor gets 403 COMPANY_NOT_VERIFIED on POST /quotations"
+  );
 
   // Another organizer gets 404 on RFQ, its quotations and select-vendor
   const org2RfqGet = await request(`/rfq/${freshRfqId}`, {
@@ -431,7 +489,12 @@ async function run() {
   const attendeePostRfq = await request("/rfq", {
     method: "POST",
     headers: { Authorization: `Bearer ${attendee.token}` },
-    body: JSON.stringify({ eventId, serviceId: matchingServiceId, title: "Test", requirementsText: "Attendee test req text" }),
+    body: JSON.stringify({
+      eventId,
+      serviceId: matchingServiceId,
+      title: "Test",
+      requirementsText: "Attendee test req text",
+    }),
   });
   assert(attendeePostRfq.status === 403, "Attendee gets 403 on POST /rfq");
 
@@ -580,7 +643,10 @@ async function run() {
       deliveryDays: 3,
     }),
   });
-  assert(dupQuote.status === 409 && dupQuote.body.error?.code === "ALREADY_QUOTED", "Duplicate quotation returns 409 ALREADY_QUOTED");
+  assert(
+    dupQuote.status === 409 && dupQuote.body.error?.code === "ALREADY_QUOTED",
+    "Duplicate quotation returns 409 ALREADY_QUOTED"
+  );
 
   // Editing an RFQ that already has quotations returns 409 RFQ_NOT_EDITABLE
   const editWithQuotes = await request(`/rfq/${freshRfqId}`, {
@@ -588,7 +654,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1.token}` },
     body: JSON.stringify({ title: "Trying to edit RFQ with quotes" }),
   });
-  assert(editWithQuotes.status === 409 && editWithQuotes.body.error?.code === "RFQ_NOT_EDITABLE", "Editing an RFQ with quotations returns 409 RFQ_NOT_EDITABLE");
+  assert(
+    editWithQuotes.status === 409 && editWithQuotes.body.error?.code === "RFQ_NOT_EDITABLE",
+    "Editing an RFQ with quotations returns 409 RFQ_NOT_EDITABLE"
+  );
 
   // Quoting on CLOSED RFQ returns 409
   // Create another RFQ and close it
@@ -643,13 +712,19 @@ async function run() {
     headers: { Authorization: `Bearer ${vendor2.token}` },
     body: JSON.stringify({ proposedPrice: 15000 }),
   });
-  assert(editAcceptedQuote.status === 409, "Editing an ACCEPTED quotation returns 409 QUOTATION_NOT_EDITABLE");
+  assert(
+    editAcceptedQuote.status === 409,
+    "Editing an ACCEPTED quotation returns 409 QUOTATION_NOT_EDITABLE"
+  );
 
   const withdrawAcceptedQuote = await request(`/quotations/${quote2Id}/withdraw`, {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor2.token}` },
   });
-  assert(withdrawAcceptedQuote.status === 409, "Withdrawing an ACCEPTED quotation returns 409 INVALID_STATE_TRANSITION");
+  assert(
+    withdrawAcceptedQuote.status === 409,
+    "Withdrawing an ACCEPTED quotation returns 409 INVALID_STATE_TRANSITION"
+  );
 
   // Selecting a quotation that belongs to another RFQ
   const selectWrongRfqQuote = await request(`/rfq/${rfqToCloseId}/select-vendor`, {
@@ -657,7 +732,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1.token}` },
     body: JSON.stringify({ quotationId: quote1Id }), // quote1Id belongs to rfqId
   });
-  assert(selectWrongRfqQuote.status === 404 || selectWrongRfqQuote.status === 409, "Selecting quotation belonging to another RFQ returns 404/409");
+  assert(
+    selectWrongRfqQuote.status === 404 || selectWrongRfqQuote.status === 409,
+    "Selecting quotation belonging to another RFQ returns 404/409"
+  );
 
   // Selecting a WITHDRAWN quotation returns 409
   // Create RFQ with 1 quote, withdraw quote, then attempt select-vendor
@@ -689,14 +767,20 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor1.token}` },
   });
-  assert(withdrawRes.status === 200, "Vendor withdraws quotation successfully (PENDING -> WITHDRAWN)");
+  assert(
+    withdrawRes.status === 200,
+    "Vendor withdraws quotation successfully (PENDING -> WITHDRAWN)"
+  );
 
   const selectWithdrawn = await request(`/rfq/${rfqWithWithdrawnId}/select-vendor`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1.token}` },
     body: JSON.stringify({ quotationId: quoteToWithdrawId }),
   });
-  assert(selectWithdrawn.status === 409, "Selecting a WITHDRAWN quotation returns 409 INVALID_QUOTATION");
+  assert(
+    selectWithdrawn.status === 409,
+    "Selecting a WITHDRAWN quotation returns 409 INVALID_QUOTATION"
+  );
 
   // -------------------------------------------------------------------------
   // 5. Concurrency Checks with Real DB Counts
@@ -758,8 +842,14 @@ async function run() {
   const awardSuccessCount = (award1.status === 200 ? 1 : 0) + (award2.status === 200 ? 1 : 0);
   const awardConflictCount = (award1.status === 409 ? 1 : 0) + (award2.status === 409 ? 1 : 0);
 
-  assert(awardSuccessCount === 1, `Concurrency (a): exactly 1 select-vendor succeeded with 200 (got ${awardSuccessCount})`);
-  assert(awardConflictCount === 1, `Concurrency (a): exactly 1 select-vendor rejected with 409 (got ${awardConflictCount})`);
+  assert(
+    awardSuccessCount === 1,
+    `Concurrency (a): exactly 1 select-vendor succeeded with 200 (got ${awardSuccessCount})`
+  );
+  assert(
+    awardConflictCount === 1,
+    `Concurrency (a): exactly 1 select-vendor rejected with 409 (got ${awardConflictCount})`
+  );
 
   // Verify real DB counts
   const contractsCount = await prisma.contract.count({
@@ -768,8 +858,14 @@ async function run() {
   const ordersCount = await prisma.serviceOrder.count({
     where: { contract: { quotation: { requestId: concRfqId } } },
   });
-  assert(contractsCount === 1, `Concurrency (a): exactly 1 contract exists in DB for this RFQ (got ${contractsCount})`);
-  assert(ordersCount === 1, `Concurrency (a): exactly 1 service order exists in DB for this RFQ (got ${ordersCount})`);
+  assert(
+    contractsCount === 1,
+    `Concurrency (a): exactly 1 contract exists in DB for this RFQ (got ${contractsCount})`
+  );
+  assert(
+    ordersCount === 1,
+    `Concurrency (a): exactly 1 service order exists in DB for this RFQ (got ${ordersCount})`
+  );
 
   // 5b. Two simultaneous POST /quotations from same vendor on same RFQ
   const quoteRaceRfq = await request("/rfq", {
@@ -812,13 +908,22 @@ async function run() {
   const simQuoteSuccess = (simQuote1.status === 201 ? 1 : 0) + (simQuote2.status === 201 ? 1 : 0);
   const simQuoteConflict = (simQuote1.status === 409 ? 1 : 0) + (simQuote2.status === 409 ? 1 : 0);
 
-  assert(simQuoteSuccess === 1, `Concurrency (b): exactly 1 quotation created with 201 (got ${simQuoteSuccess})`);
-  assert(simQuoteConflict === 1, `Concurrency (b): exactly 1 quotation rejected with 409 ALREADY_QUOTED (got ${simQuoteConflict})`);
+  assert(
+    simQuoteSuccess === 1,
+    `Concurrency (b): exactly 1 quotation created with 201 (got ${simQuoteSuccess})`
+  );
+  assert(
+    simQuoteConflict === 1,
+    `Concurrency (b): exactly 1 quotation rejected with 409 ALREADY_QUOTED (got ${simQuoteConflict})`
+  );
 
   const realQuotesInDb = await prisma.quotation.count({
     where: { requestId: quoteRaceRfqId, companyId: vendor1.id },
   });
-  assert(realQuotesInDb === 1, `Concurrency (b): exactly 1 row exists in database for this vendor and RFQ (got ${realQuotesInDb})`);
+  assert(
+    realQuotesInDb === 1,
+    `Concurrency (b): exactly 1 row exists in database for this vendor and RFQ (got ${realQuotesInDb})`
+  );
 
   // 5c. Simultaneous vendor ACCEPT and organizer CANCEL on same PENDING order
   // Create an order for race condition test
@@ -866,14 +971,25 @@ async function run() {
     }),
   ]);
 
-  const raceOrderSuccess = (raceAccept.status === 200 ? 1 : 0) + (raceCancel.status === 200 ? 1 : 0);
-  const raceOrderConflict = (raceAccept.status === 409 ? 1 : 0) + (raceCancel.status === 409 ? 1 : 0);
-  assert(raceOrderSuccess === 1, `Concurrency (c): exactly 1 concurrent status update succeeded (got ${raceOrderSuccess})`);
-  assert(raceOrderConflict === 1, `Concurrency (c): exactly 1 concurrent status update rejected with 409 (got ${raceOrderConflict})`);
+  const raceOrderSuccess =
+    (raceAccept.status === 200 ? 1 : 0) + (raceCancel.status === 200 ? 1 : 0);
+  const raceOrderConflict =
+    (raceAccept.status === 409 ? 1 : 0) + (raceCancel.status === 409 ? 1 : 0);
+  assert(
+    raceOrderSuccess === 1,
+    `Concurrency (c): exactly 1 concurrent status update succeeded (got ${raceOrderSuccess})`
+  );
+  assert(
+    raceOrderConflict === 1,
+    `Concurrency (c): exactly 1 concurrent status update rejected with 409 (got ${raceOrderConflict})`
+  );
 
   const dbFinalOrder = await prisma.serviceOrder.findUnique({ where: { id: raceOrderId } });
   const winningStatus = raceAccept.status === 200 ? "ACCEPTED" : "CANCELLED";
-  assert(dbFinalOrder?.status === winningStatus, `Concurrency (c): final status in DB (${dbFinalOrder?.status}) matches winner (${winningStatus})`);
+  assert(
+    dbFinalOrder?.status === winningStatus,
+    `Concurrency (c): final status in DB (${dbFinalOrder?.status}) matches winner (${winningStatus})`
+  );
 
   // -------------------------------------------------------------------------
   // 6. Service Order State Machine: Illegal Transitions & Actor Rules
@@ -925,7 +1041,10 @@ async function run() {
     headers: { Authorization: `Bearer ${vendor1.token}` },
     body: JSON.stringify({ status: "COMPLETED" }),
   });
-  assert(case2.status === 409, "Case 2: Vendor cannot jump PENDING -> COMPLETED (409 INVALID_STATE_TRANSITION)");
+  assert(
+    case2.status === 409,
+    "Case 2: Vendor cannot jump PENDING -> COMPLETED (409 INVALID_STATE_TRANSITION)"
+  );
 
   // Case 3: Transition to same status PENDING -> PENDING (409)
   const case3 = await request(`/service-orders/${smOrderId}/status`, {
@@ -971,7 +1090,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1.token}` },
     body: JSON.stringify({ status: "CANCELLED" }),
   });
-  assert(case6.status === 409, "Case 6: Organizer cannot cancel order IN_PROGRESS (409 INVALID_STATE_TRANSITION)");
+  assert(
+    case6.status === 409,
+    "Case 6: Organizer cannot cancel order IN_PROGRESS (409 INVALID_STATE_TRANSITION)"
+  );
 
   // Case 7: Organizer trying to transition IN_PROGRESS -> COMPLETED (wrong actor: 403)
   const case7 = await request(`/service-orders/${smOrderId}/status`, {
@@ -994,7 +1116,10 @@ async function run() {
     headers: { Authorization: `Bearer ${vendor1.token}` },
     body: JSON.stringify({ status: "IN_PROGRESS" }),
   });
-  assert(case8.status === 409, "Case 8: Cannot move backward from COMPLETED (409 INVALID_STATE_TRANSITION)");
+  assert(
+    case8.status === 409,
+    "Case 8: Cannot move backward from COMPLETED (409 INVALID_STATE_TRANSITION)"
+  );
 
   // Contract status follows COMPLETED -> FULFILLED
   const smDbContract = await prisma.contract.findUnique({ where: { id: smContractId } });
@@ -1039,7 +1164,10 @@ async function run() {
   });
   assert(orgCancelOrder.status === 200, "Organizer cancels PENDING order (Status 200)");
   const cancelDbContract = await prisma.contract.findUnique({ where: { id: cancelContractId } });
-  assert(cancelDbContract?.status === "CANCELLED", "Contract status is CANCELLED when order cancelled");
+  assert(
+    cancelDbContract?.status === "CANCELLED",
+    "Contract status is CANCELLED when order cancelled"
+  );
 
   // -------------------------------------------------------------------------
   // 7. Sweeper Verification
@@ -1083,8 +1211,14 @@ async function run() {
 
   // Call runRfqExpirySweep()
   const sweepResult = await runRfqExpirySweep();
-  assert(sweepResult.expiredRfqsCount >= 1, `runRfqExpirySweep marked at least 1 RFQ as EXPIRED (got ${sweepResult.expiredRfqsCount})`);
-  assert(sweepResult.expiredQuotationsCount >= 1, `runRfqExpirySweep marked at least 1 quotation as EXPIRED (got ${sweepResult.expiredQuotationsCount})`);
+  assert(
+    sweepResult.expiredRfqsCount >= 1,
+    `runRfqExpirySweep marked at least 1 RFQ as EXPIRED (got ${sweepResult.expiredRfqsCount})`
+  );
+  assert(
+    sweepResult.expiredQuotationsCount >= 1,
+    `runRfqExpirySweep marked at least 1 quotation as EXPIRED (got ${sweepResult.expiredQuotationsCount})`
+  );
 
   // Verify DB state
   const dbSweptRfq = await prisma.serviceRequest.findUnique({ where: { id: sweepRfqId } });
@@ -1184,13 +1318,23 @@ async function run() {
   const q1aRes = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor1.token}` },
-    body: JSON.stringify({ requestId: rfq1Id, proposedPrice: 3000, scopeOfWork: "Detailed scope of work 1A", deliveryDays: 3 }),
+    body: JSON.stringify({
+      requestId: rfq1Id,
+      proposedPrice: 3000,
+      scopeOfWork: "Detailed scope of work 1A",
+      deliveryDays: 3,
+    }),
   });
   const q1aId = q1aRes.body.data.id;
   const q1bRes = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor2.token}` },
-    body: JSON.stringify({ requestId: rfq1Id, proposedPrice: 3200, scopeOfWork: "Detailed scope of work 1B", deliveryDays: 4 }),
+    body: JSON.stringify({
+      requestId: rfq1Id,
+      proposedPrice: 3200,
+      scopeOfWork: "Detailed scope of work 1B",
+      deliveryDays: 4,
+    }),
   });
   const q1bId = q1bRes.body.data.id;
 
@@ -1199,7 +1343,12 @@ async function run() {
   const q2Res = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor1.token}` },
-    body: JSON.stringify({ requestId: rfq2Id, proposedPrice: 4000, scopeOfWork: "Detailed scope of work 2", deliveryDays: 2 }),
+    body: JSON.stringify({
+      requestId: rfq2Id,
+      proposedPrice: 4000,
+      scopeOfWork: "Detailed scope of work 2",
+      deliveryDays: 2,
+    }),
   });
   const award2Res = await request(`/rfq/${rfq2Id}/select-vendor`, {
     method: "PATCH",
@@ -1214,7 +1363,12 @@ async function run() {
   const q3Res = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor2.token}` },
-    body: JSON.stringify({ requestId: rfq3Id, proposedPrice: 4500, scopeOfWork: "Detailed scope of work 3", deliveryDays: 5 }),
+    body: JSON.stringify({
+      requestId: rfq3Id,
+      proposedPrice: 4500,
+      scopeOfWork: "Detailed scope of work 3",
+      deliveryDays: 5,
+    }),
   });
   const award3Res = await request(`/rfq/${rfq3Id}/select-vendor`, {
     method: "PATCH",
@@ -1235,7 +1389,12 @@ async function run() {
   const q4Res = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor1.token}` },
-    body: JSON.stringify({ requestId: rfq4Id, proposedPrice: 5000, scopeOfWork: "Detailed scope of work 4", deliveryDays: 2 }),
+    body: JSON.stringify({
+      requestId: rfq4Id,
+      proposedPrice: 5000,
+      scopeOfWork: "Detailed scope of work 4",
+      deliveryDays: 2,
+    }),
   });
   const award4Res = await request(`/rfq/${rfq4Id}/select-vendor`, {
     method: "PATCH",
@@ -1260,7 +1419,12 @@ async function run() {
   const q5Res = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor2.token}` },
-    body: JSON.stringify({ requestId: rfq5Id, proposedPrice: 5500, scopeOfWork: "Detailed scope of work 5", deliveryDays: 1 }),
+    body: JSON.stringify({
+      requestId: rfq5Id,
+      proposedPrice: 5500,
+      scopeOfWork: "Detailed scope of work 5",
+      deliveryDays: 1,
+    }),
   });
   const award5Res = await request(`/rfq/${rfq5Id}/select-vendor`, {
     method: "PATCH",
@@ -1290,7 +1454,12 @@ async function run() {
   const ctrlQuoteRes = await request("/quotations", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendor1.token}` },
-    body: JSON.stringify({ requestId: ctrlRfqId, proposedPrice: 9000, scopeOfWork: "Detailed control scope of work", deliveryDays: 5 }),
+    body: JSON.stringify({
+      requestId: ctrlRfqId,
+      proposedPrice: 9000,
+      scopeOfWork: "Detailed control scope of work",
+      deliveryDays: 5,
+    }),
   });
   const ctrlQuoteId = ctrlQuoteRes.body.data.id;
 
@@ -1302,18 +1471,36 @@ async function run() {
   });
   assert(cancelCascadeRes.status === 200, "POST /events/:id/cancel returns 200");
   const cSum = cancelCascadeRes.body.data.cascadeSummary;
-  assert(cSum && cSum.rfqsClosed === 1, `cascadeSummary.rfqsClosed === 1 (got ${cSum?.rfqsClosed})`);
-  assert(cSum && cSum.quotationsRejected === 2, `cascadeSummary.quotationsRejected === 2 (got ${cSum?.quotationsRejected})`);
-  assert(cSum && cSum.contractsCancelled === 2, `cascadeSummary.contractsCancelled === 2 (got ${cSum?.contractsCancelled})`);
-  assert(cSum && cSum.ordersCancelled === 2, `cascadeSummary.ordersCancelled === 2 (got ${cSum?.ordersCancelled})`);
-  assert(cSum && cSum.ordersLeftInProgress === 1, `cascadeSummary.ordersLeftInProgress === 1 (got ${cSum?.ordersLeftInProgress})`);
+  assert(
+    cSum && cSum.rfqsClosed === 1,
+    `cascadeSummary.rfqsClosed === 1 (got ${cSum?.rfqsClosed})`
+  );
+  assert(
+    cSum && cSum.quotationsRejected === 2,
+    `cascadeSummary.quotationsRejected === 2 (got ${cSum?.quotationsRejected})`
+  );
+  assert(
+    cSum && cSum.contractsCancelled === 2,
+    `cascadeSummary.contractsCancelled === 2 (got ${cSum?.contractsCancelled})`
+  );
+  assert(
+    cSum && cSum.ordersCancelled === 2,
+    `cascadeSummary.ordersCancelled === 2 (got ${cSum?.ordersCancelled})`
+  );
+  assert(
+    cSum && cSum.ordersLeftInProgress === 1,
+    `cascadeSummary.ordersLeftInProgress === 1 (got ${cSum?.ordersLeftInProgress})`
+  );
 
   // Verify real Database states
   const dbRfq1 = await prisma.serviceRequest.findUnique({ where: { id: rfq1Id } });
   const dbQ1a = await prisma.quotation.findUnique({ where: { id: q1aId } });
   const dbQ1b = await prisma.quotation.findUnique({ where: { id: q1bId } });
   assert(dbRfq1?.status === "CLOSED", "Cancelled event's OPEN RFQ moved to CLOSED in DB");
-  assert(dbQ1a?.status === "REJECTED" && dbQ1b?.status === "REJECTED", "PENDING quotations of closed RFQ moved to REJECTED in DB");
+  assert(
+    dbQ1a?.status === "REJECTED" && dbQ1b?.status === "REJECTED",
+    "PENDING quotations of closed RFQ moved to REJECTED in DB"
+  );
 
   const dbContract2 = await prisma.contract.findUnique({ where: { id: contract2Id } });
   const dbOrder2 = await prisma.serviceOrder.findUnique({ where: { id: order2Id } });

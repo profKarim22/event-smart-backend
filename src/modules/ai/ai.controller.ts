@@ -11,10 +11,7 @@ import {
 } from "./ai.schemas.js";
 
 function getStubMode(req: Request): string | undefined {
-  if (
-    process.env.NODE_ENV === "production" ||
-    process.env.AI_STUB_MODE_PASSTHROUGH !== "true"
-  ) {
+  if (process.env.NODE_ENV === "production" || process.env.AI_STUB_MODE_PASSTHROUGH !== "true") {
     return undefined;
   }
   const mode = req.headers["x-stub-mode"];
@@ -50,7 +47,11 @@ export async function deleteConversationHandler(req: Request, res: Response) {
 
 export async function getRecommendationsHandler(req: Request, res: Response) {
   const query = recommendationsQuerySchema.parse(req.query);
-  const result = await aiRecommendationsService.getRecommendations(req.user!.id, query.limit, getStubMode(req));
+  const result = await aiRecommendationsService.getRecommendations(
+    req.user!.id,
+    query.limit,
+    getStubMode(req)
+  );
   res.status(200).json(ok(result));
 }
 

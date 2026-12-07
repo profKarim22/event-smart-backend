@@ -211,7 +211,7 @@ export function createAiStubApp() {
           items: [
             {
               eventId: 999999, // Unknown candidate ID outside candidate set
-              score: 999.0,   // Unclamped score
+              score: 999.0, // Unclamped score
               reasons: [{ code: "<script>hack()</script>", weight: 50.0 }],
             },
           ],
@@ -225,7 +225,7 @@ export function createAiStubApp() {
             {
               serviceId: 888888, // Unknown service ID
               priority: "HIGH",
-              quantity: -20,     // Negative quantity
+              quantity: -20, // Negative quantity
               estimatedCost: -500,
               rationale: "<img src=x onerror=alert(1)>",
             },
@@ -327,7 +327,9 @@ export function createAiStubApp() {
   return app;
 }
 
-export function startAiStubServer(port = 8000): Promise<{ server: Server; port: number; url: string }> {
+export function startAiStubServer(
+  port = 8000
+): Promise<{ server: Server; port: number; url: string }> {
   const app = createAiStubApp();
   return new Promise((resolve) => {
     const server = app.listen(port, () => {

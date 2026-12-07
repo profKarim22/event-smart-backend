@@ -73,13 +73,22 @@ async function run() {
   // 2. Categories & Venues
   console.log("\n--- 2. Public Categories & Venues ---");
   const cats = await request("/categories");
-  assert(cats.status === 200 && cats.body.data.length >= 8, `Categories returned (${cats.body.data.length} items)`);
+  assert(
+    cats.status === 200 && cats.body.data.length >= 8,
+    `Categories returned (${cats.body.data.length} items)`
+  );
   const catConference = cats.body.data.find((c: any) => c.slug === "conference");
   assert(catConference && catConference.id, "Conference category found");
 
   const venues = await request("/venues?city=Cairo");
-  assert(venues.status === 200 && venues.body.data.length >= 2, `Venues in Cairo returned (${venues.body.data.length} items)`);
-  assert(venues.body.data.every((v: any) => v.city === "Cairo"), "All returned venues are in Cairo");
+  assert(
+    venues.status === 200 && venues.body.data.length >= 2,
+    `Venues in Cairo returned (${venues.body.data.length} items)`
+  );
+  assert(
+    venues.body.data.every((v: any) => v.city === "Cairo"),
+    "All returned venues are in Cairo"
+  );
   const venueId = venues.body.data[0].id;
 
   // 3. Authentication
@@ -98,15 +107,30 @@ async function run() {
 
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: org1Email, password: "Password123!", name: "Organizer One", role: "ORGANIZER" }),
+    body: JSON.stringify({
+      email: org1Email,
+      password: "Password123!",
+      name: "Organizer One",
+      role: "ORGANIZER",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: org2Email, password: "Password123!", name: "Organizer Two", role: "ORGANIZER" }),
+    body: JSON.stringify({
+      email: org2Email,
+      password: "Password123!",
+      name: "Organizer Two",
+      role: "ORGANIZER",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: attEmail, password: "Password123!", name: "Attendee One", role: "ATTENDEE" }),
+    body: JSON.stringify({
+      email: attEmail,
+      password: "Password123!",
+      name: "Attendee One",
+      role: "ATTENDEE",
+    }),
   });
 
   // Activate users in DB
@@ -134,7 +158,10 @@ async function run() {
   });
   const attToken = attLogin.body.data.accessToken;
 
-  assert(Boolean(org1Token && org2Token && attToken), "All test users registered, activated, and logged in");
+  assert(
+    Boolean(org1Token && org2Token && attToken),
+    "All test users registered, activated, and logged in"
+  );
 
   // 4. RBAC & Validation Checks
   console.log("\n--- 4. RBAC & Validation Checks ---");
@@ -151,7 +178,10 @@ async function run() {
       endAt: futureIso(10, 12),
     }),
   });
-  assert(attCreate.status === 403, `Attendee cannot create event (Status ${attCreate.status} - ${attCreate.body.error?.code})`);
+  assert(
+    attCreate.status === 403,
+    `Attendee cannot create event (Status ${attCreate.status} - ${attCreate.body.error?.code})`
+  );
 
   // Invalid dates: startAt >= endAt
   const invalidDates = await request("/events", {
@@ -167,7 +197,10 @@ async function run() {
       endAt: futureIso(10, 10),
     }),
   });
-  assert(invalidDates.status === 400, `Rejected endAt before startAt (Status ${invalidDates.status})`);
+  assert(
+    invalidDates.status === 400,
+    `Rejected endAt before startAt (Status ${invalidDates.status})`
+  );
 
   // ONLINE event with a venue (400)
   const onlineWithVenue = await request("/events", {
@@ -222,8 +255,10 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(pastSubmit.status === 400 && pastSubmit.body.error?.code === "EVENT_INCOMPLETE",
-    `Submitting event with dates in the past rejected with 400 EVENT_INCOMPLETE (Status ${pastSubmit.status})`);
+  assert(
+    pastSubmit.status === 400 && pastSubmit.body.error?.code === "EVENT_INCOMPLETE",
+    `Submitting event with dates in the past rejected with 400 EVENT_INCOMPLETE (Status ${pastSubmit.status})`
+  );
 
   // 6. Create Event (DRAFT) & Test PATCH in DRAFT
   console.log("\n--- 6. Create Event (DRAFT) & Edit in DRAFT ---");
@@ -242,14 +277,17 @@ async function run() {
       endAt: futureIso(15, 18),
     }),
   });
-  assert(createRes.status === 201 && createRes.body.data.status === "DRAFT", "Event created in DRAFT state");
+  assert(
+    createRes.status === 201 && createRes.body.data.status === "DRAFT",
+    "Event created in DRAFT state"
+  );
   const eventId = createRes.body.data.id;
 
   // DRAFT excluded from public GET /events
   const publicListDraftCheck = await request("/events");
   assert(
     publicListDraftCheck.status === 200 &&
-    !publicListDraftCheck.body.data.some((e: any) => e.id === eventId || e.status === "DRAFT"),
+      !publicListDraftCheck.body.data.some((e: any) => e.id === eventId || e.status === "DRAFT"),
     "Draft event excluded from public GET /events"
   );
 
@@ -259,7 +297,9 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
   });
   assert(
-    anonDraftRead.status === 404 && ownerDraftRead.status === 200 && ownerDraftRead.body.data.id === eventId,
+    anonDraftRead.status === 404 &&
+      ownerDraftRead.status === 200 &&
+      ownerDraftRead.body.data.id === eventId,
     "Anonymous GET /events/:id on a DRAFT returns 404 while the owner sees it"
   );
 
@@ -269,7 +309,8 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
   });
   assert(
-    draftDirectPublish.status === 409 && draftDirectPublish.body.error?.code === "INVALID_STATE_TRANSITION",
+    draftDirectPublish.status === 409 &&
+      draftDirectPublish.body.error?.code === "INVALID_STATE_TRANSITION",
     "DRAFT -> publish directly returns 409 INVALID_STATE_TRANSITION"
   );
 
@@ -278,24 +319,31 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ title: `Cairo AI Conference ${eventUniqueToken} - Updated Draft` }),
   });
-  assert(patchDraft.status === 200 && patchDraft.body.data.title === `Cairo AI Conference ${eventUniqueToken} - Updated Draft`,
-    "PATCH /events/:id allowed in DRAFT status");
+  assert(
+    patchDraft.status === 200 &&
+      patchDraft.body.data.title === `Cairo AI Conference ${eventUniqueToken} - Updated Draft`,
+    "PATCH /events/:id allowed in DRAFT status"
+  );
 
   // 7. Isolation: Second Organizer cannot read or edit (404)
   console.log("\n--- 7. Organizer Isolation (404 for Second Organizer) ---");
   const org2Read = await request(`/events/${eventId}`, {
     headers: { Authorization: `Bearer ${org2Token}` },
   });
-  assert(org2Read.status === 404 && org2Read.body.error?.code === "EVENT_NOT_FOUND",
-    `Second organizer GET /events/:id returns 404 (Status ${org2Read.status})`);
+  assert(
+    org2Read.status === 404 && org2Read.body.error?.code === "EVENT_NOT_FOUND",
+    `Second organizer GET /events/:id returns 404 (Status ${org2Read.status})`
+  );
 
   const org2Edit = await request(`/events/${eventId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org2Token}` },
     body: JSON.stringify({ title: "Unauthorized Hack" }),
   });
-  assert(org2Edit.status === 404 && org2Edit.body.error?.code === "EVENT_NOT_FOUND",
-    `Second organizer PATCH /events/:id returns 404 (Status ${org2Edit.status})`);
+  assert(
+    org2Edit.status === 404 && org2Edit.body.error?.code === "EVENT_NOT_FOUND",
+    `Second organizer PATCH /events/:id returns 404 (Status ${org2Edit.status})`
+  );
 
   // -------------------------------------------------------------------------
   // STEP 5 / PART B: SPEAKERS LIBRARY, SCHEDULES, SPONSORS, TICKET TYPES
@@ -313,16 +361,21 @@ async function run() {
       linkedinUrl: "https://www.linkedin.com/in/tarek-shawki",
     }),
   });
-  assert(createSpeakerRes.status === 201 && createSpeakerRes.body.data.name === "Dr. Tarek Shawki",
-    "Speaker created in organizer's library");
+  assert(
+    createSpeakerRes.status === 201 && createSpeakerRes.body.data.name === "Dr. Tarek Shawki",
+    "Speaker created in organizer's library"
+  );
   const speakerId = createSpeakerRes.body.data.id;
 
   // List organizer speakers
   const listSpeakersRes = await request("/organizer/speakers", {
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(listSpeakersRes.status === 200 && listSpeakersRes.body.data.some((s: any) => s.id === speakerId),
-    "Speaker appears in organizer's speaker library list");
+  assert(
+    listSpeakersRes.status === 200 &&
+      listSpeakersRes.body.data.some((s: any) => s.id === speakerId),
+    "Speaker appears in organizer's speaker library list"
+  );
 
   // Update speaker in library
   const updateSpeakerRes = await request(`/speakers/${speakerId}`, {
@@ -330,8 +383,11 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ bio: "Updated keynote speaker bio." }),
   });
-  assert(updateSpeakerRes.status === 200 && updateSpeakerRes.body.data.bio === "Updated keynote speaker bio.",
-    "Speaker updated in library");
+  assert(
+    updateSpeakerRes.status === 200 &&
+      updateSpeakerRes.body.data.bio === "Updated keynote speaker bio.",
+    "Speaker updated in library"
+  );
 
   // Organizer 2 cannot edit or delete Organizer 1's speaker (404)
   const org2SpeakerEdit = await request(`/speakers/${speakerId}`, {
@@ -362,16 +418,20 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ speakerId }),
   });
-  assert(linkTwice.status === 409 && linkTwice.body.error?.code === "ALREADY_LINKED",
-    `Linking speaker twice fails with 409 ALREADY_LINKED (Status ${linkTwice.status})`);
+  assert(
+    linkTwice.status === 409 && linkTwice.body.error?.code === "ALREADY_LINKED",
+    `Linking speaker twice fails with 409 ALREADY_LINKED (Status ${linkTwice.status})`
+  );
 
   // Deleting speaker while in use fails with 409 SPEAKER_IN_USE
   const deleteSpeakerInUse = await request(`/speakers/${speakerId}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(deleteSpeakerInUse.status === 409 && deleteSpeakerInUse.body.error?.code === "SPEAKER_IN_USE",
-    `Deleting speaker linked to an event rejected with 409 SPEAKER_IN_USE (Status ${deleteSpeakerInUse.status})`);
+  assert(
+    deleteSpeakerInUse.status === 409 && deleteSpeakerInUse.body.error?.code === "SPEAKER_IN_USE",
+    `Deleting speaker linked to an event rejected with 409 SPEAKER_IN_USE (Status ${deleteSpeakerInUse.status})`
+  );
 
   console.log("\n--- 10. Schedules Management ---");
   // Create schedule session within event dates
@@ -385,8 +445,11 @@ async function run() {
       locationRoom: "Grand Hall A",
     }),
   });
-  assert(createSchedRes.status === 201 && createSchedRes.body.data.title === "Opening Keynote & AI Roadmap",
-    "Schedule session created within event dates");
+  assert(
+    createSchedRes.status === 201 &&
+      createSchedRes.body.data.title === "Opening Keynote & AI Roadmap",
+    "Schedule session created within event dates"
+  );
   const scheduleId = createSchedRes.body.data.id;
 
   // Session outside event dates fails with 400 SCHEDULE_OUTSIDE_EVENT_DATES
@@ -399,8 +462,10 @@ async function run() {
       endAt: futureIso(15, 8, 30),
     }),
   });
-  assert(schedOutside.status === 400 && schedOutside.body.error?.code === "SCHEDULE_OUTSIDE_EVENT_DATES",
-    `Schedule session outside event dates rejected with 400 SCHEDULE_OUTSIDE_EVENT_DATES (Status ${schedOutside.status})`);
+  assert(
+    schedOutside.status === 400 && schedOutside.body.error?.code === "SCHEDULE_OUTSIDE_EVENT_DATES",
+    `Schedule session outside event dates rejected with 400 SCHEDULE_OUTSIDE_EVENT_DATES (Status ${schedOutside.status})`
+  );
 
   console.log("\n--- 11. Sponsors Management ---");
   const createSponsorRes = await request(`/events/${eventId}/sponsors`, {
@@ -412,8 +477,10 @@ async function run() {
       tier: "PLATINUM",
     }),
   });
-  assert(createSponsorRes.status === 201 && createSponsorRes.body.data.name === "Telecom Egypt",
-    "Sponsor created for event");
+  assert(
+    createSponsorRes.status === 201 && createSponsorRes.body.data.name === "Telecom Egypt",
+    "Sponsor created for event"
+  );
   const sponsorId = createSponsorRes.body.data.id;
 
   console.log("\n--- 12. Ticket Types Management ---");
@@ -427,7 +494,10 @@ async function run() {
       capacity: 100,
     }),
   });
-  assert(negPrice.status === 400, `Negative ticket price rejected with 400 (Status ${negPrice.status})`);
+  assert(
+    negPrice.status === 400,
+    `Negative ticket price rejected with 400 (Status ${negPrice.status})`
+  );
 
   // Free ticket (price: 0) allowed
   const freeTicketRes = await request(`/events/${eventId}/ticket-types`, {
@@ -440,8 +510,10 @@ async function run() {
       cancellable: true,
     }),
   });
-  assert(freeTicketRes.status === 201 && freeTicketRes.body.data.price === 0,
-    "Free ticket type (price: 0) created successfully");
+  assert(
+    freeTicketRes.status === 201 && freeTicketRes.body.data.price === 0,
+    "Free ticket type (price: 0) created successfully"
+  );
 
   // Paid standard ticket (capacity: 500)
   const stdTicketRes = await request(`/events/${eventId}/ticket-types`, {
@@ -454,8 +526,10 @@ async function run() {
       cancellable: true,
     }),
   });
-  assert(stdTicketRes.status === 201 && stdTicketRes.body.data.price === 250,
-    "Paid ticket type created successfully");
+  assert(
+    stdTicketRes.status === 201 && stdTicketRes.body.data.price === 250,
+    "Paid ticket type created successfully"
+  );
   const ticketTypeId = stdTicketRes.body.data.id;
 
   // Capacity sum exceeded: 200 + 500 = 700. Event capacity is 1000. Try adding 400 (700+400=1100 > 1000) -> 409
@@ -468,8 +542,11 @@ async function run() {
       capacity: 400,
     }),
   });
-  assert(excessTicket.status === 409 && excessTicket.body.error?.code === "TICKET_CAPACITY_EXCEEDS_EVENT",
-    `Ticket type exceeding event capacity rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status ${excessTicket.status})`);
+  assert(
+    excessTicket.status === 409 &&
+      excessTicket.body.error?.code === "TICKET_CAPACITY_EXCEEDS_EVENT",
+    `Ticket type exceeding event capacity rejected with 409 TICKET_CAPACITY_EXCEEDS_EVENT (Status ${excessTicket.status})`
+  );
 
   // Update ticket capacity from 500 to 450 (sum is now 200 + 450 = 650)
   const updateTicketRes = await request(`/events/${eventId}/ticket-types/${ticketTypeId}`, {
@@ -477,8 +554,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ capacity: 450 }),
   });
-  assert(updateTicketRes.status === 200 && updateTicketRes.body.data.capacity === 450,
-    "Ticket type capacity updated successfully");
+  assert(
+    updateTicketRes.status === 200 && updateTicketRes.body.data.capacity === 450,
+    "Ticket type capacity updated successfully"
+  );
 
   // Attempt lowering event capacity below sum of ticket capacities (200 + 450 = 650)
   const lowerCapRes = await request(`/events/${eventId}`, {
@@ -497,14 +576,20 @@ async function run() {
     headers: { Authorization: `Bearer ${org2Token}` },
     body: JSON.stringify({ title: "Hacked Schedule" }),
   });
-  assert(org2ScheduleEdit.status === 404, `Second organizer cannot edit event schedule (Status 404)`);
+  assert(
+    org2ScheduleEdit.status === 404,
+    `Second organizer cannot edit event schedule (Status 404)`
+  );
 
   const org2TicketEdit = await request(`/events/${eventId}/ticket-types/${ticketTypeId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org2Token}` },
     body: JSON.stringify({ price: 10 }),
   });
-  assert(org2TicketEdit.status === 404, `Second organizer cannot edit event ticket type (Status 404)`);
+  assert(
+    org2TicketEdit.status === 404,
+    `Second organizer cannot edit event ticket type (Status 404)`
+  );
 
   console.log("\n--- 13. Submit Validation: Must Have Ticket Types ---");
   // Create an event without ticket types and attempt submit
@@ -526,8 +611,10 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(submitNoTickets.status === 400 && submitNoTickets.body.error?.message?.includes("ticket type"),
-    `Submitting event without ticket types rejected with 400 (Status ${submitNoTickets.status})`);
+  assert(
+    submitNoTickets.status === 400 && submitNoTickets.body.error?.message?.includes("ticket type"),
+    `Submitting event without ticket types rejected with 400 (Status ${submitNoTickets.status})`
+  );
 
   console.log("\n--- 14. Lifecycle & Lock on Sub-Resources in PENDING_APPROVAL ---");
   // Submit event with ticket types -> PENDING_APPROVAL
@@ -535,8 +622,10 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(submitRes.status === 200 && submitRes.body.data.status === "PENDING_APPROVAL",
-    "Event with ticket types transitioned to PENDING_APPROVAL");
+  assert(
+    submitRes.status === 200 && submitRes.body.data.status === "PENDING_APPROVAL",
+    "Event with ticket types transitioned to PENDING_APPROVAL"
+  );
 
   // Sub-resource write on PENDING_APPROVAL event fails with 409 EVENT_NOT_EDITABLE
   const pendingSchedWrite = await request(`/events/${eventId}/schedules`, {
@@ -548,8 +637,10 @@ async function run() {
       endAt: futureIso(15, 15),
     }),
   });
-  assert(pendingSchedWrite.status === 409 && pendingSchedWrite.body.error?.code === "EVENT_NOT_EDITABLE",
-    `Adding schedule on PENDING_APPROVAL event rejected with 409 EVENT_NOT_EDITABLE (Status ${pendingSchedWrite.status})`);
+  assert(
+    pendingSchedWrite.status === 409 && pendingSchedWrite.body.error?.code === "EVENT_NOT_EDITABLE",
+    `Adding schedule on PENDING_APPROVAL event rejected with 409 EVENT_NOT_EDITABLE (Status ${pendingSchedWrite.status})`
+  );
 
   // PATCH returns 409 EVENT_NOT_EDITABLE in PENDING_APPROVAL
   const patchPending = await request(`/events/${eventId}`, {
@@ -557,16 +648,21 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ title: "Trying to edit in PENDING_APPROVAL" }),
   });
-  assert(patchPending.status === 409 && patchPending.body.error?.code === "EVENT_NOT_EDITABLE",
-    "PATCH returns 409 EVENT_NOT_EDITABLE in PENDING_APPROVAL");
+  assert(
+    patchPending.status === 409 && patchPending.body.error?.code === "EVENT_NOT_EDITABLE",
+    "PATCH returns 409 EVENT_NOT_EDITABLE in PENDING_APPROVAL"
+  );
 
   // publish only works from APPROVED (attempt from PENDING_APPROVAL fails)
   const publishFromPending = await request(`/events/${eventId}/publish`, {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(publishFromPending.status === 409 && publishFromPending.body.error?.code === "INVALID_STATE_TRANSITION",
-    "Publish only works from APPROVED (rejected from PENDING_APPROVAL with 409)");
+  assert(
+    publishFromPending.status === 409 &&
+      publishFromPending.body.error?.code === "INVALID_STATE_TRANSITION",
+    "Publish only works from APPROVED (rejected from PENDING_APPROVAL with 409)"
+  );
 
   console.log("\n--- 15. Sub-resource Write on REJECTED Event Resets to DRAFT ---");
   // Admin reject without reason returns 400
@@ -590,12 +686,17 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ tier: "DIAMOND" }),
   });
-  assert(updateSponsorOnRejected.status === 200, "Updating sub-resource on REJECTED event succeeded");
+  assert(
+    updateSponsorOnRejected.status === 200,
+    "Updating sub-resource on REJECTED event succeeded"
+  );
 
   // Verify event status reset to DRAFT and rejectionReason cleared
   const eventAfterSubEdit = await prisma.event.findUnique({ where: { id: eventId } });
-  assert(eventAfterSubEdit?.status === "DRAFT" && eventAfterSubEdit?.rejectionReason === null,
-    "Event status auto-reverted to DRAFT and rejectionReason cleared after sub-resource write");
+  assert(
+    eventAfterSubEdit?.status === "DRAFT" && eventAfterSubEdit?.rejectionReason === null,
+    "Event status auto-reverted to DRAFT and rejectionReason cleared after sub-resource write"
+  );
 
   console.log("\n--- 16. Publish Event & Verify Public Discovery Content & Price Filters ---");
   // Re-submit and approve
@@ -628,7 +729,10 @@ async function run() {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
   });
-  assert(publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED", "Event published");
+  assert(
+    publishRes.status === 200 && publishRes.body.data.status === "PUBLISHED",
+    "Event published"
+  );
 
   // PATCH locked field returns 409 EVENT_FIELD_LOCKED in PUBLISHED
   const patchPublished = await request(`/events/${eventId}`, {
@@ -648,10 +752,14 @@ async function run() {
   const anonDetail = await request(`/events/${eventId}`);
   assert(
     anonDetail.status === 200 &&
-    Array.isArray(anonDetail.body.data.schedules) && anonDetail.body.data.schedules.length >= 1 &&
-    Array.isArray(anonDetail.body.data.speakers) && anonDetail.body.data.speakers.length >= 1 &&
-    Array.isArray(anonDetail.body.data.sponsors) && anonDetail.body.data.sponsors.length >= 1 &&
-    Array.isArray(anonDetail.body.data.ticketTypes) && anonDetail.body.data.ticketTypes.length >= 2,
+      Array.isArray(anonDetail.body.data.schedules) &&
+      anonDetail.body.data.schedules.length >= 1 &&
+      Array.isArray(anonDetail.body.data.speakers) &&
+      anonDetail.body.data.speakers.length >= 1 &&
+      Array.isArray(anonDetail.body.data.sponsors) &&
+      anonDetail.body.data.sponsors.length >= 1 &&
+      Array.isArray(anonDetail.body.data.ticketTypes) &&
+      anonDetail.body.data.ticketTypes.length >= 2,
     "Anonymous GET /events/:id returns all 4 content lists (schedules, speakers, sponsors, ticketTypes)"
   );
 
@@ -659,25 +767,25 @@ async function run() {
   const cityFilterRes = await request("/events?city=Cairo");
   assert(
     cityFilterRes.status === 200 &&
-    cityFilterRes.body.data.length > 0 &&
-    cityFilterRes.body.data.every((e: any) => e.venue?.city === "Cairo"),
+      cityFilterRes.body.data.length > 0 &&
+      cityFilterRes.body.data.every((e: any) => e.venue?.city === "Cairo"),
     "City filter returns only events with venue in Cairo"
   );
 
   const catSlugFilterRes = await request("/events?category=conference");
   assert(
     catSlugFilterRes.status === 200 &&
-    catSlugFilterRes.body.data.length > 0 &&
-    catSlugFilterRes.body.data.every((e: any) => e.category?.slug === "conference"),
+      catSlugFilterRes.body.data.length > 0 &&
+      catSlugFilterRes.body.data.every((e: any) => e.category?.slug === "conference"),
     "Category slug filter returns only conference events"
   );
 
   const pagedEventsRes = await request("/events?page=1&limit=5");
   assert(
     pagedEventsRes.status === 200 &&
-    pagedEventsRes.body.meta?.page === 1 &&
-    pagedEventsRes.body.meta?.limit === 5 &&
-    typeof pagedEventsRes.body.meta?.total === "number",
+      pagedEventsRes.body.meta?.page === 1 &&
+      pagedEventsRes.body.meta?.limit === 5 &&
+      typeof pagedEventsRes.body.meta?.total === "number",
     "Public GET /events returns pagination meta (page, limit, total)"
   );
 
@@ -695,15 +803,17 @@ async function run() {
   const priceFilterMatch = await request(`/events?q=${eventUniqueToken}&minPrice=100&maxPrice=300`);
   assert(
     priceFilterMatch.status === 200 &&
-    priceFilterMatch.body.data.some((e: any) => e.id === eventId) &&
-    priceFilterMatch.body.data.every((e: any) => typeof e.minTicketPrice === "number" || e.minTicketPrice === null),
+      priceFilterMatch.body.data.some((e: any) => e.id === eventId) &&
+      priceFilterMatch.body.data.every(
+        (e: any) => typeof e.minTicketPrice === "number" || e.minTicketPrice === null
+      ),
     "GET /events?minPrice=100&maxPrice=300 returns matching events and minTicketPrice on each item"
   );
 
   const priceFilterNoMatch = await request(`/events?q=${eventUniqueToken}&minPrice=2000`);
   assert(
     priceFilterNoMatch.status === 200 &&
-    !priceFilterNoMatch.body.data.some((e: any) => e.id === eventId),
+      !priceFilterNoMatch.body.data.some((e: any) => e.id === eventId),
     "GET /events?minPrice=2000 does not return event out of price range"
   );
 
@@ -713,7 +823,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ reason: "Finalized testing session." }),
   });
-  assert(cancelRes.status === 200 && cancelRes.body.data.status === "CANCELLED", "Event cancelled successfully");
+  assert(
+    cancelRes.status === 200 && cancelRes.body.data.status === "CANCELLED",
+    "Event cancelled successfully"
+  );
 
   console.log("\n--- 18. Event Lifecycle Automation Sweeper ---");
   // Create an event with startAt in the future
@@ -727,7 +840,7 @@ async function run() {
       format: "IN_PERSON",
       capacity: 200,
       startAt: new Date(Date.now() + 3600000), // 1 hour in future
-      endAt: new Date(Date.now() + 7200000),   // 2 hours in future
+      endAt: new Date(Date.now() + 7200000), // 2 hours in future
       status: "PUBLISHED",
     },
   });
@@ -751,7 +864,10 @@ async function run() {
 
   const sweepRes1 = await runEventLifecycleSweep();
   const dbEv1 = await prisma.event.findUnique({ where: { id: sweepEvent.id } });
-  assert(dbEv1?.status === "ACTIVE", `PUBLISHED event became ACTIVE after startAt arrived (sweep activated: ${sweepRes1.activatedEvents})`);
+  assert(
+    dbEv1?.status === "ACTIVE",
+    `PUBLISHED event became ACTIVE after startAt arrived (sweep activated: ${sweepRes1.activatedEvents})`
+  );
 
   // Attendee books and confirms ticket while event is ACTIVE
   const bookRes = await request("/bookings", {
@@ -770,7 +886,10 @@ async function run() {
     headers: { Authorization: `Bearer ${attToken}` },
     body: JSON.stringify({ method: "MOCK" }),
   });
-  assert(payRes.status === 200 && payRes.body.data.booking.status === "CONFIRMED", "Booking paid and CONFIRMED");
+  assert(
+    payRes.status === 200 && payRes.body.data.booking.status === "CONFIRMED",
+    "Booking paid and CONFIRMED"
+  );
 
   // Step 2: Simulate endAt has arrived (10 minutes ago)
   await prisma.event.update({
@@ -781,17 +900,23 @@ async function run() {
   const sweepRes2 = await runEventLifecycleSweep();
   const dbEv2 = await prisma.event.findUnique({ where: { id: sweepEvent.id } });
   const dbBooking = await prisma.booking.findUnique({ where: { id: sweepBookingId } });
-  assert(dbEv2?.status === "COMPLETED", `ACTIVE event became COMPLETED after endAt arrived (sweep completed: ${sweepRes2.completedEvents})`);
-  assert(dbBooking?.status === "COMPLETED", `CONFIRMED booking transitioned to COMPLETED when event completed`);
+  assert(
+    dbEv2?.status === "COMPLETED",
+    `ACTIVE event became COMPLETED after endAt arrived (sweep completed: ${sweepRes2.completedEvents})`
+  );
+  assert(
+    dbBooking?.status === "COMPLETED",
+    `CONFIRMED booking transitioned to COMPLETED when event completed`
+  );
 
   // A COMPLETED event is visible in GET /events/:id but absent from the GET /events list
   const pubCompletedEvent = await request(`/events/${sweepEvent.id}`);
   const publicEventsAfterSweep = await request("/events");
   assert(
     pubCompletedEvent.status === 200 &&
-    pubCompletedEvent.body.data.id === sweepEvent.id &&
-    pubCompletedEvent.body.data.status === "COMPLETED" &&
-    !publicEventsAfterSweep.body.data.some((e: any) => e.id === sweepEvent.id),
+      pubCompletedEvent.body.data.id === sweepEvent.id &&
+      pubCompletedEvent.body.data.status === "COMPLETED" &&
+      !publicEventsAfterSweep.body.data.some((e: any) => e.id === sweepEvent.id),
     "A COMPLETED event is visible in GET /events/:id but absent from the public GET /events list"
   );
 
@@ -832,7 +957,10 @@ async function run() {
       items: [{ ticketTypeId: cascadeTicket.id, quantity: 1 }],
     }),
   });
-  assert(b1Res.status === 201 && b1Res.body.data.status === "PENDING", "Created PENDING booking for cascade test");
+  assert(
+    b1Res.status === 201 && b1Res.body.data.status === "PENDING",
+    "Created PENDING booking for cascade test"
+  );
   const pBookingId = b1Res.body.data.id;
 
   // 2. CONFIRMED booking (with tickets and SUCCESS payment)
@@ -854,10 +982,15 @@ async function run() {
     where: { id: cBookingId },
     include: { tickets: true, payments: true },
   });
-  assert(cBookingBefore?.status === "CONFIRMED" && cBookingBefore.tickets.length === 2, "Created CONFIRMED booking with 2 tickets");
+  assert(
+    cBookingBefore?.status === "CONFIRMED" && cBookingBefore.tickets.length === 2,
+    "Created CONFIRMED booking with 2 tickets"
+  );
 
   // 3. Waiting list entry
-  const customer = await prisma.customer.findFirst({ where: { userId: attLogin.body.data.user.id } });
+  const customer = await prisma.customer.findFirst({
+    where: { userId: attLogin.body.data.user.id },
+  });
   await prisma.waitingListEntry.create({
     data: {
       eventId: cascadeEvent.id,
@@ -872,25 +1005,39 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ reason: "Unforeseen circumstances, cancelling event." }),
   });
-  assert(cancelCascadeRes.status === 200 && cancelCascadeRes.body.data.status === "CANCELLED", "Event cancelled successfully with cascade");
+  assert(
+    cancelCascadeRes.status === 200 && cancelCascadeRes.body.data.status === "CANCELLED",
+    "Event cancelled successfully with cascade"
+  );
   const summary = cancelCascadeRes.body.data.cascadeSummary;
   assert(
     summary &&
-    summary.bookingsCancelled === 2 &&
-    summary.ticketsCancelled === 2 &&
-    summary.paymentsRefunded === 1 &&
-    summary.bookingsLeftUntouched === 0,
+      summary.bookingsCancelled === 2 &&
+      summary.ticketsCancelled === 2 &&
+      summary.paymentsRefunded === 1 &&
+      summary.bookingsLeftUntouched === 0,
     `Cascade summary accurate (cancelled: ${summary?.bookingsCancelled} bookings, ${summary?.ticketsCancelled} tickets, ${summary?.paymentsRefunded} payments, untouched: ${summary?.bookingsLeftUntouched})`
   );
 
   const dbPending = await prisma.booking.findUnique({ where: { id: pBookingId } });
-  const dbConfirmed = await prisma.booking.findUnique({ where: { id: cBookingId }, include: { tickets: true, payments: true } });
-  const dbWait = await prisma.waitingListEntry.findFirst({ where: { eventId: cascadeEvent.id, customerId: customer!.userId } });
+  const dbConfirmed = await prisma.booking.findUnique({
+    where: { id: cBookingId },
+    include: { tickets: true, payments: true },
+  });
+  const dbWait = await prisma.waitingListEntry.findFirst({
+    where: { eventId: cascadeEvent.id, customerId: customer!.userId },
+  });
 
   assert(dbPending?.status === "CANCELLED", "PENDING booking set to CANCELLED");
   assert(dbConfirmed?.status === "CANCELLED", "CONFIRMED booking set to CANCELLED");
-  assert(Boolean(dbConfirmed?.tickets.every((t: any) => t.status === "CANCELLED")), "Tickets of cancelled booking set to CANCELLED");
-  assert(Boolean(dbConfirmed?.payments.every((p: any) => p.status === "REFUNDED")), "Payments of cancelled booking marked REFUNDED");
+  assert(
+    Boolean(dbConfirmed?.tickets.every((t: any) => t.status === "CANCELLED")),
+    "Tickets of cancelled booking set to CANCELLED"
+  );
+  assert(
+    Boolean(dbConfirmed?.payments.every((p: any) => p.status === "REFUNDED")),
+    "Payments of cancelled booking marked REFUNDED"
+  );
   assert(dbWait?.status === "CANCELLED", "Waiting list entry set to CANCELLED");
 
   console.log("\n--- 20. Cancellation Cascade on ACTIVE Event with USED Ticket ---");
@@ -944,7 +1091,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ reason: "Emergency cancellation during active event." }),
   });
-  assert(cancelActiveRes.status === 200 && cancelActiveRes.body.data.status === "CANCELLED", "Active event cancelled");
+  assert(
+    cancelActiveRes.status === 200 && cancelActiveRes.body.data.status === "CANCELLED",
+    "Active event cancelled"
+  );
   const activeSummary = cancelActiveRes.body.data.cascadeSummary;
   assert(
     activeSummary?.bookingsLeftUntouched === 1 && activeSummary?.bookingsCancelled === 0,
@@ -1019,7 +1169,10 @@ async function run() {
     "External search returns sanitized EXTERNAL items when flag on and internal total < min"
   );
   const eventsCountAfter = await prisma.event.count();
-  assert(eventsCountAfter === eventsCountBefore, "External search results are never persisted to DB");
+  assert(
+    eventsCountAfter === eventsCountBefore,
+    "External search results are never persisted to DB"
+  );
 
   // 20d. Hostile provider output is sanitized (HTML stripped, non-https URLs dropped, capped at 5)
   const origExtProvider = getExternalEventProvider();
@@ -1031,7 +1184,12 @@ async function run() {
         description: `<img src=x onerror=alert(1)>Desc ${idx}`,
         city: `<i>Cairo</i>`,
         category: `<u>Tech</u>`,
-        url: idx === 0 ? "javascript:alert(1)" : idx === 1 ? "http://insecure.example.com" : `https://safe.example.com/${idx}`,
+        url:
+          idx === 0
+            ? "javascript:alert(1)"
+            : idx === 1
+              ? "http://insecure.example.com"
+              : `https://safe.example.com/${idx}`,
       }));
     },
   });
@@ -1143,7 +1301,10 @@ async function run() {
     body: JSON.stringify({ name: "General", price: 100, capacity: 80, cancellable: true }),
   });
   const limTtId = limTtRes.body.data.id as number;
-  await request(`/events/${limEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${limEvId}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
   await request(`/admin/events/${limEvId}/review`, {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
@@ -1208,7 +1369,10 @@ async function run() {
   assert(appSponsorOk.status === 201, "Sponsors are writable in APPROVED (201)");
 
   // Publish & create a CONFIRMED booking for attToken
-  await request(`/events/${limEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${limEvId}/publish`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
   const limBook = await request("/bookings", {
     method: "POST",
     headers: { Authorization: `Bearer ${attToken}` },
@@ -1226,14 +1390,20 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ endAt: futureIso(25, 16) }),
   });
-  assert(earlierEnd.status === 409 && earlierEnd.body.error?.code === "INVALID_EVENT_EDIT", "Earlier endAt in PUBLISHED rejected with 409");
+  assert(
+    earlierEnd.status === 409 && earlierEnd.body.error?.code === "INVALID_EVENT_EDIT",
+    "Earlier endAt in PUBLISHED rejected with 409"
+  );
 
   const lowerCap = await request(`/events/${limEvId}`, {
     method: "PATCH",
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ capacity: 110 }),
   });
-  assert(lowerCap.status === 409 && lowerCap.body.error?.code === "INVALID_EVENT_EDIT", "Lowered capacity in PUBLISHED rejected with 409");
+  assert(
+    lowerCap.status === 409 && lowerCap.body.error?.code === "INVALID_EVENT_EDIT",
+    "Lowered capacity in PUBLISHED rejected with 409"
+  );
 
   // Other organizer gets 404
   const otherOrgPatch = await request(`/events/${limEvId}`, {
@@ -1245,8 +1415,12 @@ async function run() {
 
   // Updating endAt in PUBLISHED notifies confirmed attendees (1 notification) and never organizer, even if mailer throws
   const attId = (await prisma.user.findUniqueOrThrow({ where: { email: attEmail } })).id;
-  const beforeNotifCount = await prisma.notification.count({ where: { userId: attId, type: "EVENT_UPDATED" } });
-  const beforeOrgNotifCount = await prisma.notification.count({ where: { userId: org1UserId, type: "EVENT_UPDATED" } });
+  const beforeNotifCount = await prisma.notification.count({
+    where: { userId: attId, type: "EVENT_UPDATED" },
+  });
+  const beforeOrgNotifCount = await prisma.notification.count({
+    where: { userId: org1UserId, type: "EVENT_UPDATED" },
+  });
 
   const savedMailer = getMailer();
   setMailer({
@@ -1267,16 +1441,30 @@ async function run() {
     pubSchedRes = await request(`/events/${limEvId}/schedules`, {
       method: "POST",
       headers: { Authorization: `Bearer ${org1Token}` },
-      body: JSON.stringify({ title: "Added Panel", startAt: futureIso(25, 17), endAt: futureIso(25, 18) }),
+      body: JSON.stringify({
+        title: "Added Panel",
+        startAt: futureIso(25, 17),
+        endAt: futureIso(25, 18),
+      }),
     });
   } finally {
     setMailer(savedMailer);
   }
-  assert(pubEndRes.status === 200 && pubEndRes.body.data.status === "PUBLISHED", "PATCH endAt & capacity in PUBLISHED succeeds even with throwing mailer");
-  assert(pubSchedRes.status === 201, "POST schedule in PUBLISHED succeeds even with throwing mailer");
+  assert(
+    pubEndRes.status === 200 && pubEndRes.body.data.status === "PUBLISHED",
+    "PATCH endAt & capacity in PUBLISHED succeeds even with throwing mailer"
+  );
+  assert(
+    pubSchedRes.status === 201,
+    "POST schedule in PUBLISHED succeeds even with throwing mailer"
+  );
 
-  const afterNotifCount = await prisma.notification.count({ where: { userId: attId, type: "EVENT_UPDATED" } });
-  const afterOrgNotifCount = await prisma.notification.count({ where: { userId: org1UserId, type: "EVENT_UPDATED" } });
+  const afterNotifCount = await prisma.notification.count({
+    where: { userId: attId, type: "EVENT_UPDATED" },
+  });
+  const afterOrgNotifCount = await prisma.notification.count({
+    where: { userId: org1UserId, type: "EVENT_UPDATED" },
+  });
   assert(
     afterNotifCount === beforeNotifCount + 2 && afterOrgNotifCount === beforeOrgNotifCount,
     `Confirmed attendee received 2 EVENT_UPDATED notifications (endAt + schedule), organizer received 0 (att delta=${afterNotifCount - beforeNotifCount}, org delta=${afterOrgNotifCount - beforeOrgNotifCount})`
@@ -1302,14 +1490,25 @@ async function run() {
   const vBadCoord = await request("/venues", {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ name: "Bad Coord Hall", address: "123 St", city: "Cairo", latitude: 30.05 }),
+    body: JSON.stringify({
+      name: "Bad Coord Hall",
+      address: "123 St",
+      city: "Cairo",
+      latitude: 30.05,
+    }),
   });
   assert(vBadCoord.status === 400, "POST /venues with latitude without longitude returns 400");
 
   const vRangeCoord = await request("/venues", {
     method: "POST",
     headers: { Authorization: `Bearer ${org1Token}` },
-    body: JSON.stringify({ name: "Out Of Range Hall", address: "123 St", city: "Cairo", latitude: 95, longitude: 31 }),
+    body: JSON.stringify({
+      name: "Out Of Range Hall",
+      address: "123 St",
+      city: "Cairo",
+      latitude: 95,
+      longitude: 31,
+    }),
   });
   assert(vRangeCoord.status === 400, "POST /venues with out-of-range latitude returns 400");
 
@@ -1380,7 +1579,12 @@ async function run() {
       request("/venues", {
         method: "POST",
         headers: { Authorization: `Bearer ${org1Token}` },
-        body: JSON.stringify({ name: raceVenueName, address: "1 Race Way", city: "Alexandria", capacity: 300 }),
+        body: JSON.stringify({
+          name: raceVenueName,
+          address: "1 Race Way",
+          city: "Alexandria",
+          capacity: 300,
+        }),
       })
     )
   );
@@ -1410,7 +1614,10 @@ async function run() {
     headers: { Authorization: `Bearer ${org2Token}` },
     body: JSON.stringify({ name: `RL3 ${Date.now()}`, address: "Addr 3", city: "Giza" }),
   });
-  assert(vRl.status === 429 && vRl.body.error?.code === "RATE_LIMIT_EXCEEDED", "POST /venues enforces rate limit (429 RATE_LIMIT_EXCEEDED)");
+  assert(
+    vRl.status === 429 && vRl.body.error?.code === "RATE_LIMIT_EXCEEDED",
+    "POST /venues enforces rate limit (429 RATE_LIMIT_EXCEEDED)"
+  );
   if (prevVenueLimit === undefined) delete process.env.VENUE_CREATE_RATE_LIMIT_MAX;
   else process.env.VENUE_CREATE_RATE_LIMIT_MAX = prevVenueLimit;
 
@@ -1437,13 +1644,19 @@ async function run() {
     body: JSON.stringify({ name: "Pass", price: 150, capacity: 50 }),
   });
   const admTtId = admTtRes.body.data.id as number;
-  await request(`/events/${admEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${admEvId}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
   await request(`/admin/events/${admEvId}/review`, {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ decision: "APPROVE" }),
   });
-  await request(`/events/${admEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${admEvId}/publish`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
 
   // Create a confirmed booking (will be cancelled & refunded)
   const admBook = await request("/bookings", {
@@ -1482,7 +1695,9 @@ async function run() {
   const orgCancelNotifsBefore = await prisma.notification.count({
     where: { userId: org1UserId, type: "EVENT_CANCELLED" },
   });
-  const adminUser = await prisma.user.findUniqueOrThrow({ where: { email: process.env.ADMIN_EMAIL || "admin@smartevent.com" } });
+  const adminUser = await prisma.user.findUniqueOrThrow({
+    where: { email: process.env.ADMIN_EMAIL || "admin@smartevent.com" },
+  });
 
   const adminCancelOk = await request(`/events/${admEvId}/cancel`, {
     method: "POST",
@@ -1534,24 +1749,36 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ name: "Active Pass", price: 100, capacity: 50 }),
   });
-  await request(`/events/${actEvId}/submit`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${actEvId}/submit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
   await request(`/admin/events/${actEvId}/review`, {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ decision: "APPROVE" }),
   });
-  await request(`/events/${actEvId}/publish`, { method: "POST", headers: { Authorization: `Bearer ${org1Token}` } });
+  await request(`/events/${actEvId}/publish`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${org1Token}` },
+  });
   const actBook = await request("/bookings", {
     method: "POST",
     headers: { Authorization: `Bearer ${attToken}` },
-    body: JSON.stringify({ eventId: actEvId, items: [{ ticketTypeId: actTtRes.body.data.id, quantity: 1 }] }),
+    body: JSON.stringify({
+      eventId: actEvId,
+      items: [{ ticketTypeId: actTtRes.body.data.id, quantity: 1 }],
+    }),
   });
   await request(`/bookings/${actBook.body.data.id}/pay`, {
     method: "POST",
     headers: { Authorization: `Bearer ${attToken}` },
     body: JSON.stringify({ simulate: "success" }),
   });
-  await prisma.ticket.updateMany({ where: { bookingId: actBook.body.data.id }, data: { status: "USED" } });
+  await prisma.ticket.updateMany({
+    where: { bookingId: actBook.body.data.id },
+    data: { status: "USED" },
+  });
   await prisma.event.update({ where: { id: actEvId }, data: { status: "ACTIVE" } });
 
   const adminCancelActive = await request(`/events/${actEvId}/cancel`, {

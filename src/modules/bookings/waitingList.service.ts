@@ -8,7 +8,11 @@ export class WaitingListService {
   async join(customerId: number, eventId: number) {
     const customer = await prisma.customer.findUnique({ where: { userId: customerId } });
     if (!customer) {
-      throw new AppError(403, "CUSTOMER_PROFILE_REQUIRED", "Only attendee accounts can join waiting lists");
+      throw new AppError(
+        403,
+        "CUSTOMER_PROFILE_REQUIRED",
+        "Only attendee accounts can join waiting lists"
+      );
     }
 
     const event = await prisma.event.findUnique({
@@ -20,11 +24,19 @@ export class WaitingListService {
     }
 
     if (event.status !== "PUBLISHED" && event.status !== "ACTIVE") {
-      throw new AppError(400, "EVENT_NOT_ACTIVE", "Can only join waiting list for published or active events");
+      throw new AppError(
+        400,
+        "EVENT_NOT_ACTIVE",
+        "Can only join waiting list for published or active events"
+      );
     }
 
     if (event.endAt <= new Date()) {
-      throw new AppError(400, "EVENT_ENDED", "Cannot join waiting list for an event that has already ended");
+      throw new AppError(
+        400,
+        "EVENT_ENDED",
+        "Cannot join waiting list for an event that has already ended"
+      );
     }
 
     if (event.ticketTypes.length === 0) {
@@ -54,7 +66,11 @@ export class WaitingListService {
     });
 
     if (existing && existing.status === "WAITING") {
-      throw new AppError(409, "ALREADY_ON_WAITING_LIST", "You are already on the waiting list for this event");
+      throw new AppError(
+        409,
+        "ALREADY_ON_WAITING_LIST",
+        "You are already on the waiting list for this event"
+      );
     }
 
     const entry = await prisma.waitingListEntry.upsert({

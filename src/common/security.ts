@@ -48,11 +48,9 @@ export function hashToken(token: string): string {
  */
 export function signAccessToken(userId: number, role: string): string {
   // Cast expiresIn to jwt.SignOptions['expiresIn']
-  return jwt.sign(
-    { sub: userId, role },
-    env.JWT_SECRET,
-    { expiresIn: env.JWT_ACCESS_EXPIRES_IN as jwt.SignOptions["expiresIn"] }
-  );
+  return jwt.sign({ sub: userId, role }, env.JWT_SECRET, {
+    expiresIn: env.JWT_ACCESS_EXPIRES_IN as jwt.SignOptions["expiresIn"],
+  });
 }
 
 /**

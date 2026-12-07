@@ -18,4 +18,3 @@ const res = spawnSync(tsxBin, [targetScript, ...restArgs], {
 });
 
 process.exit(res.status ?? 1);
-

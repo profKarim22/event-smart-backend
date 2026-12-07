@@ -48,9 +48,7 @@ const SCRIPTS = loadVerifySuitesFromPackageJson();
 
 function loadEnvSecrets(): Array<{ name: string; value: string }> {
   const envPath = path.resolve(process.cwd(), ".env");
-  const parsed = fs.existsSync(envPath)
-    ? dotenv.parse(fs.readFileSync(envPath, "utf-8"))
-    : {};
+  const parsed = fs.existsSync(envPath) ? dotenv.parse(fs.readFileSync(envPath, "utf-8")) : {};
 
   const secrets: Array<{ name: string; value: string }> = [];
   for (const key of ["JWT_SECRET", "QR_SIGNING_SECRET", "AI_SERVICE_API_KEY", "ADMIN_PASSWORD"]) {

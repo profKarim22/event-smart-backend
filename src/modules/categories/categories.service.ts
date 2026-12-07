@@ -42,7 +42,11 @@ export class CategoriesService {
       where: { slug: input.slug },
     });
     if (existing) {
-      throw new AppError(409, "CATEGORY_SLUG_EXISTS", `Category slug "${input.slug}" already exists`);
+      throw new AppError(
+        409,
+        "CATEGORY_SLUG_EXISTS",
+        `Category slug "${input.slug}" already exists`
+      );
     }
 
     return prisma.eventCategory.create({
@@ -62,7 +66,11 @@ export class CategoriesService {
         where: { slug: input.slug, NOT: { id } },
       });
       if (existing) {
-        throw new AppError(409, "CATEGORY_SLUG_EXISTS", `Category slug "${input.slug}" already exists`);
+        throw new AppError(
+          409,
+          "CATEGORY_SLUG_EXISTS",
+          `Category slug "${input.slug}" already exists`
+        );
       }
     }
 
@@ -109,13 +117,25 @@ export class CategoriesService {
     const city = sanitizeVenueText(input.city);
 
     if (name.length < 2 || name.length > 200) {
-      throw new AppError(400, "VALIDATION_ERROR", "Venue name must be 2..200 characters after sanitization");
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        "Venue name must be 2..200 characters after sanitization"
+      );
     }
     if (address.length < 2 || address.length > 255) {
-      throw new AppError(400, "VALIDATION_ERROR", "Venue address must be 2..255 characters after sanitization");
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        "Venue address must be 2..255 characters after sanitization"
+      );
     }
     if (city.length < 2 || city.length > 100) {
-      throw new AppError(400, "VALIDATION_ERROR", "Venue city must be 2..100 characters after sanitization");
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        "Venue city must be 2..100 characters after sanitization"
+      );
     }
 
     const existing = await prisma.venue.findFirst({

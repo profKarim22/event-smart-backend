@@ -126,9 +126,33 @@ export function op(opts: RouteDocOptions): Record<string, any> {
   return out;
 }
 
-export const AUTH_LIMIT = { max: AUTH_RATE_LIMIT_MAX, windowMs: AUTH_RATE_LIMIT_WINDOW_MS, scope: "ip" };
-export const PAY_LIMIT = { max: PAYMENT_RATE_LIMIT_MAX, windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS, scope: "user" };
-export const SEARCH_LIMIT = { max: SEARCH_RATE_LIMIT_MAX, windowMs: SEARCH_RATE_LIMIT_WINDOW_MS, scope: "ip" };
-export const CHAT_LIMIT = { max: CHAT_RATE_LIMIT_MAX, windowMs: CHAT_RATE_LIMIT_WINDOW_MS, scope: "user" };
-export const CHECKIN_LIMIT = { max: CHECKIN_RATE_LIMIT_MAX, windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS, scope: "user" };
-export const BROADCAST_LIMIT = { max: BROADCAST_RATE_LIMIT_MAX, windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS, scope: "user" };
+export const AUTH_LIMIT = {
+  max: AUTH_RATE_LIMIT_MAX,
+  windowMs: AUTH_RATE_LIMIT_WINDOW_MS,
+  scope: "ip",
+};
+export const PAY_LIMIT = {
+  max: PAYMENT_RATE_LIMIT_MAX,
+  windowMs: PAYMENT_RATE_LIMIT_WINDOW_MS,
+  scope: "user",
+};
+export const SEARCH_LIMIT = {
+  max: SEARCH_RATE_LIMIT_MAX,
+  windowMs: SEARCH_RATE_LIMIT_WINDOW_MS,
+  scope: "ip",
+};
+export const CHAT_LIMIT = {
+  max: CHAT_RATE_LIMIT_MAX,
+  windowMs: CHAT_RATE_LIMIT_WINDOW_MS,
+  scope: "user",
+};
+export const CHECKIN_LIMIT = {
+  max: CHECKIN_RATE_LIMIT_MAX,
+  windowMs: CHECKIN_RATE_LIMIT_WINDOW_MS,
+  scope: "user",
+};
+export const BROADCAST_LIMIT = {
+  max: BROADCAST_RATE_LIMIT_MAX,
+  windowMs: BROADCAST_RATE_LIMIT_WINDOW_MS,
+  scope: "user",
+};

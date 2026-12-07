@@ -7,10 +7,7 @@ import { AppError } from "../../common/errors.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
 import { detectFileType } from "./magicBytes.js";
-import type {
-  AdminCompaniesQuery,
-  KycReviewInput,
-} from "./marketplace.schemas.js";
+import type { AdminCompaniesQuery, KycReviewInput } from "./marketplace.schemas.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
@@ -184,9 +181,7 @@ export class VendorsKycService {
     }
 
     const relPath =
-      docType === "commercial-register"
-        ? company.commercialRegisterPath
-        : company.taxCardPath;
+      docType === "commercial-register" ? company.commercialRegisterPath : company.taxCardPath;
 
     if (!relPath) {
       throw new AppError(404, "NOT_FOUND", "Document not found");

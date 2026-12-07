@@ -120,11 +120,9 @@ export class CheckinsService {
       const firstCheckedInAt = ticket.checkin?.checkedInAt
         ? ticket.checkin.checkedInAt.toISOString()
         : new Date().toISOString();
-      throw checkinFail(
-        "ALREADY_USED",
-        `Ticket was already used at ${firstCheckedInAt}`,
-        { firstCheckedInAt }
-      );
+      throw checkinFail("ALREADY_USED", `Ticket was already used at ${firstCheckedInAt}`, {
+        firstCheckedInAt,
+      });
     }
 
     // Event COMPLETED/CANCELLED or past end_at: reason EXPIRED
@@ -137,10 +135,7 @@ export class CheckinsService {
     const checkinOpensAt = new Date(
       event.startAt.getTime() - env.CHECKIN_OPENS_BEFORE_MINUTES * 60000
     );
-    if (
-      (event.status !== "PUBLISHED" && event.status !== "ACTIVE") ||
-      now < checkinOpensAt
-    ) {
+    if ((event.status !== "PUBLISHED" && event.status !== "ACTIVE") || now < checkinOpensAt) {
       throw checkinFail(
         "NOT_OPEN_YET",
         `Check-in has not opened yet. Check-in opens at ${checkinOpensAt.toISOString()}`
@@ -170,8 +165,7 @@ export class CheckinsService {
           const existingCheckin = await tx.checkin.findUnique({
             where: { ticketId: ticket.id },
           });
-          const firstTime =
-            existingCheckin?.checkedInAt?.toISOString() || new Date().toISOString();
+          const firstTime = existingCheckin?.checkedInAt?.toISOString() || new Date().toISOString();
           throw checkinFail("ALREADY_USED", `Ticket was already used at ${firstTime}`, {
             firstCheckedInAt: firstTime,
           });
@@ -202,8 +196,7 @@ export class CheckinsService {
         const existingCheckin = await prisma.checkin.findUnique({
           where: { ticketId: ticket.id },
         });
-        const firstTime =
-          existingCheckin?.checkedInAt?.toISOString() || new Date().toISOString();
+        const firstTime = existingCheckin?.checkedInAt?.toISOString() || new Date().toISOString();
         throw checkinFail("ALREADY_USED", `Ticket was already used at ${firstTime}`, {
           firstCheckedInAt: firstTime,
         });

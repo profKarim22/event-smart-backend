@@ -209,7 +209,6 @@ export class AiRecommendationsService {
       return { events, source: "FALLBACK" as const };
     }
   }
-
 }
 
 export const aiRecommendationsService = new AiRecommendationsService();

@@ -48,13 +48,10 @@ export async function onSeatsReleased(
       }
 
       if (successfulCandidateUserIds.length > 0) {
-        await notificationsService.notifyMany(
-          successfulCandidateUserIds,
-          {
-            type: NotificationType.SEATS_RELEASED,
-            ...notificationTemplates.seatsReleasedWaitingList(event.title, event.id),
-          }
-        );
+        await notificationsService.notifyMany(successfulCandidateUserIds, {
+          type: NotificationType.SEATS_RELEASED,
+          ...notificationTemplates.seatsReleasedWaitingList(event.title, event.id),
+        });
       }
 
       // If none succeeded in this batch (concurrent runner claimed them), check if any are left

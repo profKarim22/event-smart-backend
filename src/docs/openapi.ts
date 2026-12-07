@@ -74,31 +74,45 @@ export function buildOpenApiSpec() {
       responses: {
         BadRequest400: {
           description: "Validation or malformed request error",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         Unauthorized401: {
           description: "Missing, invalid, or expired authentication token",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         Forbidden403: {
           description: "Authenticated user lacks required role or permission",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         NotFound404: {
           description: "Resource not found",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         Conflict409: {
           description: "Business rule or state transition conflict",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         PayloadTooLarge413: {
           description: "JSON payload exceeds 100 KB limit",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
         TooManyRequests429: {
           description: "Rate limit exceeded",
-          content: { "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } } },
+          content: {
+            "application/json": { schema: { $ref: "#/components/schemas/UnifiedErrorEnvelope" } },
+          },
         },
       },
     },

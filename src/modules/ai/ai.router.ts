@@ -22,8 +22,16 @@ aiRouter.post("/chat", requirePermission("bookings.create"), chatRateLimiter, ch
 // 2. Conversation Management
 aiRouter.get("/conversations", requirePermission("bookings.create"), listConversationsHandler);
 aiRouter.get("/conversations/:id", requirePermission("bookings.create"), getConversationHandler);
-aiRouter.post("/conversations/:id/close", requirePermission("bookings.create"), closeConversationHandler);
-aiRouter.delete("/conversations/:id", requirePermission("bookings.create"), deleteConversationHandler);
+aiRouter.post(
+  "/conversations/:id/close",
+  requirePermission("bookings.create"),
+  closeConversationHandler
+);
+aiRouter.delete(
+  "/conversations/:id",
+  requirePermission("bookings.create"),
+  deleteConversationHandler
+);
 
 // 3. Personalized Recommendations
 aiRouter.get("/recommendations", requirePermission("bookings.create"), getRecommendationsHandler);

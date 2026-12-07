@@ -352,26 +352,50 @@ function runSelfTests(): { passed: number; failed: number } {
   // 1. Removed path/method
   const removedPath = { openapi: "3.1.0", paths: {} };
   const r1 = diffOpenApiSpecs(base, removedPath);
-  check(r1.some((i) => i.rule === "PATH_REMOVED"), "Detects removed path");
+  check(
+    r1.some((i) => i.rule === "PATH_REMOVED"),
+    "Detects removed path"
+  );
 
   // 2. New required request property
   const newReq = structuredClone(base);
-  newReq.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.required.push("extra");
-  (newReq.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.properties as any).extra = { type: "string" };
+  newReq.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.required.push(
+    "extra"
+  );
+  (
+    newReq.paths["/api/v1/items"].post.requestBody.content["application/json"].schema
+      .properties as any
+  ).extra = { type: "string" };
   const r2 = diffOpenApiSpecs(base, newReq);
-  check(r2.some((i) => i.rule === "NEW_REQUIRED_REQUEST_PROPERTY"), "Detects new required request property");
+  check(
+    r2.some((i) => i.rule === "NEW_REQUIRED_REQUEST_PROPERTY"),
+    "Detects new required request property"
+  );
 
   // 3. Removed enum value
   const remEnum = structuredClone(base);
-  remEnum.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.properties.status.enum = ["A"];
+  remEnum.paths["/api/v1/items"].post.requestBody.content[
+    "application/json"
+  ].schema.properties.status.enum = ["A"];
   const r3 = diffOpenApiSpecs(base, remEnum);
-  check(r3.some((i) => i.rule === "ENUM_VALUE_REMOVED"), "Detects removed enum value");
+  check(
+    r3.some((i) => i.rule === "ENUM_VALUE_REMOVED"),
+    "Detects removed enum value"
+  );
 
   // 4. Allowed additive change
   const additive = structuredClone(base);
-  (additive.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.properties as any).note = { type: "string" };
-  (additive.paths["/api/v1/items"].post.responses["201"].content["application/json"].schema.properties as any).shareUrl = { type: "string" };
-  additive.paths["/api/v1/items"].post.requestBody.content["application/json"].schema.properties.status.enum.push("C");
+  (
+    additive.paths["/api/v1/items"].post.requestBody.content["application/json"].schema
+      .properties as any
+  ).note = { type: "string" };
+  (
+    additive.paths["/api/v1/items"].post.responses["201"].content["application/json"].schema
+      .properties as any
+  ).shareUrl = { type: "string" };
+  additive.paths["/api/v1/items"].post.requestBody.content[
+    "application/json"
+  ].schema.properties.status.enum.push("C");
   const r4 = diffOpenApiSpecs(base, additive);
   check(r4.length === 0, "Allows additive optional request prop, response prop, and enum value");
 

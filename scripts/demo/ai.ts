@@ -40,15 +40,25 @@ async function main() {
     const arRes = await apiFetch(baseUrl, "/ai/chat", {
       method: "POST",
       headers: { Authorization: `Bearer ${sara.accessToken}` },
-      body: JSON.stringify({ message: "رشح لي فعاليات تقنية مجانية أو قريبة في القاهرة", language: "ar" }),
+      body: JSON.stringify({
+        message: "رشح لي فعاليات تقنية مجانية أو قريبة في القاهرة",
+        language: "ar",
+      }),
     });
     const enRes = await apiFetch(baseUrl, "/ai/chat", {
       method: "POST",
       headers: { Authorization: `Bearer ${sara.accessToken}` },
-      body: JSON.stringify({ message: "Suggest upcoming tech conferences in Cairo", language: "en" }),
+      body: JSON.stringify({
+        message: "Suggest upcoming tech conferences in Cairo",
+        language: "en",
+      }),
     });
-    console.log(`Arabic chat  -> HTTP ${arRes.status} | source=${arRes.body?.data?.source} | recommendations=${arRes.body?.data?.recommendations?.length ?? 0}`);
-    console.log(`English chat -> HTTP ${enRes.status} | source=${enRes.body?.data?.source} | recommendations=${enRes.body?.data?.recommendations?.length ?? 0}`);
+    console.log(
+      `Arabic chat  -> HTTP ${arRes.status} | source=${arRes.body?.data?.source} | recommendations=${arRes.body?.data?.recommendations?.length ?? 0}`
+    );
+    console.log(
+      `English chat -> HTTP ${enRes.status} | source=${enRes.body?.data?.source} | recommendations=${enRes.body?.data?.recommendations?.length ?? 0}`
+    );
     console.log(`AI Stub request counter: ${getStubLogs().total}`);
     if (arRes.body?.data?.source !== "AI" || enRes.body?.data?.source !== "AI") {
       throw new Error("Expected AI source while stub is up");
@@ -64,15 +74,24 @@ async function main() {
       const fbRes = await apiFetch(baseUrl, "/ai/chat", {
         method: "POST",
         headers: { Authorization: `Bearer ${sara.accessToken}` },
-        body: JSON.stringify({ message: `Fallback test #${i}: upcoming events in Cairo`, language: "en" }),
+        body: JSON.stringify({
+          message: `Fallback test #${i}: upcoming events in Cairo`,
+          language: "en",
+        }),
       });
       const ms = Math.round(performance.now() - t0);
-      console.log(`Attempt #${i} -> HTTP ${fbRes.status} | source=${fbRes.body?.data?.source} | latency=${ms}ms | breakerState=${aiClient.getBreakerState()}`);
+      console.log(
+        `Attempt #${i} -> HTTP ${fbRes.status} | source=${fbRes.body?.data?.source} | latency=${ms}ms | breakerState=${aiClient.getBreakerState()}`
+      );
       if (fbRes.status !== 200 || fbRes.body?.data?.source !== "FALLBACK") {
-        throw new Error(`Expected 200 FALLBACK on attempt #${i}, got ${fbRes.status} ${fbRes.body?.data?.source}`);
+        throw new Error(
+          `Expected 200 FALLBACK on attempt #${i}, got ${fbRes.status} ${fbRes.body?.data?.source}`
+        );
       }
     }
-    console.log(`AI Stub request counter unchanged while down: ${getStubLogs().total} (was ${countWhenStopped})`);
+    console.log(
+      `AI Stub request counter unchanged while down: ${getStubLogs().total} (was ${countWhenStopped})`
+    );
 
     // 3. Core booking + payment still work while AI is down
     console.log("\n[3/4] Verifying core booking & payment still work while AI is DOWN...");
@@ -90,7 +109,9 @@ async function main() {
       headers: { Authorization: `Bearer ${sara.accessToken}` },
       body: JSON.stringify({ simulate: "success" }),
     });
-    console.log(`Booking while AI down -> HTTP ${bookRes.status} | Payment -> HTTP ${payRes.status}`);
+    console.log(
+      `Booking while AI down -> HTTP ${bookRes.status} | Payment -> HTTP ${payRes.status}`
+    );
     if (bookRes.status !== 201 || payRes.status !== 200) {
       throw new Error("Core booking/payment failed while AI was down");
     }
@@ -105,7 +126,9 @@ async function main() {
       headers: { Authorization: `Bearer ${sara.accessToken}` },
       body: JSON.stringify({ message: "Verify AI recovery after cooldown", language: "en" }),
     });
-    console.log(`Recovery chat -> HTTP ${recRes.status} | source=${recRes.body?.data?.source} | breakerState=${aiClient.getBreakerState()} | stubTotal=${getStubLogs().total}`);
+    console.log(
+      `Recovery chat -> HTTP ${recRes.status} | source=${recRes.body?.data?.source} | breakerState=${aiClient.getBreakerState()} | stubTotal=${getStubLogs().total}`
+    );
     if (recRes.status !== 200 || recRes.body?.data?.source !== "AI") {
       throw new Error(`Expected AI recovery, got ${recRes.body?.data?.source}`);
     }

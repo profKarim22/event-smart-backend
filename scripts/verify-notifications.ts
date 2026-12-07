@@ -173,7 +173,10 @@ async function run() {
 
   // Anonymous access rejected
   const anonPrefRes = await request("/users/me/notification-preferences");
-  assert(anonPrefRes.status === 401, "Anonymous GET /users/me/notification-preferences returns 401");
+  assert(
+    anonPrefRes.status === 401,
+    "Anonymous GET /users/me/notification-preferences returns 401"
+  );
 
   // GET lazy creation
   const getPrefRes = await request("/users/me/notification-preferences", {
@@ -191,7 +194,10 @@ async function run() {
     headers: { Authorization: `Bearer ${attendee.token}` },
     body: JSON.stringify({ emailEnabled: false, extraField: "invalid" }),
   });
-  assert(patchInvalidPref.status === 400, "PATCH preferences with unknown extra property rejected with 400");
+  assert(
+    patchInvalidPref.status === 400,
+    "PATCH preferences with unknown extra property rejected with 400"
+  );
 
   // PATCH updates values
   const patchPrefRes = await request("/users/me/notification-preferences", {
@@ -265,7 +271,10 @@ async function run() {
   // Wait for socket event delivery
   await new Promise((r) => setTimeout(r, 600));
 
-  assert(receivedRealtimeEvents.length >= 1, "Socket client received 'notification' event within 2s");
+  assert(
+    receivedRealtimeEvents.length >= 1,
+    "Socket client received 'notification' event within 2s"
+  );
   assert(
     receivedRealtimeEvents[0]?.title === "Realtime Notification Test",
     "Realtime event payload has correct title"
@@ -319,7 +328,10 @@ async function run() {
     method: "PATCH",
     headers: { Authorization: `Bearer ${attendee.token}` },
   });
-  assert(markReadAgainRes.status === 200, "Marking already read notification is idempotent (returns 200)");
+  assert(
+    markReadAgainRes.status === 200,
+    "Marking already read notification is idempotent (returns 200)"
+  );
 
   // Another user cannot read or delete attendee's notification (404)
   const otherUserReadRes = await request(`/notifications/${notifId}/read`, {
@@ -478,7 +490,9 @@ async function run() {
     `Hook 1 (Booking Confirmed): Attendee received exact 1 BOOKING_CONFIRMED row (before=${attNotifBefore}, after=${attNotifAfter})`
   );
   assert(
-    testMailer.sentEmails.some((e) => e.to === attendee.email && e.subject.includes("Booking Confirmed")),
+    testMailer.sentEmails.some(
+      (e) => e.to === attendee.email && e.subject.includes("Booking Confirmed")
+    ),
     "Hook 1: Email dispatched to attendee for confirmed booking"
   );
 
@@ -782,10 +796,7 @@ async function run() {
     notifCountAfterEmailDisabled === notifCountBeforeEmailDisabled + 1,
     "emailEnabled=false still creates in-app notification row"
   );
-  assert(
-    testMailer.sentEmails.length === 0,
-    "emailEnabled=false prevents sending email"
-  );
+  assert(testMailer.sentEmails.length === 0, "emailEnabled=false prevents sending email");
 
   // Restore attendee preferences
   await request("/users/me/notification-preferences", {
@@ -1097,8 +1108,14 @@ async function run() {
   const c2Notifs = await prisma.notification.count({
     where: { userId: c2.userId, type: NotificationType.SEATS_RELEASED },
   });
-  assert(c1Notifs === 1, "Concurrent attendee c1 received exactly 1 notification (never duplicate)");
-  assert(c2Notifs === 1, "Concurrent attendee c2 received exactly 1 notification (never duplicate)");
+  assert(
+    c1Notifs === 1,
+    "Concurrent attendee c1 received exactly 1 notification (never duplicate)"
+  );
+  assert(
+    c2Notifs === 1,
+    "Concurrent attendee c2 received exactly 1 notification (never duplicate)"
+  );
 
   // ===========================================================================
   // 8. Admin Broadcast Notifications (POST /admin/notifications/broadcast)
@@ -1117,7 +1134,10 @@ async function run() {
     headers: { Authorization: `Bearer ${attendee.token}` },
     body: JSON.stringify({ title: "Hi", message: "Msg", audience: "ALL" }),
   });
-  assert(nonAdminBroadcast.status === 403, "Non-admin POST /admin/notifications/broadcast returns 403");
+  assert(
+    nonAdminBroadcast.status === 403,
+    "Non-admin POST /admin/notifications/broadcast returns 403"
+  );
 
   // Connect attendee2 via Socket.IO to verify realtime broadcast delivery
   const bcSocket = ioClient(socketUrl, {
@@ -1173,7 +1193,11 @@ async function run() {
   ]);
   bcSocket.disconnect();
   assert(
-    Boolean(bcSocketPayload && bcSocketPayload.title === "System Update" && bcSocketPayload.message === "alert(1)Hello attendees!"),
+    Boolean(
+      bcSocketPayload &&
+      bcSocketPayload.title === "System Update" &&
+      bcSocketPayload.message === "alert(1)Hello attendees!"
+    ),
     "Realtime SYSTEM_BROADCAST delivered to connected recipient with HTML stripped"
   );
 
@@ -1189,7 +1213,11 @@ async function run() {
   const bcOrgRes = await request("/admin/notifications/broadcast", {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
-    body: JSON.stringify({ title: "Org Notice", message: "Check your events", audience: "ORGANIZERS" }),
+    body: JSON.stringify({
+      title: "Org Notice",
+      message: "Check your events",
+      audience: "ORGANIZERS",
+    }),
   });
   assert(
     bcOrgRes.status === 200 && bcOrgRes.body.data.recipients === expectedOrgs,
@@ -1226,7 +1254,11 @@ async function run() {
   const bcAllRes = await request("/admin/notifications/broadcast", {
     method: "POST",
     headers: { Authorization: `Bearer ${adminToken}` },
-    body: JSON.stringify({ title: "All Notice", message: "Platform announcement", audience: "ALL" }),
+    body: JSON.stringify({
+      title: "All Notice",
+      message: "Platform announcement",
+      audience: "ALL",
+    }),
   });
   delete process.env.SUPPRESS_MAILER_ERROR_LOGS;
   setMailer(savedMailerForBc);
@@ -1264,7 +1296,12 @@ async function run() {
   const tieEmail = `tie_notif_${Date.now()}@test.com`;
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ name: "Tie Notif User", email: tieEmail, password: "Password123!", role: "ATTENDEE" }),
+    body: JSON.stringify({
+      name: "Tie Notif User",
+      email: tieEmail,
+      password: "Password123!",
+      role: "ATTENDEE",
+    }),
   });
   await prisma.user.update({ where: { email: tieEmail }, data: { status: "ACTIVE" } });
   const tieUser = await prisma.user.findUniqueOrThrow({ where: { email: tieEmail } });

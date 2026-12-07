@@ -68,7 +68,9 @@ for (const [idx, line] of traceText.split("\n").entries()) {
       console.error(`❌ Line ${idx + 1} (${id}): Script '${scriptRel}' does not exist`);
       failures++;
     } else if (!txt.includes(testName)) {
-      console.error(`❌ Line ${idx + 1} (${id}): Test name "${testName}" not found in ${scriptRel}`);
+      console.error(
+        `❌ Line ${idx + 1} (${id}): Test name "${testName}" not found in ${scriptRel}`
+      );
       failures++;
     }
   }
@@ -79,7 +81,9 @@ for (const [idx, line] of traceText.split("\n").entries()) {
   }
 }
 
-console.log(`Traceability Check: ${checkedEndpoints} endpoint references, ${checkedTests} test references, ${failures} failures`);
+console.log(
+  `Traceability Check: ${checkedEndpoints} endpoint references, ${checkedTests} test references, ${failures} failures`
+);
 if (failures > 0) {
   process.exit(1);
 }

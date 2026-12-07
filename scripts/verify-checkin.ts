@@ -83,15 +83,30 @@ async function run() {
 
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: org1Email, password: "Password123!", name: "Alice Organizer", role: "ORGANIZER" }),
+    body: JSON.stringify({
+      email: org1Email,
+      password: "Password123!",
+      name: "Alice Organizer",
+      role: "ORGANIZER",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: org2Email, password: "Password123!", name: "Bob Other Organizer", role: "ORGANIZER" }),
+    body: JSON.stringify({
+      email: org2Email,
+      password: "Password123!",
+      name: "Bob Other Organizer",
+      role: "ORGANIZER",
+    }),
   });
   await request("/auth/register", {
     method: "POST",
-    body: JSON.stringify({ email: attEmail, password: "Password123!", name: "Charlie Attendee", role: "ATTENDEE" }),
+    body: JSON.stringify({
+      email: attEmail,
+      password: "Password123!",
+      name: "Charlie Attendee",
+      role: "ATTENDEE",
+    }),
   });
 
   await prisma.user.updateMany({
@@ -124,7 +139,10 @@ async function run() {
   });
   const adminToken = adminLogin.body.data.accessToken;
 
-  assert(Boolean(org1Token && org2Token && attToken && adminToken), "Organizer 1, Organizer 2, Attendee, and Admin authenticated");
+  assert(
+    Boolean(org1Token && org2Token && attToken && adminToken),
+    "Organizer 1, Organizer 2, Attendee, and Admin authenticated"
+  );
 
   // 2. Setup Events and Tickets
   console.log("\n--- 2. Setup Event & Confirmed Tickets ---");
@@ -142,7 +160,7 @@ async function run() {
       format: "IN_PERSON",
       capacity: 100,
       startAt: new Date(Date.now() - 30 * 60000), // started 30m ago
-      endAt: new Date(Date.now() + 120 * 60000),  // ends in 2h
+      endAt: new Date(Date.now() + 120 * 60000), // ends in 2h
       status: "ACTIVE",
     },
   });
@@ -174,7 +192,10 @@ async function run() {
     headers: { Authorization: `Bearer ${attToken}` },
     body: JSON.stringify({ method: "MOCK" }),
   });
-  assert(payRes.status === 200 && payRes.body.data.booking.status === "CONFIRMED", "Booking confirmed with 3 tickets");
+  assert(
+    payRes.status === 200 && payRes.body.data.booking.status === "CONFIRMED",
+    "Booking confirmed with 3 tickets"
+  );
 
   const tickets = await prisma.ticket.findMany({
     where: { bookingId },
@@ -195,11 +216,11 @@ async function run() {
   });
   assert(
     checkin1Res.status === 200 &&
-    checkin1Res.body.data.valid === true &&
-    checkin1Res.body.data.ticket.ticketCode === ticket1.ticketCode &&
-    checkin1Res.body.data.attendeeName === "Charlie Attendee" &&
-    checkin1Res.body.data.checkedInCount === 1 &&
-    checkin1Res.body.data.capacity === 100,
+      checkin1Res.body.data.valid === true &&
+      checkin1Res.body.data.ticket.ticketCode === ticket1.ticketCode &&
+      checkin1Res.body.data.attendeeName === "Charlie Attendee" &&
+      checkin1Res.body.data.checkedInCount === 1 &&
+      checkin1Res.body.data.capacity === 100,
     `Happy path check-in successful (attendee: ${checkin1Res.body.data?.attendeeName}, count: ${checkin1Res.body.data?.checkedInCount})`
   );
 
@@ -212,9 +233,9 @@ async function run() {
   });
   assert(
     attendanceRes.status === 200 &&
-    attendanceRes.body.data.checkedInCount === 1 &&
-    attendanceRes.body.data.ticketsSold === 3 &&
-    attendanceRes.body.data.capacity === 100,
+      attendanceRes.body.data.checkedInCount === 1 &&
+      attendanceRes.body.data.ticketsSold === 3 &&
+      attendanceRes.body.data.capacity === 100,
     `GET /organizer/events/:id/attendance accurate (checkedIn: ${attendanceRes.body.data.checkedInCount}, sold: ${attendanceRes.body.data.ticketsSold})`
   );
 
@@ -223,8 +244,8 @@ async function run() {
   });
   assert(
     checkinsListRes.status === 200 &&
-    checkinsListRes.body.data.length === 1 &&
-    checkinsListRes.body.data[0].gateNumber === "Gate-1A",
+      checkinsListRes.body.data.length === 1 &&
+      checkinsListRes.body.data[0].gateNumber === "Gate-1A",
     "GET /organizer/events/:id/checkins lists latest check-in record"
   );
 
@@ -237,11 +258,11 @@ async function run() {
   });
   assert(
     replayRes.status === 400 &&
-    replayRes.body.success === false &&
-    replayRes.body.error?.code === "ALREADY_USED" &&
-    replayRes.body.data?.valid === false &&
-    replayRes.body.data?.reason === "ALREADY_USED" &&
-    Boolean(replayRes.body.data?.firstCheckedInAt),
+      replayRes.body.success === false &&
+      replayRes.body.error?.code === "ALREADY_USED" &&
+      replayRes.body.data?.valid === false &&
+      replayRes.body.data?.reason === "ALREADY_USED" &&
+      Boolean(replayRes.body.data?.firstCheckedInAt),
     `Replay scan rejected with 400 ALREADY_USED and includes firstCheckedInAt (${replayRes.body.data?.firstCheckedInAt})`
   );
 
@@ -266,10 +287,18 @@ async function run() {
   );
   const checkinCountInDb = await prisma.checkin.count({ where: { ticketId: ticket2.id } });
 
-  console.log(`   Concurrent scan results: ${successScans.length} Success, ${alreadyUsedScans.length} ALREADY_USED`);
+  console.log(
+    `   Concurrent scan results: ${successScans.length} Success, ${alreadyUsedScans.length} ALREADY_USED`
+  );
   assert(successScans.length === 1, `Exactly 1 scan succeeded (got ${successScans.length})`);
-  assert(alreadyUsedScans.length === 9, `Exactly 9 scans received ALREADY_USED (got ${alreadyUsedScans.length})`);
-  assert(checkinCountInDb === 1, `Exactly 1 row created in checkins table in database (got ${checkinCountInDb})`);
+  assert(
+    alreadyUsedScans.length === 9,
+    `Exactly 9 scans received ALREADY_USED (got ${alreadyUsedScans.length})`
+  );
+  assert(
+    checkinCountInDb === 1,
+    `Exactly 1 row created in checkins table in database (got ${checkinCountInDb})`
+  );
 
   // 6. Forged Token Detections
   console.log("\n--- 6. Forged QR Token Detection ---");
@@ -285,9 +314,9 @@ async function run() {
   });
   assert(
     forgedRes1.status === 400 &&
-    forgedRes1.body.error?.code === "FORGED" &&
-    forgedRes1.body.data?.valid === false &&
-    forgedRes1.body.data?.reason === "FORGED",
+      forgedRes1.body.error?.code === "FORGED" &&
+      forgedRes1.body.data?.valid === false &&
+      forgedRes1.body.data?.reason === "FORGED",
     "Token signed with wrong secret rejected with 400 FORGED"
   );
 
@@ -303,8 +332,8 @@ async function run() {
   });
   assert(
     forgedRes2.status === 400 &&
-    forgedRes2.body.error?.code === "FORGED" &&
-    forgedRes2.body.data?.reason === "FORGED",
+      forgedRes2.body.error?.code === "FORGED" &&
+      forgedRes2.body.data?.reason === "FORGED",
     "Token not matching stored qr_tickets row rejected with 400 FORGED"
   );
 
@@ -321,8 +350,8 @@ async function run() {
   });
   assert(
     cancelledScanRes.status === 400 &&
-    cancelledScanRes.body.error?.code === "CANCELLED" &&
-    cancelledScanRes.body.data?.reason === "CANCELLED",
+      cancelledScanRes.body.error?.code === "CANCELLED" &&
+      cancelledScanRes.body.data?.reason === "CANCELLED",
     "Cancelled ticket rejected with 400 CANCELLED"
   );
 
@@ -376,8 +405,8 @@ async function run() {
   });
   assert(
     notOpenRes.status === 400 &&
-    notOpenRes.body.error?.code === "NOT_OPEN_YET" &&
-    notOpenRes.body.data?.reason === "NOT_OPEN_YET",
+      notOpenRes.body.error?.code === "NOT_OPEN_YET" &&
+      notOpenRes.body.data?.reason === "NOT_OPEN_YET",
     "Ticket of event starting in 24h rejected with 400 NOT_OPEN_YET"
   );
 
@@ -399,8 +428,8 @@ async function run() {
   });
   assert(
     expiredScanRes.status === 400 &&
-    expiredScanRes.body.error?.code === "EXPIRED" &&
-    expiredScanRes.body.data?.reason === "EXPIRED",
+      expiredScanRes.body.error?.code === "EXPIRED" &&
+      expiredScanRes.body.data?.reason === "EXPIRED",
     "Ticket of completed event rejected with 400 EXPIRED"
   );
 
@@ -422,12 +451,21 @@ async function run() {
     },
   });
   const authTicketType = await prisma.ticketType.create({
-    data: { eventId: authEvent.id, name: "Auth Ticket", price: 50, capacity: 10, availableQuantity: 10 },
+    data: {
+      eventId: authEvent.id,
+      name: "Auth Ticket",
+      price: 50,
+      capacity: 10,
+      availableQuantity: 10,
+    },
   });
   const authBook = await request("/bookings", {
     method: "POST",
     headers: { Authorization: `Bearer ${attToken}` },
-    body: JSON.stringify({ eventId: authEvent.id, items: [{ ticketTypeId: authTicketType.id, quantity: 2 }] }),
+    body: JSON.stringify({
+      eventId: authEvent.id,
+      items: [{ ticketTypeId: authTicketType.id, quantity: 2 }],
+    }),
   });
   await request(`/bookings/${authBook.body.data.id}/pay`, {
     method: "POST",
@@ -462,8 +500,8 @@ async function run() {
   });
   assert(
     otherOrgCheckin.status === 403 &&
-    otherOrgCheckin.body.error?.code === "NOT_YOUR_EVENT" &&
-    otherOrgCheckin.body.data?.reason === "NOT_YOUR_EVENT",
+      otherOrgCheckin.body.error?.code === "NOT_YOUR_EVENT" &&
+      otherOrgCheckin.body.data?.reason === "NOT_YOUR_EVENT",
     "Organizer who does not own event rejected with 403 NOT_YOUR_EVENT"
   );
 
@@ -473,7 +511,10 @@ async function run() {
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ token: authTickets[0].qrTicket!.token, gateNumber: "Admin-Gate" }),
   });
-  assert(adminCheckin.status === 200 && adminCheckin.body.data.valid === true, "Admin check-in succeeded");
+  assert(
+    adminCheckin.status === 200 && adminCheckin.body.data.valid === true,
+    "Admin check-in succeeded"
+  );
 
   // Owner Organizer -> Succeeds
   const ownerCheckin = await request("/checkins/verify", {
@@ -481,10 +522,15 @@ async function run() {
     headers: { Authorization: `Bearer ${org1Token}` },
     body: JSON.stringify({ token: authTickets[1].qrTicket!.token, gateNumber: "Owner-Gate" }),
   });
-  assert(ownerCheckin.status === 200 && ownerCheckin.body.data.valid === true, "Owner organizer check-in succeeded");
+  assert(
+    ownerCheckin.status === 200 && ownerCheckin.body.data.valid === true,
+    "Owner organizer check-in succeeded"
+  );
 
   // 9. Performance Benchmark (NFR-04): 50 Distinct Successful Check-ins & 50 Replays
-  console.log("\n--- 9. Performance Benchmark: 50 Distinct Successful Check-ins & 50 Replays (NFR-04) ---");
+  console.log(
+    "\n--- 9. Performance Benchmark: 50 Distinct Successful Check-ins & 50 Replays (NFR-04) ---"
+  );
 
   // Create an event with capacity 100 and a ticket type with 60 capacity
   const benchEvent = await prisma.event.create({
@@ -717,9 +763,9 @@ async function run() {
 
   assert(
     receivedPayload &&
-    receivedPayload.eventId === activeEvent.id &&
-    receivedPayload.checkedInCount >= 3 &&
-    receivedPayload.totalCapacity === 100,
+      receivedPayload.eventId === activeEvent.id &&
+      receivedPayload.checkedInCount >= 3 &&
+      receivedPayload.totalCapacity === 100,
     `attendance_update arrived in real time via Socket.IO within 2s (checkedInCount: ${receivedPayload?.checkedInCount}, capacity: ${receivedPayload?.totalCapacity})`
   );
 

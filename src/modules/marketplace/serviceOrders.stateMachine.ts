@@ -2,11 +2,7 @@ import { AppError } from "../../common/errors.js";
 
 export type ServiceOrderRole = "ORGANIZER" | "VENDOR" | "ADMIN";
 export type ServiceOrderStatusType =
-  | "PENDING"
-  | "ACCEPTED"
-  | "IN_PROGRESS"
-  | "COMPLETED"
-  | "CANCELLED";
+  "PENDING" | "ACCEPTED" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 
 export interface OrderTransitionRule {
   from: ServiceOrderStatusType;
@@ -68,9 +64,7 @@ export function validateServiceOrderTransition(
     );
   }
 
-  const roleAllowed = matchingTransitions.some((t) =>
-    t.allowedRoles.includes(actorRole)
-  );
+  const roleAllowed = matchingTransitions.some((t) => t.allowedRoles.includes(actorRole));
 
   if (!roleAllowed) {
     throw new AppError(

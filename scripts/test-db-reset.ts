@@ -33,4 +33,3 @@ main().catch((err) => {
   console.error("❌ test:db:reset failed:", err instanceof Error ? err.message : err);
   process.exit(1);
 });
-

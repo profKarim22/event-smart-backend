@@ -8,11 +8,19 @@ import { extendedPaginationFields } from "../../common/pagination.js";
 export const createRfqSchema = z.object({
   eventId: z.coerce.number().int().positive("Event ID must be a positive integer"),
   serviceId: z.coerce.number().int().positive("Service ID must be a positive integer"),
-  title: z.string().trim().min(3, "Title must be at least 3 characters").max(200, "Title cannot exceed 200 characters"),
+  title: z
+    .string()
+    .trim()
+    .min(3, "Title must be at least 3 characters")
+    .max(200, "Title cannot exceed 200 characters"),
   requirementsText: z.string().trim().min(10, "Requirements text must be at least 10 characters"),
   estimatedBudget: z.coerce.number().min(0, "Estimated budget cannot be negative").optional(),
-  executionDate: z.string().datetime({ message: "Execution date must be a valid ISO 8601 datetime" }),
-  quotationDeadline: z.string().datetime({ message: "Quotation deadline must be a valid ISO 8601 datetime" }),
+  executionDate: z
+    .string()
+    .datetime({ message: "Execution date must be a valid ISO 8601 datetime" }),
+  quotationDeadline: z
+    .string()
+    .datetime({ message: "Quotation deadline must be a valid ISO 8601 datetime" }),
 });
 
 export const updateRfqSchema = z.object({

@@ -17,7 +17,11 @@ export class SpeakersService {
   async create(userId: number, input: CreateSpeakerInput) {
     const organizer = await prisma.organizer.findUnique({ where: { userId } });
     if (!organizer) {
-      throw new AppError(403, "ORGANIZER_PROFILE_REQUIRED", "Only organizer accounts can manage speakers");
+      throw new AppError(
+        403,
+        "ORGANIZER_PROFILE_REQUIRED",
+        "Only organizer accounts can manage speakers"
+      );
     }
 
     return prisma.speaker.create({

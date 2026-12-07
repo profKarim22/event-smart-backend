@@ -78,11 +78,7 @@ export const getCompanyDocument: RequestHandler = async (req, res, next) => {
       throw new AppError(404, "NOT_FOUND", "Unknown document type");
     }
 
-    const { absPath, contentType } = await vendorsKycService.getDocument(
-      id,
-      typeParam,
-      req.user
-    );
+    const { absPath, contentType } = await vendorsKycService.getDocument(id, typeParam, req.user);
 
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Content-Type", contentType);
@@ -136,9 +132,7 @@ export const getServiceCategories: RequestHandler = async (_req, res, next) => {
  */
 export const getServices: RequestHandler = async (req, res, next) => {
   try {
-    const categoryId = req.query.categoryId
-      ? Number(req.query.categoryId)
-      : undefined;
+    const categoryId = req.query.categoryId ? Number(req.query.categoryId) : undefined;
     const result = await marketplaceService.listServices(categoryId);
     res.json(ok(result));
   } catch (err) {

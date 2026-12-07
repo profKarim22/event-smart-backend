@@ -36,7 +36,11 @@ export interface AiMetrics {
 }
 
 export class AiClientError extends Error {
-  constructor(message: string, public readonly code: string, public readonly status?: number) {
+  constructor(
+    message: string,
+    public readonly code: string,
+    public readonly status?: number
+  ) {
     super(message);
     this.name = "AiClientError";
   }
@@ -111,7 +115,8 @@ export class AiClient {
       calls: this.calls,
       failures: this.failures,
       fallbacks: this.fallbacks,
-      avgLatencyMs: this.successfulCalls > 0 ? Math.round(this.totalLatencyMs / this.successfulCalls) : 0,
+      avgLatencyMs:
+        this.successfulCalls > 0 ? Math.round(this.totalLatencyMs / this.successfulCalls) : 0,
       lastSuccessAt: this.lastSuccessAt,
     };
   }
@@ -189,11 +194,7 @@ export class AiClient {
       try {
         json = await response.json();
       } catch {
-        throw new AiClientError(
-          "Failed to parse AI service JSON response",
-          "AI_INVALID_JSON",
-          502
-        );
+        throw new AiClientError("Failed to parse AI service JSON response", "AI_INVALID_JSON", 502);
       }
 
       const parsed = schema.safeParse(json);
@@ -240,7 +241,12 @@ export class AiClient {
 
   public async postNlpChat(payload: NlpChatRequest, stubMode?: string): Promise<NlpChatResponse> {
     nlpChatRequestSchema.parse(payload);
-    return this.executeRequest<NlpChatResponse>("/nlp/chat", payload, nlpChatResponseSchema, stubMode);
+    return this.executeRequest<NlpChatResponse>(
+      "/nlp/chat",
+      payload,
+      nlpChatResponseSchema,
+      stubMode
+    );
   }
 
   public async postRecommendHybrid(
@@ -269,9 +275,17 @@ export class AiClient {
     );
   }
 
-  public async postRfqMatch(payload: RfqMatchRequest, stubMode?: string): Promise<RfqMatchResponse> {
+  public async postRfqMatch(
+    payload: RfqMatchRequest,
+    stubMode?: string
+  ): Promise<RfqMatchResponse> {
     rfqMatchRequestSchema.parse(payload);
-    return this.executeRequest<RfqMatchResponse>("/rfq/match", payload, rfqMatchResponseSchema, stubMode);
+    return this.executeRequest<RfqMatchResponse>(
+      "/rfq/match",
+      payload,
+      rfqMatchResponseSchema,
+      stubMode
+    );
   }
 }
 

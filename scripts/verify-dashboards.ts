@@ -24,7 +24,10 @@ function assert(condition: boolean, message: string) {
 let server: Server | null = null;
 let baseUrl = "";
 
-async function request(path: string, options: RequestInit = {}): Promise<{ status: number; body: any }> {
+async function request(
+  path: string,
+  options: RequestInit = {}
+): Promise<{ status: number; body: any }> {
   const url = `${baseUrl}${path}`;
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -243,7 +246,10 @@ async function run() {
 
   // GET /organizer/events/:id/analytics
   const anonEvAnalytics = await request(`/organizer/events/${rbacEvId}/analytics`);
-  assert(anonEvAnalytics.status === 401, "Anonymous GET /organizer/events/:id/analytics returns 401");
+  assert(
+    anonEvAnalytics.status === 401,
+    "Anonymous GET /organizer/events/:id/analytics returns 401"
+  );
 
   const attEvAnalytics = await request(`/organizer/events/${rbacEvId}/analytics`, {
     headers: { Authorization: `Bearer ${att1.token}` },
@@ -253,12 +259,18 @@ async function run() {
   const otherOrgEvAnalytics = await request(`/organizer/events/${rbacEvId}/analytics`, {
     headers: { Authorization: `Bearer ${org2.token}` },
   });
-  assert(otherOrgEvAnalytics.status === 404, "Non-owner organizer GET /organizer/events/:id/analytics returns 404");
+  assert(
+    otherOrgEvAnalytics.status === 404,
+    "Non-owner organizer GET /organizer/events/:id/analytics returns 404"
+  );
 
   const ownerEvAnalytics = await request(`/organizer/events/${rbacEvId}/analytics`, {
     headers: { Authorization: `Bearer ${org1.token}` },
   });
-  assert(ownerEvAnalytics.status === 200, "Owner organizer GET /organizer/events/:id/analytics returns 200");
+  assert(
+    ownerEvAnalytics.status === 200,
+    "Owner organizer GET /organizer/events/:id/analytics returns 200"
+  );
 
   // GET /vendor/dashboard
   const anonVenDash = await request("/vendor/dashboard");
@@ -273,8 +285,14 @@ async function run() {
     headers: { Authorization: `Bearer ${venUnverified.token}` },
   });
   assert(unverVenDash.status === 200, "Unverified vendor GET /vendor/dashboard returns 200");
-  assert(unverVenDash.body.data.kycStatus === "PENDING", "Unverified vendor dashboard shows kycStatus PENDING");
-  assert(unverVenDash.body.data.matchingOpenRfqs === 0, "Unverified vendor dashboard shows 0 matching RFQs");
+  assert(
+    unverVenDash.body.data.kycStatus === "PENDING",
+    "Unverified vendor dashboard shows kycStatus PENDING"
+  );
+  assert(
+    unverVenDash.body.data.matchingOpenRfqs === 0,
+    "Unverified vendor dashboard shows 0 matching RFQs"
+  );
 
   const verVenDash = await request("/vendor/dashboard", {
     headers: { Authorization: `Bearer ${venVerified.token}` },
@@ -351,7 +369,10 @@ async function run() {
   const finalViews = await prisma.eventAnalytics.findUnique({
     where: { eventId: viewEvId },
   });
-  assert(finalViews?.viewsCount === 20, `20 simultaneous public GETs incremented views to exactly 20 (got ${finalViews?.viewsCount})`);
+  assert(
+    finalViews?.viewsCount === 20,
+    `20 simultaneous public GETs incremented views to exactly 20 (got ${finalViews?.viewsCount})`
+  );
 
   // ---------------------------------------------------------------------------
   // 3. Deterministic Data Setup for Dashboards
@@ -420,7 +441,7 @@ async function run() {
     data: {
       status: "ACTIVE",
       startAt: new Date(Date.now() + 30 * 60000), // starts in 30m (check-in opens 120m before)
-      endAt: new Date(Date.now() + 180 * 60000),  // ends in 3h
+      endAt: new Date(Date.now() + 180 * 60000), // ends in 3h
     },
   });
 
@@ -551,13 +572,26 @@ async function run() {
     where: { eventId: ev1Id },
   });
 
-  assert(ev1Analytics.bookingsCount === 3, `event_analytics bookingsCount is 3 (got ${ev1Analytics.bookingsCount})`);
-  assert(ev1Analytics.checkedInCount === 1, `event_analytics checkedInCount is 1 (got ${ev1Analytics.checkedInCount})`);
-  assert(Number(ev1Analytics.revenue) === 100.0, `event_analytics revenue is 100.00 (got ${Number(ev1Analytics.revenue)})`);
+  assert(
+    ev1Analytics.bookingsCount === 3,
+    `event_analytics bookingsCount is 3 (got ${ev1Analytics.bookingsCount})`
+  );
+  assert(
+    ev1Analytics.checkedInCount === 1,
+    `event_analytics checkedInCount is 1 (got ${ev1Analytics.checkedInCount})`
+  );
+  assert(
+    Number(ev1Analytics.revenue) === 100.0,
+    `event_analytics revenue is 100.00 (got ${Number(ev1Analytics.revenue)})`
+  );
 
   // Event cancellation cascade test on a separate event
   const cascadeEvId = await makeEvent(org1.token, `Cascade Analytics Event ${ts}`, "PUBLISHED");
-  const cascadeBooking = await makeBooking(att1.token, cascadeEvId, (await prisma.ticketType.findFirstOrThrow({ where: { eventId: cascadeEvId } })).id);
+  const cascadeBooking = await makeBooking(
+    att1.token,
+    cascadeEvId,
+    (await prisma.ticketType.findFirstOrThrow({ where: { eventId: cascadeEvId } })).id
+  );
   await request(`/bookings/${cascadeBooking.id}/pay`, {
     method: "POST",
     headers: { Authorization: `Bearer ${att1.token}` },
@@ -593,10 +627,22 @@ async function run() {
 
   assert(org1Dash.eventsByStatus.ACTIVE >= 1, "Organizer dashboard has ACTIVE events");
   assert(org1Dash.eventsByStatus.PUBLISHED >= 1, "Organizer dashboard has PUBLISHED events");
-  assert(org1Dash.ticketsSold >= 3, `Organizer dashboard ticketsSold includes ev1 tickets (got ${org1Dash.ticketsSold})`);
-  assert(org1Dash.revenue >= 100.0, `Organizer dashboard revenue includes ev1 revenue (got ${org1Dash.revenue})`);
-  assert(org1Dash.checkedInTotal >= 1, `Organizer dashboard checkedInTotal includes ev1 checkins (got ${org1Dash.checkedInTotal})`);
-  assert(org1Dash.attendanceRate > 0, `Organizer dashboard attendanceRate is positive (got ${org1Dash.attendanceRate})`);
+  assert(
+    org1Dash.ticketsSold >= 3,
+    `Organizer dashboard ticketsSold includes ev1 tickets (got ${org1Dash.ticketsSold})`
+  );
+  assert(
+    org1Dash.revenue >= 100.0,
+    `Organizer dashboard revenue includes ev1 revenue (got ${org1Dash.revenue})`
+  );
+  assert(
+    org1Dash.checkedInTotal >= 1,
+    `Organizer dashboard checkedInTotal includes ev1 checkins (got ${org1Dash.checkedInTotal})`
+  );
+  assert(
+    org1Dash.attendanceRate > 0,
+    `Organizer dashboard attendanceRate is positive (got ${org1Dash.attendanceRate})`
+  );
 
   // Verify live attendance for ACTIVE event
   const liveEv1 = org1Dash.liveAttendance.find((e: any) => e.eventId === ev1Id);
@@ -642,8 +688,14 @@ async function run() {
 
   assert(ev1Data.bookings === 3, `Event analytics bookings count is 3 (got ${ev1Data.bookings})`);
   assert(ev1Data.revenue === 100.0, `Event analytics revenue is 100.00 (got ${ev1Data.revenue})`);
-  assert(ev1Data.checkedIn === 1, `Event analytics checkedIn count is 1 (got ${ev1Data.checkedIn})`);
-  assert(ev1Data.attendanceRate === 0.33, `Event analytics attendance rate is 0.33 (got ${ev1Data.attendanceRate})`);
+  assert(
+    ev1Data.checkedIn === 1,
+    `Event analytics checkedIn count is 1 (got ${ev1Data.checkedIn})`
+  );
+  assert(
+    ev1Data.attendanceRate === 0.33,
+    `Event analytics attendance rate is 0.33 (got ${ev1Data.attendanceRate})`
+  );
 
   // Tickets sold by type
   assert(Array.isArray(ev1Data.ticketsSoldByType), "ticketsSoldByType is an array");
@@ -656,12 +708,21 @@ async function run() {
 
   // Sales by day (last 30 days UTC)
   assert(Array.isArray(ev1Data.salesByDay), "salesByDay is an array");
-  assert(ev1Data.salesByDay.length === 30, `salesByDay contains exactly 30 calendar days (got ${ev1Data.salesByDay.length})`);
+  assert(
+    ev1Data.salesByDay.length === 30,
+    `salesByDay contains exactly 30 calendar days (got ${ev1Data.salesByDay.length})`
+  );
   const todayUtc = new Date().toISOString().split("T")[0];
   const todaySales = ev1Data.salesByDay.find((d: any) => d.date === todayUtc);
   assert(todaySales !== undefined, "Today's date is present in salesByDay");
-  assert(todaySales.revenue === 100.0, `Today's revenue in salesByDay is 100.00 (got ${todaySales.revenue})`);
-  assert(todaySales.ticketsSold === 3, `Today's tickets sold in salesByDay is 3 (got ${todaySales.ticketsSold})`);
+  assert(
+    todaySales.revenue === 100.0,
+    `Today's revenue in salesByDay is 100.00 (got ${todaySales.revenue})`
+  );
+  assert(
+    todaySales.ticketsSold === 3,
+    `Today's tickets sold in salesByDay is 3 (got ${todaySales.ticketsSold})`
+  );
 
   // ---------------------------------------------------------------------------
   // 7. Vendor Dashboard Metrics & Win Rate
@@ -751,8 +812,14 @@ async function run() {
 
   assert(venData.kycStatus === "VERIFIED", "Vendor kycStatus is VERIFIED");
   assert(venData.winRate === 0.5, `Vendor winRate is 0.50 (got ${venData.winRate})`);
-  assert(venData.completedRevenue === 1500.0, `Vendor completedRevenue is 1500.00 (got ${venData.completedRevenue})`);
-  assert(venData.serviceOrdersByStatus.COMPLETED >= 1, "Vendor service orders contains COMPLETED status");
+  assert(
+    venData.completedRevenue === 1500.0,
+    `Vendor completedRevenue is 1500.00 (got ${venData.completedRevenue})`
+  );
+  assert(
+    venData.serviceOrdersByStatus.COMPLETED >= 1,
+    "Vendor service orders contains COMPLETED status"
+  );
   assert(venData.quotationsByStatus.ACCEPTED >= 1, "Vendor quotations contains ACCEPTED status");
   assert(venData.quotationsByStatus.REJECTED >= 1, "Vendor quotations contains REJECTED status");
 
@@ -780,24 +847,36 @@ async function run() {
 
   // Validate eventsByStatus against direct DB query
   const dbEventsTotal = await prisma.event.count();
-  const reportedEventsTotal = Object.values(adminData.eventsByStatus as Record<string, number>).reduce(
-    (a, b) => a + b,
-    0
-  );
+  const reportedEventsTotal = Object.values(
+    adminData.eventsByStatus as Record<string, number>
+  ).reduce((a, b) => a + b, 0);
   assert(
     reportedEventsTotal === dbEventsTotal,
     `Admin analytics eventsByStatus total matches direct DB count (${reportedEventsTotal} == ${dbEventsTotal})`
   );
 
   // Validate verifiedCompanies and pendingKyc
-  const dbVerified = await prisma.executionCompany.count({ where: { verificationStatus: "VERIFIED" } });
-  const dbPending = await prisma.executionCompany.count({ where: { verificationStatus: "PENDING" } });
-  assert(adminData.verifiedCompanies === dbVerified, `Admin verifiedCompanies matches DB (${adminData.verifiedCompanies} == ${dbVerified})`);
-  assert(adminData.pendingKyc === dbPending, `Admin pendingKyc matches DB (${adminData.pendingKyc} == ${dbPending})`);
+  const dbVerified = await prisma.executionCompany.count({
+    where: { verificationStatus: "VERIFIED" },
+  });
+  const dbPending = await prisma.executionCompany.count({
+    where: { verificationStatus: "PENDING" },
+  });
+  assert(
+    adminData.verifiedCompanies === dbVerified,
+    `Admin verifiedCompanies matches DB (${adminData.verifiedCompanies} == ${dbVerified})`
+  );
+  assert(
+    adminData.pendingKyc === dbPending,
+    `Admin pendingKyc matches DB (${adminData.pendingKyc} == ${dbPending})`
+  );
 
   // Validate ticketsSold
   const dbTicketsSold = await prisma.ticket.count({ where: { status: { not: "CANCELLED" } } });
-  assert(adminData.ticketsSold === dbTicketsSold, `Admin ticketsSold matches DB active tickets (${adminData.ticketsSold} == ${dbTicketsSold})`);
+  assert(
+    adminData.ticketsSold === dbTicketsSold,
+    `Admin ticketsSold matches DB active tickets (${adminData.ticketsSold} == ${dbTicketsSold})`
+  );
 
   // Validate grossRevenue
   const dbPaymentsAgg = await prisma.payment.aggregate({
@@ -805,7 +884,10 @@ async function run() {
     _sum: { amount: true },
   });
   const dbGrossRev = Number((dbPaymentsAgg._sum.amount ?? 0).toFixed(2));
-  assert(adminData.grossRevenue === dbGrossRev, `Admin grossRevenue matches DB successful payments (${adminData.grossRevenue} == ${dbGrossRev})`);
+  assert(
+    adminData.grossRevenue === dbGrossRev,
+    `Admin grossRevenue matches DB successful payments (${adminData.grossRevenue} == ${dbGrossRev})`
+  );
 
   // Validate last30Days trend arrays
   assert(Array.isArray(adminData.last30Days.newUsersByDay), "newUsersByDay is an array");
@@ -815,11 +897,27 @@ async function run() {
 
   // Validate system health metrics
   const health = adminData.health;
-  assert(typeof health.uptimeSeconds === "number" && health.uptimeSeconds >= 0, "Health uptimeSeconds is numeric and >= 0");
-  assert(typeof health.memoryMb === "number" && health.memoryMb > 0, "Health memoryMb is numeric and > 0");
-  assert(typeof health.dbPingMs === "number" && health.dbPingMs >= 0, "Health dbPingMs is numeric and >= 0");
-  assert(typeof health.requests.total === "number" && health.requests.total > 0, "Health requests.total is numeric and > 0");
-  assert(typeof health.requests.byStatusClass["2xx"] === "number" && health.requests.byStatusClass["2xx"] > 0, "Health 2xx requests count is > 0");
+  assert(
+    typeof health.uptimeSeconds === "number" && health.uptimeSeconds >= 0,
+    "Health uptimeSeconds is numeric and >= 0"
+  );
+  assert(
+    typeof health.memoryMb === "number" && health.memoryMb > 0,
+    "Health memoryMb is numeric and > 0"
+  );
+  assert(
+    typeof health.dbPingMs === "number" && health.dbPingMs >= 0,
+    "Health dbPingMs is numeric and >= 0"
+  );
+  assert(
+    typeof health.requests.total === "number" && health.requests.total > 0,
+    "Health requests.total is numeric and > 0"
+  );
+  assert(
+    typeof health.requests.byStatusClass["2xx"] === "number" &&
+      health.requests.byStatusClass["2xx"] > 0,
+    "Health 2xx requests count is > 0"
+  );
 
   // ---------------------------------------------------------------------------
   // 9. Organizer Event Bookings List & CSV Export (GET /organizer/events/:id/bookings)
@@ -830,7 +928,10 @@ async function run() {
   const ownerBookingsRes = await request(`/organizer/events/${ev1Id}/bookings?page=1&limit=2`, {
     headers: { Authorization: `Bearer ${org1.token}` },
   });
-  assert(ownerBookingsRes.status === 200, "GET /organizer/events/:id/bookings returns 200 for owner");
+  assert(
+    ownerBookingsRes.status === 200,
+    "GET /organizer/events/:id/bookings returns 200 for owner"
+  );
   assert(
     ownerBookingsRes.body.meta &&
       ownerBookingsRes.body.meta.page === 1 &&
@@ -846,7 +947,10 @@ async function run() {
   const otherOrgBookingsRes = await request(`/organizer/events/${ev1Id}/bookings`, {
     headers: { Authorization: `Bearer ${org2.token}` },
   });
-  assert(otherOrgBookingsRes.status === 404, "Other organizer GET /organizer/events/:id/bookings returns 404");
+  assert(
+    otherOrgBookingsRes.status === 404,
+    "Other organizer GET /organizer/events/:id/bookings returns 404"
+  );
 
   const attBookingsRes = await request(`/organizer/events/${ev1Id}/bookings`, {
     headers: { Authorization: `Bearer ${att1.token}` },
@@ -899,11 +1003,16 @@ async function run() {
     csvBuf[0] === 0xef &&
       csvBuf[1] === 0xbb &&
       csvBuf[2] === 0xbf &&
-      csvText.startsWith("bookingId,customerName,ticketCountByType,totalAmount,paymentStatus,bookingStatus,createdAt"),
+      csvText.startsWith(
+        "bookingId,customerName,ticketCountByType,totalAmount,paymentStatus,bookingStatus,createdAt"
+      ),
     "CSV starts with UTF-8 BOM and expected header row"
   );
   assert(csvText.includes("أحمد محمد"), "CSV contains Arabic customer name intact");
-  assert(csvText.includes("'=CMD('calc')"), "CSV neutralizes customer name starting with '=' using leading apostrophe");
+  assert(
+    csvText.includes("'=CMD('calc')"),
+    "CSV neutralizes customer name starting with '=' using leading apostrophe"
+  );
 
   // Restore attendee names
   await prisma.user.update({ where: { id: att1.userId }, data: { name: prevAtt1Name } });
@@ -914,7 +1023,9 @@ async function run() {
     headers: { Authorization: `Bearer ${org1.token}` },
   });
   assert(
-    emptyJsonRes.status === 200 && emptyJsonRes.body.data.length === 0 && emptyJsonRes.body.meta.total === 0,
+    emptyJsonRes.status === 200 &&
+      emptyJsonRes.body.data.length === 0 &&
+      emptyJsonRes.body.meta.total === 0,
     "Event with zero bookings returns empty array and total=0"
   );
   const emptyCsvRes = await fetch(`${baseUrl}/organizer/events/${ev2Id}/bookings?format=csv`, {

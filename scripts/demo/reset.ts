@@ -130,13 +130,19 @@ async function main() {
       "ORGANIZER",
       "demo.organizer1@demo.smartevent.local",
       "Nile Horizon Events",
-      { organization_name: "Nile Horizon Events (أفق النيل للفعاليات)", bio: "Premier tech & business summits across Egypt." }
+      {
+        organization_name: "Nile Horizon Events (أفق النيل للفعاليات)",
+        bio: "Premier tech & business summits across Egypt.",
+      }
     );
     const org2 = await registerActivateLogin(
       "ORGANIZER",
       "demo.organizer2@demo.smartevent.local",
       "Delta Cultural Hub",
-      { organization_name: "Delta Cultural Hub (مركز الدلتا الثقافي)", bio: "Community workshops, arts & startup expos." }
+      {
+        organization_name: "Delta Cultural Hub (مركز الدلتا الثقافي)",
+        bio: "Community workshops, arts & startup expos.",
+      }
     );
 
     const attendees: Array<{ id: number; email: string; name: string; token: string }> = [];
@@ -216,11 +222,23 @@ async function main() {
     ];
 
     const servicesRes = await req("/services");
-    const allServices = servicesRes.body.data as Array<{ id: number; name: string; category?: { name: string } }>;
+    const allServices = servicesRes.body.data as Array<{
+      id: number;
+      name: string;
+      category?: { name: string };
+    }>;
     const findServiceId = (kw: string) =>
-      allServices.find((s) => s.name.toLowerCase().includes(kw.toLowerCase()))?.id ?? allServices[0].id;
+      allServices.find((s) => s.name.toLowerCase().includes(kw.toLowerCase()))?.id ??
+      allServices[0].id;
 
-    const vendors: Array<{ id: number; email: string; companyName: string; status: string; token: string; serviceId: number }> = [];
+    const vendors: Array<{
+      id: number;
+      email: string;
+      companyName: string;
+      status: string;
+      token: string;
+      serviceId: number;
+    }> = [];
     for (const vs of vendorSpecs) {
       const v = await registerActivateLogin("VENDOR", vs.email, vs.name, {
         company_name: vs.companyName,
@@ -230,7 +248,11 @@ async function main() {
       });
 
       const fd = new FormData();
-      fd.append("commercialRegister", new Blob([MINIMAL_PDF], { type: "application/pdf" }), "cr.pdf");
+      fd.append(
+        "commercialRegister",
+        new Blob([MINIMAL_PDF], { type: "application/pdf" }),
+        "cr.pdf"
+      );
       fd.append("taxCard", new Blob([MINIMAL_PNG], { type: "image/png" }), "tax.png");
       const kycRes = await fetch(`${baseUrl}/companies/kyc`, {
         method: "POST",
@@ -268,20 +290,33 @@ async function main() {
             reason: "Commercial register scan expired; please upload renewed copy.",
           }),
         });
-        vendors.push({ ...v, companyName: vs.companyName, status: vs.status, serviceId: allServices[0].id });
+        vendors.push({
+          ...v,
+          companyName: vs.companyName,
+          status: vs.status,
+          serviceId: allServices[0].id,
+        });
       } else {
-        vendors.push({ ...v, companyName: vs.companyName, status: vs.status, serviceId: allServices[0].id });
+        vendors.push({
+          ...v,
+          companyName: vs.companyName,
+          status: vs.status,
+          serviceId: allServices[0].id,
+        });
       }
     }
 
     // 4. Create 12 Events across statuses, cities, categories, formats
-    console.log("[4/7] Creating 12 demo events (published, online, free, sold-out, pending, draft, active, completed, cancelled)...");
+    console.log(
+      "[4/7] Creating 12 demo events (published, online, free, sold-out, pending, draft, active, completed, cancelled)..."
+    );
     const catsRes = await req("/categories");
     const categories = catsRes.body.data as Array<{ id: number; slug: string; name: string }>;
     const venuesRes = await req("/venues");
     const venues = venuesRes.body.data as Array<{ id: number; city: string; name: string }>;
 
-    const catBySlug = (slug: string) => categories.find((c) => c.slug === slug)?.id ?? categories[0].id;
+    const catBySlug = (slug: string) =>
+      categories.find((c) => c.slug === slug)?.id ?? categories[0].id;
     const venueByIdx = (idx: number) => venues[idx % venues.length].id;
 
     const nowMs = Date.now();
@@ -299,7 +334,8 @@ async function main() {
         startAt: Date;
         endAt: Date;
         tickets: Array<{ name: string; price: number; capacity: number; cancellable?: boolean }>;
-        targetStatus: "DRAFT" | "PENDING_APPROVAL" | "PUBLISHED" | "ACTIVE" | "COMPLETED" | "CANCELLED";
+        targetStatus:
+          "DRAFT" | "PENDING_APPROVAL" | "PUBLISHED" | "ACTIVE" | "COMPLETED" | "CANCELLED";
       }
     ) {
       const evRes = await req("/events", {
@@ -317,7 +353,9 @@ async function main() {
         }),
       });
       if (evRes.status !== 201) {
-        throw new Error(`Create event '${opts.title}' failed: ${evRes.status} ${JSON.stringify(evRes.body)}`);
+        throw new Error(
+          `Create event '${opts.title}' failed: ${evRes.status} ${JSON.stringify(evRes.body)}`
+        );
       }
       const eventId = evRes.body.data.id as number;
       const ticketTypes: Array<{ id: number; name: string; price: number }> = [];
@@ -363,7 +401,8 @@ async function main() {
     // 1. Multi-tier flagship conference (3 ticket types)
     const evFlagship = await createEventViaApi(org1.token, {
       title: "Cairo Tech & AI Summit 2027 — قمة القاهرة للتكنولوجيا والذكاء الاصطناعي",
-      description: "Flagship technology and AI conference in Cairo featuring keynotes, hands-on workshops, and networking.",
+      description:
+        "Flagship technology and AI conference in Cairo featuring keynotes, hands-on workshops, and networking.",
       categoryId: catBySlug("conference"),
       venueId: venueByIdx(0),
       format: "IN_PERSON",
@@ -381,7 +420,8 @@ async function main() {
     // 2. ONLINE event
     const evOnline = await createEventViaApi(org1.token, {
       title: "ورشة تطوير الويب الحديثة — Modern Full-Stack Architecture Online",
-      description: "Interactive online workshop covering TypeScript, Node.js, and cloud-native APIs.",
+      description:
+        "Interactive online workshop covering TypeScript, Node.js, and cloud-native APIs.",
       categoryId: catBySlug("workshop"),
       format: "ONLINE",
       capacity: 200,
@@ -538,7 +578,9 @@ async function main() {
     });
 
     // 5. Bookings, Payments, Check-ins, Waiting List, Favorites & Reviews
-    console.log("[5/7] Creating bookings, payments, check-ins, waiting lists, favorites & reviews...");
+    console.log(
+      "[5/7] Creating bookings, payments, check-ins, waiting lists, favorites & reviews..."
+    );
 
     async function bookAndPay(token: string, eventId: number, ticketTypeId: number, qty = 1) {
       const b = await req("/bookings", {
@@ -581,7 +623,12 @@ async function main() {
     await bookAndPay(attendees[6].token, evDesign.id, evDesign.ticketTypes[0].id, 1);
 
     // Active event bookings + partial check-ins (leaving Sara & attendee01..05 unscanned for live checkin demo!)
-    const activeSaraBookingId = await bookAndPay(sara.token, evActive.id, evActive.ticketTypes[0].id, 1);
+    const activeSaraBookingId = await bookAndPay(
+      sara.token,
+      evActive.id,
+      evActive.ticketTypes[0].id,
+      1
+    );
     for (let i = 0; i < 6; i++) {
       const bId = await bookAndPay(attendees[i].token, evActive.id, evActive.ticketTypes[0].id, 1);
       if (i < 3) {
@@ -684,7 +731,8 @@ async function main() {
         eventId: evFlagship.id,
         serviceId: vendors[1].serviceId,
         title: "تجهيزات الصوت والإضاءة لقمة القاهرة — Audio & Stage Lighting",
-        requirementsText: "Full line-array sound system, 4 wireless microphones, LED wall backdrop, and stage lighting for 300 guests.",
+        requirementsText:
+          "Full line-array sound system, 4 wireless microphones, LED wall backdrop, and stage lighting for 300 guests.",
         estimatedBudget: 25000,
         executionDate: new Date(nowMs + 13 * day).toISOString(),
         quotationDeadline: new Date(nowMs + 10 * day).toISOString(),
@@ -710,7 +758,8 @@ async function main() {
       body: JSON.stringify({
         requestId: openRfqId,
         proposedPrice: 21500,
-        scopeOfWork: "Line-array PA, 6 wireless mics, 4x3m LED screen, and 2 sound engineers on site.",
+        scopeOfWork:
+          "Line-array PA, 6 wireless mics, 4x3m LED screen, and 2 sound engineers on site.",
         deliveryDays: 2,
         terms: "50% upon award, 50% on delivery.",
       }),
@@ -890,4 +939,3 @@ main().catch((err) => {
   console.log("DEMO FAILED");
   process.exit(1);
 });
-

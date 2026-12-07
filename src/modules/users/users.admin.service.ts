@@ -1,11 +1,7 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
 import { mailer } from "../../lib/mailer.js";
-import {
-  generateRandomToken,
-  hashPassword,
-  hashToken,
-} from "../../common/security.js";
+import { generateRandomToken, hashPassword, hashToken } from "../../common/security.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { Prisma, type RoleName } from "../../generated/prisma/client.js";
 import { notificationsService } from "../notifications/notifications.service.js";
@@ -58,10 +54,7 @@ export class UsersAdminService {
     }
     if (q && q.trim().length > 0) {
       const term = q.trim();
-      where.OR = [
-        { email: { contains: term } },
-        { name: { contains: term } },
-      ];
+      where.OR = [{ email: { contains: term } }, { name: { contains: term } }];
     }
 
     const [total, users] = await Promise.all([
@@ -149,7 +142,11 @@ export class UsersAdminService {
       });
     } catch (err) {
       if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-        throw new AppError(409, "EMAIL_ALREADY_EXISTS", "An account with this email already exists");
+        throw new AppError(
+          409,
+          "EMAIL_ALREADY_EXISTS",
+          "An account with this email already exists"
+        );
       }
       throw err;
     }
@@ -207,7 +204,11 @@ export class UsersAdminService {
     }
 
     if (targetUser.role.name === "ADMIN") {
-      throw new AppError(409, "CANNOT_SUSPEND_ADMIN", "An ADMIN account cannot be suspended through this endpoint");
+      throw new AppError(
+        409,
+        "CANNOT_SUSPEND_ADMIN",
+        "An ADMIN account cannot be suspended through this endpoint"
+      );
     }
 
     if (input.status === "SUSPENDED") {

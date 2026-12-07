@@ -103,7 +103,11 @@ export class MarketplaceService {
       },
     });
     if (duplicate) {
-      throw new AppError(409, "DUPLICATE_SERVICE", "A service with this name already exists in this category");
+      throw new AppError(
+        409,
+        "DUPLICATE_SERVICE",
+        "A service with this name already exists in this category"
+      );
     }
 
     return prisma.service.create({
@@ -175,7 +179,11 @@ export class MarketplaceService {
     });
 
     if (existing) {
-      throw new AppError(409, "DUPLICATE_CATALOG_ITEM", "Service is already in your company catalog");
+      throw new AppError(
+        409,
+        "DUPLICATE_CATALOG_ITEM",
+        "Service is already in your company catalog"
+      );
     }
 
     return prisma.companyService.create({
@@ -212,7 +220,11 @@ export class MarketplaceService {
   /**
    * Vendor: Update catalog service.
    */
-  async updateCompanyService(vendorUserId: number, itemId: number, input: UpdateCompanyServiceInput) {
+  async updateCompanyService(
+    vendorUserId: number,
+    itemId: number,
+    input: UpdateCompanyServiceInput
+  ) {
     const item = await prisma.companyService.findUnique({ where: { id: itemId } });
     if (!item || item.companyId !== vendorUserId) {
       throw new AppError(404, "CATALOG_ITEM_NOT_FOUND", "Catalog item not found");
@@ -359,9 +371,10 @@ export class MarketplaceService {
       _avg: { ratingOverall: true },
       _count: { id: true },
     });
-    const ratingAverage = reviewStats._avg.ratingOverall != null
-      ? Number(reviewStats._avg.ratingOverall.toFixed(1))
-      : null;
+    const ratingAverage =
+      reviewStats._avg.ratingOverall != null
+        ? Number(reviewStats._avg.ratingOverall.toFixed(1))
+        : null;
     const reviewsCount = reviewStats._count.id;
 
     return {
@@ -393,4 +406,3 @@ export class MarketplaceService {
 }
 
 export const marketplaceService = new MarketplaceService();
-

@@ -32,4 +32,3 @@ adminUsersRouter.use(authenticate, requirePermission("admin.users.manage"));
 adminUsersRouter.get("/", getAdminUsers);
 adminUsersRouter.post("/", postAdminUser);
 adminUsersRouter.patch("/:id/status", patchUserStatus);
-

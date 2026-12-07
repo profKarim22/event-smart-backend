@@ -12,13 +12,7 @@ import {
   queryServiceOrdersSchema,
   updateServiceOrderStatusSchema,
 } from "./rfq.schemas.js";
-import {
-  createRfq,
-  listRfqs,
-  getRfqById,
-  updateRfq,
-  closeRfq,
-} from "./rfq.service.js";
+import { createRfq, listRfqs, getRfqById, updateRfq, closeRfq } from "./rfq.service.js";
 import {
   submitQuotation,
   updateQuotation,
@@ -37,11 +31,7 @@ import {
 // RFQ Controllers
 // ---------------------------------------------------------------------------
 
-export async function handleCreateRfq(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleCreateRfq(req: Request, res: Response, next: NextFunction) {
   try {
     const body = createRfqSchema.parse(req.body);
     const result = await createRfq(req.user!.id, body);
@@ -51,11 +41,7 @@ export async function handleCreateRfq(
   }
 }
 
-export async function handleListRfqs(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleListRfqs(req: Request, res: Response, next: NextFunction) {
   try {
     const query = queryRfqSchema.parse(req.query);
     const result = await listRfqs(req.user!, query);
@@ -65,11 +51,7 @@ export async function handleListRfqs(
   }
 }
 
-export async function handleGetRfqById(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleGetRfqById(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const result = await getRfqById(id, req.user!);
@@ -79,11 +61,7 @@ export async function handleGetRfqById(
   }
 }
 
-export async function handleUpdateRfq(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleUpdateRfq(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const body = updateRfqSchema.parse(req.body);
@@ -94,11 +72,7 @@ export async function handleUpdateRfq(
   }
 }
 
-export async function handleCloseRfq(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleCloseRfq(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const result = await closeRfq(id, req.user!.id);
@@ -108,11 +82,7 @@ export async function handleCloseRfq(
   }
 }
 
-export async function handleGetRfqQuotations(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleGetRfqQuotations(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const query = queryRfqQuotationsSchema.parse(req.query);
@@ -123,11 +93,7 @@ export async function handleGetRfqQuotations(
   }
 }
 
-export async function handleSelectVendor(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleSelectVendor(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const body = selectVendorSchema.parse(req.body);
@@ -142,11 +108,7 @@ export async function handleSelectVendor(
 // Quotations Controllers
 // ---------------------------------------------------------------------------
 
-export async function handleSubmitQuotation(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleSubmitQuotation(req: Request, res: Response, next: NextFunction) {
   try {
     const body = createQuotationSchema.parse(req.body);
     const result = await submitQuotation(req.user!.id, body);
@@ -156,11 +118,7 @@ export async function handleSubmitQuotation(
   }
 }
 
-export async function handleUpdateQuotation(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleUpdateQuotation(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const body = updateQuotationSchema.parse(req.body);
@@ -171,11 +129,7 @@ export async function handleUpdateQuotation(
   }
 }
 
-export async function handleWithdrawQuotation(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleWithdrawQuotation(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const result = await withdrawQuotation(id, req.user!.id);
@@ -185,11 +139,7 @@ export async function handleWithdrawQuotation(
   }
 }
 
-export async function handleListMyQuotations(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleListMyQuotations(req: Request, res: Response, next: NextFunction) {
   try {
     const query = queryQuotationsSchema.parse(req.query);
     const result = await listMyQuotations(req.user!.id, query);
@@ -203,11 +153,7 @@ export async function handleListMyQuotations(
 // Service Orders Controllers
 // ---------------------------------------------------------------------------
 
-export async function handleListServiceOrders(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleListServiceOrders(req: Request, res: Response, next: NextFunction) {
   try {
     const query = queryServiceOrdersSchema.parse(req.query);
     const result = await listServiceOrders(req.user!, query);
@@ -217,11 +163,7 @@ export async function handleListServiceOrders(
   }
 }
 
-export async function handleGetServiceOrderById(
-  req: Request,
-  res: Response,
-  next: NextFunction
-) {
+export async function handleGetServiceOrderById(req: Request, res: Response, next: NextFunction) {
   try {
     const id = Number(req.params.id);
     const result = await getServiceOrderById(id, req.user!);

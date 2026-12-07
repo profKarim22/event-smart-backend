@@ -1,8 +1,4 @@
-import type {
-  RfqVendorCandidate,
-  RfqMatchRequest,
-  RfqVendorMatchItem,
-} from "../ai.contract.js";
+import type { RfqVendorCandidate, RfqMatchRequest, RfqVendorMatchItem } from "../ai.contract.js";
 
 /**
  * Computes deterministic match score for a vendor against an RFQ using fixed weights.

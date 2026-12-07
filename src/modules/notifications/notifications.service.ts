@@ -4,13 +4,8 @@ import { mailer } from "../../lib/mailer.js";
 import { emitToUser } from "../../realtime/socket.js";
 import { SOCKET_EVENTS } from "../../realtime/events.js";
 import { AppError } from "../../common/errors.js";
-import type {
-  NotificationPayload,
-  NotificationCategory} from "./notifications.types.js";
-import {
-  NotificationType,
-  NOTIFICATION_CATEGORIES,
-} from "./notifications.types.js";
+import type { NotificationPayload, NotificationCategory } from "./notifications.types.js";
+import { NotificationType, NOTIFICATION_CATEGORIES } from "./notifications.types.js";
 import type {
   UpdateNotificationPreferencesInput,
   BroadcastNotificationInput,
@@ -220,7 +215,11 @@ export class NotificationsService {
     const cleanTitle = stripHtml(input.title);
     const cleanMessage = stripHtml(input.message);
     if (!cleanTitle || !cleanMessage) {
-      throw new AppError(400, "VALIDATION_ERROR", "Title and message cannot be empty after HTML removal");
+      throw new AppError(
+        400,
+        "VALIDATION_ERROR",
+        "Title and message cannot be empty after HTML removal"
+      );
     }
 
     const audienceRoleMap: Record<

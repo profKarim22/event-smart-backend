@@ -10,11 +10,7 @@ import {
 import { mailer } from "../../lib/mailer.js";
 import { env } from "../../config/env.js";
 import type { RoleName } from "../../generated/prisma/client.js";
-import type {
-  RegisterInput,
-  LoginInput,
-  RefreshTokenInput,
-} from "./auth.schemas.js";
+import type { RegisterInput, LoginInput, RefreshTokenInput } from "./auth.schemas.js";
 
 const VERIFICATION_TOKEN_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
@@ -98,8 +94,6 @@ export class AuthService {
       message: "Registration successful. Please check your email to verify your account.",
     };
   }
-
-
 
   /**
    * Authenticate user, issue access token and refresh token.
@@ -248,7 +242,6 @@ export class AuthService {
       message: "Logged out successfully",
     };
   }
-
 }
 
 export const authService = new AuthService();

@@ -12,7 +12,6 @@ import { NotificationType } from "../notifications/notifications.types.js";
 import type { AuthenticatedUser } from "./rfq.service.js";
 import type { z } from "zod";
 
-
 export async function submitQuotation(
   vendorUserId: number,
   data: z.infer<typeof createQuotationSchema>
@@ -37,7 +36,11 @@ export async function submitQuotation(
   }
 
   if (rfq.status !== "OPEN") {
-    throw new AppError(409, "RFQ_NOT_OPEN", `RFQ is currently ${rfq.status}, not OPEN for quotations`);
+    throw new AppError(
+      409,
+      "RFQ_NOT_OPEN",
+      `RFQ is currently ${rfq.status}, not OPEN for quotations`
+    );
   }
 
   if (new Date(rfq.quotationDeadline) <= new Date()) {
@@ -238,20 +241,22 @@ export async function getRfqQuotationsComparison(
 
   // Aggregate ratings for companies in quotations
   const companyIds = Array.from(new Set(rawQuotations.map((q) => q.companyId)));
-  const reviewAggs = companyIds.length > 0
-    ? await prisma.review.groupBy({
-        by: ["companyId"],
-        where: { companyId: { in: companyIds } },
-        _avg: { ratingOverall: true },
-        _count: { id: true },
-      })
-    : [];
+  const reviewAggs =
+    companyIds.length > 0
+      ? await prisma.review.groupBy({
+          by: ["companyId"],
+          where: { companyId: { in: companyIds } },
+          _avg: { ratingOverall: true },
+          _count: { id: true },
+        })
+      : [];
 
   const ratingMap = new Map<number, { ratingAverage: number | null; reviewsCount: number }>();
   for (const agg of reviewAggs) {
     if (agg.companyId != null) {
       ratingMap.set(agg.companyId, {
-        ratingAverage: agg._avg.ratingOverall != null ? Number(agg._avg.ratingOverall.toFixed(1)) : null,
+        ratingAverage:
+          agg._avg.ratingOverall != null ? Number(agg._avg.ratingOverall.toFixed(1)) : null,
         reviewsCount: agg._count.id,
       });
     }

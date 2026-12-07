@@ -77,15 +77,73 @@ const minimalPdfBuffer = Buffer.from(
 
 // Minimal valid 1x1 transparent PNG buffer
 const minimalPngBuffer = Buffer.from([
-  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, // PNG signature
-  0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52, // IHDR
-  0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
-  0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4,
-  0x89, 0x00, 0x00, 0x00, 0x0a, 0x49, 0x44, 0x41, // IDAT
-  0x54, 0x78, 0x9c, 0x63, 0x00, 0x01, 0x00, 0x00,
-  0x05, 0x00, 0x01, 0x0d, 0x0a, 0x2d, 0xb4, 0x00,
-  0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, // IEND
-  0x42, 0x60, 0x82,
+  0x89,
+  0x50,
+  0x4e,
+  0x47,
+  0x0d,
+  0x0a,
+  0x1a,
+  0x0a, // PNG signature
+  0x00,
+  0x00,
+  0x00,
+  0x0d,
+  0x49,
+  0x48,
+  0x44,
+  0x52, // IHDR
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x00,
+  0x01,
+  0x08,
+  0x06,
+  0x00,
+  0x00,
+  0x00,
+  0x1f,
+  0x15,
+  0xc4,
+  0x89,
+  0x00,
+  0x00,
+  0x00,
+  0x0a,
+  0x49,
+  0x44,
+  0x41, // IDAT
+  0x54,
+  0x78,
+  0x9c,
+  0x63,
+  0x00,
+  0x01,
+  0x00,
+  0x00,
+  0x05,
+  0x00,
+  0x01,
+  0x0d,
+  0x0a,
+  0x2d,
+  0xb4,
+  0x00,
+  0x00,
+  0x00,
+  0x00,
+  0x49,
+  0x45,
+  0x4e,
+  0x44,
+  0xae, // IEND
+  0x42,
+  0x60,
+  0x82,
 ]);
 
 // Fake PDF (plain text file renamed to .pdf)
@@ -174,7 +232,10 @@ async function run() {
       service_areas_json: ["Cairo", "Giza", "Alexandria"],
     }),
   });
-  assert(updateMeRes.status === 200, "PATCH /users/me allows vendor snake_case profile fields (Status 200)");
+  assert(
+    updateMeRes.status === 200,
+    "PATCH /users/me allows vendor snake_case profile fields (Status 200)"
+  );
   assert(
     updateMeRes.body.data.executionCompany.companyName === "Alpha Event Logistics",
     "Company name updated correctly"
@@ -191,18 +252,17 @@ async function run() {
     new Blob([minimalPdfBuffer], { type: "application/pdf" }),
     "commercial_reg.pdf"
   );
-  validForm.append(
-    "taxCard",
-    new Blob([minimalPngBuffer], { type: "image/png" }),
-    "tax_card.png"
-  );
+  validForm.append("taxCard", new Blob([minimalPngBuffer], { type: "image/png" }), "tax_card.png");
 
   const kycUploadRes = await request("/companies/kyc", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendorToken}` },
     body: validForm,
   });
-  assert(kycUploadRes.status === 200, "Vendor uploads both KYC documents successfully (Status 200)");
+  assert(
+    kycUploadRes.status === 200,
+    "Vendor uploads both KYC documents successfully (Status 200)"
+  );
   assert(
     kycUploadRes.body.data.company.verificationStatus === "PENDING",
     "Company verificationStatus is PENDING after upload"
@@ -240,11 +300,7 @@ async function run() {
     new Blob([fakePdfBuffer], { type: "application/pdf" }),
     "fake.pdf"
   );
-  fakePdfForm.append(
-    "taxCard",
-    new Blob([minimalPngBuffer], { type: "image/png" }),
-    "tax.png"
-  );
+  fakePdfForm.append("taxCard", new Blob([minimalPngBuffer], { type: "image/png" }), "tax.png");
 
   const fakeRes = await request("/companies/kyc", {
     method: "POST",
@@ -263,11 +319,7 @@ async function run() {
     new Blob([largeBuffer], { type: "application/pdf" }),
     "huge.pdf"
   );
-  bigFileForm.append(
-    "taxCard",
-    new Blob([minimalPngBuffer], { type: "image/png" }),
-    "tax.png"
-  );
+  bigFileForm.append("taxCard", new Blob([minimalPngBuffer], { type: "image/png" }), "tax.png");
 
   const bigRes = await request("/companies/kyc", {
     method: "POST",
@@ -321,12 +373,9 @@ async function run() {
   );
 
   // Admin downloads tax card (Content-Type image/png)
-  const adminTcRes = await request(
-    `/admin/companies/${vendorUserId}/documents/tax-card`,
-    {
-      headers: { Authorization: `Bearer ${adminToken}` },
-    }
-  );
+  const adminTcRes = await request(`/admin/companies/${vendorUserId}/documents/tax-card`, {
+    headers: { Authorization: `Bearer ${adminToken}` },
+  });
   assert(adminTcRes.status === 200, "Admin downloads tax card (Status 200)");
   assert(
     adminTcRes.headers.get("content-type") === "image/png",
@@ -337,7 +386,10 @@ async function run() {
   const ownDocRes = await request("/companies/kyc/documents/commercial-register", {
     headers: { Authorization: `Bearer ${vendorToken}` },
   });
-  assert(ownDocRes.status === 200, "Vendor downloads own KYC document via /companies/kyc/documents/:type (Status 200)");
+  assert(
+    ownDocRes.status === 200,
+    "Vendor downloads own KYC document via /companies/kyc/documents/:type (Status 200)"
+  );
 
   // Removed route /companies/:id/documents/:type returns 404
   const removedRouteDoc = await request(
@@ -346,7 +398,10 @@ async function run() {
       headers: { Authorization: `Bearer ${vendorToken}` },
     }
   );
-  assert(removedRouteDoc.status === 404, "Removed route /companies/:id/documents/:type returns 404");
+  assert(
+    removedRouteDoc.status === 404,
+    "Removed route /companies/:id/documents/:type returns 404"
+  );
 
   // Another vendor gets 403 on /admin/companies/:id/documents/:type
   const otherVendorAdminDoc = await request(
@@ -376,7 +431,10 @@ async function run() {
   const anonAdminDoc = await request(
     `/admin/companies/${vendorUserId}/documents/commercial-register`
   );
-  assert(anonAdminDoc.status === 401, "Anonymous access to /admin/companies/:id/documents/:type rejected with 401");
+  assert(
+    anonAdminDoc.status === 401,
+    "Anonymous access to /admin/companies/:id/documents/:type rejected with 401"
+  );
 
   // 4. Admin Revision Request & Partial Resubmission
   console.log("\n--- 4. Admin Revision Request & Partial Resubmission ---");
@@ -411,7 +469,10 @@ async function run() {
   const oldTcPath = compBeforeResubmit?.taxCardPath
     ? path.resolve(process.cwd(), compBeforeResubmit.taxCardPath)
     : null;
-  assert(oldTcPath !== null && fs.existsSync(oldTcPath), "Old tax card file exists on disk before replacement");
+  assert(
+    oldTcPath !== null && fs.existsSync(oldTcPath),
+    "Old tax card file exists on disk before replacement"
+  );
 
   // Vendor resubmits ONLY the taxCard
   const resubmitForm = new FormData();
@@ -426,7 +487,10 @@ async function run() {
     headers: { Authorization: `Bearer ${vendorToken}` },
     body: resubmitForm,
   });
-  assert(resubmitRes.status === 200, "Vendor resubmits only one file after REVISION_REQUESTED (Status 200)");
+  assert(
+    resubmitRes.status === 200,
+    "Vendor resubmits only one file after REVISION_REQUESTED (Status 200)"
+  );
   assert(
     resubmitRes.body.data.company.verificationStatus === "PENDING",
     "Status auto-restored to PENDING after resubmission"
@@ -463,17 +527,16 @@ async function run() {
   const anonAfter = await request(`/companies/${vendorUserId}`);
   assert(anonAfter.status === 200, "public profile 200 after VERIFIED with no file paths");
   assert(anonAfter.body.data.verified === true, "Public profile has verified: true");
-  assert(!anonAfter.body.data.commercialRegisterPath, "Public profile does NOT expose commercialRegisterPath");
+  assert(
+    !anonAfter.body.data.commercialRegisterPath,
+    "Public profile does NOT expose commercialRegisterPath"
+  );
   assert(!anonAfter.body.data.taxCardPath, "Public profile does NOT expose taxCardPath");
   assert(!anonAfter.body.data.rejectionReason, "Public profile does NOT expose rejectionReason");
 
   // Resubmitting KYC after VERIFIED returns 409
   const reuploadForm = new FormData();
-  reuploadForm.append(
-    "taxCard",
-    new Blob([minimalPngBuffer], { type: "image/png" }),
-    "new.png"
-  );
+  reuploadForm.append("taxCard", new Blob([minimalPngBuffer], { type: "image/png" }), "new.png");
   const reuploadRes = await request("/companies/kyc", {
     method: "POST",
     headers: { Authorization: `Bearer ${vendorToken}` },
@@ -495,11 +558,17 @@ async function run() {
   // 6a. Public list categories & services
   const publicCats = await request("/service-categories");
   assert(publicCats.status === 200, "GET /service-categories returns 200");
-  assert(Array.isArray(publicCats.body.data) && publicCats.body.data.length >= 6, "Seeded 6 service categories present");
+  assert(
+    Array.isArray(publicCats.body.data) && publicCats.body.data.length >= 6,
+    "Seeded 6 service categories present"
+  );
 
   const publicSvcs = await request("/services");
   assert(publicSvcs.status === 200, "GET /services returns 200");
-  assert(Array.isArray(publicSvcs.body.data) && publicSvcs.body.data.length >= 18, "Seeded services present");
+  assert(
+    Array.isArray(publicSvcs.body.data) && publicSvcs.body.data.length >= 18,
+    "Seeded services present"
+  );
 
   const firstService = publicSvcs.body.data[0];
 
@@ -616,11 +685,7 @@ async function run() {
     new Blob([minimalPdfBuffer], { type: "application/pdf" }),
     "cr.pdf"
   );
-  v3Form.append(
-    "taxCard",
-    new Blob([minimalPngBuffer], { type: "image/png" }),
-    "tc.png"
-  );
+  v3Form.append("taxCard", new Blob([minimalPngBuffer], { type: "image/png" }), "tc.png");
   const v3Upload = await request("/companies/kyc", {
     method: "POST",
     headers: { Authorization: `Bearer ${v3Token}` },
@@ -717,7 +782,10 @@ async function run() {
     headers: { Authorization: `Bearer ${adminToken}` },
     body: JSON.stringify({ status: "SUSPENDED" }),
   });
-  assert(suspendAdmin.status === 409, "Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)");
+  assert(
+    suspendAdmin.status === 409,
+    "Admin cannot suspend another ADMIN account (409 CANNOT_SUSPEND_ADMIN)"
+  );
 
   // Admin suspends target user
   const suspendTarget = await request(`/admin/users/${targetUserId}/status`, {
@@ -732,7 +800,10 @@ async function run() {
   const meAfterSusp = await request("/users/me", {
     headers: { Authorization: `Bearer ${targetAccessToken}` },
   });
-  assert(meAfterSusp.status === 403, "Held access token stops working on next request (403 ACCOUNT_SUSPENDED)");
+  assert(
+    meAfterSusp.status === 403,
+    "Held access token stops working on next request (403 ACCOUNT_SUSPENDED)"
+  );
 
   // Suspended user cannot log in (403 ACCOUNT_SUSPENDED)
   const loginSusp = await request("/auth/login", {
@@ -764,7 +835,10 @@ async function run() {
     method: "POST",
     body: JSON.stringify({ email: testUserEmail, password: "Password123!" }),
   });
-  assert(loginAfterReactivate.status === 200, "Reactivation restores login successfully (Status 200)");
+  assert(
+    loginAfterReactivate.status === 200,
+    "Reactivation restores login successfully (Status 200)"
+  );
 
   // Filters and pagination on GET /admin/users
   const adminUsersList = await request("/admin/users?page=1&limit=5", {
@@ -773,7 +847,10 @@ async function run() {
   assert(adminUsersList.status === 200, "GET /admin/users returns 200");
   assert(adminUsersList.body.data.meta.page === 1, "Pagination meta page is 1");
   assert(adminUsersList.body.data.meta.limit === 5, "Pagination meta limit is 5");
-  assert(typeof adminUsersList.body.data.meta.total === "number", "Pagination meta total is a number");
+  assert(
+    typeof adminUsersList.body.data.meta.total === "number",
+    "Pagination meta total is a number"
+  );
   assert(!adminUsersList.body.data.items[0].passwordHash, "Password hash is NEVER returned");
 
   // Filter by role
@@ -803,7 +880,11 @@ async function run() {
   const pubItems = allPublicCompanies.body.data as any[];
   const pubMeta = allPublicCompanies.body.meta;
   assert(
-    pubMeta && pubMeta.page === 1 && pubMeta.limit === 50 && typeof pubMeta.total === "number" && pubMeta.total >= pubItems.length,
+    pubMeta &&
+      pubMeta.page === 1 &&
+      pubMeta.limit === 50 &&
+      typeof pubMeta.total === "number" &&
+      pubMeta.total >= pubItems.length,
     "GET /companies returns valid pagination meta"
   );
   assert(
@@ -835,7 +916,10 @@ async function run() {
 
   // Page size cap (> 50 returns 400)
   const overLimitCompanies = await request("/companies?limit=100");
-  assert(overLimitCompanies.status === 400, "GET /companies caps page size at 50 (limit=100 -> 400)");
+  assert(
+    overLimitCompanies.status === 400,
+    "GET /companies caps page size at 50 (limit=100 -> 400)"
+  );
 
   // Filter by serviceId
   const byService = await request(`/companies?serviceId=${firstService.id}`);
@@ -851,18 +935,13 @@ async function run() {
   // Filter by categoryId
   const byCategory = await request(`/companies?categoryId=${firstService.categoryId}`);
   assert(byCategory.status === 200, "GET /companies?categoryId filters successfully (200)");
-  assert(
-    byCategory.body.data.length > 0,
-    "GET /companies?categoryId returns matching companies"
-  );
+  assert(byCategory.body.data.length > 0, "GET /companies?categoryId returns matching companies");
 
   // Filter by location
   const byLocation = await request("/companies?location=Cairo");
   assert(byLocation.status === 200, "GET /companies?location=Cairo returns 200");
   assert(
-    byLocation.body.data.every((c: any) =>
-      String(c.location).toLowerCase().includes("cairo")
-    ),
+    byLocation.body.data.every((c: any) => String(c.location).toLowerCase().includes("cairo")),
     "GET /companies?location=Cairo returns only matching locations"
   );
 
@@ -870,9 +949,7 @@ async function run() {
   const bySearch = await request("/companies?search=Alpha");
   assert(bySearch.status === 200, "GET /companies?search=Alpha returns 200");
   assert(
-    bySearch.body.data.every((c: any) =>
-      String(c.companyName).toLowerCase().includes("alpha")
-    ),
+    bySearch.body.data.every((c: any) => String(c.companyName).toLowerCase().includes("alpha")),
     "GET /companies?search=Alpha returns only matching company names"
   );
 

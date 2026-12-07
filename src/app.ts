@@ -22,14 +22,8 @@ import {
   organizerEventsRouter,
   adminEventsRouter,
 } from "./modules/events/events.router.js";
-import {
-  speakersRouter,
-  organizerSpeakersRouter,
-} from "./modules/speakers/speakers.router.js";
-import {
-  bookingsRouter,
-  ticketsRouter,
-} from "./modules/bookings/bookings.router.js";
+import { speakersRouter, organizerSpeakersRouter } from "./modules/speakers/speakers.router.js";
+import { bookingsRouter, ticketsRouter } from "./modules/bookings/bookings.router.js";
 import { checkinsRouter } from "./modules/checkins/checkins.router.js";
 import {
   companiesRouter,
@@ -104,9 +98,7 @@ app.use(
         return;
       }
       const rawOrigins =
-        process.env.CORS_ORIGINS !== undefined
-          ? process.env.CORS_ORIGINS
-          : env.CORS_ORIGINS;
+        process.env.CORS_ORIGINS !== undefined ? process.env.CORS_ORIGINS : env.CORS_ORIGINS;
       const allowlist = rawOrigins
         .split(",")
         .map((o) => o.trim())

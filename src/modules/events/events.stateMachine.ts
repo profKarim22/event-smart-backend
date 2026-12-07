@@ -52,11 +52,7 @@ export function canTransition(from: EventStatus, to: EventStatus): boolean {
 /** Throws 409 INVALID_STATE_TRANSITION if `from → to` is not allowed. */
 export function assertTransition(from: EventStatus, to: EventStatus): void {
   if (!canTransition(from, to)) {
-    throw new AppError(
-      409,
-      "INVALID_STATE_TRANSITION",
-      `Cannot move event from ${from} to ${to}`
-    );
+    throw new AppError(409, "INVALID_STATE_TRANSITION", `Cannot move event from ${from} to ${to}`);
   }
 }
 
@@ -101,11 +97,7 @@ export function assertEventPatchable(status: EventStatus, fields: string[]): voi
     }
     return;
   }
-  throw new AppError(
-    409,
-    "EVENT_NOT_EDITABLE",
-    `Events cannot be edited in ${status} status`
-  );
+  throw new AppError(409, "EVENT_NOT_EDITABLE", `Events cannot be edited in ${status} status`);
 }
 
 /**

@@ -79,7 +79,11 @@ export function handleNlpChat(req: NlpChatRequest): NlpChatResponse {
   }
 
   // 4. Detect Format
-  if (msgLower.includes("online") || msgLower.includes("أونلاين") || msgLower.includes("اون لاين")) {
+  if (
+    msgLower.includes("online") ||
+    msgLower.includes("أونلاين") ||
+    msgLower.includes("اون لاين")
+  ) {
     detectedFormat = "ONLINE";
   } else if (
     msgLower.includes("in person") ||
@@ -95,7 +99,17 @@ export function handleNlpChat(req: NlpChatRequest): NlpChatResponse {
     detectedCategory || detectedCity || detectedBudget || detectedFormat
   );
 
-  const greetings = ["hi", "hello", "hey", "مرحبا", "أهلا", "اهلا", "السلام عليكم", "صباح الخير", "مساء الخير"];
+  const greetings = [
+    "hi",
+    "hello",
+    "hey",
+    "مرحبا",
+    "أهلا",
+    "اهلا",
+    "السلام عليكم",
+    "صباح الخير",
+    "مساء الخير",
+  ];
   const isGreeting = greetings.some((g) => msgLower.includes(g));
 
   let intent: "SEARCH" | "SMALLTALK" | "UNKNOWN" = "UNKNOWN";
@@ -227,7 +241,10 @@ export function handleLogisticsSuggest(req: LogisticsSuggestRequest): LogisticsS
       totalCost += cost;
     }
     // 2. Security Personnel (In Person)
-    else if (!isOnline && (cName.includes("security") || sName.includes("security") || sName.includes("guard"))) {
+    else if (
+      !isOnline &&
+      (cName.includes("security") || sName.includes("security") || sName.includes("guard"))
+    ) {
       const guards = Math.max(1, Math.ceil(capacity / 100));
       const cost = guards * 800;
       suggestions.push({
@@ -240,7 +257,13 @@ export function handleLogisticsSuggest(req: LogisticsSuggestRequest): LogisticsS
       totalCost += cost;
     }
     // 3. Catering / Coffee Break
-    else if (!isOnline && (cName.includes("cater") || sName.includes("catering") || sName.includes("coffee") || sName.includes("buffet"))) {
+    else if (
+      !isOnline &&
+      (cName.includes("cater") ||
+        sName.includes("catering") ||
+        sName.includes("coffee") ||
+        sName.includes("buffet"))
+    ) {
       const unitCost = 50;
       const cost = capacity * unitCost;
       suggestions.push({

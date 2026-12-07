@@ -287,7 +287,13 @@ async function run() {
   assert(validRecReq.success, "recommendHybridRequestSchema accepts valid payload");
 
   const validLogReq = logisticsSuggestRequestSchema.safeParse({
-    event: { category: "Technology", format: "IN_PERSON", capacity: 100, durationHours: 4, city: "Cairo" },
+    event: {
+      category: "Technology",
+      format: "IN_PERSON",
+      capacity: 100,
+      durationHours: 4,
+      city: "Cairo",
+    },
     services: [{ id: 1, name: "Sound System", categoryName: "Audio Visual" }],
   });
   assert(validLogReq.success, "logisticsSuggestRequestSchema accepts valid payload");
@@ -393,15 +399,24 @@ async function run() {
     include: { messages: true },
   });
   assert(persistedConversation !== null, "Conversation persisted in ai_conversations table");
-  assert(persistedConversation!.messages.length === 4, "4 messages stored in ai_messages table (2 user, 2 assistant)");
+  assert(
+    persistedConversation!.messages.length === 4,
+    "4 messages stored in ai_messages table (2 user, 2 assistant)"
+  );
 
   // Cross-tenant access protection
   const crossTenantChat = await request("/ai/chat", {
     method: "POST",
     headers: { Authorization: `Bearer ${att2.token}` },
-    body: JSON.stringify({ sessionId: chatSessionId, message: "Hostile attempt to hijack session" }),
+    body: JSON.stringify({
+      sessionId: chatSessionId,
+      message: "Hostile attempt to hijack session",
+    }),
   });
-  assert(crossTenantChat.status === 404, "Accessing another customer's sessionId returns 404 NOT_FOUND");
+  assert(
+    crossTenantChat.status === 404,
+    "Accessing another customer's sessionId returns 404 NOT_FOUND"
+  );
 
   // Input validation
   const emptyChat = await request("/ai/chat", {
@@ -544,7 +559,10 @@ async function run() {
   assert(logNonOwner.status === 404, "Logistics planner returns 404 for non-owned event");
 
   const rfqCountAfter = await prisma.serviceRequest.count();
-  assert(rfqCountAfter === rfqCountBefore, "Golden Rule: Zero RFQ or business rows created by logistics planner");
+  assert(
+    rfqCountAfter === rfqCountBefore,
+    "Golden Rule: Zero RFQ or business rows created by logistics planner"
+  );
 
   // ===========================================================================
   // SECTION 7: RFQ Vendor Matching
@@ -704,7 +722,10 @@ async function run() {
     });
   }
 
-  assert(aiClient.getBreakerState() === "OPEN", "Circuit breaker transitions to OPEN after 5 failures");
+  assert(
+    aiClient.getBreakerState() === "OPEN",
+    "Circuit breaker transitions to OPEN after 5 failures"
+  );
 
   // While OPEN, requests fail fast without hitting network
   resetStubLogs();
@@ -723,7 +744,10 @@ async function run() {
 
   // Wait for cooldown to transition to HALF_OPEN
   await new Promise((r) => setTimeout(r, 300));
-  assert(aiClient.getBreakerState() === "HALF_OPEN", "Breaker transitions to HALF_OPEN after cooldown");
+  assert(
+    aiClient.getBreakerState() === "HALF_OPEN",
+    "Breaker transitions to HALF_OPEN after cooldown"
+  );
 
   // Probe request succeeds -> Breaker transitions to CLOSED
   const probeChat = await request("/ai/chat", {
@@ -733,18 +757,33 @@ async function run() {
   });
   assert(probeChat.status === 200, "Probe request returns 200");
   assert(probeChat.body.data.source === "AI", "Probe request handled by AI");
-  assert(aiClient.getBreakerState() === "CLOSED", "Successful probe transitions breaker back to CLOSED");
+  assert(
+    aiClient.getBreakerState() === "CLOSED",
+    "Successful probe transitions breaker back to CLOSED"
+  );
 
   // Admin Analytics Health Block
   const adminAnalyticsRes = await request("/admin/analytics", {
     headers: { Authorization: `Bearer ${adminToken}` },
   });
   assert(adminAnalyticsRes.status === 200, "GET /admin/analytics returns 200");
-  assert(typeof adminAnalyticsRes.body.data.health.ai === "object", "health.ai block present in admin analytics");
-  assert(adminAnalyticsRes.body.data.health.ai.breakerState === "CLOSED", "health.ai reports accurate breakerState");
+  assert(
+    typeof adminAnalyticsRes.body.data.health.ai === "object",
+    "health.ai block present in admin analytics"
+  );
+  assert(
+    adminAnalyticsRes.body.data.health.ai.breakerState === "CLOSED",
+    "health.ai reports accurate breakerState"
+  );
   assert(adminAnalyticsRes.body.data.health.ai.calls > 0, "health.ai reports positive calls count");
-  assert(adminAnalyticsRes.body.data.health.ai.failures >= 5, "health.ai reports accurate failure count");
-  assert(adminAnalyticsRes.body.data.health.ai.fallbacks >= 5, "health.ai reports accurate fallback count");
+  assert(
+    adminAnalyticsRes.body.data.health.ai.failures >= 5,
+    "health.ai reports accurate failure count"
+  );
+  assert(
+    adminAnalyticsRes.body.data.health.ai.fallbacks >= 5,
+    "health.ai reports accurate fallback count"
+  );
 
   // ===========================================================================
   // SECTION 10: NFR-09 Resilience (Database Operations with AI Unreachable)
@@ -843,7 +882,10 @@ async function run() {
 
   // Assert X-Internal-Key NEVER appears in backend client response
   const chatResponseStr = JSON.stringify(chatEn.body);
-  assert(!chatResponseStr.includes(env.AI_SERVICE_API_KEY), "X-Internal-Key never leaks into client HTTP responses");
+  assert(
+    !chatResponseStr.includes(env.AI_SERVICE_API_KEY),
+    "X-Internal-Key never leaks into client HTTP responses"
+  );
 
   // ===========================================================================
   // SECTION 12: Golden Rule Verification (Hostile Payload)
@@ -906,12 +948,27 @@ async function run() {
   ]);
 
   assert(eventsAfter === eventsBefore, "Golden Rule: events count unchanged by hostile AI output");
-  assert(bookingsAfter === bookingsBefore, "Golden Rule: bookings count unchanged by hostile AI output");
-  assert(ticketsAfter === ticketsBefore, "Golden Rule: tickets count unchanged by hostile AI output");
+  assert(
+    bookingsAfter === bookingsBefore,
+    "Golden Rule: bookings count unchanged by hostile AI output"
+  );
+  assert(
+    ticketsAfter === ticketsBefore,
+    "Golden Rule: tickets count unchanged by hostile AI output"
+  );
   assert(rfqsAfter === rfqsBefore, "Golden Rule: RFQs count unchanged by hostile AI output");
-  assert(quotationsAfter === quotationsBefore, "Golden Rule: quotations count unchanged by hostile AI output");
-  assert(contractsAfter === contractsBefore, "Golden Rule: contracts count unchanged by hostile AI output");
-  assert(ordersAfter === ordersBefore, "Golden Rule: service orders count unchanged by hostile AI output");
+  assert(
+    quotationsAfter === quotationsBefore,
+    "Golden Rule: quotations count unchanged by hostile AI output"
+  );
+  assert(
+    contractsAfter === contractsBefore,
+    "Golden Rule: contracts count unchanged by hostile AI output"
+  );
+  assert(
+    ordersAfter === ordersBefore,
+    "Golden Rule: service orders count unchanged by hostile AI output"
+  );
 
   // Summary
   console.log("\n==================================================");

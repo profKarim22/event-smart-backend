@@ -29,7 +29,9 @@ async function main() {
     const t = setTimeout(() => reject(new Error("Socket connection timeout")), 5000);
     socket.on("connect", () => {
       clearTimeout(t);
-      console.log(`📡 Listening for realtime notifications on ${srv.origin}/realtime as ${email} (userId=${auth.user.id})...`);
+      console.log(
+        `📡 Listening for realtime notifications on ${srv.origin}/realtime as ${email} (userId=${auth.user.id})...`
+      );
       resolve();
     });
     socket.on("connect_error", (err) => {

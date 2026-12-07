@@ -2,11 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const docsToScan = [
-  "docs/defense-notes.md",
-  "README.md",
-  "docs/perf-results.md",
-];
+const docsToScan = ["docs/defense-notes.md", "README.md", "docs/perf-results.md"];
 
 let checkedCitations = 0;
 let failures = 0;
@@ -109,25 +105,36 @@ if (fs.existsSync(evidenceDir)) {
       let grandPass: number | null = null;
       let grandFail: number | null = null;
       for (const l of summaryLines) {
-        const rowMatch = l.match(/^\|\s*`(?:verify|api):[^`]+`\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/);
+        const rowMatch = l.match(
+          /^\|\s*`(?:verify|api):[^`]+`\s*\|\s*`[^`]+`\s*\|\s*(\d+)\s*\|\s*(\d+)\s*\|/
+        );
         if (rowMatch) {
           suiteCount++;
           sumPass += Number(rowMatch[1]);
           sumFail += Number(rowMatch[2]);
         }
-        const grandMatch = l.match(/^\|\s*\*\*GRAND TOTAL\*\*\s*\|[^|]+\|\s*\*\*(\d+)\*\*\s*\|\s*\*\*(\d+)\*\*\s*\|/);
+        const grandMatch = l.match(
+          /^\|\s*\*\*GRAND TOTAL\*\*\s*\|[^|]+\|\s*\*\*(\d+)\*\*\s*\|\s*\*\*(\d+)\*\*\s*\|/
+        );
         if (grandMatch) {
           grandPass = Number(grandMatch[1]);
           grandFail = Number(grandMatch[2]);
         }
       }
-      if (grandPass === null || grandFail === null || grandPass !== sumPass || grandFail !== sumFail) {
+      if (
+        grandPass === null ||
+        grandFail === null ||
+        grandPass !== sumPass ||
+        grandFail !== sumFail
+      ) {
         console.error(
           `❌ SUMMARY.md sum mismatch: rows=(${sumPass} PASS, ${sumFail} FAIL) vs GRAND TOTAL=(${grandPass}, ${grandFail})`
         );
         failures++;
       } else {
-        console.log(`✅ SUMMARY.md sum check OK: PASS=${sumPass}, FAIL=${sumFail} (${suiteCount} suites)`);
+        console.log(
+          `✅ SUMMARY.md sum check OK: PASS=${sumPass}, FAIL=${sumFail} (${suiteCount} suites)`
+        );
       }
 
       // Verify any quoted grand totals or suite counts in docs match latest SUMMARY.md
@@ -138,7 +145,9 @@ if (fs.existsSync(evidenceDir)) {
         const lines = fs.readFileSync(fullDoc, "utf-8").split(/\r?\n/);
         for (let i = 0; i < lines.length; i++) {
           const line = lines[i];
-          for (const m of line.matchAll(/(?:all\s+(\d+)\s+(?:verification\s+suites|`?verify:\*`?)|\*\*(\d+)\*\*\s+سكريبتاً)/gi)) {
+          for (const m of line.matchAll(
+            /(?:all\s+(\d+)\s+(?:verification\s+suites|`?verify:\*`?)|\*\*(\d+)\*\*\s+سكريبتاً)/gi
+          )) {
             const quotedSuites = Number(m[1] ?? m[2]);
             if (quotedSuites !== suiteCount) {
               console.error(
@@ -147,7 +156,9 @@ if (fs.existsSync(evidenceDir)) {
               failures++;
             }
           }
-          for (const m of line.matchAll(/(?:Grand Total:\s*PASS=(\d+),\s*FAIL=(\d+)|\*\*(\d+)\s+PASS,\s*(\d+)\s+FAIL\*\*)/gi)) {
+          for (const m of line.matchAll(
+            /(?:Grand Total:\s*PASS=(\d+),\s*FAIL=(\d+)|\*\*(\d+)\s+PASS,\s*(\d+)\s+FAIL\*\*)/gi
+          )) {
             const qp = Number(m[1] ?? m[3]);
             const qf = Number(m[2] ?? m[4]);
             if (grandPass !== null && (qp !== grandPass || qf !== grandFail)) {
@@ -168,4 +179,3 @@ if (failures > 0) {
   process.exit(1);
 }
 console.log("✅ PASS: All citations and SUMMARY.md totals are valid.");
-
