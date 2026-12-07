@@ -45,9 +45,6 @@ export const PUBLIC_LIST_STATUSES: readonly EventStatus[] = ["PUBLISHED", "ACTIV
 /** Statuses visible in public detail view (GET /events/:id). COMPLETED events are public for reviews. */
 export const PUBLIC_DETAIL_STATUSES: readonly EventStatus[] = ["PUBLISHED", "ACTIVE", "COMPLETED"];
 
-/** Alias for backwards compatibility. */
-export const PUBLIC_STATUSES = PUBLIC_LIST_STATUSES;
-
 export function canTransition(from: EventStatus, to: EventStatus): boolean {
   return EVENT_TRANSITIONS[from].includes(to);
 }

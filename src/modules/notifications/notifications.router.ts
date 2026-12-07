@@ -9,8 +9,6 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
   deleteNotification,
-  getNotificationPreferences,
-  updateNotificationPreferences,
   broadcastNotification,
 } from "./notifications.controller.js";
 
@@ -47,12 +45,6 @@ notificationsRouter.get("/unread-count", getUnreadNotificationCount);
 notificationsRouter.patch("/:id/read", markNotificationRead);
 notificationsRouter.post("/read-all", markAllNotificationsRead);
 notificationsRouter.delete("/:id", deleteNotification);
-
-export const notificationPreferencesRouter = Router();
-
-notificationPreferencesRouter.use(authenticate);
-notificationPreferencesRouter.get("/", getNotificationPreferences);
-notificationPreferencesRouter.patch("/", updateNotificationPreferences);
 
 export const adminNotificationsRouter = Router();
 

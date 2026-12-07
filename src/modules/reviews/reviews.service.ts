@@ -16,7 +16,7 @@ import type {
  * Format author display name:
  * First name only plus initial of last name if there is one; never email or phone.
  */
-export function formatAuthorDisplayName(name: string): string {
+function formatAuthorDisplayName(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "Anonymous";
   if (parts.length === 1) return parts[0];

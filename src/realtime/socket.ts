@@ -116,10 +116,6 @@ export function initSocketServer(httpServer: HttpServer): SocketIOServer {
   return io;
 }
 
-export function getSocketServer(): SocketIOServer | null {
-  return io;
-}
-
 /**
  * Broadcasts attendance update to room `event:{eventId}`.
  * Safe no-op if socket server is not initialized.

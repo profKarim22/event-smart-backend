@@ -12,32 +12,6 @@ const ROLE_PERMISSIONS_TTL_MS = 60 * 1000; // 60 seconds TTL cache
 const permissionsCache = new Map<RoleName, RolePermissionsCacheEntry>();
 
 /**
- * Invalidate the in-memory permissions cache (e.g. for testing or role updates).
- */
-export function clearPermissionsCache(): void {
-  permissionsCache.clear();
-}
-
-/**
- * Middleware: require that the authenticated user possesses one of the specified roles.
- */
-export function requireRole(...roles: RoleName[]): RequestHandler {
-  return (req, _res, next) => {
-    if (!req.user) {
-      return next(new AppError(401, "UNAUTHORIZED", "Authentication required"));
-    }
-
-    if (!roles.includes(req.user.role)) {
-      return next(
-        new AppError(403, "FORBIDDEN", "You do not have the required role to access this resource")
-      );
-    }
-
-    next();
-  };
-}
-
-/**
  * Returns true if the role has the permission slug. Uses the 60s in-memory cache.
  */
 export async function roleHasPermission(role: RoleName, slug: string): Promise<boolean> {
