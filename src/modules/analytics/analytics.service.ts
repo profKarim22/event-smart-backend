@@ -1,7 +1,8 @@
 import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
 import { Prisma } from "../../generated/prisma/client.js";
-import { reviewsService, presentReview } from "../reviews/reviews.service.js";
+import { reviewsService } from "../reviews/reviews.service.js";
+import { presentReview } from "../reviews/reviews.presenters.js";
 import { getRequestMetrics } from "./analytics.middleware.js";
 import { aiClient } from "../ai/aiClient.js";
 
