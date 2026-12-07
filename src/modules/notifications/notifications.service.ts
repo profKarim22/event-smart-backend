@@ -14,9 +14,7 @@ import {
   BroadcastNotificationInput,
 } from "./notifications.schemas.js";
 
-function stripHtml(text: string): string {
-  return text.replace(/<[^>]*>/g, "").trim();
-}
+import { stripHtml } from "../../common/sanitize.js";
 
 export class NotificationsService {
   /**

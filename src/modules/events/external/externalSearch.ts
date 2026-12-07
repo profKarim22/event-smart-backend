@@ -5,6 +5,8 @@ export interface ExternalEventSearchParams {
   limit?: number;
 }
 
+import { stripHtmlNullable as stripHtml } from "../../../common/sanitize.js";
+
 export interface RawExternalEventItem {
   externalId: string;
   title: string;
@@ -32,12 +34,6 @@ export interface ExternalEventProvider {
 }
 
 const MAX_EXTERNAL_RESULTS = 5;
-
-function stripHtml(val: string | null | undefined): string | null {
-  if (val === undefined || val === null) return null;
-  const cleaned = val.replace(/<[^>]*>/g, "").trim();
-  return cleaned.length > 0 ? cleaned : null;
-}
 
 function sanitizeHttpsUrl(rawUrl: string | null | undefined): string | null {
   if (!rawUrl || typeof rawUrl !== "string") return null;

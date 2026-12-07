@@ -14,9 +14,7 @@ import { notificationsService } from "../notifications/notifications.service.js"
 import { notificationTemplates } from "../notifications/notifications.templates.js";
 import { NotificationType } from "../notifications/notifications.types.js";
 
-function stripHtml(text: string): string {
-  return text.replace(/<[^>]*>/g, "").trim();
-}
+import { stripHtml } from "../../common/sanitize.js";
 
 export async function createDispute(
   reporterId: number,

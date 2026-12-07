@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { extendedPaginationFields } from "../../common/pagination.js";
 
 export const createEventReviewSchema = z
   .object({
@@ -53,8 +54,7 @@ export const updateReviewSchema = z
   .refine((data) => Object.keys(data).length > 0, "At least one field must be provided to update");
 
 export const listReviewsQuerySchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(20),
+  ...extendedPaginationFields,
 });
 
 export type CreateEventReviewInput = z.infer<typeof createEventReviewSchema>;

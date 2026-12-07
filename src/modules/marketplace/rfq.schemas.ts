@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { extendedPaginationFields } from "../../common/pagination.js";
 
 // ---------------------------------------------------------------------------
 // RFQ (Service Request) Schemas
@@ -23,8 +24,7 @@ export const updateRfqSchema = z.object({
 });
 
 export const queryRfqSchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(20),
+  ...extendedPaginationFields,
   status: z.enum(["OPEN", "CLOSED", "AWARDED", "EXPIRED"]).optional(),
 });
 
@@ -50,8 +50,7 @@ export const updateQuotationSchema = z.object({
 });
 
 export const queryQuotationsSchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(20),
+  ...extendedPaginationFields,
   status: z.enum(["PENDING", "ACCEPTED", "REJECTED", "EXPIRED", "WITHDRAWN"]).optional(),
 });
 
@@ -79,7 +78,6 @@ export const updateServiceOrderStatusSchema = z.object({
 });
 
 export const queryServiceOrdersSchema = z.object({
-  page: z.coerce.number().int().positive().default(1),
-  limit: z.coerce.number().int().positive().max(100).default(20),
+  ...extendedPaginationFields,
   status: z.enum(["PENDING", "ACCEPTED", "IN_PROGRESS", "COMPLETED", "CANCELLED"]).optional(),
 });

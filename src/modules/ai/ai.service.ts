@@ -18,10 +18,7 @@ import type {
   RfqVendorCandidate,
 } from "./ai.contract.js";
 
-function stripHtml(str: string): string {
-  if (!str) return "";
-  return str.replace(/<[^>]*>?/gm, "").trim();
-}
+import { stripHtmlLoose as stripHtml } from "../../common/sanitize.js";
 
 function presentEventCard(e: {
   id: number;

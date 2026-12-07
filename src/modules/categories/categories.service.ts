@@ -8,9 +8,7 @@ import type {
   CreateVenueInput,
 } from "./categories.schemas.js";
 
-function sanitizeVenueText(s: string): string {
-  return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
-}
+import { sanitizeSingleLineText as sanitizeVenueText } from "../../common/sanitize.js";
 
 const PUBLIC_VENUE_SELECT = {
   id: true,
