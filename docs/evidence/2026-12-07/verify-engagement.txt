@@ -1,0 +1,815 @@
+
+> smartevent-backend@1.0.0 verify:engagement
+> tsx scripts/run-test.ts scripts/verify-engagement.ts
+
+==================================================
+SmartEvent - Reviews & Favorites Verification Suite
+==================================================
+Testing against: http://localhost:36117/api/v1
+
+[0mPOST /api/v1/auth/login [32m200[0m 315.177 ms - 404[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello org1_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: e668790169139b195a1c861e808b0b03654cf41faa28158421e005f9d8199473
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=e668790169139b195a1c861e808b0b03654cf41faa28158421e005f9d8199473
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 120.158 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 78.027 ms - 439[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org2_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello org2_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 99fe22ef397ef51e67f2397255782de35bfec723ff1df444cadfbcce2cad54e9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=99fe22ef397ef51e67f2397255782de35bfec723ff1df444cadfbcce2cad54e9
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 81.966 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 78.384 ms - 439[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Sarah Miller,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: bf11b68729255fb72943c8c57507d79b40ee384a5f0c7cb077329f9e30f0fca9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=bf11b68729255fb72943c8c57507d79b40ee384a5f0c7cb077329f9e30f0fca9
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 83.411 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 77.221 ms - 426[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att2_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 81fd45bff842a94fe2debb8f772dbd4a7be7c87628596d6d3f30724efab3e812
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=81fd45bff842a94fe2debb8f772dbd4a7be7c87628596d6d3f30724efab3e812
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 80.581 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 83.666 ms - 437[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att3_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att3_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 67862009f82d26d46e8f4542fc0abccab4a2858b13bd62413fa2063345728be6
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=67862009f82d26d46e8f4542fc0abccab4a2858b13bd62413fa2063345728be6
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 82.051 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 72.487 ms - 437[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello ven1_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: d38b7af7d4920e0b2097fb8abdd65cb956fbb454a01f33d3f6909b50b61915fa
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=d38b7af7d4920e0b2097fb8abdd65cb956fbb454a01f33d3f6909b50b61915fa
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 76.117 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 71.043 ms - 432[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven_unverified_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello ven_unverified_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 93554a87717adab49ff0620783dc7c81b3dce20e573ba82010b4a94542e562b9
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=93554a87717adab49ff0620783dc7c81b3dce20e573ba82010b4a94542e562b9
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 75.418 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 69.154 ms - 452[0m
+
+--- 1. Event Reviews Eligibility Matrix ---
+[0mPOST /api/v1/events [32m201[0m 26.122 ms - 641[0m
+[0mPOST /api/v1/events/57/ticket-types [32m201[0m 21.845 ms - 229[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796612795731" (ID: 57) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612755468@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796612795731" (ID: 57) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612759316_s8ctu@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796612795731" (ID: 57) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796612760242@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Completed Tech Fest 1796612795731" (ID: 57) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/57/submit [32m200[0m 33.888 ms - 753[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796612795731" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/57/review [32m200[0m 22.869 ms - 745[0m
+[0mPOST /api/v1/events/57/publish [32m200[0m 9.748 ms - 768[0m
+[0mPOST /api/v1/events [32m201[0m 6.592 ms - 645[0m
+[0mPOST /api/v1/events/58/ticket-types [32m201[0m 5.350 ms - 229[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796612795731" (ID: 58) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612755468@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796612795731" (ID: 58) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612759316_s8ctu@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796612795731" (ID: 58) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796612760242@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Active Published Summit 1796612795731" (ID: 58) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/58/submit [32m200[0m 12.773 ms - 757[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Active Published Summit 1796612795731" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/58/review [32m200[0m 10.582 ms - 749[0m
+[0mPOST /api/v1/events/58/publish [32m200[0m 6.092 ms - 772[0m
+[0mPOST /api/v1/bookings [32m201[0m 22.683 ms - 479[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #34 for "Completed Tech Fest 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/34/pay [32m200[0m 32.006 ms - 811[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.074 ms - 479[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #35 for "Completed Tech Fest 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/35/pay [32m200[0m 17.703 ms - 811[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_cancelled_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_cancelled_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 8546f166b203128830c298baf02ea496fd6c1c9ca29b2f2e0eb8f0296b30e781
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=8546f166b203128830c298baf02ea496fd6c1c9ca29b2f2e0eb8f0296b30e781
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 56.854 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.270 ms - 455[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.500 ms - 479[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_cancelled_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #36 for "Completed Tech Fest 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/36/pay [32m200[0m 16.058 ms - 811[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_conc_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_conc_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 81ab4a47ad105e4b44494ca2dabf685f830c61012fe07263d6cad0e5693612cb
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=81ab4a47ad105e4b44494ca2dabf685f830c61012fe07263d6cad0e5693612cb
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 53.992 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 52.935 ms - 445[0m
+[0mPOST /api/v1/bookings [32m201[0m 7.700 ms - 479[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_conc_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #37 for "Completed Tech Fest 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/37/pay [32m200[0m 26.542 ms - 811[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_mailer_fail_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_mailer_fail_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: aab938850abdf0e1511afd8099eb20bd6bb56c7cef5f7d54cfeff4bfce36f17e
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=aab938850abdf0e1511afd8099eb20bd6bb56c7cef5f7d54cfeff4bfce36f17e
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 54.742 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 58.513 ms - 459[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.041 ms - 479[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_mailer_fail_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #38 for "Completed Tech Fest 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/38/pay [32m200[0m 18.930 ms - 811[0m
+[0mPOST /api/v1/bookings [32m201[0m 8.107 ms - 483[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att3_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #39 for "Active Published Summit 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/39/pay [32m200[0m 19.264 ms - 815[0m
+[0mPOST /api/v1/events/57/reviews [33m401[0m 1.227 ms - 214[0m
+  ✅ PASS: Anonymous review POST returns 401
+[0mPOST /api/v1/events/57/reviews [33m403[0m 4.592 ms - 303[0m
+  ✅ PASS: Attendee without USED ticket gets 403 with reason NO_CHECKIN
+[0mPOST /api/v1/events/58/reviews [33m403[0m 3.055 ms - 279[0m
+  ✅ PASS: Ticket USED but event not COMPLETED returns 403 EVENT_NOT_COMPLETED
+[0mPOST /api/v1/events/57/reviews [33m403[0m 2.538 ms - 303[0m
+  ✅ PASS: Attendee with cancelled ticket gets 403
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att_stranger_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello att_stranger_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 9a762df63fa386df79726b18569d6c7486dab3a5a245ada8c8031e695b0fec57
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9a762df63fa386df79726b18569d6c7486dab3a5a245ada8c8031e695b0fec57
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 68.256 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 67.806 ms - 453[0m
+[0mPOST /api/v1/events/57/reviews [33m403[0m 5.373 ms - 303[0m
+  ✅ PASS: Attendee who never booked gets 403
+[0mPOST /api/v1/events/57/reviews [33m400[0m 2.422 ms - 225[0m
+  ✅ PASS: Rating out of range (>5) returns 400
+[0mPOST /api/v1/events/57/reviews [33m400[0m 1.697 ms - 226[0m
+  ✅ PASS: Comment exceeding 2000 chars returns 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796612795731" received a new 5-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/57/reviews [32m201[0m 18.144 ms - 338[0m
+  ✅ PASS: Eligible attendee review POST returns 201
+  ✅ PASS: Author display name formatted properly
+  ✅ PASS: Author email is never leaked
+  ✅ PASS: Author phone is never leaked
+  ✅ PASS: Organizer received EVENT_REVIEW_SUBMITTED notification
+[0mPOST /api/v1/events/57/reviews [33m409[0m 4.664 ms - 216[0m
+  ✅ PASS: Second review of same event returns 409 ALREADY_REVIEWED
+[0mPOST /api/v1/events/57/reviews [33m409[0m 36.306 ms - 216[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Completed Tech Fest 1796612795731" received a new 4-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/57/reviews [32m201[0m 41.550 ms - 342[0m
+  ✅ PASS: Two simultaneous review POSTs yield exactly one 201 and one 409
+  ✅ PASS: Exactly one review row persisted in database
+[0mPOST /api/v1/events/57/reviews [32m201[0m 12.079 ms - 376[0m
+  ✅ PASS: Review creation succeeds with 201 even when mailer throws an error (failure isolation)
+  ✅ PASS: Review row remains committed in database despite mailer throwing
+
+--- 2. Vendor Reviews & Rules ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796612795731_1796612795731@test.com
+│ Subject: New RFQ Matching Your Services
+├─────────────────────────────────────────────────────────────────────────────
+│ A new request for quote "Stage Sound RFQ 1796612795731" is open for bids in your service area.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/rfq [32m201[0m 13.399 ms - 489[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Quotation Received
+├─────────────────────────────────────────────────────────────────────────────
+│ Vendor "Elite Stage & Sound" submitted a quotation for your RFQ "Stage Sound RFQ 1796612795731".
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/quotations [32m201[0m 16.058 ms - 376[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796612795731_1796612795731@test.com
+│ Subject: Quotation Accepted & Order Created
+├─────────────────────────────────────────────────────────────────────────────
+│ Congratulations! Your quotation for "Stage Sound RFQ 1796612795731" was selected. Service order SO-5A6A387B is pending.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPATCH /api/v1/rfq/19/select-vendor [32m200[0m 17.748 ms - 758[0m
+[0mPOST /api/v1/companies/52/reviews [33m403[0m 5.748 ms - 227[0m
+  ✅ PASS: Reviewing non-COMPLETED order returns 403
+[0mPOST /api/v1/companies/52/reviews [33m403[0m 3.970 ms - 227[0m
+  ✅ PASS: Order of another organizer returns 403
+[0mPOST /api/v1/companies/53/reviews [33m403[0m 3.396 ms - 227[0m
+  ✅ PASS: Wrong company ID returns 403
+[0mPOST /api/v1/companies/52/reviews [33m400[0m 1.618 ms - 302[0m
+  ✅ PASS: Missing required sub-scores for vendor review returns 400
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      ven1_1796612795731_1796612795731@test.com
+│ Subject: New Vendor Review
+├─────────────────────────────────────────────────────────────────────────────
+│ You received a new 5-star review for order #SO-5A6A387B.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/companies/52/reviews [32m201[0m 11.470 ms - 335[0m
+  ✅ PASS: Valid vendor review returns 201
+  ✅ PASS: Vendor received VENDOR_REVIEW_SUBMITTED notification
+[0mPOST /api/v1/companies/52/reviews [33m409[0m 5.023 ms - 224[0m
+  ✅ PASS: Duplicate review on same service order returns 409
+
+--- 3. Edit & Delete Reviews + Authorization Rules ---
+[0mPATCH /api/v1/reviews/1 [33m404[0m 4.699 ms - 196[0m
+  ✅ PASS: Non-author editing review gets 404
+[0mPATCH /api/v1/reviews/1 [32m200[0m 6.149 ms - 324[0m
+  ✅ PASS: Author editing own review returns 200
+  ✅ PASS: Updated ratingOverall is 4
+[0mDELETE /api/v1/reviews/1 [33m404[0m 4.225 ms - 196[0m
+  ✅ PASS: Non-author deleting review gets 404
+[0mDELETE /api/v1/admin/reviews/1 [32m200[0m 5.914 ms - 53[0m
+  ✅ PASS: Admin deleting review via /admin/reviews/:id returns 200
+  ✅ PASS: Review is deleted from DB
+
+--- 4. Rating Aggregates & Public Listing ---
+[0mPOST /api/v1/events [32m201[0m 8.391 ms - 639[0m
+[0mPOST /api/v1/events/59/ticket-types [32m201[0m 5.365 ms - 229[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796612795731" (ID: 59) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612755468@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796612795731" (ID: 59) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612759316_s8ctu@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796612795731" (ID: 59) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796612760242@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Ratings Agg Event 1796612795731" (ID: 59) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/59/submit [32m200[0m 12.173 ms - 751[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796612795731" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/59/review [32m200[0m 8.689 ms - 743[0m
+[0mPOST /api/v1/events/59/publish [32m200[0m 7.801 ms - 766[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r1_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r1_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 57ae05b7fc685e0f8af9f853476b3154dd557041a996f51b68d880d970a159e3
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=57ae05b7fc685e0f8af9f853476b3154dd557041a996f51b68d880d970a159e3
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 67.398 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 66.917 ms - 433[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r2_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r2_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: a7a3c7309fa59edfe67013efadfa7b2e8f035f800e24bf148ae1987eba092164
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a7a3c7309fa59edfe67013efadfa7b2e8f035f800e24bf148ae1987eba092164
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 76.412 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 88.669 ms - 433[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r3_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello r3_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: a44551d42e9fd3f3dd1a560b982d911ed9f071fce0b829f34a6cc7a78c274375
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a44551d42e9fd3f3dd1a560b982d911ed9f071fce0b829f34a6cc7a78c274375
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 90.464 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 91.278 ms - 433[0m
+[0mPOST /api/v1/bookings [32m201[0m 11.169 ms - 477[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r1_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #40 for "Ratings Agg Event 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/40/pay [32m200[0m 22.748 ms - 809[0m
+[0mPOST /api/v1/bookings [32m201[0m 12.317 ms - 477[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r2_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #41 for "Ratings Agg Event 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/41/pay [32m200[0m 22.801 ms - 809[0m
+[0mPOST /api/v1/bookings [32m201[0m 10.662 ms - 477[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      r3_1796612795731_1796612795731@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #42 for "Ratings Agg Event 1796612795731" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/42/pay [32m200[0m 21.315 ms - 809[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796612795731" received a new 5-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/59/reviews [32m201[0m 9.321 ms - 324[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796612795731" received a new 4-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/59/reviews [32m201[0m 12.442 ms - 324[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: New Event Review
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Ratings Agg Event 1796612795731" received a new 3-star review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/59/reviews [32m201[0m 11.681 ms - 324[0m
+[0mGET /api/v1/events/59 [32m200[0m 4.460 ms - 845[0m
+  ✅ PASS: GET /events/:id returns 200
+  ✅ PASS: Event ratingAverage === 4.0 (got 4)
+  ✅ PASS: Event reviewsCount === 3 (got 3)
+[0mGET /api/v1/events/59/reviews?page=1&limit=10 [32m200[0m 6.501 ms - 941[0m
+  ✅ PASS: GET /events/:id/reviews returns 200
+  ✅ PASS: Public listing returns 3 reviews
+  ✅ PASS: Newest review is first
+  ✅ PASS: Author display name formatted
+  ✅ PASS: No email in public reviews
+[0mGET /api/v1/companies/53/reviews [33m404[0m 1.858 ms - 198[0m
+  ✅ PASS: Public reviews of unverified company return 404
+[0mGET /api/v1/companies/52 [32m200[0m 4.810 ms - 375[0m
+  ✅ PASS: GET /companies/:id returns 200
+  ✅ PASS: Company reviewsCount is present
+[0mGET /api/v1/vendor/reviews [32m200[0m 8.510 ms - 376[0m
+  ✅ PASS: GET /vendor/reviews returns 200
+  ✅ PASS: Vendor feed returns reviews
+
+--- 5. Favorites Functionality & Concurrency ---
+[0mPOST /api/v1/events/59/favorite [33m403[0m 1.731 ms - 217[0m
+  ✅ PASS: Organizer gets 403 on favorites
+[0mPOST /api/v1/events/59/favorite [33m403[0m 1.754 ms - 217[0m
+  ✅ PASS: Vendor gets 403 on favorites
+[0mPOST /api/v1/events/59/favorite [33m403[0m 1.904 ms - 208[0m
+  ✅ PASS: Admin gets 403 on favorites
+[0mPOST /api/v1/events [32m201[0m 11.462 ms - 633[0m
+[0mPOST /api/v1/events/60/ticket-types [32m201[0m 10.085 ms - 229[0m
+[0mPOST /api/v1/events/60/favorite [33m404[0m 3.128 ms - 194[0m
+  ✅ PASS: Draft event returns 404 on favorite
+[0mPOST /api/v1/events/59/favorite [32m200[0m 9.407 ms - 71[0m
+  ✅ PASS: POST /events/:id/favorite returns 200
+[0mPOST /api/v1/events/59/favorite [32m200[0m 4.532 ms - 71[0m
+  ✅ PASS: POST /events/:id/favorite again is idempotent (200)
+[0mGET /api/v1/events/59 [32m200[0m 5.337 ms - 863[0m
+  ✅ PASS: GET /events/:id has isFavorite: true for attendee
+[0mGET /api/v1/events/59 [32m200[0m 5.020 ms - 845[0m
+  ✅ PASS: GET /events/:id omits isFavorite for anonymous
+[0mGET /api/v1/favorites [32m200[0m 4.696 ms - 308[0m
+  ✅ PASS: GET /favorites returns 200
+  ✅ PASS: Favorites list contains items
+  ✅ PASS: minTicketPrice returned properly
+[0mPOST /api/v1/events [32m201[0m 8.791 ms - 643[0m
+[0mPOST /api/v1/events/61/ticket-types [32m201[0m 6.144 ms - 229[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796612795731" (ID: 61) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612755468@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796612795731" (ID: 61) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      second_admin_1796612759316_s8ctu@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796612795731" (ID: 61) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin.adm.1796612760242@test.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cancel Favorite Event 1796612795731" (ID: 61) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/61/submit [32m200[0m 16.222 ms - 755[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org1_1796612795731_1796612795731@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cancel Favorite Event 1796612795731" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/61/review [32m200[0m 11.152 ms - 747[0m
+[0mPOST /api/v1/events/61/publish [32m200[0m 5.732 ms - 770[0m
+[0mPOST /api/v1/events/61/favorite [32m200[0m 8.511 ms - 71[0m
+[0mPOST /api/v1/events/61/cancel [32m200[0m 25.242 ms - 1296[0m
+[0mGET /api/v1/favorites [32m200[0m 4.453 ms - 543[0m
+  ✅ PASS: Cancelled event stays listed in favorites
+  ✅ PASS: Cancelled event shows CANCELLED status
+[0mDELETE /api/v1/events/59/favorite [32m200[0m 3.490 ms - 72[0m
+  ✅ PASS: DELETE /events/:id/favorite returns 200
+[0mDELETE /api/v1/events/59/favorite [32m200[0m 1.952 ms - 72[0m
+  ✅ PASS: DELETE /events/:id/favorite again is idempotent (200)
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      fav_concurrency_1796612795731_1796612795731@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello fav_concurrency_1796612795731 User,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: a4548e72ff4131b578a56fc35296d72b9236fb4db3dc8da6fe9bdd75f7277507
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a4548e72ff4131b578a56fc35296d72b9236fb4db3dc8da6fe9bdd75f7277507
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 98.295 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 76.475 ms - 459[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 19.054 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 22.511 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 23.821 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 23.443 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 23.001 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 19.500 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 22.478 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 18.113 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 16.278 ms - 71[0m
+[0mPOST /api/v1/events/59/favorite [32m200[0m 11.326 ms - 71[0m
+  ✅ PASS: All 10 simultaneous favorite POSTs returned 200 (no 500s)
+  ✅ PASS: Exactly 1 favorite row in DB after 10 simultaneous POSTs (got 1)
+
+==================================================
+Verification Complete: 60 Passed, 0 Failed
+==================================================
+[Notifications] Email send error for user 47: Error: Simulated SMTP transport crash during review notification
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/scripts/verify-engagement.ts:427:13)
+    at Object.sendEmail (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/lib/mailer.ts:105:54)
+    at NotificationsService.notify (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/notifications/notifications.service.ts:82:24)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async ReviewsService.createEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.service.ts:87:7)
+    at async postEventReview (/media/prof/New Volume/02_Projects/PROJECTS/smartevent-backend/src/modules/reviews/reviews.controller.ts:18:20)

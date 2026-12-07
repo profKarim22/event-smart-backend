@@ -1,0 +1,61 @@
+
+> smartevent-backend@1.0.0 verify:smoke
+> tsx scripts/run-test.ts scripts/smoke-built.ts
+
+==================================================
+SmartEvent - Smoke Test on Built Entrypoint (node dist/server.js)
+==================================================
+
+--- 1. Building Project (npm run build) ---
+
+> smartevent-backend@1.0.0 build
+> tsc
+
+  ✅ PASS: Build (npm run build) succeeded
+
+--- 2. Spawning server process on port 43865 (AI_SERVICE_URL pointing at closed port 36219) ---
+[server stdout] 🚀 SmartEvent API listening on http://localhost:43865/api/v1
+  ✅ PASS: Server started and /api/v1/health responds 200 OK when AI_SERVICE_URL points at a closed port
+
+--- 3. Register -> Verify -> Login Flow ---
+[server stdout] [0mGET /api/v1/health [32m200[0m 2.661 ms - 52[0m
+[server stdout] 
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      smoke_1796612788431@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Smoke Attendee,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: a21922d06c626f7e1c56aacb98298a16ece17098e6689738545a6d6f5918fe5d
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=a21922d06c626f7e1c56aacb98298a16ece17098e6689738545a6d6f5918fe5d
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+  ✅ PASS: POST /auth/register returns 201 Created
+[server stdout] [0mPOST /api/v1/auth/register [32m201[0m 271.161 ms - 123[0m
+  ✅ PASS: POST /auth/verify-email returns 200 OK
+[server stdout] [0mPOST /api/v1/auth/verify-email [32m200[0m 18.063 ms - 99[0m
+  ✅ PASS: POST /auth/login returns 200 OK
+  ✅ PASS: Access token and user ID returned
+
+--- 4. Socket.IO Connection & User Room Verification ---
+[server stdout] [0mPOST /api/v1/auth/login [32m200[0m 88.665 ms - 415[0m
+  ✅ PASS: Socket.IO connected and authenticated on built server
+  ✅ PASS: Socket.IO cleanly disconnected
+
+--- 5. Clean Process Shutdown ---
+[server stdout] SIGTERM received, shutting down...
+  ✅ PASS: Server process stopped cleanly without crashing
+
+--- 6. Spawning server with AI_ENABLED=false and closed AI_SERVICE_URL ---
+  ✅ PASS: Server started and /api/v1/health responds 200 OK when AI_ENABLED=false
+  ✅ PASS: Server process (AI_ENABLED=false) stopped cleanly
+
+==================================================
+Smoke Verification Complete: 11 Passed, 0 Failed
+==================================================

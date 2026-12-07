@@ -1,0 +1,265 @@
+
+> smartevent-backend@1.0.0 verify:bookings
+> tsx scripts/run-test.ts scripts/verify-bookings.ts
+
+🚀 Starting SmartEvent Bookings, Payments & Tickets Verification Suite...
+
+📡 Testing against: http://localhost:43443/api/v1
+
+--- 1. Authentication & Test Users Setup ---
+[0mPOST /api/v1/auth/login [32m200[0m 368.001 ms - 404[0m
+  ✅ PASS: Admin logged in
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796612744534@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Booking Organizer,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 6f0bf160ebf6c567e7bbf64232b3f79fcb434ca01e15e3958b57784a51ee6316
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=6f0bf160ebf6c567e7bbf64232b3f79fcb434ca01e15e3958b57784a51ee6316
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 149.383 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796612744534@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Alice Attendee,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: 9c4c47a309f01b53fd8fe0ebb971381eb690eb07873d9e155c151f22f5cf1b85
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=9c4c47a309f01b53fd8fe0ebb971381eb690eb07873d9e155c151f22f5cf1b85
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 119.839 ms - 123[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att2_bk_1796612744534@test.com
+│ Subject: SmartEvent - Verify your email address
+├─────────────────────────────────────────────────────────────────────────────
+│ Hello Bob Attendee,
+│ 
+│ Thank you for registering with SmartEvent.
+│ Please verify your email address using the token below:
+│ 
+│ Token: c33e06ac0309eead94f2f1448b5b174b718688b1972716809d6304a0ff91eafd
+│ Link:  http://localhost:4000/api/v1/auth/verify-email?token=c33e06ac0309eead94f2f1448b5b174b718688b1972716809d6304a0ff91eafd
+│ 
+│ This verification link will expire in 24 hours.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/auth/register [32m201[0m 112.743 ms - 123[0m
+[0mPOST /api/v1/auth/login [32m200[0m 135.333 ms - 419[0m
+[0mPOST /api/v1/auth/login [32m200[0m 79.422 ms - 415[0m
+[0mPOST /api/v1/auth/login [32m200[0m 116.488 ms - 413[0m
+  ✅ PASS: Organizer and Attendees logged in
+
+--- 2. Setup Published Event & Ticket Types ---
+[0mPOST /api/v1/events [32m201[0m 29.215 ms - 847[0m
+[0mPOST /api/v1/events/39/ticket-types [32m201[0m 22.389 ms - 229[0m
+[0mPOST /api/v1/events/39/ticket-types [32m201[0m 17.609 ms - 231[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Cairo Concert & Fest 2026" (ID: 39) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/39/submit [32m200[0m 35.457 ms - 1063[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796612744534@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Cairo Concert & Fest 2026" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/39/review [32m200[0m 36.759 ms - 1055[0m
+[0mPOST /api/v1/events/39/publish [32m200[0m 12.525 ms - 1078[0m
+  ✅ PASS: Event published with ticket types
+
+--- 3. Validation & Access Checks ---
+[0mPOST /api/v1/bookings [33m401[0m 2.001 ms - 214[0m
+  ✅ PASS: Anonymous booking returns 401 (Status 401)
+[0mPOST /api/v1/bookings [33m403[0m 4.181 ms - 217[0m
+  ✅ PASS: Organizer cannot book tickets (Status 403)
+[0mPOST /api/v1/bookings [33m400[0m 16.717 ms - 229[0m
+  ✅ PASS: Ticket not belonging to event returns 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 2.858 ms - 225[0m
+  ✅ PASS: Quantity 0 rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 3.630 ms - 241[0m
+  ✅ PASS: Duplicate ticketTypeId in items rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 2.114 ms - 248[0m
+  ✅ PASS: Quantity > 10 rejected with 400 (Status 400)
+[0mPOST /api/v1/bookings [33m400[0m 7.766 ms - 239[0m
+  ✅ PASS: Booking an unpublished event is rejected with 400 EVENT_NOT_BOOKABLE (Status 400)
+[0mPOST /api/v1/bookings [32m201[0m 50.419 ms - 472[0m
+  ✅ PASS: Client fake total_amount ignored; server computed totalAmount: 300
+
+--- 4. Happy Path: Payment & QR Ticket Verification ---
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796612744534@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #8 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/8/pay [32m200[0m 62.928 ms - 878[0m
+  ✅ PASS: Booking paid and confirmed via mock gateway
+  ✅ PASS: Exactly 2 tickets created for 2 units booked
+[0mGET /api/v1/tickets/me [32m200[0m 9.000 ms - 473[0m
+  ✅ PASS: Tickets appear in GET /tickets/me with event title and start date
+[0mGET /api/v1/tickets/8/qr [32m200[0m 49.284 ms - 5886[0m
+  ✅ PASS: GET /tickets/:id/qr returns signed token and on-demand PNG data URL
+  ✅ PASS: QR token verified with verifyQrToken payload matching database
+
+--- 5. Forged QR Token Detection ---
+  ✅ PASS: Forged QR token correctly rejected by verifyQrToken
+
+--- 6. Double Pay Idempotency & Concurrency ---
+[0mPOST /api/v1/bookings/8/pay [32m200[0m 5.680 ms - 896[0m
+  ✅ PASS: Repeat pay on confirmed booking is idempotent
+[0mPOST /api/v1/bookings [32m201[0m 10.767 ms - 472[0m
+[0mPOST /api/v1/bookings/9/pay [32m200[0m 32.341 ms - 898[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796612744534@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #9 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/9/pay [32m200[0m 45.112 ms - 880[0m
+  ✅ PASS: Both simultaneous pay requests succeed cleanly
+  ✅ PASS: Double pay concurrency: exactly 2 tickets created (2) and exactly 1 SUCCESS payment (1)
+
+--- 7. Payment Simulation Failure & Retry ---
+[0mPOST /api/v1/bookings [32m201[0m 15.345 ms - 477[0m
+[0mPOST /api/v1/bookings/10/pay [32m200[0m 9.397 ms - 654[0m
+  ✅ PASS: Simulated payment failure recorded
+[0mGET /api/v1/bookings/10 [32m200[0m 7.061 ms - 639[0m
+  ✅ PASS: Booking remains PENDING after failed payment
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      att1_bk_1796612744534@test.com
+│ Subject: Booking Confirmed
+├─────────────────────────────────────────────────────────────────────────────
+│ Your booking #10 for "Cairo Concert & Fest 2026" has been confirmed!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/bookings/10/pay [32m200[0m 28.642 ms - 946[0m
+  ✅ PASS: Retry payment succeeds and confirms booking
+
+--- 8. Booking Hold & Expiry Sweeper ---
+[0mPOST /api/v1/bookings [32m201[0m 14.273 ms - 474[0m
+  ✅ PASS: Stock decremented on booking reservation
+  ✅ PASS: Sweeper expired 1 booking(s)
+  ✅ PASS: Stock restored back to initial (196) after expiry sweep
+[0mPOST /api/v1/bookings/11/pay [33m409[0m 6.700 ms - 226[0m
+  ✅ PASS: Paying expired booking rejected with 409 BOOKING_EXPIRED (Status 409)
+
+--- 9. Cancellation & Refund Rules ---
+[0mPOST /api/v1/bookings/8/cancel [32m200[0m 24.318 ms - 97[0m
+  ✅ PASS: Confirmed booking cancelled
+  ✅ PASS: Stock restored after cancellation (+2 restored, now: 198)
+  ✅ PASS: Payment status marked as REFUNDED
+[0mPOST /api/v1/bookings/8/cancel [33m409[0m 3.608 ms - 215[0m
+  ✅ PASS: Cancelling twice rejected with 409 (Status 409)
+  ✅ PASS: Stock was not restored twice on repeat cancel
+[0mPOST /api/v1/bookings/10/cancel [33m409[0m 4.022 ms - 238[0m
+  ✅ PASS: Non-cancellable ticket cancellation rejected with 409 CANCELLATION_NOT_ALLOWED (Status 409)
+
+--- 10. Customer Access Isolation (404 on Others' Resources) ---
+[0mGET /api/v1/bookings/9 [33m404[0m 5.056 ms - 198[0m
+  ✅ PASS: Attendee 2 cannot view Attendee 1's booking (Status 404)
+[0mGET /api/v1/tickets/8/qr [33m404[0m 3.383 ms - 196[0m
+  ✅ PASS: Attendee 2 cannot view Attendee 1's ticket QR (Status 404)
+[0mGET /api/v1/bookings?status=CONFIRMED&page=1&limit=10 [32m200[0m 11.629 ms - 1247[0m
+  ✅ PASS: GET /bookings lists only my bookings with status filter and pagination
+
+--- 11. Concurrency Benchmark: 20 Simultaneous Bookings for 5 Seats ---
+[0mPOST /api/v1/events [32m201[0m 11.415 ms - 853[0m
+[0mPOST /api/v1/events/41/ticket-types [32m201[0m 7.470 ms - 232[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      admin@smartevent.com
+│ Subject: New Event Pending Approval
+├─────────────────────────────────────────────────────────────────────────────
+│ A new event "Concurrency Benchmark Summit" (ID: 41) has been submitted for review.
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/events/41/submit [32m200[0m 18.269 ms - 968[0m
+
+┌─────────────────────────────────────────────────────────────────────────────
+│ 📧 [ConsoleMailer] Outgoing Email
+│ To:      org_bk_1796612744534@test.com
+│ Subject: Event Approved
+├─────────────────────────────────────────────────────────────────────────────
+│ Your event "Concurrency Benchmark Summit" has been approved and is ready to publish!
+└─────────────────────────────────────────────────────────────────────────────
+
+[0mPOST /api/v1/admin/events/41/review [32m200[0m 14.811 ms - 960[0m
+[0mPOST /api/v1/events/41/publish [32m200[0m 10.042 ms - 983[0m
+   Firing 20 simultaneous POST /bookings requests for quantity: 1...
+[0mPOST /api/v1/bookings [32m201[0m 101.276 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 152.115 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 167.982 ms - 484[0m
+[0mPOST /api/v1/bookings [32m201[0m 175.050 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 172.522 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 167.832 ms - 261[0m
+[0mPOST /api/v1/bookings [32m201[0m 180.140 ms - 484[0m
+[0mPOST /api/v1/bookings [33m409[0m 165.547 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 158.842 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 146.941 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 139.372 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 133.476 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 125.518 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 117.703 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 110.747 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 101.566 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 93.919 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 83.771 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 76.588 ms - 261[0m
+[0mPOST /api/v1/bookings [33m409[0m 70.174 ms - 261[0m
+   Results: 5 Success (201), 15 Sold Out (409)
+  ✅ PASS: Exactly 5 bookings succeeded out of 20 concurrent requests (got 5)
+  ✅ PASS: Exactly 15 bookings received 409 SOLD_OUT (got 15)
+  ✅ PASS: Database availableQuantity ended at exactly 0 (got 0)
+
+--- 12. Waiting List Workflow ---
+[0mPOST /api/v1/events/39/waiting-list [33m409[0m 6.547 ms - 258[0m
+  ✅ PASS: Joining waiting list refused while tickets remain (Status 409 - TICKETS_STILL_AVAILABLE)
+[0mPOST /api/v1/events/39/waiting-list [32m201[0m 21.288 ms - 140[0m
+  ✅ PASS: Successfully joined waiting list when event is sold out
+[0mPOST /api/v1/events/39/waiting-list [33m409[0m 7.723 ms - 237[0m
+  ✅ PASS: Duplicate waiting list join rejected with 409 ALREADY_ON_WAITING_LIST (Status 409)
+[0mDELETE /api/v1/events/39/waiting-list [32m200[0m 9.653 ms - 50[0m
+  ✅ PASS: Successfully left waiting list
+[0mDELETE /api/v1/events/39/ticket-types/10 [33m409[0m 7.851 ms - 226[0m
+  ✅ PASS: Deleting ticket type with existing bookings rejected with 409 TICKET_ALREADY_SOLD (Status 409)
+
+==================================================
+Verification Complete: 44 Passed, 0 Failed
+==================================================

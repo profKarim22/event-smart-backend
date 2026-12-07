@@ -1,0 +1,166 @@
+
+> smartevent-backend@1.0.0 verify:docs
+> tsx scripts/run-test.ts scripts/verify-docs.ts
+
+==================================================
+SmartEvent - OpenAPI 3.1 & Route Parity Suite
+==================================================
+
+--- 1. OpenAPI 3.1 Validation ---
+  ✅ PASS: OpenAPI 3.1 validation passed (valid=true)
+
+--- 2. Express Router Stack vs OpenAPI Parity ---
+  Enumerated Express /api/v1 routes: 130
+  Documented OpenAPI operations:    130
+  ✅ PASS: Every Express route appears in OpenAPI spec (missing: none)
+  ✅ PASS: Every OpenAPI path/method exists in Express app (extra: none)
+
+--- 3. Permission Slug & Role Parity ---
+  ✅ PASS: All documented x-permission slugs exist in prisma/seed.ts and match x-roles
+
+--- 4. Rate-Limit Constants Parity ---
+  ✅ PASS: All 10 rate-limited routes match code constants
+
+--- 5. Auth Consistency & Swagger Endpoints ---
+[0mGET /api/docs.json [32m200[0m 2.817 ms - 113931[0m
+  ✅ PASS: GET /api/docs.json returns 200 in dev/test
+[0mGET /api/docs/ [32m200[0m 2.424 ms - 3106[0m
+  ✅ PASS: GET /api/docs/ Swagger UI returns 200 in dev/test
+[0mGET /api/v1/health [32m200[0m 0.425 ms - 52[0m
+[0mPOST /api/v1/auth/register [33m400[0m 20.771 ms - 413[0m
+[0mPOST /api/v1/auth/verify-email [33m400[0m 1.561 ms - 237[0m
+[0mPOST /api/v1/auth/resend-verification [33m400[0m 0.963 ms - 237[0m
+[0mPOST /api/v1/auth/login [33m400[0m 0.807 ms - 299[0m
+[0mPOST /api/v1/auth/refresh [33m400[0m 0.743 ms - 244[0m
+[0mPOST /api/v1/auth/logout [33m400[0m 0.963 ms - 244[0m
+[0mPOST /api/v1/auth/forgot-password [33m400[0m 1.006 ms - 237[0m
+[0mPOST /api/v1/auth/reset-password [33m400[0m 0.825 ms - 302[0m
+[0mGET /api/v1/users/me [33m401[0m 0.459 ms - 214[0m
+[0mPATCH /api/v1/users/me [33m401[0m 0.384 ms - 214[0m
+[0mPOST /api/v1/users/me/password [33m401[0m 0.345 ms - 214[0m
+[0mGET /api/v1/users/me/notification-preferences [33m401[0m 0.153 ms - 214[0m
+[0mPATCH /api/v1/users/me/notification-preferences [33m401[0m 0.680 ms - 214[0m
+[0mGET /api/v1/admin/users [33m401[0m 0.322 ms - 214[0m
+[0mPOST /api/v1/admin/users [33m401[0m 0.612 ms - 214[0m
+[0mPATCH /api/v1/admin/users/999999/status [33m401[0m 0.343 ms - 214[0m
+[0mGET /api/v1/categories [32m200[0m 9.075 ms - 593[0m
+[0mGET /api/v1/venues [32m200[0m 5.042 ms - 1360[0m
+[0mPOST /api/v1/venues [33m401[0m 0.383 ms - 214[0m
+[0mGET /api/v1/admin/categories [33m401[0m 0.299 ms - 214[0m
+[0mPOST /api/v1/admin/categories [33m401[0m 0.242 ms - 214[0m
+[0mPATCH /api/v1/admin/categories/999999 [33m401[0m 0.258 ms - 214[0m
+[0mDELETE /api/v1/admin/categories/999999 [33m401[0m 0.153 ms - 214[0m
+[0mGET /api/v1/events [32m200[0m 17.488 ms - 9980[0m
+[0mPOST /api/v1/events [33m401[0m 0.769 ms - 214[0m
+[0mGET /api/v1/events/999999 [33m404[0m 8.935 ms - 194[0m
+[0mPATCH /api/v1/events/999999 [33m401[0m 0.280 ms - 214[0m
+[0mPOST /api/v1/events/999999/submit [33m401[0m 0.222 ms - 214[0m
+[0mPOST /api/v1/events/999999/publish [33m401[0m 0.242 ms - 214[0m
+[0mPOST /api/v1/events/999999/cancel [33m401[0m 0.214 ms - 214[0m
+[0mPOST /api/v1/events/999999/schedules [33m401[0m 0.236 ms - 214[0m
+[0mPATCH /api/v1/events/999999/schedules/999999 [33m401[0m 0.226 ms - 214[0m
+[0mDELETE /api/v1/events/999999/schedules/999999 [33m401[0m 0.140 ms - 214[0m
+[0mPOST /api/v1/events/999999/speakers [33m401[0m 0.238 ms - 214[0m
+[0mDELETE /api/v1/events/999999/speakers/999999 [33m401[0m 0.516 ms - 214[0m
+[0mPOST /api/v1/events/999999/sponsors [33m401[0m 0.310 ms - 214[0m
+[0mPATCH /api/v1/events/999999/sponsors/999999 [33m401[0m 0.397 ms - 214[0m
+[0mDELETE /api/v1/events/999999/sponsors/999999 [33m401[0m 0.234 ms - 214[0m
+[0mPOST /api/v1/events/999999/ticket-types [33m401[0m 0.249 ms - 214[0m
+[0mPATCH /api/v1/events/999999/ticket-types/999999 [33m401[0m 0.200 ms - 214[0m
+[0mDELETE /api/v1/events/999999/ticket-types/999999 [33m401[0m 0.124 ms - 214[0m
+[0mGET /api/v1/events/999999/reviews [33m404[0m 1.917 ms - 194[0m
+[0mPOST /api/v1/events/999999/reviews [33m401[0m 0.214 ms - 214[0m
+[0mPOST /api/v1/events/999999/favorite [33m401[0m 0.204 ms - 214[0m
+[0mDELETE /api/v1/events/999999/favorite [33m401[0m 0.129 ms - 214[0m
+[0mPOST /api/v1/events/999999/waiting-list [33m401[0m 0.197 ms - 214[0m
+[0mDELETE /api/v1/events/999999/waiting-list [33m401[0m 0.180 ms - 214[0m
+[0mGET /api/v1/organizer/events [33m401[0m 0.248 ms - 214[0m
+[0mGET /api/v1/organizer/events/999999/attendance [33m401[0m 0.231 ms - 214[0m
+[0mGET /api/v1/organizer/events/999999/checkins [33m401[0m 0.136 ms - 214[0m
+[0mGET /api/v1/organizer/events/999999/analytics [33m401[0m 0.412 ms - 214[0m
+[0mGET /api/v1/organizer/events/999999/bookings [33m401[0m 0.252 ms - 214[0m
+[0mGET /api/v1/admin/events [33m401[0m 0.339 ms - 214[0m
+[0mPOST /api/v1/admin/events/999999/review [33m401[0m 0.364 ms - 214[0m
+[0mPOST /api/v1/speakers [33m401[0m 0.208 ms - 214[0m
+[0mPATCH /api/v1/speakers/999999 [33m401[0m 0.195 ms - 214[0m
+[0mDELETE /api/v1/speakers/999999 [33m401[0m 0.129 ms - 214[0m
+[0mGET /api/v1/organizer/speakers [33m401[0m 0.125 ms - 214[0m
+[0mGET /api/v1/bookings [33m401[0m 0.176 ms - 214[0m
+[0mPOST /api/v1/bookings [33m401[0m 0.223 ms - 214[0m
+[0mGET /api/v1/bookings/999999 [33m401[0m 0.127 ms - 214[0m
+[0mPOST /api/v1/bookings/999999/pay [33m401[0m 0.206 ms - 214[0m
+[0mPOST /api/v1/bookings/999999/cancel [33m401[0m 0.199 ms - 214[0m
+[0mGET /api/v1/tickets/me [33m401[0m 0.167 ms - 214[0m
+[0mGET /api/v1/tickets/999999/qr [33m401[0m 0.149 ms - 214[0m
+[0mPOST /api/v1/checkins/verify [33m401[0m 0.231 ms - 214[0m
+[0mGET /api/v1/companies [32m200[0m 7.327 ms - 2332[0m
+[0mGET /api/v1/companies/999999 [33m404[0m 2.280 ms - 198[0m
+[0mPOST /api/v1/companies/kyc [33m401[0m 0.244 ms - 214[0m
+[0mGET /api/v1/companies/kyc/documents/commercial-register [33m401[0m 0.145 ms - 214[0m
+[0mGET /api/v1/companies/services [33m401[0m 0.124 ms - 214[0m
+[0mPOST /api/v1/companies/services [33m401[0m 0.203 ms - 214[0m
+[0mPATCH /api/v1/companies/services/999999 [33m401[0m 0.228 ms - 214[0m
+[0mDELETE /api/v1/companies/services/999999 [33m401[0m 0.146 ms - 214[0m
+[0mGET /api/v1/companies/999999/reviews [33m404[0m 1.489 ms - 198[0m
+[0mPOST /api/v1/companies/999999/reviews [33m401[0m 0.215 ms - 214[0m
+[0mGET /api/v1/admin/companies [33m401[0m 0.507 ms - 214[0m
+[0mPATCH /api/v1/admin/companies/999999/kyc [33m401[0m 0.413 ms - 214[0m
+[0mGET /api/v1/admin/companies/999999/documents/commercial-register [33m401[0m 0.234 ms - 214[0m
+[0mGET /api/v1/service-categories [32m200[0m 4.496 ms - 3196[0m
+[0mGET /api/v1/services [32m200[0m 2.145 ms - 4063[0m
+[0mPOST /api/v1/admin/service-categories [33m401[0m 0.224 ms - 214[0m
+[0mPATCH /api/v1/admin/service-categories/999999 [33m401[0m 0.207 ms - 214[0m
+[0mDELETE /api/v1/admin/service-categories/999999 [33m401[0m 0.121 ms - 214[0m
+[0mPOST /api/v1/admin/services [33m401[0m 0.201 ms - 214[0m
+[0mPATCH /api/v1/admin/services/999999 [33m401[0m 0.197 ms - 214[0m
+[0mDELETE /api/v1/admin/services/999999 [33m401[0m 0.139 ms - 214[0m
+[0mGET /api/v1/rfq [33m401[0m 0.330 ms - 214[0m
+[0mPOST /api/v1/rfq [33m401[0m 0.846 ms - 214[0m
+[0mGET /api/v1/rfq/999999 [33m401[0m 0.351 ms - 214[0m
+[0mPATCH /api/v1/rfq/999999 [33m401[0m 0.213 ms - 214[0m
+[0mPOST /api/v1/rfq/999999/close [33m401[0m 0.191 ms - 214[0m
+[0mGET /api/v1/rfq/999999/quotations [33m401[0m 0.124 ms - 214[0m
+[0mGET /api/v1/rfq/999999/vendor-matches [33m401[0m 0.122 ms - 214[0m
+[0mPATCH /api/v1/rfq/999999/select-vendor [33m401[0m 0.217 ms - 214[0m
+[0mPOST /api/v1/quotations [33m401[0m 0.283 ms - 214[0m
+[0mGET /api/v1/quotations/mine [33m401[0m 0.188 ms - 214[0m
+[0mPATCH /api/v1/quotations/999999 [33m401[0m 0.242 ms - 214[0m
+[0mPOST /api/v1/quotations/999999/withdraw [33m401[0m 0.254 ms - 214[0m
+[0mGET /api/v1/service-orders [33m401[0m 0.160 ms - 214[0m
+[0mGET /api/v1/service-orders/999999 [33m401[0m 0.150 ms - 214[0m
+[0mPATCH /api/v1/service-orders/999999/status [33m401[0m 0.274 ms - 214[0m
+[0mGET /api/v1/notifications [33m401[0m 0.210 ms - 214[0m
+[0mGET /api/v1/notifications/unread-count [33m401[0m 0.180 ms - 214[0m
+[0mPATCH /api/v1/notifications/999999/read [33m401[0m 0.633 ms - 214[0m
+[0mPOST /api/v1/notifications/read-all [33m401[0m 0.311 ms - 214[0m
+[0mDELETE /api/v1/notifications/999999 [33m401[0m 0.181 ms - 214[0m
+[0mPOST /api/v1/admin/notifications/broadcast [33m401[0m 0.433 ms - 214[0m
+[0mPATCH /api/v1/reviews/999999 [33m401[0m 0.321 ms - 214[0m
+[0mDELETE /api/v1/reviews/999999 [33m401[0m 0.191 ms - 214[0m
+[0mDELETE /api/v1/admin/reviews/999999 [33m401[0m 0.206 ms - 214[0m
+[0mGET /api/v1/vendor/reviews [33m401[0m 0.230 ms - 214[0m
+[0mGET /api/v1/favorites [33m401[0m 0.186 ms - 214[0m
+[0mPOST /api/v1/ai/chat [33m401[0m 0.458 ms - 214[0m
+[0mGET /api/v1/ai/conversations [33m401[0m 0.433 ms - 214[0m
+[0mGET /api/v1/ai/conversations/999999 [33m401[0m 0.237 ms - 214[0m
+[0mDELETE /api/v1/ai/conversations/999999 [33m401[0m 0.145 ms - 214[0m
+[0mPOST /api/v1/ai/conversations/999999/close [33m401[0m 0.258 ms - 214[0m
+[0mGET /api/v1/ai/recommendations [33m401[0m 0.135 ms - 214[0m
+[0mPOST /api/v1/ai/logistics/suggest [33m401[0m 0.284 ms - 214[0m
+[0mGET /api/v1/disputes [33m401[0m 0.280 ms - 214[0m
+[0mPOST /api/v1/disputes [33m401[0m 0.355 ms - 214[0m
+[0mGET /api/v1/disputes/999999 [33m401[0m 0.361 ms - 214[0m
+[0mGET /api/v1/admin/disputes [33m401[0m 0.176 ms - 214[0m
+[0mPATCH /api/v1/admin/disputes/999999 [33m401[0m 0.358 ms - 214[0m
+[0mGET /api/v1/organizer/dashboard [33m401[0m 0.397 ms - 214[0m
+[0mGET /api/v1/vendor/dashboard [33m401[0m 0.250 ms - 214[0m
+[0mGET /api/v1/admin/analytics [33m401[0m 0.221 ms - 214[0m
+[0mGET /api/v1/admin/ping [33m401[0m 0.194 ms - 214[0m
+  ✅ PASS: Auth consistency verified across all 130 routes (bearer -> 401, public/optional -> non-401)
+
+--- 6. Socket.IO Event Name Parity ---
+  ✅ PASS: Documented Socket.IO event names, rooms, path, and payloads match src/realtime/events.ts constants
+
+==================================================
+Verification Complete: 9 Passed, 0 Failed
+==================================================

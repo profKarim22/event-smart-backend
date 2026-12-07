@@ -19,6 +19,17 @@ flowchart LR
 
 For detailed sequence diagrams and state machines, see [docs/architecture.md](docs/architecture.md).
 
+## Project Structure
+
+- `src/app.ts` & `src/server.ts` — Express 5 app assembly, Socket.IO (`/realtime`), and background sweepers.
+- `src/common/` — Shared error handling, `ok()`/`fail()` envelopes, pagination, sanitization, security, and middleware (auth, RBAC, centralized rate limiters).
+- `src/lib/` — External I/O adapters (`prisma.ts`, `mailer.ts`, `qr.ts`, `payments/paymentGateway.ts`).
+- `src/docs/` — Modular OpenAPI 3.1 specification builder (`openapi.ts`, `openapi.helpers.ts`, `paths/*.paths.ts`).
+- `src/modules/` — 14 domain modules (`ai`, `analytics`, `auth`, `bookings`, `categories`, `checkins`, `disputes`, `events`, `favorites`, `marketplace`, `notifications`, `reviews`, `speakers`, `users`) following `router -> controller -> service -> prisma` with a 450-line ceiling per handwritten `src/` file.
+- `scripts/`, `prisma/`, `ai-stub/`, `docs/`, `requests/` — Verification suites, Prisma schema/migrations/seed, local AI stub, documentation/evidence packs, and `.http` request collections.
+
+See [docs/code-structure.md](docs/code-structure.md) for layering rules, known cross-module couplings, naming conventions, and the "How to Add an Endpoint" checklist.
+
 ---
 
 ## Tech Stack
@@ -83,7 +94,7 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
    npm run verify:security
    npm run verify:docs
    ```
-   To run all 17 verification suites (**930 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
+   To run all 18 verification suites (**935 PASS, 0 FAIL** across `verify:all`, isolated to `smartevent_test`):
    ```bash
    npm run verify:all
    ```
@@ -132,7 +143,12 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | Script | Command | Purpose |
 | :--- | :--- | :--- |
 | `dev` | `tsx watch src/server.ts` | Start development server with hot reload. |
-| `build` | `tsc` | Compile TypeScript into `dist/`. |
+| `build` | `tsc` | Compile TypeScript (`src/`) into `dist/` with strict flags. |
+| `typecheck:scripts` | `tsc -p tsconfig.scripts.json --noEmit` | Type-check `scripts/`, `prisma/`, and `ai-stub/`. |
+| `lint` / `lint:fix` | `eslint src --max-warnings 35` | Lint `src/` with `typescript-eslint` and the explicit-`any` warning ratchet. |
+| `format` / `format:check` | `prettier --write` / `--check` | Format or verify Prettier code style across `src/`, `scripts/`, `prisma/`, `ai-stub/`. |
+| `check:cycles` | `npx --yes madge --circular ... src` | Verify zero circular imports in handwritten `src/`. |
+| `check` | `build && typecheck:scripts && lint && format:check && check:cycles` | Full static quality gate. |
 | `start` | `node dist/server.js` | Run compiled production entrypoint. |
 | `prisma:migrate` | `prisma migrate dev` | Create and apply development migrations. |
 | `prisma:studio` | `prisma studio` | Open Prisma visual database browser. |
@@ -160,13 +176,14 @@ For detailed sequence diagrams and state machines, see [docs/architecture.md](do
 | `api:breaking` | `tsx scripts/check-breaking.ts` | Verify zero breaking OpenAPI changes against `docs/openapi.baseline.json` (plus 5 self-tests). |
 | `trace:check` | `tsx scripts/trace-check.ts` | Verify all endpoint & test references in `docs/traceability.md`. |
 | `docs:citations` | `tsx scripts/check-citations.ts` | Verify all `file:line` citations in docs and `SUMMARY.md` sum check. |
-| `evidence` | `tsx scripts/evidence.ts` | Run all 17 verification suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
+| `evidence` | `tsx scripts/evidence.ts` | Run all 18 verification suites, scan for secrets, and write `docs/evidence/<UTC date>/`. |
 | `audit:prod` | `npm audit --omit=dev` | Run npm vulnerability audit on production dependencies. |
-| `verify:all` | *(runs all 17 verification scripts)* | Full end-to-end verification suite. |
+| `verify:all` | *(runs all 18 verification scripts)* | Full end-to-end verification suite. |
 | `perf:seed` | `tsx scripts/perf/seed-perf.ts` | Seed isolated benchmark dataset (~20k users, 60k bookings, 200k notifications). |
 | `perf:measure` | `tsx scripts/perf/measure.ts` | Run NFR-04 sequential and 20x concurrent latency benchmarks. |
 | `dev:reset` | `tsx scripts/dev-reset.ts` | Recreate the development `smartevent` database from migrations + base seed only (requires `--yes`; refuses `NODE_ENV=production` or any database other than `smartevent`). Note: `smartevent` currently contains thousands of leftover test rows; use `demo:reset` (`smartevent_demo`) as the recommended database for frontend work. |
 | `verify:dev-reset` | `tsx scripts/verify-dev-reset.ts` | Verify `dev:reset` safety guards (missing `--yes`, wrong DB name, `NODE_ENV=production`, empty URL) without touching `smartevent`. |
+| `verify:structure` | `tsx scripts/verify-structure.ts` | Verify layering (no Prisma in controllers/routers), 450-line ceiling, 0 circular imports, and file naming in `src/`. |
 | `demo:reset` | `tsx scripts/demo/reset.ts` | Reset & deterministically seed isolated `smartevent_demo` database + `docs/demo-accounts.md` (recommended database for frontend work). |
 | `demo:server` | `tsx scripts/demo/server.ts` | Start isolated demo API (4000) + AI stub (8000) + Swagger UI (`/api/docs`) on `smartevent_demo`. |
 | `demo:check` | `tsx scripts/demo/check.ts` | Verify `smartevent_demo` counts, health, and sample API queries. |

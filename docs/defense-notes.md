@@ -88,7 +88,7 @@
 
 ## 9. منهجية الاختبار (Testing Approach)
 
-- تغطي حزمة التحقق **17** سكريبتاً مستقلاً (`verify:events`, `verify:bookings`, `verify:checkin`, `verify:vendors`, `verify:admin`, `verify:compat`, `verify:marketplace`, `verify:notifications`, `verify:smoke`, `verify:engagement`, `verify:dashboards`, `verify:ai`, `verify:security`, `verify:docs`, `verify:disputes`, `api:breaking`, `verify:dev-reset`) بإجمالي **930 PASS, 0 FAIL** عبر `verify:all`، إضافةً إلى `trace:check` و `perf:measure`.
+- تغطي حزمة التحقق **18** سكريبتاً مستقلاً (`verify:events`, `verify:bookings`, `verify:checkin`, `verify:vendors`, `verify:admin`, `verify:compat`, `verify:marketplace`, `verify:notifications`, `verify:smoke`, `verify:engagement`, `verify:dashboards`, `verify:ai`, `verify:security`, `verify:docs`, `verify:disputes`, `api:breaking`, `verify:dev-reset`, `verify:structure`) بإجمالي **935 PASS, 0 FAIL** عبر `verify:all`، إضافةً إلى `trace:check` و `perf:measure`.
 - **توثيق فحص الأسرار في `npm run evidence`**: عند تشغيل `scripts/evidence.ts` رفضت الأداة كتابة `verify-security.txt` وأوقفت التصدير لأن نصوص تأكيدات `verify-security.ts` تحتوي حرفياً على عبارتي `dev-ai-internal-key-secret` و `Admin1234!` المطابقتين لقيم `.env` التطويرية؛ وهو سلوك وقائي مقصود يثبت فعالية فحص منع تسرب الأسرار.
 
 ---
