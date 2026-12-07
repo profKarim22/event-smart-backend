@@ -3,6 +3,7 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { bookingsService } from "./bookings.service.js";
+import { bookingsPaymentService } from "./bookings.payment.service.js";
 import { waitingListService } from "./waitingList.service.js";
 import {
   createBookingSchema,
@@ -49,7 +50,7 @@ export const payBooking: RequestHandler = async (req, res, next) => {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
     const input = payBookingSchema.parse(req.body);
-    const result = await bookingsService.payBooking(req.user.id, id, input);
+    const result = await bookingsPaymentService.payBooking(req.user.id, id, input);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -60,7 +61,7 @@ export const cancelBooking: RequestHandler = async (req, res, next) => {
   try {
     if (!req.user) throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     const { id } = idParamSchema.parse(req.params);
-    const result = await bookingsService.cancelBooking(req.user.id, id);
+    const result = await bookingsPaymentService.cancelBooking(req.user.id, id);
     res.json(ok(result));
   } catch (err) {
     next(err);
