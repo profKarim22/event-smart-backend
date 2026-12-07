@@ -3,6 +3,7 @@ import { ok } from "../../common/response.js";
 import { AppError } from "../../common/errors.js";
 import { idParamSchema } from "../../common/pagination.js";
 import { usersService } from "./users.service.js";
+import { usersAdminService } from "./users.admin.service.js";
 import {
   updateMeSchema,
   adminUsersQuerySchema,
@@ -39,7 +40,7 @@ export const updateMe: RequestHandler = async (req, res, next) => {
 export const getAdminUsers: RequestHandler = async (req, res, next) => {
   try {
     const query = adminUsersQuerySchema.parse(req.query);
-    const result = await usersService.listAdminUsers(query);
+    const result = await usersAdminService.listAdminUsers(query);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -53,7 +54,7 @@ export const patchUserStatus: RequestHandler = async (req, res, next) => {
     }
     const { id } = idParamSchema.parse(req.params);
     const input = updateUserStatusSchema.parse(req.body);
-    const result = await usersService.updateUserStatus(req.user.id, id, input);
+    const result = await usersAdminService.updateUserStatus(req.user.id, id, input);
     res.json(ok(result));
   } catch (err) {
     next(err);
@@ -66,7 +67,7 @@ export const postAdminUser: RequestHandler = async (req, res, next) => {
       throw new AppError(401, "UNAUTHORIZED", "Authentication required");
     }
     const input = adminCreateUserSchema.parse(req.body);
-    const created = await usersService.adminCreateUser(req.user.id, input);
+    const created = await usersAdminService.adminCreateUser(req.user.id, input);
     res.setHeader("Cache-Control", "no-store");
     res.status(201).json(ok(created));
   } catch (err) {
