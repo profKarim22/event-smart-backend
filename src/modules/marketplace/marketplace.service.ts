@@ -5,7 +5,7 @@ import { prisma } from "../../lib/prisma.js";
 import { AppError } from "../../common/errors.js";
 import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import type { AuthenticatedUser } from "../../common/middleware/authenticate.js";
-import { detectFileType } from "./magic-bytes.js";
+import { detectFileType } from "./magicBytes.js";
 import type {
   AdminCompaniesQuery,
   PublicCompaniesQuery,

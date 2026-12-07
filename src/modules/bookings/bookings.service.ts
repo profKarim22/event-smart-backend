@@ -5,7 +5,7 @@ import { toSkipTake, type PageMeta } from "../../common/pagination.js";
 import { env } from "../../config/env.js";
 import { Prisma } from "../../generated/prisma/client.js";
 import { signQrToken, generateQrDataUrl } from "../../lib/qr.js";
-import { paymentGateway } from "../../lib/payments/PaymentGateway.js";
+import { paymentGateway } from "../../lib/payments/paymentGateway.js";
 import { releaseExpiredBookings, onSeatsReleased } from "./bookings.sweeper.js";
 import { notificationsService } from "../notifications/notifications.service.js";
 import { notificationTemplates } from "../notifications/notifications.templates.js";
